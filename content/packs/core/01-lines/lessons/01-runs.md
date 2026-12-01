@@ -38,7 +38,21 @@ When every run has the same length, the line has a **ratio**. A ratio compares t
 - Runs of 3 give **3:1**: 3 across for every 1 down.
 - Runs of 1 give **1:1**: 1 across for every 1 down, the 45° diagonal.
 
-A steep line is the same idea turned on its side: its runs go downward, and 3:1 there means 3 pixels down for every 1 sideways.
+**What if the line drops 2 pixels at once?** Then the pixels of the two runs would not touch. There would be an empty row between them, and the line would fall apart into separate pieces. A pixel line has to stay connected, so every step is exactly 1 pixel.
+
+When a line needs to drop 2 pixels for every 1 across, it is simply **steeper than the diagonal**. You draw it with runs that go **down**: 2 pixels down, then a step of 1 pixel sideways. It is the same idea turned on its side, so that line is a steep 2:1 line. In general, a steep 3:1 line is 3 pixels down for every 1 sideways.
+
+```figure
+renderer: pixel-art
+params: { art: ["xx....", "......", "..xx..", "......", "....xx"], palette: { x: "#f2d16b" } }
+caption: Not a line: this drops 2 rows at a time, so the pieces do not touch. A step is never bigger than 1 pixel.
+scale: 14
+---
+renderer: lines-figure
+params: { runs: [2, 2, 2, 2], steep: true }
+caption: A steep 2:1 line: runs of 2 going down, with a step of 1 pixel sideways. Connected, and steeper than the 45° diagonal.
+scale: 14
+```
 
 The longer the run, the flatter the line. Roughly: 1:1 is 45°, 2:1 is about 27°, 3:1 about 18°, 4:1 about 14°. Here are four of them, each drawn with its own run length.
 
