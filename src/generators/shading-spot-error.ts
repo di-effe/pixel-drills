@@ -17,7 +17,7 @@ export type SpotErrorId = 'none' | 'pillow' | 'castWrong' | 'mixedHighlight' | '
 
 export interface SpotErrorPayload {
   image: ImageRef;
-  options: { id: SpotErrorId; label: string }[];
+  options: { id: string; label: string }[];
 }
 
 const LABELS: Record<SpotErrorId, string> = {

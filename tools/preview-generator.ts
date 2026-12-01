@@ -65,7 +65,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     for (let x = odd * 32; x < odd * 32 + 32; x++) for (let y = img.height + 1; y < img.height + 3; y++) out.set(x, y, [60, 220, 90]);
     return out;
   }
-  if (id === 'shading-spot-error') return renderImage((q.payload as SpotErrorPayload).image);
+  if (id === 'shading-spot-error' || id === 'light-elevation') return renderImage((q.payload as SpotErrorPayload).image);
   if (id === 'light-pick-correct') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;

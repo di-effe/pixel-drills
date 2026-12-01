@@ -10,7 +10,7 @@ import { LIGHT_NAMES, mirrorDir, shade, type ShadedResult, type ShadingError } f
 
 /**
  * Generator `light-direction`: a shaded form, the learner says where the lamp is.
- * Question type: `dir-ring` (8 positions; the 16-direction and elevation variants
+ * Question type: `dir-ring` (8 positions; the 16-direction variant
  * from CLAUDE.md §6 need renderer support first, see docs/STATUS.md).
  */
 
@@ -24,6 +24,7 @@ export interface LightDirectionPayload {
   mirrored: boolean; // image is flipped left-right after rendering
   directions: 8;
   error?: ShadingError; // optional shading mistake (used by light-pick-correct)
+  elevation?: number;   // lamp height in degrees above the floor; default lamp when absent (used by light-elevation)
 }
 
 /** `renderers` registry id for shaded forms; params are a `LightDirectionPayload`. */
@@ -54,6 +55,7 @@ export function shadePayload(p: LightDirectionPayload): ShadedResult {
     ramp: rampFromHex(p.ramp),
     dir: p.dir,
     error: p.error,
+    elevation: p.elevation,
     stage: hexToTuple(p.stage),
     shadow: hexToTuple(p.shadow),
   });
