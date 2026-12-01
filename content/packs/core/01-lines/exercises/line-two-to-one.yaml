@@ -1,5 +1,6 @@
 id: line-two-to-one
 title: Draw a 2:1 line
+order: 1
 skills: [lines.ratios, lines.straight]
 canvas: { w: 32, h: 16 }
 palette: any, max 1 colour
