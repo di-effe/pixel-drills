@@ -1,0 +1,323 @@
+# M07 authored items: more AA questions.
+- id: aa-blur-vs
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 2
+  prompt: "You apply a blur filter to a pixel art disc. What is the main problem?"
+  options:
+    - { id: a, text: "It spreads many in-between colours around the whole shape", correct: true }
+    - { id: b, text: "It deletes the shape" }
+    - { id: c, text: "It makes the disc symmetric" }
+    - { id: d, text: "It reduces the colour count" }
+  explain:
+    correct: "Blur is the extreme case of over-done AA."
+    perOption:
+      b: "A blur keeps the shape but softens it."
+      c: "Symmetry is unaffected."
+      d: "It increases it."
+
+- id: aa-reduce
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "A sprite has lots of AA pixels and looks smudged. What do you do?"
+  options:
+    - { id: a, text: "Make the colours brighter" }
+    - { id: b, text: "Remove most of them and keep one in-between colour in the notches only", correct: true }
+    - { id: c, text: "Add more AA to smooth it" }
+    - { id: d, text: "Make it smaller" }
+  explain:
+    correct: "Less is more with AA: restore crisp edges first."
+    perOption:
+      a: "That does not fix the smudge."
+      c: "More makes it blurrier."
+      d: "Size does not fix a smudge."
+
+- id: aa-vs-dither
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "How is anti-aliasing different from dithering?"
+  options:
+    - { id: a, text: "Dithering only applies to edges" }
+    - { id: b, text: "AA uses patterns and dithering uses blends" }
+    - { id: c, text: "AA softens an edge with in-between colours, dithering fakes extra tones with patterns of two colours", correct: true }
+    - { id: d, text: "They are the same technique" }
+  explain:
+    correct: "Both add pixels to improve a look, but AA is about edges and dithering about tone."
+    perOption:
+      a: "Dithering is used on areas, not just edges."
+      b: "It is the other way round, if at all."
+      d: "They solve different problems."
+
+- id: aa-two-colour
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 4
+  prompt: "A very long, shallow edge looks jagged even with one AA colour. What helps?"
+  options:
+    - { id: a, text: "Remove the AA" }
+    - { id: b, text: "Use a darker colour" }
+    - { id: c, text: "Make the edge steeper" }
+    - { id: d, text: "A second, lighter AA colour on the longest runs", correct: true }
+  explain:
+    correct: "Long runs make big steps, so they can take two levels of AA."
+    perOption:
+      a: "That brings back the jaggies."
+      b: "That makes the step bigger."
+      c: "That changes the drawing, not the AA."
+
+- id: aa-diagonal
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "Does a perfect 45 degree diagonal pixel line need AA?"
+  options:
+    - { id: a, text: "Often little: its steps are already even, and AA can make it look thicker", correct: true }
+    - { id: b, text: "Always: all diagonals need AA" }
+    - { id: c, text: "Never, it is not an edge" }
+    - { id: d, text: "Only if it is red" }
+  explain:
+    correct: "AA matters most on shallow slopes, where the steps are long."
+    perOption:
+      b: "The steps of a 1:1 diagonal are as small as they can be."
+      c: "It is an edge, but a regular one."
+      d: "Colour does not matter."
+
+- id: aa-shallow
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "On which slope does AA help the most?"
+  options:
+    - { id: a, text: "A horizontal line" }
+    - { id: b, text: "Shallow slopes such as 3:1 and long curves", correct: true }
+    - { id: c, text: "A perfect 1:1 diagonal" }
+    - { id: d, text: "A straight vertical line" }
+  explain:
+    correct: "The longer the run, the more visible the step and the more AA helps."
+    perOption:
+      a: "No steps either."
+      c: "The steps there are already small."
+      d: "There are no steps."
+
+- id: aa-count-pixels
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 2
+  prompt: "A 12 px disc gets AA. About how many extra pixels does that add?"
+  options:
+    - { id: a, text: "Hundreds" }
+    - { id: b, text: "Exactly one" }
+    - { id: c, text: "A few per quarter, one per notch", correct: true }
+    - { id: d, text: "None" }
+  explain:
+    correct: "AA adds one pixel per notch, so a handful per curve."
+    perOption:
+      a: "That would be a blur."
+      b: "There are many notches."
+      d: "Then it is not AA."
+
+- id: aa-bg-colour
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 3
+  prompt: "What background colour does the AA of a sprite assume?"
+  options:
+    - { id: a, text: "Black" }
+    - { id: b, text: "White" }
+    - { id: c, text: "Any: it adapts" }
+    - { id: d, text: "The one it was drawn against", correct: true }
+  explain:
+    correct: "AA pixels are plain colours. They never adapt to their surroundings."
+    perOption:
+      a: "Only if it was drawn on black."
+      b: "Only if it was drawn on white."
+      c: "Pixels are fixed colours and do not adapt."
+
+- id: aa-transparent
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 3
+  prompt: "Can a pixel art sprite with a transparent background have semi-transparent AA pixels?"
+  options:
+    - { id: a, text: "Yes, but this blends on any background, and many games and styles avoid it", correct: true }
+    - { id: b, text: "No, never" }
+    - { id: c, text: "Yes, and it always looks perfect" }
+    - { id: d, text: "Only in GIF" }
+  explain:
+    correct: "Alpha-blended AA adapts to the background but adds partial transparency that crisp styles avoid."
+    perOption:
+      b: "It is possible, with partial transparency."
+      c: "Semi-transparent edges can fringe and cost compatibility."
+      d: "Formats differ, but this is not the issue."
+
+- id: aa-scale
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 4
+  prompt: "A sprite with AA is scaled up by a non-integer factor. What happens?"
+  options:
+    - { id: a, text: "The palette shrinks" }
+    - { id: b, text: "The pixels are blurred or distorted and the AA becomes uneven", correct: true }
+    - { id: c, text: "Nothing, AA protects it" }
+    - { id: d, text: "The AA gets sharper" }
+  explain:
+    correct: "Pixel art should be scaled by whole numbers only."
+    perOption:
+      a: "The opposite."
+      c: "AA does not help scaling."
+      d: "Scaling blends pixels."
+
+- id: aa-text
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 3
+  prompt: "Why do pixel fonts rarely use AA?"
+  options:
+    - { id: a, text: "AA makes fonts print wrongly" }
+    - { id: b, text: "It is against the rules" }
+    - { id: c, text: "The letters are tiny, and the crisp shapes read better", correct: true }
+    - { id: d, text: "Fonts cannot contain colours" }
+  explain:
+    correct: "At 5 px tall, every pixel is a stroke. AA muddies it."
+    perOption:
+      a: "It is about screen readability."
+      b: "It is a style choice."
+      d: "They can."
+
+- id: aa-bad-dots-detect
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "You see AA pixels as separate bright dots at 1x. What does that suggest?"
+  options:
+    - { id: a, text: "They are perfect" }
+    - { id: b, text: "The sprite is too small" }
+    - { id: c, text: "The background is wrong" }
+    - { id: d, text: "They are too strong or the wrong colour", correct: true }
+  explain:
+    correct: "Good AA is felt, not seen."
+    perOption:
+      a: "Good AA is not seen as separate dots."
+      b: "The dots are the problem, not the size."
+      c: "It could be, but the dots are the symptom."
+
+- id: aa-outline-skip
+  type: mcq
+  skills: [aa.outline]
+  difficulty: 4
+  prompt: "For a hero sprite on many backgrounds with a dark outline, a common approach is"
+  options:
+    - { id: a, text: "Hard outer edge and optional inner AA", correct: true }
+    - { id: b, text: "Outer AA in one background colour" }
+    - { id: c, text: "No outline" }
+    - { id: d, text: "A glow around the sprite" }
+  explain:
+    correct: "Keep the silhouette crisp and put smoothing inside."
+    perOption:
+      b: "That is only right for one background."
+      c: "Not what was asked."
+      d: "A glow is another effect."
+
+- id: aa-order
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "In what order do you do the steps of drawing a smooth round sprite?"
+  options:
+    - { id: a, text: "AA at the same time as the shape" }
+    - { id: b, text: "Shape and curve, then outline and shading, then AA last", correct: true }
+    - { id: c, text: "AA first, then the shape" }
+    - { id: d, text: "Shading first, AA, then the shape" }
+  explain:
+    correct: "AA is a finishing step."
+    perOption:
+      a: "It is easier to add AA last."
+      c: "AA depends on the final steps."
+      d: "AA follows the shape."
+
+- id: aa-two-sides
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 4
+  prompt: "An AA pixel is added in the notch on the outside. Can the inside of the step also get one?"
+  options:
+    - { id: a, text: "Only on the outside" }
+    - { id: b, text: "Only if the shape is black" }
+    - { id: c, text: "Yes, a darker in-between pixel inside the step can smooth it from the other side", correct: true }
+    - { id: d, text: "No, never" }
+  explain:
+    correct: "Large shapes may use AA from both sides of an edge."
+    perOption:
+      a: "Both sides can be blended."
+      b: "Colour is not the rule."
+      d: "It is possible on large shapes."
+
+- id: aa-stairs
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 1
+  prompt: "What is a stair-step?"
+  options:
+    - { id: a, text: "A pixel of AA" }
+    - { id: b, text: "A kind of outline" }
+    - { id: c, text: "A palette" }
+    - { id: d, text: "A place where an edge jumps one pixel sideways", correct: true }
+  explain:
+    correct: "Steps are what AA softens."
+    perOption:
+      a: "That is the fix, not the step."
+      b: "Not an outline."
+      c: "Not a palette."
+
+- id: aa-hue
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 4
+  prompt: "Should an AA pixel between a warm orange shape and a blue background be exactly halfway in RGB?"
+  options:
+    - { id: a, text: "It can be, but check it by eye: a mix of complements can go grey and muddy", correct: true }
+    - { id: b, text: "Yes, always exactly half" }
+    - { id: c, text: "No, use black" }
+    - { id: d, text: "It does not matter" }
+  explain:
+    correct: "Pick an AA colour that looks like a soft in-between, not just a mathematical average."
+    perOption:
+      b: "Mixes of opposite hues turn dull."
+      c: "Black stains the edge."
+      d: "It matters for how the edge reads."
+
+- id: aa-reading
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 2
+  prompt: "Which edge looks smoothest at 1x?"
+  options:
+    - { id: a, text: "One with random dots" }
+    - { id: b, text: "One with an in-between pixel in each notch", correct: true }
+    - { id: c, text: "One with bare steps" }
+    - { id: d, text: "One with a halo" }
+  explain:
+    correct: "Smoothness comes from consistency."
+    perOption:
+      a: "Dots look like noise."
+      c: "Bare steps look jagged."
+      d: "A halo looks blurry."
+
+- id: aa-minimal
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "What is the rule of thumb for how much AA to use?"
+  options:
+    - { id: a, text: "A fixed ten pixels" }
+    - { id: b, text: "None, always" }
+    - { id: c, text: "As little as makes the edge look smooth", correct: true }
+    - { id: d, text: "As much as possible" }
+  explain:
+    correct: "AA is an optical trick: the least that works wins."
+    perOption:
+      a: "There is no fixed number."
+      b: "Sometimes it is the right choice, but not always."
+      d: "That blurs."

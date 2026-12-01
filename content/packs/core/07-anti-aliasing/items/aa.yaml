@@ -1,0 +1,374 @@
+# M07 authored items: manual AA, when not, outlines.
+- id: aa-definition
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 1
+  prompt: "What does anti-aliasing do to a pixel art edge?"
+  options:
+    - { id: a, text: "Adds in-between colours at the stair-steps so the edge looks smoother", correct: true }
+    - { id: b, text: "Blurs the whole picture" }
+    - { id: c, text: "Removes colours from the palette" }
+    - { id: d, text: "Makes the edge thicker" }
+  explain:
+    correct: "AA places pixels between the shape and the background so a step looks like two small steps."
+    perOption:
+      b: "AA should only soften the steps. A blur of the whole picture is the fault called over-done AA."
+      c: "AA adds colours, it does not remove them."
+      d: "The edge stays the same thickness: only the steps are softened."
+
+- id: aa-colour-between
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 1
+  prompt: "What colour should the AA pixels have?"
+  options:
+    - { id: a, text: "Exactly the shape colour" }
+    - { id: b, text: "A colour between the shape and what is behind it", correct: true }
+    - { id: c, text: "The darkest colour in the palette" }
+    - { id: d, text: "A bright contrasting hue" }
+  explain:
+    correct: "The in-between colour blends the two sides of the edge, which is what the eye reads as a smooth edge."
+    perOption:
+      a: "That makes the shape bigger and the step stays."
+      c: "A dark dot on a light edge would look like a hole."
+      d: "A stray hue reads as noise, not as smoothing."
+
+- id: aa-where
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 2
+  prompt: "Where does a manual AA pixel go on a staircase edge?"
+  options:
+    - { id: a, text: "In the middle of the straight runs" }
+    - { id: b, text: "At random places along the edge" }
+    - { id: c, text: "In the notch of a step, a background pixel with shape on one horizontal and one vertical side", correct: true }
+    - { id: d, text: "On top of every shape pixel" }
+  explain:
+    correct: "The notch is where one run ends and the next begins. That is where the eye sees the jump."
+    perOption:
+      a: "Straight runs are already smooth."
+      b: "AA must follow the steps to work."
+      d: "That would recolour the whole shape."
+
+- id: aa-why-manual
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 2
+  prompt: "Why do pixel artists anti-alias by hand and not with a blur filter?"
+  options:
+    - { id: a, text: "A blur filter is not allowed in editors" }
+    - { id: b, text: "Hand AA is always faster" }
+    - { id: c, text: "A blur makes the sprite larger" }
+    - { id: d, text: "A blur adds many colours and softens everything, while by hand you add only the pixels the edge needs", correct: true }
+  explain:
+    correct: "Hand-placed AA keeps the palette small and the shape crisp."
+    perOption:
+      a: "Editors have them. They are just a bad fit for this."
+      b: "It is slower. The reason is control and palette."
+      c: "The size does not change."
+
+- id: aa-count
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "For a small shape on a flat background, how many AA colours is usually enough?"
+  options:
+    - { id: a, text: "One, sometimes two", correct: true }
+    - { id: b, text: "None, ever" }
+    - { id: c, text: "Eight or more" }
+    - { id: d, text: "One per pixel of the edge" }
+  explain:
+    correct: "One in-between colour already halves each step. A second helps only on big slow curves."
+    perOption:
+      b: "Then there is no AA."
+      c: "That is the blur fault and costs palette."
+      d: "Far too many."
+
+- id: aa-overdone
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 2
+  prompt: "What is over-done AA?"
+  options:
+    - { id: a, text: "AA in a single colour" }
+    - { id: b, text: "A soft halo of in-between colours around the whole shape, so the edge looks blurred", correct: true }
+    - { id: c, text: "AA only in the notches" }
+    - { id: d, text: "A shape with no AA" }
+  explain:
+    correct: "Over-done AA blurs the silhouette and wastes colours."
+    perOption:
+      a: "One colour is the usual, clean choice."
+      c: "That is clean AA."
+      d: "That is a hard edge, not over-done AA."
+
+- id: aa-wrong-colour
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "An AA pixel is a vivid colour that is not between the shape and the background. How does it look?"
+  options:
+    - { id: a, text: "It is invisible" }
+    - { id: b, text: "It makes the edge smoother" }
+    - { id: c, text: "Like a stray dot of noise, not a smoother edge", correct: true }
+    - { id: d, text: "Like a clean highlight" }
+  explain:
+    correct: "The eye accepts AA only when the pixel looks like a mix of its neighbours."
+    perOption:
+      a: "A strong colour is very visible."
+      b: "The eye reads blends, not other hues."
+      d: "A highlight is part of shading, not edge softening."
+
+- id: aa-inconsistent
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 3
+  prompt: "A disc has AA in most notches, but two are bare. What is the problem?"
+  options:
+    - { id: a, text: "Nothing: AA is optional per pixel" }
+    - { id: b, text: "The disc is too big" }
+    - { id: c, text: "The palette is too small" }
+    - { id: d, text: "Inconsistent AA: the edge looks accidental", correct: true }
+  explain:
+    correct: "Be consistent: either every notch gets AA or none does."
+    perOption:
+      a: "If you AA a shape, do it everywhere, or the edge looks uneven."
+      b: "Size is not the issue."
+      c: "The same colour is used everywhere, so it is not about palette."
+
+- id: aa-1x
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 2
+  prompt: "How do you check whether AA looks right?"
+  options:
+    - { id: a, text: "View the sprite at 1x: smooth edge, no visible separate AA dots", correct: true }
+    - { id: b, text: "Zoom in to 800% and count the pixels" }
+    - { id: c, text: "Check the file size" }
+    - { id: d, text: "Convert it to grey" }
+  explain:
+    correct: "Judge at the scale the player will see. AA is an optical effect at that size."
+    perOption:
+      b: "Zoomed in you cannot judge the game-scale result."
+      c: "Size does not tell you how it looks."
+      d: "Grey tests value, not AA."
+
+- id: aa-fix-curve
+  type: mcq
+  skills: [aa.manual]
+  difficulty: 4
+  prompt: "A curve has an ugly bump in its steps. Should you try to hide it with AA?"
+  options:
+    - { id: a, text: "Add a second outline" }
+    - { id: b, text: "No: fix the run lengths first, then add AA", correct: true }
+    - { id: c, text: "Yes: AA hides any bump" }
+    - { id: d, text: "Yes, with more AA colours" }
+  explain:
+    correct: "AA is the last step. It smooths a curve that is already smooth."
+    perOption:
+      a: "That does not fix the steps."
+      c: "It cannot fix a bad curve, it only softens a good one."
+      d: "More colours only make a bad curve blurrier."
+
+- id: aa-when-sprite
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 2
+  prompt: "A character walks over many different backgrounds. What is the safest choice for its outer edge?"
+  options:
+    - { id: a, text: "A blur" }
+    - { id: b, text: "A glow" }
+    - { id: c, text: "Hard edges, with no AA against the background", correct: true }
+    - { id: d, text: "AA against one background colour" }
+  explain:
+    correct: "AA is a blend with one particular background. Sprites with varying backgrounds should not bake that blend in."
+    perOption:
+      a: "That would stain every background."
+      b: "A glow is an effect, not AA."
+      d: "On other backgrounds it leaves a halo of the wrong colour."
+
+- id: aa-halo
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 3
+  prompt: "A sprite anti-aliased against a dark background is put on a light one. What happens?"
+  options:
+    - { id: a, text: "Nothing, it looks the same" }
+    - { id: b, text: "The sprite gets lighter" }
+    - { id: c, text: "The sprite disappears" }
+    - { id: d, text: "A dark halo shows around its edge", correct: true }
+  explain:
+    correct: "Baked-in AA belongs to its original background."
+    perOption:
+      a: "The AA pixels were mixed with dark, so they look dark on light."
+      b: "Only the edge pixels are affected."
+      c: "It stays visible, but with a visible fringe."
+
+- id: aa-tiny
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 2
+  prompt: "Why do 8x8 sprites usually skip AA?"
+  options:
+    - { id: a, text: "Each pixel is a big part of the shape, so crisp edges read better", correct: true }
+    - { id: b, text: "Because AA is not allowed under 16 px" }
+    - { id: c, text: "Because small sprites have no edges" }
+    - { id: d, text: "Because it is too slow" }
+  explain:
+    correct: "At tiny sizes an AA pixel can be a large share of the whole shape and muddies it."
+    perOption:
+      b: "There is no such rule. It is a readability choice."
+      c: "They have edges, but every pixel counts."
+      d: "Speed is not the issue."
+
+- id: aa-palette
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 3
+  prompt: "Your game uses a strict 8 colour palette. What is the best approach to AA?"
+  options:
+    - { id: a, text: "Use AA in black only" }
+    - { id: b, text: "Skip it, or use only colours the palette already has between the two sides", correct: true }
+    - { id: c, text: "Add as many colours as AA needs" }
+    - { id: d, text: "Use a blur anyway" }
+  explain:
+    correct: "A limited palette is a good reason to use hard edges."
+    perOption:
+      a: "Black is rarely between the two sides."
+      c: "That breaks the palette limit."
+      d: "A blur would add many colours."
+
+- id: aa-style
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 3
+  prompt: "Why might a game deliberately avoid AA everywhere?"
+  options:
+    - { id: a, text: "Because AA cannot be exported" }
+    - { id: b, text: "Because AA makes sprites bigger" }
+    - { id: c, text: "For a crisp, consistent style", correct: true }
+    - { id: d, text: "Because AA is outdated and wrong" }
+  explain:
+    correct: "Style consistency matters more than any single technique."
+    perOption:
+      a: "Exporting is unaffected."
+      b: "The size is unchanged."
+      d: "It is a style choice, not a mistake either way."
+
+- id: aa-good-use
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 2
+  prompt: "Where does AA work best?"
+  options:
+    - { id: a, text: "On a small hero sprite over any background" }
+    - { id: b, text: "Only on one-pixel sprites" }
+    - { id: c, text: "Nowhere" }
+    - { id: d, text: "On large static scenery or UI that always sits on a known colour", correct: true }
+  explain:
+    correct: "When the background is known and fixed, the baked-in blend is always right."
+    perOption:
+      a: "That is where it causes halos."
+      b: "Too small to use AA."
+      c: "It is often a good fit for static art."
+
+- id: aa-mixed
+  type: mcq
+  skills: [aa.when-not]
+  difficulty: 4
+  prompt: "A sprite must work on any background, but its edge looks jagged. What can you do?"
+  options:
+    - { id: a, text: "Use AA only inside the sprite, between its own colours, and keep the outer edge hard", correct: true }
+    - { id: b, text: "Add outer AA against the current background" }
+    - { id: c, text: "Blur the edge" }
+    - { id: d, text: "Make the sprite larger" }
+  explain:
+    correct: "Inner AA is safe on any background, because it never touches the background."
+    perOption:
+      b: "That fails on other backgrounds."
+      c: "A blur makes a halo."
+      d: "Size does not change the jaggedness."
+
+- id: aa-outline-where
+  type: mcq
+  skills: [aa.outline]
+  difficulty: 2
+  prompt: "Where can AA go on an outlined sprite without risking a halo on varied backgrounds?"
+  options:
+    - { id: a, text: "Nowhere" }
+    - { id: b, text: "Inside, between the outline and the fill", correct: true }
+    - { id: c, text: "Outside, between the outline and the background" }
+    - { id: d, text: "Only on the background" }
+  explain:
+    correct: "Inner AA stays inside the sprite and never touches the backdrop."
+    perOption:
+      a: "Inner AA is safe and useful."
+      c: "That is baked into one background."
+      d: "The background is not part of the sprite."
+
+- id: aa-outline-dark
+  type: mcq
+  skills: [aa.outline]
+  difficulty: 3
+  prompt: "A sprite has a dark outline and is used on a light background. What does outer AA do?"
+  options:
+    - { id: a, text: "It removes the outline" }
+    - { id: b, text: "It works on all backgrounds" }
+    - { id: c, text: "Blends the outline into the light background, which is fine for that background only", correct: true }
+    - { id: d, text: "It makes the outline darker" }
+  explain:
+    correct: "Outer AA is a one-background decision, even with an outline."
+    perOption:
+      a: "The outline stays."
+      b: "It is tied to one background."
+      d: "The pixels are in-between, so they are lighter."
+
+- id: aa-outline-colour
+  type: mcq
+  skills: [aa.outline]
+  difficulty: 3
+  prompt: "What colour should an inner AA pixel between a dark outline and a mid fill have?"
+  options:
+    - { id: a, text: "Lighter than the fill" }
+    - { id: b, text: "A bright accent" }
+    - { id: c, text: "Pure white" }
+    - { id: d, text: "Between the outline colour and the fill colour", correct: true }
+  explain:
+    correct: "The same rule as always: AA is a blend of its two neighbours."
+    perOption:
+      a: "Brighter than both sides is a highlight."
+      b: "Stray hues look like noise."
+      c: "White would stand out as a speck."
+
+- id: aa-outline-notch
+  type: mcq
+  skills: [aa.outline]
+  difficulty: 3
+  prompt: "Which pixels of a round outline get inner AA?"
+  options:
+    - { id: a, text: "The fill pixels in the notches of the outline's inner stair-steps", correct: true }
+    - { id: b, text: "Every outline pixel" }
+    - { id: c, text: "Only the top of the circle" }
+    - { id: d, text: "Pixels in the middle of the fill" }
+  explain:
+    correct: "The rule is the same as on any edge: soften the notches."
+    perOption:
+      b: "That would erase the outline."
+      c: "Notches are all around."
+      d: "Those are not at an edge."
+
+- id: aa-selout
+  type: mcq
+  skills: [aa.outline]
+  difficulty: 4
+  prompt: "A coloured outline can double as AA. How?"
+  options:
+    - { id: a, text: "By removing the fill" }
+    - { id: b, text: "The outline colour sits between the fill and the background in value and hue, softening the transition by itself", correct: true }
+    - { id: c, text: "It cannot, outlines are separate" }
+    - { id: d, text: "By making it pure black" }
+  explain:
+    correct: "A coloured, mid-value outline acts like a built-in blend."
+    perOption:
+      a: "That removes the shape."
+      c: "A mid-toned outline reduces the step between fill and background."
+      d: "Black raises the contrast, it does not soften."

@@ -1,0 +1,16 @@
+id: aa-compare-1x
+title: With and without AA at 1x
+skills: [aa.manual, aa.when-not]
+canvas: { w: 32, h: 16 }
+palette: any, max 6 colours
+brief: |
+  Draw the same 12 px disc twice, side by side: the left one with hard edges, the right one with clean manual AA. Use at most six colours in total.
+  Look at both at 1x, then write down which you prefer for a game character on a varied background, and why. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+rubric:
+  - "Both discs have the same shape; only the AA differs"
+  - "I can name a situation where I would skip AA"
+reviewPrompt: |
+  Compare the two discs. Is the AA clean? Which would work better on a varied background, and why?

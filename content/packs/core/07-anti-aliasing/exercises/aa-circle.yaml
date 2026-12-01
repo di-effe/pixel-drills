@@ -1,0 +1,17 @@
+id: aa-circle
+title: Anti-alias a circle
+skills: [aa.manual]
+canvas: { w: 16, h: 16 }
+palette: any, max 3 colours
+brief: |
+  Draw a filled 11 px circle, then add manual anti-aliasing with one in-between colour in the notches of the stair-steps. Use at most three colours in total: the shape, the AA colour and the background.
+  Compare it with the plain circle at 1x. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 3 }
+rubric:
+  - "Every stair-step notch has an in-between pixel, no notch is bare"
+  - "The AA colour is between the shape and the background"
+  - "It looks smoother at 1x and not blurry"
+reviewPrompt: |
+  Critique the anti-aliasing of this circle: consistency of notches, colour choice, and whether it still looks crisp.

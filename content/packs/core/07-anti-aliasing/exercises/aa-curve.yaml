@@ -1,0 +1,16 @@
+id: aa-curve
+title: Anti-alias a curved line
+skills: [aa.manual]
+canvas: { w: 24, h: 16 }
+palette: any, max 3 colours
+brief: |
+  Draw a smooth quarter arc, 1 px thick, in a light colour on a dark background. Then add anti-aliasing with one in-between colour on the outside of every step of the curve.
+  Use at most three colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 3 }
+rubric:
+  - "The arc was smooth before any AA was added (even run lengths)"
+  - "Each step has one AA pixel, in a colour between the line and the background"
+reviewPrompt: |
+  Is the arc smooth before AA, and is the AA consistent and well chosen?

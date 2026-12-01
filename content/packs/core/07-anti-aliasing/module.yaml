@@ -1,0 +1,16 @@
+id: m07-anti-aliasing
+title: Anti-aliasing
+order: 7
+skills:
+  - { id: aa.manual, title: Manual anti-aliasing, lesson: 'lessons/01-manual-aa.md#manual' }
+  - { id: aa.when-not, title: When not to anti-alias, lesson: 'lessons/02-when-and-where.md#when-not' }
+  - { id: aa.outline, title: Anti-aliasing against outlines, lesson: 'lessons/02-when-and-where.md#outline' }
+lessons: [lessons/01-manual-aa.md, lessons/02-when-and-where.md]
+generators:
+  - id: aa-pick-correct
+    skills: [aa.manual]
+  - id: aa-overdone-spot
+    skills: [aa.manual, aa.when-not]
+  - id: aa-click-missing
+    skills: [aa.manual]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-aa-set.yaml }

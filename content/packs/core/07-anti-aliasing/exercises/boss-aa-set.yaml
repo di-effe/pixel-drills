@@ -1,0 +1,17 @@
+id: boss-aa-set
+title: "Boss: three discs, three AA decisions"
+skills: [aa.manual, aa.when-not, aa.outline]
+canvas: { w: 48, h: 16 }
+palette: any, max 10 colours
+brief: |
+  Draw three 12 px discs side by side on one background colour: (1) hard edges, (2) clean one-colour AA, (3) an outlined disc with inner AA only.
+  Use at most ten colours in total. Under each, note when you would use that style. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 10 }
+rubric:
+  - "Disc 2 has an in-between pixel in every notch, in a colour between the disc and the background"
+  - "Disc 3 keeps its outer edge hard"
+  - "I can say when I would choose each style"
+reviewPrompt: |
+  Final check of the AA module: consistency of notches, colour choice, and the reasoning about when to use each style.

@@ -1,0 +1,17 @@
+id: aa-outline-sprite
+title: Anti-alias a round outlined sprite
+skills: [aa.outline, aa.manual]
+canvas: { w: 24, h: 24 }
+palette: any, max 8 colours
+brief: |
+  Draw a round 16 px sprite (a ball, coin or slime) with a dark outline and a two-tone fill. Add AA only inside: between the outline and the fill, on the notches of the outline's inner edge. Leave the outer edge hard.
+  Use at most eight colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 0 }
+rubric:
+  - "The outer edge is hard, so the sprite works on any background"
+  - "The inner AA pixels use a colour between the outline and the fill"
+reviewPrompt: |
+  Critique the inner AA of this outlined sprite: consistency, colour choice, and the crispness of the outer edge.
