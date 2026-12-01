@@ -7,7 +7,6 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 **M1 — Renderers + prototype port** (see CLAUDE.md §11)
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] M1.3 Add cube, cylinder, cone, torus renderers
 - [ ] M1.4 `light-direction` generator + uniqueness test (1,000 seeds) + preview tool (`npm run preview -- <id>`)
 - [ ] M1.5 Generators `light-pick-correct`, `shading-spot-error` (can slip to M4 if big)
 
@@ -15,6 +14,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (nothing)
 
 ## Done
+- [x] M1.3 `src/render/forms.ts`: `cubeForm`, `cylinderForm` (ported), `coneForm`, `torusForm` (ray-marched, tilted 58°), `FORMS` registry map + `FormId`; 8 tests in `tests/forms.test.ts` (footprint, unit normals, lamp-side brighter). ASCII-checked cone/torus; PNG contact sheet comes with M1.4
 - [x] M1.2 `src/render/shading.ts`: normals → Lambert → bands, `renderShaded` (sphere form, 8 light dirs, errors pillow/castWrong/mixed, outline = ramp[0], reflected light, cast shadow); `FormFn`/`FormSpec` plug-in point for new forms; 7 tests
 - [x] M1.1 `src/render/`: `PixelBuffer` (RGBA, integer `scaled`, `drawToCanvas`), `colour.ts` (hex/HSV/OKLab L), `ramp.ts` (`buildRamp` with hue shift); 9 tests
 - [x] M0 Skeleton: Vite+TS, RNG, registries, Zod schemas, content loader, `content:check`,
@@ -24,7 +24,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (none)
 
 ## Notes for the next session
-- M1.3 hint: add forms as `FormSpec` factories (see `sphereForm`) returning `Surface` per pixel; port cube/cylinder geometry from `geom()` in the reference. Preview PNGs not yet possible (tool is M1.4).
+- M1.4 hint: generators should pick forms via `FORMS[id]()` from `src/render/forms.ts`. Look at the contact sheet for cone/torus (only ASCII-checked so far); `sphereForm` still lives in `shading.ts`.
 - (done) M1.2 hint: `reference/shading-quiz.html` is ~280 lines; read it whole, port normals → Lambert → bands into `src/render/shading.ts` using `PixelBuffer` and `Ramp` (outline = ramp[0]; reflected light where d < -0.45 on curved surfaces; cast-shadow ellipse offset away from the light).
 - Ramps: index 0 darkest (outline colour), last lightest.
 - Tests: `npm test`; all checks: `npm run typecheck && npm test && npm run content:check && npm run build`
