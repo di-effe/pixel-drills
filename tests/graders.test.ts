@@ -12,6 +12,9 @@ const SPECS: Record<string, Record<string, unknown>> = {
   orphans: { max: 0 },
   'light-direction': { expected: 'top-left', tolerance: 45 },
   pillow: { maxScore: 0.4 },
+  doubles: { max: 0 },
+  'line-consistency': {},
+  'tile-seams': {},
 };
 
 describe('png helper', () => {
@@ -52,5 +55,30 @@ describe('grader details', () => {
   });
   it('palette-count supports min', () => {
     expect(graders.get('palette-count')(load('palette-count/pass/three'), { min: 4 }).pass).toBe(false);
+  });
+  it('line-consistency reports runs and marks the jaggy run', () => {
+    const r = graders.get('line-consistency')(load('line-consistency/fail/uneven'), {});
+    expect(r.messages[0]).toContain('2-2-2-5-2-2');
+    expect(r.marks).toHaveLength(5);
+  });
+  it('line-consistency checks an expected ratio', () => {
+    const img = load('line-consistency/pass/ratio-2-1');
+    expect(graders.get('line-consistency')(img, { ratio: '2:1' }).pass).toBe(true);
+    expect(graders.get('line-consistency')(img, { ratio: '3:1' }).pass).toBe(false);
+  });
+  it('line-consistency rejects doubles with an explanation', () => {
+    const r = graders.get('line-consistency')(load('doubles/fail/l-corners'), {});
+    expect(r.pass).toBe(false);
+    expect(r.messages[0]).toMatch(/more than one pixel/);
+  });
+  it('doubles marks each corner pixel of the staircase', () => {
+    const r = graders.get('doubles')(load('doubles/fail/l-corners'), { max: 0 });
+    expect(r.marks?.map((m) => `${m.x},${m.y}`)).toEqual(['0,1', '1,1', '1,2', '2,2', '2,3']);
+  });
+  it('tile-seams marks both sides of a break and rejects transparency', () => {
+    const r = graders.get('tile-seams')(load('tile-seams/fail/edge-column'), {});
+    expect(r.marks).toHaveLength(8);
+    expect(graders.get('tile-seams')(load('orphans/pass/clean'), {}).pass).toBe(true);
+    expect(graders.get('tile-seams')(load('palette-subset/pass/ramp'), {}).messages[0]).toMatch(/transparent/);
   });
 });

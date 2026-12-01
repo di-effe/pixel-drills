@@ -1,10 +1,13 @@
 import { graders } from '../core/registry';
 import { canvasSize } from './canvas-size';
+import { doubles } from './doubles';
 import { lightDirection } from './light-direction';
+import { lineConsistency } from './line-consistency';
 import { orphans } from './orphans';
 import { paletteCount } from './palette-count';
 import { paletteSubset } from './palette-subset';
 import { pillow } from './pillow';
+import { tileSeamsGrader } from './tile-seams';
 
 /** One registration line per grader. */
 graders.register('canvas-size', canvasSize);
@@ -13,3 +16,6 @@ graders.register('palette-count', paletteCount);
 graders.register('orphans', orphans);
 graders.register('light-direction', lightDirection);
 graders.register('pillow', pillow);
+graders.register('doubles', doubles);
+graders.register('line-consistency', lineConsistency);
+graders.register('tile-seams', tileSeamsGrader);

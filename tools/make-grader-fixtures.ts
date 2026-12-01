@@ -14,6 +14,12 @@ function draw(rows: string[]) {
   }));
   return { width: w, height: h, data };
 }
+/** Rows of a descending 1-px line made of the given run lengths ('a' pixels on transparency). */
+function lineRows(runs: number[]): string[] {
+  const w = runs.reduce((a, b) => a + b, 0);
+  let x = 0;
+  return runs.map((n) => { const row = '.'.repeat(x) + 'a'.repeat(n) + '.'.repeat(w - x - n); x += n; return row; });
+}
 const fixtures: Record<string, Record<string, string[]>> = {
   'canvas-size/pass/8x8': { f: Array(8).fill('aaaaaaaa') },
   'canvas-size/fail/16x16-scaled': { f: Array(16).fill('aaaaaaaaaaaaaaaa') },
@@ -23,6 +29,12 @@ const fixtures: Record<string, Record<string, string[]>> = {
   'palette-count/fail/four': { f: ['aabb', 'bbcc', 'ccxx', '....'] },
   'orphans/pass/clean': { f: ['aaaa', 'abba', 'abba', 'aaaa'] },
   'orphans/fail/two-orphans': { f: ['aaaa', 'aaca', 'aaaa', 'aaab'] },
+  'doubles/pass/ratio-2-1': { f: lineRows([2, 2, 2, 2, 2]) },
+  'doubles/fail/l-corners': { f: ['a...', 'aa..', '.aa.', '..aa'] },
+  'line-consistency/pass/ratio-2-1': { f: lineRows([2, 2, 2, 2, 2]) },
+  'line-consistency/fail/uneven': { f: lineRows([2, 2, 2, 5, 2, 2]) },
+  'tile-seams/pass/checker': { f: ['abab', 'baba', 'abab', 'baba'] },
+  'tile-seams/fail/edge-column': { f: ['aaac', 'aaac', 'aaac', 'aaac'] },
 };
 for (const [path, { f }] of Object.entries(fixtures)) {
   const [id, side, name] = path.split('/');
