@@ -2,9 +2,11 @@ import { bundledExercises, bundledPalette } from '../core/content-bundle';
 import type { PixelImage, QuestionUi } from '../core/registry';
 import { attemptStore, newAttemptId, rubricLines, type Attempt } from '../exercises/attempts';
 import { describeCheck } from '../exercises/describe';
+import { editorConfig } from '../exercises/editor-config';
 import { reviewPacket } from '../exercises/review-packet';
 import { runChecks, summarise, type CheckOutcome } from '../exercises/run';
 import { PixelBuffer } from '../render/buffer';
+import { mountDrawEditor, type DrawEditor } from './draw-editor';
 import { el, inline } from './dom';
 import { pixelFigureEx } from './figure';
 import { zoom } from './zoom-state';
@@ -17,7 +19,7 @@ export function mountExerciseList(host: HTMLElement): void {
   const all = bundledExercises();
   host.append(
     el('h2', {}, 'Exercises'),
-    el('p', {}, 'Draw in your pixel art editor, export a PNG at 1× scale, and drop it here. Rules that code can measure are checked automatically; the rest is a self-review you can send to Claude.'),
+    el('p', {}, 'Draw in your pixel art editor, export a PNG at 1× scale, and drop it here. Small canvases (up to 64×64) can also be drawn right here in the built-in editor. Rules that code can measure are checked automatically; the rest is a self-review you can send to Claude.'),
     ...(all.length ? [el('ul', {}, ...all.map(({ moduleId, exercise: e }) =>
       el('li', {}, el('a', { href: `#/exercise/${e.id}` }, e.title), el('span', { class: 'note' }, ` ${moduleId} · ${e.canvas.w}×${e.canvas.h}`))))]
       : [el('p', {}, 'No exercises yet.')]));
@@ -43,6 +45,24 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer?.files[0]; if (f) void submit(f); });
   fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) void submit(f); });
 
+  const cfg = editorConfig(ex, bundledPalette);
+  const drawSection = el('div', { class: 'draw-section' });
+  let editor: DrawEditor | undefined;
+  if (cfg.available) {
+    const open = el('button', { type: 'button', class: 'next-btn', 'aria-expanded': 'false' }, 'Draw it here (built-in editor)');
+    open.addEventListener('click', () => {
+      if (editor) return;
+      open.setAttribute('aria-expanded', 'true'); open.hidden = true;
+      editor = mountDrawEditor({
+        exerciseId: ex.id, config: cfg, decode: decodeImage,
+        ui: { zoomLarge: () => zoom.large, onZoom: (cb) => unsubs.push(zoom.subscribe(cb)), onKey: () => {}, submit: () => {} },
+        onCheck: (image, dataUrl) => { showResults(image, runChecks(ex, image, bundledPalette), dataUrl, `${ex.id}.png`); results.scrollIntoView({ block: 'nearest' }); },
+      });
+      drawSection.append(editor.root);
+    });
+    drawSection.append(open, el('p', { class: 'note' }, 'Optional: no extra software needed. A draft is kept in this browser.'));
+  } else drawSection.append(el('p', { class: 'note' }, cfg.reason ?? 'The built-in editor is not available for this exercise.'));
+
   host.append(
     el('p', { class: 'note' }, el('a', { href: '#/exercises' }, 'Exercises'), ` › ${ex.title}`),
     el('h2', {}, ex.title),
@@ -50,6 +70,7 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
     el('h3', {}, 'What will be checked'),
     el('ul', {}, ...ex.autoChecks.map((c) => el('li', {}, describeCheck(c, ex)))),
     ...(ex.rubric.length ? [el('p', { class: 'note' }, `Plus ${ex.rubric.length} self-review question${ex.rubric.length === 1 ? '' : 's'} after the checks.`)] : []),
+    drawSection, el('p', { class: 'note' }, 'Or draw in your own editor, export a PNG at 1× scale and drop it here:'),
     fileInput, drop, results,
     el('h3', {}, 'Your attempts'), history);
   void renderHistory();
@@ -141,7 +162,7 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
     })));
   }
 
-  return () => { unsubs.forEach((u) => u()); };
+  return () => { unsubs.forEach((u) => u()); editor?.destroy(); };
 }
 
 const skipped = (o: CheckOutcome): boolean => !!(o.result as { skipped?: boolean }).skipped;
