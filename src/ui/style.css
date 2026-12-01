@@ -283,5 +283,5 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 /* Pictures in lessons */
 .lesson-figure { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; margin: 16px 0; padding: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
 .fig-item { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
-.fig-item canvas { image-rendering: pixelated; max-width: 100%; height: auto; border-radius: 4px; }
+.fig-item canvas { image-rendering: pixelated; max-width: 100%; height: auto; border-radius: 4px; align-self: flex-start; } /* never stretched to the caption's width: pixels keep their integer scale */
 .fig-item figcaption { color: var(--muted); font-size: 0.88rem; max-width: 30ch; }

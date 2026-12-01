@@ -114,7 +114,10 @@ function renderFigure(items: FigureItem[]): HTMLElement {
   return el('figure', { class: 'lesson-figure' }, ...items.map((it) => {
     try {
       const buf = renderImage({ renderer: it.renderer, params: it.params });
-      const scale = it.scale ?? Math.max(2, Math.min(14, Math.floor(240 / buf.width)));
+      let scale = it.scale ?? Math.max(2, Math.min(14, Math.floor(240 / buf.width)));
+      // On a narrow screen use the biggest WHOLE scale that fits, never a fractional shrink (pixels must stay square).
+      const room = Math.max(120, Math.min(window.innerWidth - 104, 760)); // page, lesson panel and figure frame take about 104 px of a phone screen
+      while (scale > 1 && buf.width * scale > room) scale--;
       const canvas = document.createElement('canvas');
       drawToCanvas(canvas, buf, scale);
       canvas.setAttribute('role', 'img');
