@@ -55,6 +55,16 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     for (const px of (q.answer as import('../src/questions/click-pixel').ClickPixelAnswer).regions[0]!) img.set(px.x, px.y, [40, 255, 120]);
     return img;
   }
+  if (id === 'multi-object-consistency') {
+    // A green strip under the odd object shows the answer.
+    const img = renderImage((q.payload as import('../src/questions/click-pixel').ClickPixelPayload).image);
+    const out = new PixelBuffer(img.width, img.height + 3);
+    out.fill([24, 24, 24]);
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const c = img.get(x, y); out.set(x, y, c.rgb, c.a); }
+    const odd = Math.floor((q.answer as import('../src/questions/click-pixel').ClickPixelAnswer).regions[0]![0]!.x / 32);
+    for (let x = odd * 32; x < odd * 32 + 32; x++) for (let y = img.height + 1; y < img.height + 3; y++) out.set(x, y, [60, 220, 90]);
+    return out;
+  }
   if (id === 'shading-spot-error') return renderImage((q.payload as SpotErrorPayload).image);
   if (id === 'light-pick-correct') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
