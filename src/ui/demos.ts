@@ -72,12 +72,12 @@ demos.register('light-stage', lightStage);
 /**
  * `line-playground`: pick a run ratio and see the line, its run lengths and its label (2:1, 3:1…).
  * "Plant a jaggy" / "Plant a double" add one flaw so the learner sees how the run list breaks.
- * params: ratio (start ratio, default 2).
+ * params: ratio (start ratio, default 2), flaw (none | long | double: start with a flaw already planted, default none).
  */
 const RATIO_CHOICES = [1, 1.5, 2, 3, 4];
 const linePlayground: Demo = (host, params) => {
   let ratio = typeof params.ratio === 'number' && RATIO_CHOICES.includes(params.ratio) ? params.ratio : 2;
-  let flaw: Flaw = 'none';
+  let flaw: Flaw = params.flaw === 'long' || params.flaw === 'double' ? params.flaw : 'none';
   const canvas = el('canvas', { class: 'px-main demo-canvas', role: 'img', 'aria-label': 'A pixel line' });
   const small = el('canvas', { class: 'px-preview', role: 'img', 'aria-label': '1x preview' });
   const preview = el('div', { class: 'px-preview-wrap' }, small, el('span', {}, '1×'));
@@ -107,9 +107,11 @@ const linePlayground: Demo = (host, params) => {
     flawEls.forEach((b, i) => b.setAttribute('aria-pressed', String(flawBtns[i]![0] === flaw)));
   };
   host.append(el('div', { class: 'demo line-playground' },
+    el('p', { class: 'demo-title' }, 'Line playground'),
+    el('p', { class: 'note' }, 'An interactive line. Row 1 picks the ratio; row 2 picks a clean line or plants a mistake (shown in red). The run lengths are listed under the picture.'),
     el('div', { class: 'px-figure' }, canvas, preview),
-    el('div', { class: 'controls', role: 'group', 'aria-label': 'Run ratio' }, ...ratioBtns),
-    el('div', { class: 'controls', role: 'group', 'aria-label': 'Flaw' }, ...flawEls),
+    el('div', { class: 'controls', role: 'group', 'aria-label': 'Run ratio' }, el('span', { class: 'demo-label' }, 'Ratio:'), ...ratioBtns),
+    el('div', { class: 'controls', role: 'group', 'aria-label': 'Flaw' }, el('span', { class: 'demo-label' }, 'Line:'), ...flawEls),
     runsText));
   draw();
   return zoom.subscribe(draw);

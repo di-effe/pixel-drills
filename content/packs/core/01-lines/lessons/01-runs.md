@@ -78,7 +78,7 @@ caption: 4:1, runs of 4: 4 across for every 1 down. About 14°.
 scale: 8
 ```
 
-Pick one of the ratios below and read the run lengths under the picture.
+**Try it yourself.** Below is the **line playground**, a small interactive tool. Press a ratio button (1:1, 1.5:1, 2:1, 3:1 or 4:1) and the picture draws that line. Under the picture the **run lengths** are listed: read them and check that they match the ratio. The second row of buttons plants a mistake in the line. You will use those buttons in the next two sections.
 
 ```demo
 widget: line-playground
@@ -151,7 +151,12 @@ caption: Also a jaggy. A run of 1 makes a kink.
 scale: 8
 ```
 
-Use the playground above: choose "Plant a jaggy" and compare the run list with the clean one. The odd number shows up in the run list as well as to the eye.
+Here is the line playground again, with a jaggy already planted: it is the red run. Look at the run lengths under the picture. One number is different from the rest, and that is the jaggy. Press **Clean line** to see the same line without the mistake.
+
+```demo
+widget: line-playground
+params: { ratio: 3, flaw: long }
+```
 
 How to fix one: count the runs, find the odd one, and move pixels along the line until it matches its neighbours. If the lengths cannot all match, spread the difference as evenly as you can (2, 3, 2, 3 rather than 2, 2, 2, 5).
 
@@ -172,7 +177,12 @@ scale: 10
 
 A **pixel-perfect** line, a 1-px line with no doubles, has none. Most editors can do this for you while you draw: in Aseprite (a popular pixel art editor) the pencil has a "Pixel-perfect" option. Turn it on for line work. Fills and thick strokes are different; there, L-corners are normal.
 
-Choose "Plant a double" in the playground to see one.
+In the line playground below, a double is already planted: it is the red pixel. Press **Clean line** to remove it and compare the two.
+
+```demo
+widget: line-playground
+params: { ratio: 2, flaw: double }
+```
 
 ## Checklist {#checklist}
 1. Count the runs. Is there one rhythm?
