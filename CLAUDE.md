@@ -462,6 +462,13 @@ Slot syntax for templated items (expanded by the loader):
   # answer table per slot value, in an `answers:` map
 ```
 
+Reference image: an `mcq` item may carry a `figure` drawn above the options, so a beginner can see
+what the question describes. It names a `renderers` id plus params; string params may use `{slot}`
+values. Show the setup, never the answer (no marks that give it away).
+```yaml
+  figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 5, 3, 3] } }   # also: ratio+length, arc: [rx, ry], pixels, mark
+```
+
 ### 7.3 Exercises (`exercises/*.yaml`)
 ```yaml
 id: shade-three-forms
@@ -681,3 +688,4 @@ The project is developed in public on GitHub.
 - 2026-12-01 — Final name: Pixel Drills (`pixel-drills`).
 - 2026-12-01 — Added `docs/STATUS.md` session-handoff protocol; sessions are short and end with a commit.
 - 2026-12-01 — Sessions are no longer one-task: work through STATUS tasks until about 200k tokens of context, committing after each task.
+- 2026-12-01 — Authored `mcq` items can carry a reference `figure` (renderer id + params); used by M01 where a beginner needs to see the line or arc.
