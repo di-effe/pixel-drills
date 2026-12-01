@@ -1,0 +1,16 @@
+id: m10-items
+title: Objects & items
+order: 10
+skills:
+  - { id: items.icons, title: Icons, lesson: 'lessons/01-icons.md#silhouette' }
+  - { id: items.readability, title: Icon readability, lesson: 'lessons/01-icons.md#readability' }
+  - { id: items.perspective-consistency, title: Consistency across a set, lesson: 'lessons/02-sets.md#sets' }
+lessons: [lessons/01-icons.md, lessons/02-sets.md]
+generators:
+  - id: item-set-inconsistent
+    skills: [items.perspective-consistency, items.icons]
+  - id: item-set-pick-fit
+    skills: [items.perspective-consistency, items.icons]
+  - id: icon-readability-ab
+    skills: [items.readability, items.icons]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-item-set.yaml }

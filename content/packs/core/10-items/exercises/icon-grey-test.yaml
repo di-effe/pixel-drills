@@ -1,0 +1,17 @@
+id: icon-grey-test
+title: The greyscale test for an icon
+skills: [items.readability]
+canvas: { w: 16, h: 16 }
+palette: any, max 6 colours
+brief: |
+  Draw a sword or a wand icon at 16x16. Then convert a copy to greyscale in your editor. If the icon loses its form in grey, widen its value range and try again.
+  Export the final colour version as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: value-spread, minRange: 0.4 }
+rubric:
+  - "The icon keeps its form in greyscale"
+  - "The highlight and the shadow are clearly different in value"
+reviewPrompt: |
+  Does this icon keep its form in greyscale? Comment on its value range.

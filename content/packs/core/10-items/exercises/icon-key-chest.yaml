@@ -1,0 +1,18 @@
+id: icon-key-chest
+title: A key and a chest
+skills: [items.icons, items.perspective-consistency]
+canvas: { w: 32, h: 16 }
+palette: any, max 10 colours
+brief: |
+  Draw a key on the left and a closed chest on the right, each 16x16. Light both from the top left, and share one ramp for the metal parts.
+  Use at most ten colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 10 }
+  - { grader: orphans, max: 4 }
+rubric:
+  - "Both icons are lit from the top left"
+  - "The metal parts use the same colours in both icons"
+  - "Both use the same viewing angle"
+reviewPrompt: |
+  Do the key and the chest look like one set? Check light, palette and viewing angle.

@@ -1,0 +1,17 @@
+id: icon-set-fix
+title: Fix an inconsistent set
+skills: [items.perspective-consistency]
+canvas: { w: 64, h: 16 }
+palette: any, max 12 colours
+brief: |
+  Draw four 16x16 icons in a row: a potion, a key, a book and a coin. Light them all from the top left and give them one shared palette.
+  Then deliberately re-light one from the bottom right, look at how wrong it feels, and fix it. Export the fixed set as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 12 }
+rubric:
+  - "All four icons are lit from the top left"
+  - "The set shares one palette"
+  - "I can say what looked wrong with the re-lit icon"
+reviewPrompt: |
+  Do these four icons look like one set? Check light direction, palette and level of detail.

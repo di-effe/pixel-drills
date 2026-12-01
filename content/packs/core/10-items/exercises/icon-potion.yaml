@@ -1,0 +1,18 @@
+id: icon-potion
+title: A potion icon at 16x16
+skills: [items.icons, items.readability]
+canvas: { w: 16, h: 16 }
+palette: any, max 6 colours
+brief: |
+  Draw a potion bottle: a round body, a narrow neck and a cork. Start with the silhouette in one flat colour, then add a ramp, a highlight and an outline.
+  Use at most six colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: orphans, max: 2 }
+rubric:
+  - "The silhouette is a potion even in one flat colour"
+  - "The highlight sits on the lit side and the shadow on the opposite side"
+  - "It stays readable when I view it in greyscale"
+reviewPrompt: |
+  Critique this 16x16 potion icon: silhouette, value contrast and how readable it is at 1x.

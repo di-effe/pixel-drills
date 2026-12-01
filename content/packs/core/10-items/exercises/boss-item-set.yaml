@@ -1,0 +1,18 @@
+id: boss-item-set
+title: "Boss: a six-icon item set"
+skills: [items.icons, items.readability, items.perspective-consistency]
+canvas: { w: 96, h: 16 }
+palette: any, max 16 colours
+brief: |
+  Draw six 16x16 icons in a row: a potion, a sword, a key, a chest, a book and a gem. Use one light from the top left, one shared palette of at most sixteen colours and one viewing angle.
+  Check them at 1x and in greyscale. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 16 }
+  - { grader: orphans, max: 6 }
+rubric:
+  - "All six icons are lit from the top left"
+  - "The set uses one palette, with shared ramps for materials"
+  - "Every icon is recognisable at 1x and in greyscale"
+reviewPrompt: |
+  Critique this six-icon set as a pixel art teacher: consistency of light, palette and viewing angle, and readability of each icon.

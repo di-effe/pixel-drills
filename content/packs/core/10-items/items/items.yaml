@@ -1,0 +1,681 @@
+# M10 authored items: icons, readability, item sets.
+
+- id: icon-job
+  type: mcq
+  skills: [items.icons]
+  difficulty: 1
+  prompt: "What is the main job of an item icon?"
+  options:
+    - { id: a, text: "To be recognised at a glance, at a small size", correct: true }
+    - { id: b, text: "To show every detail of the item" }
+    - { id: c, text: "To look as realistic as possible" }
+    - { id: d, text: "To use as many colours as it can" }
+  explain:
+    correct: "Players see many icons quickly. Recognition comes before detail."
+    perOption:
+      b: "There are only a few hundred pixels at 16x16. Details come after the shape."
+      c: "Realism is not the goal at this size."
+      d: "Extra colours compete for attention."
+
+- id: icon-sizes
+  type: mcq
+  skills: [items.icons]
+  difficulty: 1
+  prompt: "At what size are item icons typically drawn in games?"
+  options:
+    - { id: a, text: "512x512 pixels" }
+    - { id: b, text: "16x16 or 32x32 pixels, often seen small in an inventory", correct: true }
+    - { id: c, text: "2x2 pixels" }
+    - { id: d, text: "Any size, as long as it is scaled" }
+  explain:
+    correct: "Small sizes shape every decision: few colours, bold shapes."
+    perOption:
+      a: "That is not pixel art at game scale."
+      c: "Too small to show anything."
+      d: "Scaling after drawing does not change how many pixels you design with."
+
+- id: icon-silhouette
+  type: mcq
+  skills: [items.icons]
+  difficulty: 1
+  prompt: "What do you draw first for a new icon?"
+  options:
+    - { id: a, text: "The highlights" }
+    - { id: b, text: "The outline colour" }
+    - { id: c, text: "The silhouette, in a single flat colour", correct: true }
+    - { id: d, text: "The texture" }
+  explain:
+    correct: "If the flat shape reads as the item, the rest can be added safely."
+    perOption:
+      a: "Highlights need a form first."
+      b: "The outline follows the silhouette."
+      d: "Texture comes last."
+
+- id: icon-silhouette-test
+  type: mcq
+  skills: [items.icons]
+  difficulty: 2
+  prompt: "How do you test an icon's silhouette?"
+  options:
+    - { id: a, text: "Add more shading until it looks right" }
+    - { id: b, text: "Zoom to 800%" }
+    - { id: c, text: "Count the pixels" }
+    - { id: d, text: "Fill it with one flat colour and see whether it is still recognisable", correct: true }
+  explain:
+    correct: "A flat fill removes colour and shading, so only the outline carries the meaning."
+    perOption:
+      a: "Shading can hide a weak silhouette."
+      b: "Zoom hides small-size problems."
+      c: "The pixel count does not tell you about recognisability."
+
+- id: icon-potion-shape
+  type: mcq
+  skills: [items.icons]
+  difficulty: 1
+  prompt: "What makes the silhouette of a potion bottle?"
+  options:
+    - { id: a, text: "A round body with a narrow neck and a stopper", correct: true }
+    - { id: b, text: "A flat rectangle" }
+    - { id: c, text: "A thin vertical line" }
+    - { id: d, text: "A star shape" }
+  explain:
+    correct: "The change in width between body and neck is the most recognisable feature."
+    perOption:
+      b: "That could be anything."
+      c: "That is closer to a wand or a sword."
+      d: "That is a different item."
+
+- id: icon-exaggerate
+  type: mcq
+  skills: [items.icons]
+  difficulty: 2
+  prompt: "Why exaggerate features such as a key's teeth or a potion's neck?"
+  options:
+    - { id: a, text: "Because realism is forbidden" }
+    - { id: b, text: "Small sizes need bold features to stay readable", correct: true }
+    - { id: c, text: "Because it saves colours" }
+    - { id: d, text: "Because players like cartoons" }
+  explain:
+    correct: "At 16x16 realistic proportions disappear. Bigger features read better."
+    perOption:
+      a: "It is not, it just does not work at small sizes."
+      c: "Size does not change colour count."
+      d: "That is not the reason."
+
+- id: icon-one-idea
+  type: mcq
+  skills: [items.icons]
+  difficulty: 2
+  prompt: "Which icon is the most readable?"
+  options:
+    - { id: a, text: "Eight colours of equal strength" }
+    - { id: b, text: "Only greys, with no highlight" }
+    - { id: c, text: "One main colour, one accent and one highlight", correct: true }
+    - { id: d, text: "Every pixel a different colour" }
+  explain:
+    correct: "Few colours give a clear read. Each extra colour competes."
+    perOption:
+      a: "Equal strength gives no focus."
+      b: "Without a highlight the form goes flat."
+      d: "That is noise."
+
+- id: icon-value
+  type: mcq
+  skills: [items.readability]
+  difficulty: 1
+  prompt: "What matters most for readability at small sizes?"
+  options:
+    - { id: a, text: "Having the most saturated colours" }
+    - { id: b, text: "A thin one-pixel dither" }
+    - { id: c, text: "Using the brightest possible background" }
+    - { id: d, text: "Value contrast between the highlight, body and shadow", correct: true }
+  explain:
+    correct: "A wide value range keeps the form visible even without colour."
+    perOption:
+      a: "Saturation without value contrast looks flat."
+      b: "Dither tends to look like noise at small sizes."
+      c: "Background is not what makes the icon readable."
+
+- id: icon-grey-test
+  type: mcq
+  skills: [items.readability]
+  difficulty: 1
+  prompt: "How can you test whether an icon has enough value contrast?"
+  options:
+    - { id: a, text: "Convert it to greyscale and check that it keeps its form", correct: true }
+    - { id: b, text: "Zoom in and look closely" }
+    - { id: c, text: "Compare it to a photo" }
+    - { id: d, text: "Count the colours" }
+  explain:
+    correct: "If the grey version goes flat, the colour version relies on hue alone."
+    perOption:
+      b: "Zoom does not test value."
+      c: "A photo is not a test of value."
+      d: "The colour count says nothing about value."
+
+- id: icon-flat-grey
+  type: mcq
+  skills: [items.readability]
+  difficulty: 2
+  prompt: "An icon looks fine in colour but flat in greyscale. What does that say?"
+  options:
+    - { id: a, text: "The icon has too many colours" }
+    - { id: b, text: "Its colours differ in hue but not enough in value", correct: true }
+    - { id: c, text: "The outline is too thick" }
+    - { id: d, text: "It is perfectly fine" }
+  explain:
+    correct: "Hue alone does not separate forms at small sizes. Widen the value range."
+    perOption:
+      a: "That is not the cause."
+      c: "The cause is the narrow value range."
+      d: "A flat grey version means a flat read at small sizes."
+
+- id: icon-narrow-range
+  type: mcq
+  skills: [items.readability]
+  difficulty: 2
+  prompt: "What happens when all an icon's colours are squeezed into a narrow value range?"
+  options:
+    - { id: a, text: "The icon looks sharper" }
+    - { id: b, text: "The icon looks bigger" }
+    - { id: c, text: "The lit side and the shadow side look alike, so the form goes flat", correct: true }
+    - { id: d, text: "Nothing, as long as the hues differ" }
+  explain:
+    correct: "Value differences are what show form."
+    perOption:
+      a: "It looks flatter."
+      b: "Size is unchanged."
+      d: "Hue cannot replace value at small sizes."
+
+- id: icon-outline
+  type: mcq
+  skills: [items.readability]
+  difficulty: 2
+  prompt: "Why do many icons have a dark or selectively coloured outline?"
+  options:
+    - { id: a, text: "To use up the colour budget" }
+    - { id: b, text: "Because outlines are required" }
+    - { id: c, text: "To make the icon smaller" }
+    - { id: d, text: "It separates the icon from the slot behind it and keeps the edge clear", correct: true }
+  explain:
+    correct: "A clear edge helps recognition on varied backgrounds."
+    perOption:
+      a: "The outline is a design choice, not a budget filler."
+      b: "They are optional, depending on the style."
+      c: "An outline does not shrink anything."
+
+- id: icon-1x
+  type: mcq
+  skills: [items.readability]
+  difficulty: 2
+  prompt: "At which zoom do you judge icon readability?"
+  options:
+    - { id: a, text: "At 1x, next to the other icons and on the real background", correct: true }
+    - { id: b, text: "At 800% only" }
+    - { id: c, text: "In a printout" }
+    - { id: d, text: "Never: it is a matter of taste" }
+  explain:
+    correct: "The player sees 1x. Zoomed in, weak icons look fine."
+    perOption:
+      b: "That hides small-size problems."
+      c: "Game screens are not printouts."
+      d: "Readability is testable."
+
+- id: icon-background
+  type: mcq
+  skills: [items.readability]
+  difficulty: 3
+  prompt: "A potion icon vanishes on a dark inventory slot. What is a likely fix?"
+  options:
+    - { id: a, text: "Make the icon darker" }
+    - { id: b, text: "Add an outline or lighter edge so it separates from the slot", correct: true }
+    - { id: c, text: "Add noise to the slot" }
+    - { id: d, text: "Use more colours inside the potion" }
+  explain:
+    correct: "Edge contrast against the real background keeps it visible."
+    perOption:
+      a: "That makes it vanish more."
+      c: "Noise makes things harder to read."
+      d: "Inside colours do not help the edge."
+
+- id: icon-detail-budget
+  type: mcq
+  skills: [items.readability]
+  difficulty: 3
+  prompt: "You have 16x16 pixels for a book icon. Where do you spend them?"
+  options:
+    - { id: a, text: "On readable page text" }
+    - { id: b, text: "On a different colour per pixel" }
+    - { id: c, text: "On the shape, the value contrast, and one or two accents like the spine or the clasp", correct: true }
+    - { id: d, text: "On a large empty margin" }
+  explain:
+    correct: "The big decisions carry the read. Tiny details become noise."
+    perOption:
+      a: "Text will not read at this size."
+      b: "That is noise."
+      d: "Space is limited, so use it."
+
+- id: set-light
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 1
+  prompt: "What should all icons in a set share?"
+  options:
+    - { id: a, text: "Exactly the same shape" }
+    - { id: b, text: "A random lamp each" }
+    - { id: c, text: "The same size only" }
+    - { id: d, text: "One light direction", correct: true }
+  explain:
+    correct: "If highlights jump from side to side, the set looks pasted together."
+    perOption:
+      a: "Items differ in shape by nature."
+      b: "That makes the set inconsistent."
+      c: "Size alone does not make a set."
+
+- id: set-palette
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 1
+  prompt: "How should the colours of a set be chosen?"
+  options:
+    - { id: a, text: "From one shared palette, with shared ramps for materials", correct: true }
+    - { id: b, text: "A new colour for every icon" }
+    - { id: c, text: "Only greys" }
+    - { id: d, text: "Whatever looks nice, one at a time" }
+  explain:
+    correct: "Shared ramps make the icons look like one project and save palette slots."
+    perOption:
+      b: "That breaks the set apart."
+      c: "A set can be coloured."
+      d: "Without a plan the set drifts."
+
+- id: set-odd-colour
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 2
+  prompt: "One icon in a set uses a colour family no other icon uses. What is the effect?"
+  options:
+    - { id: a, text: "It makes the set look richer" }
+    - { id: b, text: "It draws the eye and looks like it comes from another set", correct: true }
+    - { id: c, text: "It improves readability of the whole set" }
+    - { id: d, text: "There is no effect" }
+  explain:
+    correct: "A set's colours should repeat across icons."
+    perOption:
+      a: "It looks inconsistent."
+      c: "It makes the odd icon stand out for the wrong reason."
+      d: "The eye notices odd colours quickly."
+
+- id: set-odd-light
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 2
+  prompt: "Three icons are lit from the top left and the fourth from the bottom right. What is wrong?"
+  options:
+    - { id: a, text: "Nothing: variety is good" }
+    - { id: b, text: "The three are wrong" }
+    - { id: c, text: "The fourth icon has a different light direction, so it looks pasted in", correct: true }
+    - { id: d, text: "They need a bigger canvas" }
+  explain:
+    correct: "One set means one lamp."
+    perOption:
+      a: "Mixed lamps are a common mistake."
+      b: "The majority define the set's light."
+      d: "The size is not related."
+
+- id: set-detail-level
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 2
+  prompt: "A set has four flat-shaded icons and one with fine texture. What does that cause?"
+  options:
+    - { id: a, text: "It looks more premium" }
+    - { id: b, text: "It looks smaller" }
+    - { id: c, text: "Nothing: the palette is the same" }
+    - { id: d, text: "The detailed icon looks like it belongs to another game", correct: true }
+  explain:
+    correct: "A consistent level of detail is part of consistency."
+    perOption:
+      a: "It looks inconsistent."
+      b: "Size is unchanged."
+      c: "Detail level matters too."
+
+- id: set-outline
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 3
+  prompt: "A set mixes black outlines and no outlines. What is the effect?"
+  options:
+    - { id: a, text: "The icons look inconsistent, as if made by different artists", correct: true }
+    - { id: b, text: "The icons look more varied and so better" }
+    - { id: c, text: "It reduces the colour count" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Outline style is part of a set's look. Keep it uniform."
+    perOption:
+      b: "Visual variety here reads as a mistake."
+      c: "Outline style does not reduce colours."
+      d: "The eye sees it quickly."
+
+- id: set-size
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 2
+  prompt: "Why keep one pixel density across a whole set?"
+  options:
+    - { id: a, text: "Because editors require it" }
+    - { id: b, text: "Mixed pixel sizes look like different games", correct: true }
+    - { id: c, text: "To make files smaller" }
+    - { id: d, text: "It does not matter" }
+  explain:
+    correct: "A pixel should be the same size everywhere on screen."
+    perOption:
+      a: "They do not."
+      c: "Not the reason."
+      d: "It breaks consistency."
+
+- id: set-perspective
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 2
+  prompt: "Why pick one viewing angle for a set?"
+  options:
+    - { id: a, text: "Because angles are copyrighted" }
+    - { id: b, text: "To use fewer colours" }
+    - { id: c, text: "A front view next to a top-down view looks like it comes from two games", correct: true }
+    - { id: d, text: "It does not matter" }
+  explain:
+    correct: "Mixed views break the set at a glance."
+    perOption:
+      a: "That is not the reason."
+      b: "The angle does not change colours."
+      d: "It matters for consistency."
+
+- id: set-three-quarter
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 3
+  prompt: "A chest drawn with its top visible sits next to a sword drawn from the straight side. Is that fine?"
+  options:
+    - { id: a, text: "Yes, always" }
+    - { id: b, text: "No, a chest must be top-down" }
+    - { id: c, text: "It only matters for animation" }
+    - { id: d, text: "It can look inconsistent unless the set clearly uses mixed views on purpose", correct: true }
+  explain:
+    correct: "Either pick one view or make the mix part of the style."
+    perOption:
+      a: "A mixed view often looks accidental."
+      b: "The view is a style decision."
+      c: "It matters for static icons too."
+
+- id: set-check
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 2
+  prompt: "How do you check a set for consistency?"
+  options:
+    - { id: a, text: "Put all the icons side by side at 1x and compare light, palette, detail and view", correct: true }
+    - { id: b, text: "Check each icon alone at 800%" }
+    - { id: c, text: "Count the colours of each icon" }
+    - { id: d, text: "Compare to a photo" }
+  explain:
+    correct: "Seeing them together shows what stands out."
+    perOption:
+      b: "That hides consistency problems."
+      c: "The count does not show consistency."
+      d: "A photo is not a test."
+
+- id: set-shared-ramp
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 3
+  prompt: "Two icons both contain metal. How should the metal be coloured?"
+  options:
+    - { id: a, text: "A different ramp for each" }
+    - { id: b, text: "With the same ramp in both icons", correct: true }
+    - { id: c, text: "Flat grey in one and a ramp in the other" }
+    - { id: d, text: "As bright as possible in both" }
+  explain:
+    correct: "Shared ramps make materials read the same everywhere."
+    perOption:
+      a: "The metal then looks like different metals."
+      c: "That is inconsistent."
+      d: "Brightness is not the point."
+
+- id: set-palette-slots
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 3
+  prompt: "What is a benefit of shared ramps across a set?"
+  options:
+    - { id: a, text: "It makes every icon identical" }
+    - { id: b, text: "It removes the need for outlines" }
+    - { id: c, text: "It saves palette slots and unifies the set", correct: true }
+    - { id: d, text: "It makes icons bigger" }
+  explain:
+    correct: "Fewer colours and a unified look."
+    perOption:
+      a: "Shapes still differ."
+      b: "Outlines remain a choice."
+      d: "Size is unchanged."
+
+- id: icon-mockup
+  type: mcq
+  skills: [items.readability]
+  difficulty: 3
+  prompt: "Where should you look at a finished icon before calling it done?"
+  options:
+    - { id: a, text: "On an empty white canvas only" }
+    - { id: b, text: "Printed on paper" }
+    - { id: c, text: "At 1600%" }
+    - { id: d, text: "In the real game UI, in the slot it will occupy", correct: true }
+  explain:
+    correct: "Real context shows problems that an empty canvas hides."
+    perOption:
+      a: "The final place matters more."
+      b: "Not the player's view."
+      c: "The player will not see it that way."
+
+- id: icon-rarity
+  type: mcq
+  skills: [items.readability]
+  difficulty: 4
+  prompt: "How can you show an item is rare without more detail?"
+  options:
+    - { id: a, text: "With a distinct accent colour or glow, within the set's palette", correct: true }
+    - { id: b, text: "By drawing it ten times larger" }
+    - { id: c, text: "By adding noise" }
+    - { id: d, text: "By removing the outline" }
+  explain:
+    correct: "A single accent signals value and stays readable."
+    perOption:
+      b: "Icon size is fixed by the UI."
+      c: "Noise makes it less readable."
+      d: "That weakens the icon."
+
+- id: icon-set-grid
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 3
+  prompt: "Why draw a whole icon set on one canvas grid, such as 16x16 cells?"
+  options:
+    - { id: a, text: "Because it makes files compress better" }
+    - { id: b, text: "To keep size, spacing and pixel density uniform", correct: true }
+    - { id: c, text: "Because one canvas is required" }
+    - { id: d, text: "To use more colours" }
+  explain:
+    correct: "A shared grid is a practical way to keep a set consistent."
+    perOption:
+      a: "Compression is not the reason."
+      c: "It is a workflow choice."
+      d: "The grid does not change colours."
+
+- id: icon-readable-colour
+  type: mcq
+  skills: [items.readability]
+  difficulty: 3
+  prompt: "Two icons have the same value but different hues. At small sizes..."
+  options:
+    - { id: a, text: "They are always easy to tell apart" }
+    - { id: b, text: "They always look the same" }
+    - { id: c, text: "They can be hard to tell apart without colour", correct: true }
+    - { id: d, text: "Value no longer matters" }
+  explain:
+    correct: "Value does most of the separating at small sizes."
+    perOption:
+      a: "Hue alone is weak at small sizes."
+      b: "Hue still gives some difference."
+      d: "It matters most at small sizes."
+
+- id: icon-highlight
+  type: mcq
+  skills: [items.readability]
+  difficulty: 2
+  prompt: "Where does an icon's highlight belong in a set lit from the top left?"
+  options:
+    - { id: a, text: "On the bottom right" }
+    - { id: b, text: "In the centre only" }
+    - { id: c, text: "Anywhere" }
+    - { id: d, text: "On the top left of each form", correct: true }
+  explain:
+    correct: "The highlight faces the light."
+    perOption:
+      a: "That is the shadow side."
+      b: "That is pillow shading."
+      c: "A set shares one lamp."
+
+- id: icon-cast-shadow
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 3
+  prompt: "Should icons in a set have cast shadows?"
+  options:
+    - { id: a, text: "Only if the set does so consistently, in the same direction", correct: true }
+    - { id: b, text: "Yes, on the bottom left for some and bottom right for others" }
+    - { id: c, text: "Never" }
+    - { id: d, text: "Only on the first icon" }
+  explain:
+    correct: "Cast shadows are a style choice. Keep it uniform."
+    perOption:
+      b: "Mixed directions are inconsistent."
+      c: "It is a choice."
+      d: "The set would be inconsistent."
+
+- id: icon-test-order
+  type: mcq
+  skills: [items.readability]
+  difficulty: 3
+  prompt: "What is a sensible order when drawing an icon?"
+  options:
+    - { id: a, text: "Highlight, then silhouette" }
+    - { id: b, text: "Silhouette, flat colours, shading, highlight, outline check", correct: true }
+    - { id: c, text: "Outline, then colours, then silhouette" }
+    - { id: d, text: "Texture first" }
+  explain:
+    correct: "Each step builds on the last. Problems show early."
+    perOption:
+      a: "Highlights need a form first."
+      c: "The silhouette shapes the outline."
+      d: "Texture comes last."
+
+- id: icon-simplify
+  type: mcq
+  skills: [items.icons]
+  difficulty: 3
+  prompt: "An icon looks messy at 1x. What is the usual fix?"
+  options:
+    - { id: a, text: "Add more small details" }
+    - { id: b, text: "Make every colour lighter" }
+    - { id: c, text: "Simplify: remove the small details and strengthen the main shapes", correct: true }
+    - { id: d, text: "Zoom in further" }
+  explain:
+    correct: "Fewer, stronger marks read better at small sizes."
+    perOption:
+      a: "That makes it messier."
+      b: "That narrows the value range."
+      d: "Zoom hides the problem."
+
+- id: icon-variation-set
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 4
+  prompt: "How can items in one set still look different from each other?"
+  options:
+    - { id: a, text: "By changing the light for each" }
+    - { id: b, text: "By using a different style for each" }
+    - { id: c, text: "By drawing at different pixel sizes" }
+    - { id: d, text: "Through shape and accent colours, while light, palette and detail stay shared", correct: true }
+  explain:
+    correct: "Variety lives in shape. Consistency lives in the rules."
+    perOption:
+      a: "That breaks the set."
+      b: "That breaks the set."
+      c: "That breaks the set."
+
+- id: icon-sword
+  type: mcq
+  skills: [items.icons]
+  difficulty: 2
+  prompt: "Which proportion trick helps a sword icon read at 16x16?"
+  options:
+    - { id: a, text: "A thick, clearly longer blade and an oversized hilt", correct: true }
+    - { id: b, text: "A very thin blade, to be realistic" }
+    - { id: c, text: "A blade the same width as the hilt" }
+    - { id: d, text: "No hilt" }
+  explain:
+    correct: "Exaggeration keeps the parts distinct at small sizes."
+    perOption:
+      b: "One-pixel blades vanish at small sizes."
+      c: "The parts blend into one stick."
+      d: "The hilt is what tells you it is a sword."
+
+- id: icon-key
+  type: mcq
+  skills: [items.icons]
+  difficulty: 2
+  prompt: "Which parts make a key readable?"
+  options:
+    - { id: a, text: "A single line" }
+    - { id: b, text: "A ring or bow, a shaft and a few bold teeth", correct: true }
+    - { id: c, text: "A square block" }
+    - { id: d, text: "Many tiny teeth" }
+  explain:
+    correct: "These three parts form the key's silhouette."
+    perOption:
+      a: "That could be a wand."
+      c: "That could be a box."
+      d: "They merge into noise at 16x16."
+
+- id: set-value-match
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 3
+  prompt: "Why should icons in one set have a similar overall brightness range?"
+  options:
+    - { id: a, text: "So the file is smaller" }
+    - { id: b, text: "So every icon looks identical" }
+    - { id: c, text: "So no icon looks much darker or flatter than its neighbours", correct: true }
+    - { id: d, text: "It does not matter" }
+  explain:
+    correct: "A uniform value range keeps the set even on screen."
+    perOption:
+      a: "Not the reason."
+      b: "Shapes still differ."
+      d: "One very dark icon will stand out for the wrong reason."
+
+- id: icon-background-test
+  type: mcq
+  skills: [items.readability]
+  difficulty: 3
+  prompt: "How can you check an icon against different backgrounds?"
+  options:
+    - { id: a, text: "Check it on white only" }
+    - { id: b, text: "Check it at 1600%" }
+    - { id: c, text: "Do not check it" }
+    - { id: d, text: "Place it on the lightest and the darkest backgrounds it will meet", correct: true }
+  explain:
+    correct: "An icon that works on both extremes works on all."
+    perOption:
+      a: "It might fail on dark backgrounds."
+      b: "That says nothing about backgrounds."
+      c: "Backgrounds change readability."
