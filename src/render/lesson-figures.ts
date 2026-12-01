@@ -70,15 +70,15 @@ export function renderPixelArt(p: Record<string, unknown>): PixelBuffer {
 const LAMPS: Record<string, number> = { 'top': 0, 'top-right': 1, 'right': 2, 'bottom-right': 3, 'bottom': 4, 'bottom-left': 5, 'left': 6, 'top-left': 7 };
 const lamp = (v: unknown, d = 7): number => (typeof v === 'string' ? LAMPS[v] ?? d : num(v, d));
 /** Six ramp colours (outline, core, shadow, mid, light, highlight) from a hue; `tones: 3` collapses them to dark, mid, light. */
-export function formRamp(h: number, tones = 6, sat = 0.5): string[] {
+export function formRamp(h: number, tones = 6, sat = 0.5, shift?: number): string[] {
   const warm = h < 100 || h > 250;
-  const r = buildRamp({ base: hsvToRgb([h, sat, 0.86]), satRange: sat === 0 ? [0, 0] : undefined, steps: tones === 3 ? 3 : 6, hueShift: warm ? 14 : -12, valueRange: tones === 3 ? [0.5, 0.98] : undefined }).map((c) => rgbToHex(c));
+  const r = buildRamp({ base: hsvToRgb([h, sat, 0.86]), satRange: sat === 0 ? [0, 0] : undefined, steps: tones === 3 ? 3 : 6, hueShift: shift ?? (warm ? 14 : -12), valueRange: tones === 3 ? [0.5, 0.98] : undefined }).map((c) => rgbToHex(c));
   return tones === 3 ? [r[0]!, r[0]!, r[0]!, r[1]!, r[2]!, r[2]!] : r;
 }
-/** { form: sphere|cube|cylinder|cone|torus, lamp: top-left|… or 0..7, hue?, grey?: true, tones?: 3|6, error?: pillow|banding|…, elevation? } */
+/** { form: sphere|cube|cylinder|cone|torus, lamp: top-left|… or 0..7, hue?, grey?: true, shift?: degrees (0 = a flat one-hue ramp), tones?: 3|6, error?: pillow|banding|…, elevation? } */
 export function renderLitForm(p: Record<string, unknown>): PixelBuffer {
   const payload: LightDirectionPayload = {
-    form: str(p.form, 'sphere') as FormId, ramp: formRamp(num(p.hue, 215), num(p.tones, 6), p.grey ? 0 : 0.5), stage: STAGE, shadow: SHADOW,
+    form: str(p.form, 'sphere') as FormId, ramp: formRamp(num(p.hue, 215), num(p.tones, 6), p.grey ? 0 : 0.5, p.shift as number | undefined), stage: STAGE, shadow: SHADOW,
     dir: lamp(p.lamp ?? p.dir), mirrored: false, directions: 8,
     ...(p.error ? { error: p.error as ShadingError } : {}), ...(p.elevation !== undefined ? { elevation: num(p.elevation, 37) } : {}),
   };

@@ -9,6 +9,13 @@ A **palette** is the set of colours you allow yourself in one piece or one game.
 
 Temperature is **relative**. A purple looks cool beside orange and warm beside blue. Use it to separate planes and moods: warm light and cool shadow, a warm character on a cool background.
 
+```figure
+renderer: colour-chips
+params: { colours: ["#e63d2e", "#e67a2e", "#e6b82e", "#6be62e", "#2ee6a8", "#2ea8e6", "#2e2ee6", "#a82ee6"], chipW: 12, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: From the warmest (orange-red, left) to the coolest (blue, right). Green and yellow sit in the middle.
+scale: 5
+```
+
 ## Colour harmony {#harmony}
 A **harmony** is a way of picking hues that go together, using the colour wheel:
 - **Analogous**: neighbouring hues (say within 60 degrees). Calm and easy.
@@ -18,9 +25,43 @@ A **harmony** is a way of picking hues that go together, using the colour wheel:
 
 Harmonies describe hue only. Value and saturation still need control: even a perfect harmony fails if all colours share the same value.
 
+```figure
+renderer: pixel-art
+params: { art: ["..........................", "........wwxxxaaabb........", "......vwwwxxxaaabbbc......", ".....vvvwwxxxaaabbccc.....", "....vvvvwwwxxaabbbcccd....", "...uuvvvvwwxxaabbcccddd...", "..uuuuvvv........ccddddd..", "..tuuuuv..........ddddde..", ".ttttuu............ddeeee.", ".ttttt..............eeeee.", ".ssstt..............eefff.", ".sssss..............fffff.", ".sssss..............fffff.", ".rrrrr..............ggggg.", ".rrrrr..............ggggg.", ".rrrqq..............hhggg.", ".qqqqq..............hhhhh.", ".qqqqpp............iihhhh.", "..qppppp..........jiiiih..", "..pppppoo........jjjiiii..", "...pppooonnmmllkkjjjjii...", "....pooonnnmmllkkkjjjj....", ".....ooonnmmmlllkkjjj.....", "......onnnmmmlllkkkj......", "........nnmmmlllkk........", ".........................."], palette: { a: "#f22424", b: "#f25824", c: "#f28b24", d: "#f2bf24", e: "#f2f224", f: "#bff224", g: "#8bf224", h: "#58f224", i: "#24f224", j: "#24f258", k: "#24f28b", l: "#24f2bf", m: "#24f2f2", n: "#24bff2", o: "#248bf2", p: "#2458f2", q: "#2424f2", r: "#5824f2", s: "#8b24f2", t: "#bf24f2", u: "#f224f2", v: "#f224bf", w: "#f2248b", x: "#f22458" } }
+caption: The colour wheel. Hues run round in order. Opposite sides are complements.
+scale: 7
+---
+renderer: colour-chips
+params: { colours: ["#41d9bf", "#41bfd9", "#418dd9", "#415ad9", "#5a41d9"], chipW: 16, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: Analogous: neighbouring hues. Calm.
+scale: 5
+---
+renderer: colour-chips
+params: { colours: ["#e68a2e", "#2e8ae6"], chipW: 24, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: Complementary: opposite hues. Strong. Use one as the main colour and the other as the accent.
+scale: 5
+---
+renderer: colour-chips
+params: { colours: ["#e03838", "#38e038", "#3838e0"], chipW: 20, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: Triadic: three hues, 120 degrees apart. Lively.
+scale: 5
+---
+renderer: colour-chips
+params: { colours: ["#e08c38", "#38e0e0", "#3838e0"], chipW: 20, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: Split-complementary: one hue and the two beside its opposite.
+scale: 5
+```
+
 ## Limited palettes and shared ramps {#limits}
 Pixel art gets its look from a **limited palette**: 8, 16 or 32 colours for a whole game. Fewer colours force clear decisions, and a shared palette makes sprites, tiles and backgrounds match.
 
 Share ramps: instead of a new ramp for every object, let several objects use the same ramp (skin and wood might share one warm ramp). It saves colours and unifies the picture.
+
+```figure
+renderer: colour-chips
+params: { colours: ["#22344c", "#395780", "#5682bf", "#6da5f2", "#4c261f", "#804033", "#bf604d", "#f27961", "#224c29", "#398045", "#56bf68", "#6df283", "#4c411f", "#806c33", "#bfa34d", "#f2ce61"], chipW: 10, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: A 16-colour palette: four ramps of four steps. Every object in the game is drawn from these.
+scale: 5
+```
 
 There is a large free collection of ready-made palettes on Lospec. You can use one as is, or take a few ramps from it. Credit the palette's author when you publish.
