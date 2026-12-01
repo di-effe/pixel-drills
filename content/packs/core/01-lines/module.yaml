@@ -18,6 +18,8 @@ generators:
     skills: [lines.doubles]
   - id: fix-line
     skills: [lines.jaggies, lines.doubles]
+  - id: draw-line-ratio
+    skills: [lines.ratios, lines.straight]
   - id: curve-monotonic
     skills: [lines.curves]
   - id: curve-click-bump

@@ -11,6 +11,8 @@ generators:
     skills: [shapes.circles]
   - id: circle-click-bump
     skills: [shapes.circles]
+  - id: draw-circle
+    skills: [shapes.circles]
   - id: silhouette-guess
     skills: [shapes.silhouette, shapes.primitives]
 boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-circle-set.yaml }
