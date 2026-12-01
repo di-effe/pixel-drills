@@ -4,6 +4,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 1
+  hint: "The player glances at the UI while playing. What must it do before it does anything else?"
   prompt: "What is the first job of game UI?"
   options:
     - { id: a, text: "To give the player the information they need, clearly and quickly", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 1
+  hint: "Tiny pixel fonts are named by their glyph size, width by height. Which two are common?"
   prompt: "Which sizes are common for tiny pixel fonts?"
   options:
     - { id: a, text: "3x5 and 5x7", correct: true }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 2
+  hint: "Three pixels wide and five tall leaves little room. What can it show?"
   prompt: "What can a 3x5 font usually show?"
   options:
     - { id: a, text: "Digits and capital letters", correct: true }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 2
+  hint: "Think about what a bigger glyph allows that a tiny one does not, while staying small."
   prompt: "Why is 5x7 a popular pixel font size?"
   options:
     - { id: a, text: "It fits a full alphabet and stays readable at 1x", correct: true }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 1
+  hint: "Glyphs that touch run together. What must separate them?"
   prompt: "How much space should be between glyphs in a small pixel font?"
   options:
     - { id: a, text: "At least one empty column", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 2
+  hint: "Lines of text also need breathing space. How much, at least?"
   prompt: "How much space should be between lines of pixel text?"
   options:
     - { id: a, text: "At least one empty row", correct: true }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 2
+  hint: "A pixel font has to stay on the grid. How may you scale it?"
   prompt: "Can you scale a pixel font by 1.5?"
   options:
     - { id: a, text: "No, scale by whole numbers only", correct: true }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 2
+  hint: "In a small font, two glyphs look nearly alike. Think of a number and a letter."
   prompt: "Which pair of glyphs is easy to confuse in a small font?"
   options:
     - { id: a, text: "0 and O", correct: true }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 3
+  hint: "To tell the zero from the letter O, you can mark one of them. How?"
   prompt: "How do you tell 0 from O in a small font?"
   options:
     - { id: a, text: "Add a slash or a dot, or draw 0 narrower than O", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 3
+  hint: "A font is tested with real text, at real size. What do you look for?"
   prompt: "How do you test a new pixel font?"
   options:
     - { id: a, text: "Type the alphabet and some numbers, view them at 1x and look for pairs you can confuse", correct: true }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 3
+  hint: "Mono means one. What is the same for every glyph?"
   prompt: "What is a monospaced pixel font?"
   options:
     - { id: a, text: "Every glyph has the same width", correct: true }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 1
+  hint: "HUD text sits over a changing picture. What difference matters most?"
   prompt: "What matters most for HUD text over gameplay?"
   options:
     - { id: a, text: "A large value difference from what is behind it", correct: true }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 1
+  hint: "A busy backdrop swallows text. What can you put around it, or behind it?"
   prompt: "How do you keep HUD text readable over a busy backdrop?"
   options:
     - { id: a, text: "Give it a one-pixel dark outline, a shadow or a panel behind it", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 2
+  hint: "The HUD must not cover the action. Where does it go?"
   prompt: "Where does the HUD usually go?"
   options:
     - { id: a, text: "At the edges of the screen", correct: true }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 2
+  hint: "A HUD is always on screen. What should its style be like so it does not tire the player?"
   prompt: "Which style does a good HUD have?"
   options:
     - { id: a, text: "Few colours, flat shapes, no distracting animation", correct: true }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 2
+  hint: "A bar that changes only in colour. Who might not see the change?"
   prompt: "A health bar shows low health only by turning from green to red. What is the problem?"
   options:
     - { id: a, text: "Colour-blind players may not see it, so show it by length or value too", correct: true }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 3
+  hint: "Motion draws the eye. When is it right to draw the eye to a HUD element?"
   prompt: "When should a HUD element flash or animate?"
   options:
     - { id: a, text: "When it carries urgent information, such as very low health", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 3
+  hint: "Three pixels tall on a screen that big. Can the player read it?"
   prompt: "What happens if HUD digits are only 3 px tall on a 640x360 screen?"
   options:
     - { id: a, text: "They are hard to read, so use a bigger font for important numbers", correct: true }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 4
+  hint: "Two fonts with different pixel sizes in one UI. What does that look like?"
   prompt: "A HUD font is 5x7 and the dialogue font is 8x12 pixels wide per glyph. What is the issue?"
   options:
     - { id: a, text: "Two pixel scales or styles in one UI feel inconsistent unless chosen on purpose", correct: true }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 1
+  hint: "Nine slices: think of cutting a frame in a grid of three by three. What is the point?"
   prompt: "What is a 9-slice frame?"
   options:
     - { id: a, text: "A frame cut into 9 parts so that it can be scaled to any size without distorting the border", correct: true }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 2
+  hint: "A box grows bigger. Do the corners grow with it?"
   prompt: "What happens to the corners of a 9-slice frame when the box grows?"
   options:
     - { id: a, text: "They are copied unchanged", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 2
+  hint: "The edges must stretch along the side. What do they do with their pixels?"
   prompt: "What happens to the edges of a 9-slice frame?"
   options:
     - { id: a, text: "They repeat their middle pixels along the side", correct: true }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 2
+  hint: "Scaling a whole frame stretches everything, including the border. What happens to it?"
   prompt: "What is wrong with scaling a whole frame to a bigger box?"
   options:
     - { id: a, text: "The border becomes thicker on one axis and the pixels are distorted", correct: true }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 3
+  hint: "If you repeat the whole frame as tiles, where do the corners end up?"
   prompt: "What is wrong with repeating the whole frame as tiles in the box?"
   options:
     - { id: a, text: "The corners appear inside the box", correct: true }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 3
+  hint: "A decorated edge repeats. What must you check about where the pattern starts and ends?"
   prompt: "You decorate the edge of a 9-slice frame with a repeating pattern. What must you check?"
   options:
     - { id: a, text: "That the pattern repeats cleanly, at the length of the repeat", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 3
+  hint: "The corner cut must contain something. What?"
   prompt: "How big must the corner cuts of a 9-slice be?"
   options:
     - { id: a, text: "Big enough to contain the whole corner decoration, such as the rounded part", correct: true }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 4
+  hint: "A box scaled by a fraction of a pixel. What happens to the pixels?"
   prompt: "A 9-slice box is drawn at 2x scale in the engine. What should you do?"
   options:
     - { id: a, text: "Use whole numbers for the scale, so that the pixels stay square", correct: true }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 2
+  hint: "The text is the important thing on a panel. What should the fill do for it?"
   prompt: "What should the fill of a text panel be like?"
   options:
     - { id: a, text: "Calm and low in contrast, so that the text stands out", correct: true }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 3
+  hint: "States such as pressed or disabled. Which property is the most reliable way to show them?"
   prompt: "How do you show the state of a button (hover, pressed, disabled)?"
   options:
     - { id: a, text: "Change the value (lighter, darker, greyed), not only the hue", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [ui.frames]
   difficulty: 3
+  hint: "A small button is flat. What two lines give it a shape?"
   prompt: "What gives a button some form at small sizes?"
   options:
     - { id: a, text: "A dark border and a lighter inner line", correct: true }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [ui.icons]
   difficulty: 1
+  hint: "UI icons are small. Which range of sizes?"
   prompt: "What size are UI icons usually?"
   options:
     - { id: a, text: "8x8 to 16x16", correct: true }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [ui.icons]
   difficulty: 2
+  hint: "What makes any tiny icon readable: its outline or its detail?"
   prompt: "What makes a UI icon readable at a small size?"
   options:
     - { id: a, text: "A bold, simple silhouette in one or two colours", correct: true }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [ui.icons]
   difficulty: 2
+  hint: "Icons in a set should look made together. What must they share?"
   prompt: "What must the icons of a UI set share?"
   options:
     - { id: a, text: "The same size, outline style and light", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [ui.icons]
   difficulty: 3
+  hint: "Two icons that differ only in hue. Who may confuse them?"
   prompt: "A red and a green icon differ only in hue. What is the risk?"
   options:
     - { id: a, text: "Colour-blind players may confuse them: they also need a different shape or value", correct: true }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [ui.icons]
   difficulty: 3
+  hint: "How do you see if icons differ in more than hue?"
   prompt: "How do you test whether UI icons are distinct enough?"
   options:
     - { id: a, text: "View them in greyscale at 1x", correct: true }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [ui.icons]
   difficulty: 4
+  hint: "Pixel icons with a smooth vector frame. What does the mix look like?"
   prompt: "A game has pixel art icons and a smooth vector HUD frame. What is the issue?"
   options:
     - { id: a, text: "Mixed styles make the UI look like a different game", correct: true }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 2
+  hint: "Three fonts in one menu. What is the usual advice?"
   prompt: "A game uses three different pixel fonts for its menu. What is the usual advice?"
   options:
     - { id: a, text: "Use one font family, with a size or two, so the UI looks consistent", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [ui.fonts]
   difficulty: 2
+  hint: "An outline on text helps against a changing backdrop. On a calm panel, is it needed?"
   prompt: "Should small text have an outline?"
   options:
     - { id: a, text: "Only when it sits on a changing backdrop; on a calm panel, the panel does the job", correct: true }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 3
+  hint: "Light text on a light, busy backdrop. What can you put behind it?"
   prompt: "Light text sits on a light, busy backdrop. What is the best fix?"
   options:
     - { id: a, text: "Put a dark panel or a dark outline behind the text", correct: true }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [ui.readability]
   difficulty: 3
+  hint: "Screens and windows can crop the edge. How far from it do you keep the HUD?"
   prompt: "Why keep HUD elements a few pixels from the screen edge?"
   options:
     - { id: a, text: "Screens and windows may crop the edge, and a margin looks cleaner", correct: true }
