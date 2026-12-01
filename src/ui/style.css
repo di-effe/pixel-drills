@@ -220,3 +220,19 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) { --warn-bg: #fff3cf; --warn-text: #5a4200; --warn-border: #e0b64a; } }
 .wip { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); border-left-width: 6px; border-radius: 8px; padding: 8px 14px; margin: 4px 0 8px; font-size: 0.92rem; }
 .wip a { color: inherit; font-weight: 600; }
+
+/* Touch screens: bigger tap targets (about 44 px) for links and small buttons. Desktop stays compact. */
+@media (pointer: coarse) {
+  nav a { display: inline-block; padding: 11px 6px; }
+  nav { gap: 0 6px; }
+  .text-btn { min-height: 44px; min-width: 44px; }
+  .sizes a { display: inline-block; padding: 12px 10px; }
+  .tile-steps { gap: 0 4px; }
+  .tile-steps a { display: inline-block; padding: 11px 6px; }
+  .wip a { display: inline-block; padding: 8px 2px; }
+  .how summary { padding: 12px 0; }
+  button, select { min-height: 44px; }
+  .tool-btn, .restore-btn { min-height: 44px; }
+  .ring-btn { min-height: 0; }
+  .dot { width: 16px; height: 16px; }
+}
