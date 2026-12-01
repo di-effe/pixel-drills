@@ -19,6 +19,7 @@ const SPECS: Record<string, Record<string, unknown>> = {
   'curve-monotonic': {},
   'tile-seams': {},
   'circle-clean': {},
+  'outline-clean': {},
   'hue-shift': { minShift: 10 },
 };
 

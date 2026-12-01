@@ -22,6 +22,9 @@ function lineRows(runs: number[]): string[] {
 }
 const disc = (d: number, ex = 2) => { const r = d / 2; return Array.from({ length: d }, (_, y) => [...Array(d)].map((_, x) => (Math.abs(x + .5 - r) ** ex + Math.abs(y + .5 - r) ** ex <= r ** ex ? 'a' : '.')).join('')); };
 const fixtures: Record<string, Record<string, string[]>> = {
+  // fill 'b' with a 1-px outline 'a'; the pass outline steps diagonally, the fail one has an L-corner on the left
+  'outline-clean/pass/diamond': { f: ['...aa...', '..abba..', '.abbbba.', 'abbbbbba', '.abbbba.', '..abba..', '...aa...'] },
+  'outline-clean/fail/l-corner': { f: ['...aa...', '..aabba.', '.abbbba.', 'abbbbbba', '.abbbba.', '..abba..', '...aa...'] },
   'circle-clean/pass/d9': { f: disc(9) },
   'circle-clean/pass/d12': { f: disc(12) },
   'circle-clean/fail/bump': { f: disc(11).map((r, i) => (i === 0 ? r.slice(0, 1) + 'a' + r.slice(2) : r)) },
