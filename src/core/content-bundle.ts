@@ -3,7 +3,7 @@
  * (vite.config.ts) turns each file into JSON at build time. `npm run content:check` has already
  * validated everything, so no schema code ships in the app.
  */
-import type { Item, ModuleDef } from './schemas';
+import type { Exercise, Item, ModuleDef, Palette } from './schemas';
 
 const itemFiles = import.meta.glob<Item[]>('/content/packs/**/items/*.yaml', { eager: true, import: 'default' });
 const moduleFiles = import.meta.glob<ModuleDef>('/content/packs/**/module.yaml', { eager: true, import: 'default' });
@@ -42,3 +42,20 @@ export function bundledLessons(): BundledLesson[] {
     return m ? [{ moduleId: m.id, path: file.slice(m.dir.length + 1), raw }] : [];
   });
 }
+
+const exerciseFiles = import.meta.glob<Exercise>('/content/packs/**/exercises/*.yaml', { eager: true, import: 'default' });
+const paletteFiles = import.meta.glob<Palette>('/content/palettes/*.yaml', { eager: true, import: 'default' });
+
+export interface BundledExercise { moduleId: string; exercise: Exercise }
+
+/** Every exercise, with its module id (by folder). */
+export function bundledExercises(): BundledExercise[] {
+  const dirs = Object.entries(moduleFiles).map(([p, def]) => ({ dir: p.slice(0, p.lastIndexOf('/')), id: def.id }));
+  return Object.entries(exerciseFiles).flatMap(([file, exercise]) => {
+    const m = dirs.find((d) => file.startsWith(`${d.dir}/exercises/`));
+    return m ? [{ moduleId: m.id, exercise }] : [];
+  });
+}
+
+/** Palette by repo path, e.g. `content/palettes/drills-ramp-warm.yaml`. */
+export const bundledPalette = (ref: string): Palette | undefined => paletteFiles[`/${ref.replace(/^\//, '')}`];
