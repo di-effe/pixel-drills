@@ -4,12 +4,14 @@ A free, open-source, browser-based interactive course on pixel art foundations f
 indie game makers: lines, shapes, outlines, value, shading, colour, anti-aliasing,
 dithering, texture, tiles, characters and animation.
 
+![A Pixel Drills practice question: where is the light coming from?](docs/screenshot.png)
+
 You draw in a real pixel art editor (Aseprite, LibreSprite, Pixelorama…). Pixel Drills
 trains your eye with generated quizzes, sets drawing assignments, and auto-checks your
 exported PNGs wherever a rule can be measured.
 
-> Status: all 17 modules (M01 lines to M17 capstone) have lessons, authored items, generators and
-> exercises. Theory is written by the project and not yet reviewed by a pixel art teacher: corrections welcome
+> Status: all 17 modules (M01 lines to M17 capstone) have lessons, about 40 authored items each, procedural
+> generators, exercises and a boss quiz. See `docs/content-status.md` for the counts. Theory is written by the project and not yet reviewed by a pixel art teacher: corrections welcome
 > (use the *content error* issue template).
 
 ## What is in the box
@@ -19,7 +21,10 @@ exported PNGs wherever a rule can be measured.
 - Procedural generators (seeded, reproducible) plus authored items with variants and slots.
 - Graders for exercise PNGs: canvas size, palette, orphans, doubles, line consistency, curves, circles,
   outlines, value spread, hue shift, light direction, pillow, banding, tile seams.
-- Spaced repetition per skill, a dashboard, practice mode, a portfolio of attempts, review packets for a chat critique.
+- Spaced repetition per skill, a dashboard with a mastery heat strip per module, practice mode, a timed boss quiz per
+  module, a portfolio of attempts, and review packets you can paste into a chat for a critique.
+- A mini pixel editor in the page (`fix-pixels`, `draw-to-spec`) for repair and drawing drills.
+- Lessons with live demo widgets, linked from every answer's explanation.
 
 ## Run it
 
@@ -44,7 +49,16 @@ Content is data under `content/` (YAML and Markdown), validated by Zod schemas i
 exercises. See `CONTRIBUTING.md` and the formats in `CLAUDE.md` section 7.
 
 New question types, generators and graders plug in through registries in
-`src/core/registry.ts`: one file plus one registration line.
+`src/core/registry.ts`: one file plus one registration line. `CONTRIBUTING.md` walks through adding a generator
+or a grader step by step.
+
+## Docs
+
+- `CLAUDE.md`: the project brief (scope, architecture, content formats, conventions).
+- `docs/content-status.md`: counts per module (generated).
+- `docs/decisions.md`: technical decisions that are not obvious from the code.
+- `docs/STATUS.md`: work log and handoff notes for the next session.
+- `CHANGELOG.md`: what changed per release.
 
 ## Licences
 

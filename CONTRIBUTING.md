@@ -27,3 +27,36 @@ There is no CLA. You must own what you submit.
 - A new grader ships with pass and fail fixture PNGs and tests on both sides.
 - `npm run typecheck && npm test && npm run content:check && npm run build` must pass.
 - Conventional commits: `feat:`, `fix:`, `content:`, `docs:`, `chore:`. Keep engine and content changes in separate commits.
+
+## Adding a generator (step by step)
+
+1. Write `src/generators/<id>.ts` exporting a `Generator`: `(rng, params, ctx) => QuestionInstance`.
+   Use only the seeded `rng` (never `Math.random`), so `{generatorId, seed, params}` reproduces the item.
+   Fill `explain.correct` and a `perOption` entry for every wrong outcome, plus a `hint` and a `lessonRef`.
+2. Register it in `src/generators/index.ts` (`generators.register('<id>', fn)`).
+3. List it in the module's `module.yaml` under `generators:` with the skills it trains.
+4. Add tests in `tests/`: deterministic for a fixed seed, the answer is valid, and at least 1,000 distinct
+   outputs over 1,000 seeds. `tests/fix-pixels.test.ts` is an example.
+5. Add a case in `tools/preview-generator.ts` if the payload needs a special drawing, then run
+   `npm run preview -- <id> 6 3` and look at `tools/out/<id>.png` before opening a PR.
+6. Run `npm run content:status` to refresh `docs/content-status.md`.
+
+## Adding a grader (step by step)
+
+1. Write the pixel analysis in `src/graders/analysis/` (pure functions on an image) and the grader in
+   `src/graders/<id>.ts`: `(image, spec) => GradeResult` with `pass`, `score`, `messages` and, where useful,
+   `marks` (`orphan`, `jaggy`, `double`, ...) so the overlay can circle the problem pixels.
+2. Register it in `src/graders/index.ts`. Describe it for the exercise checklist in `src/exercises/describe.ts`.
+3. Add pass and fail fixture PNGs in `tests/fixtures/graders/<id>/` (see `tools/make-grader-fixtures.ts`) and
+   tests for both sides.
+4. Use it from an exercise's `autoChecks` (`CLAUDE.md` section 7.3).
+
+## Adding a question type
+
+One file in `src/questions/` exporting a `QuestionTypeDef` (`check`, `mount`, optional `choiceKeys`), registered in
+`src/questions/index.ts`. It must work with the keyboard and support the hint and the zoom toggle.
+
+## Checking the UI
+
+`tools/ui-smoke.mjs` drives the built app in headless Chromium (instructions in its header). Run it after changing
+a question type or a view, and look at the screenshots.

@@ -1,0 +1,11 @@
+# Changelog
+
+Format: one section per tagged release. Nothing is tagged yet.
+
+## Unreleased
+
+- All 17 modules (M01 lines to M17 capstone) with lessons, about 40 authored items each, generators,
+  exercises and a boss quiz; M00 is a placeholder.
+- 12 question types, a mini pixel editor, graders for exercise PNGs, spaced repetition per skill,
+  dashboard, practice mode, portfolio and review-packet export.
+- Licences: MIT for code, CC BY-SA 4.0 for `content/`.
