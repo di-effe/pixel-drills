@@ -3,10 +3,10 @@ import { circleReport, discMask, type Mask } from './analysis/circles';
 import { opaqueRegions } from './analysis/regions';
 
 /**
- * Spec: `{ count?: number, minSize?: number, maxDiff?: number }`. Every separate drawn shape (touching pixels of any
+ * Spec: `{ count?: number, sizes?: number[], minSize?: number, maxDiff?: number }`. Every separate drawn shape (touching pixels of any
  * colour) must be a filled circle: square bounding box, symmetric left-right and top-bottom, and at most `maxDiff`
  * pixels different from the reference disc of that size (default max(2, d/4), because a few sizes have more than one
- * acceptable circle). `count` (optional) is how many circles the image should hold; shapes smaller than `minSize`
+ * acceptable circle). `count` (optional) is how many circles the image should hold; `sizes` (optional) lists the diameters wanted, left to right; shapes smaller than `minSize`
  * pixels across (default 3) are ignored. Marks the pixels that have no mirror partner. Filled discs only, not outlines.
  */
 export const circleClean: Grader = (img, spec) => {
@@ -23,6 +23,8 @@ export const circleClean: Grader = (img, spec) => {
     for (const p of r.pixels) m[p.y - r.bbox.y0]![p.x - r.bbox.x0] = true;
     const rep = circleReport(m);
     const maxDiff = spec.maxDiff === undefined ? Math.max(2, Math.floor(d / 4)) : Number(spec.maxDiff);
+    const want = Array.isArray(spec.sizes) ? Number((spec.sizes as unknown[])[i]) : undefined;
+    if (want !== undefined && !Number.isNaN(want) && d !== want) { messages.push(`${label} should be ${want} px across, but it is ${w}×${h}.`); return; }
     if (w !== h) { messages.push(`${label} is ${w}×${h}: a circle is as wide as it is tall.`); return; }
     if (!rep.symmetric) {
       for (let y = 0; y < d; y++) for (let x = 0; x < d; x++) {

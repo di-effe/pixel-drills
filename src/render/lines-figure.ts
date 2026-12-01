@@ -1,6 +1,7 @@
 import type { Pixel } from '../graders/analysis/lines';
 import { PixelBuffer } from './buffer';
 import { hexToRgb } from './colour';
+import { discMask, maskPixels } from '../graders/analysis/circles';
 import { quarterArcPath } from './curves';
 import { cleanRuns, pixelsFromRuns } from './lines';
 
@@ -10,9 +11,10 @@ import { cleanRuns, pixelsFromRuns } from './lines';
  *   { runs: [2,2,3…], markRun? }  a straight 1-px line with exactly these run lengths (`markRun`: index of a run to paint red)
  *   { ratio, length }             a clean line, typical run `ratio` (string or number), `length` columns
  *   { arc: [rx, ry] }             a smooth quarter arc, flat at the top and vertical at the bottom
+ *   { disc: d, exponent? }        a filled circle of diameter d (exponent > 2 = squarer, < 2 = pointier)
  *   { pixels: [[x,y]…] }          these pixels as given
  *   { art: ["..xx", …] }          hand-drawn: x = line colour, c = fill colour, o = red mark, . = background
- * plus optional `mark: [[x,y]…]` (red), `steep`/`flipX`/`flipY` (transpose, mirror), `colours: [bg, fg]`.
+ * plus optional `plus`/`minus: [[x,y]…]` (add or remove pixels of the shape, e.g. a bump or a dent), `mark: [[x,y]…]` (red), `steep`/`flipX`/`flipY` (transpose, mirror), `colours: [bg, fg]`.
  */
 export const LINES_FIGURE = 'lines-figure';
 const FILL = '#6b78a8', RED: [number, number, number] = [255, 110, 90];
@@ -30,12 +32,15 @@ export function renderLinesFigure(p: Record<string, unknown>): PixelBuffer {
     const ratio = Number(p.ratio), length = Number(p.length ?? 16);
     pixels = pixelsFromRuns(cleanRuns(length, Math.max(1, Math.round((length - 1) / ratio))));
   } else if (Array.isArray(p.arc)) pixels = quarterArcPath(Number(p.arc[0]), Number(p.arc[1]));
+  else if (p.disc !== undefined) pixels = maskPixels(discMask(Number(p.disc), Number(p.exponent ?? 2)));
   else if (Array.isArray(p.pixels)) pixels = (p.pixels as [number, number][]).map(([x, y]) => ({ x, y }));
   else if (Array.isArray(p.art)) {
     (p.art as string[]).forEach((row, y) => [...row].forEach((ch, x) => {
       if (ch === 'x') pixels.push({ x, y }); else if (ch === 'c') fills.push({ x, y }); else if (ch === 'o') marks.push({ x, y });
     }));
-  } else throw new Error('lines-figure: needs runs, ratio, arc, pixels or art');
+  } else throw new Error('lines-figure: needs runs, ratio, arc, disc, pixels or art');
+  if (Array.isArray(p.plus)) pixels = [...pixels, ...(p.plus as [number, number][]).map(([x, y]) => ({ x, y }))];
+  if (Array.isArray(p.minus)) { const gone = new Set((p.minus as [number, number][]).map(([x, y]) => `${x},${y}`)); pixels = pixels.filter((q) => !gone.has(`${q.x},${q.y}`)); }
   marks = [...marks, ...((p.mark as [number, number][] | undefined) ?? []).map(([x, y]) => ({ x, y }))];
 
   // Orientation, then crop to the content plus a margin.
