@@ -10,7 +10,7 @@ const mod = loadContent('.').modules.find((m) => m.def.id === 'm06-colour')!;
 const ex = (id: string) => mod.exercises.find((e) => e.exercise.id === id)!.exercise;
 
 /** A row of flat 8x8 blocks, one per colour. */
-function blocks(colours: (readonly [number, number, number])[], w = 40, h = 8): PixelImage {
+function blocks(colours: readonly (readonly [number, number, number])[], w = 40, h = 8): PixelImage {
   const img: PixelImage = { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) };
   const bw = Math.floor(w / colours.length);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) img.data.set([...colours[Math.min(colours.length - 1, Math.floor(x / bw))]!, 255], (y * w + x) * 4);
