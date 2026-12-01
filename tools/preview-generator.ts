@@ -10,6 +10,7 @@ import { generators } from '../src/core/registry';
 import '../src/generators';
 import { renderPayload, type LightDirectionPayload } from '../src/generators/light-direction';
 import type { LightPickPayload } from '../src/generators/light-pick-correct';
+import type { SpotErrorPayload } from '../src/generators/shading-spot-error';
 import { PixelBuffer } from '../src/render/buffer';
 import type { QuestionInstance } from '../src/core/types';
 
@@ -47,6 +48,7 @@ export function encodePng(b: PixelBuffer): Buffer {
 
 function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
   if (id === 'light-direction') return renderPayload(q.payload as LightDirectionPayload);
+  if (id === 'shading-spot-error') return renderPayload((q.payload as SpotErrorPayload).image);
   if (id === 'light-pick-correct') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;

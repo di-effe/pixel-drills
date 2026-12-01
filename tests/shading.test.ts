@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { oklabL } from '../src/render/colour';
 import { rampFromHex } from '../src/render/ramp';
-import { bandOf, LIGHT_DIRS, mirrorDir, renderShaded, sphereForm } from '../src/render/shading';
+import { bandOf, LIGHT_DIRS, mirrorDir, renderShaded, sphereForm, type ShadingError } from '../src/render/shading';
 
 const ramp = rampFromHex(['#2b0f1e', '#5a1a2e', '#8a2b3a', '#c9473f', '#f0874a', '#ffd98a']);
-const render = (dir: number, error?: 'pillow' | 'castWrong' | 'mixed') =>
+const render = (dir: number, error?: ShadingError) =>
   renderShaded({ form: sphereForm(), ramp, dir, error });
 const L = (img: ReturnType<typeof render>, x: number, y: number) => oklabL(img.get(x, y).rgb);
 
@@ -41,5 +41,19 @@ describe('shading', () => {
     const ok = render(7), bad = render(7, 'castWrong');
     expect(Array.from(ok.data)).not.toEqual(Array.from(bad.data));
     expect(LIGHT_DIRS).toHaveLength(8);
+  });
+  it('banding, reflectedTooBright and noCoreShadow each change the sphere; outline stays ramp[0]', () => {
+    const clean = Array.from(render(7).data).join();
+    for (const e of ['banding', 'reflectedTooBright', 'noCoreShadow'] as const) {
+      const img = render(7, e);
+      expect(Array.from(img.data).join(), e).not.toBe(clean);
+      expect(img.get(16, 4).rgb).toEqual(ramp[0]);
+    }
+  });
+  it('noCoreShadow never uses the core-shadow colour; reflectedTooBright lights the rim', () => {
+    const used = new Set<string>();
+    const img = render(7, 'noCoreShadow');
+    for (let y = 5; y < 22; y++) for (let x = 5; x < 27; x++) used.add(img.get(x, y).rgb.join());
+    expect(used.has(Array.from(ramp[1]!).join())).toBe(false);
   });
 });

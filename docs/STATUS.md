@@ -7,12 +7,13 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 **M1 — Renderers + prototype port** (see CLAUDE.md §11)
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] M1.6 Generator `shading-spot-error` (none / pillow / castWrong / mixedHighlight / banding / reflectedTooBright / noCoreShadow; renderer supports pillow/castWrong/mixed only; can slip to M4)
+- [ ] M2.1 Question type `mcq` (registry + UI + feedback panel; see CLAUDE.md §5, §9). Check src/questions/ and src/ui/ for what exists first
 
 ## In progress
 (nothing)
 
 ## Done
+- [x] M1.6 `src/generators/shading-spot-error.ts` (`spot-error`; ids none/pillow/castWrong/mixedHighlight/banding/reflectedTooBright/noCoreShadow, errors unlock by difficulty; lamp/form chosen so the error is always visible, tests diff against the clean render). Renderer: new errors banding/reflectedTooBright/noCoreShadow (edge-distance BFS); reflected-light threshold changed -0.45 -> -0.3 (`REFLECT_D`) because the prototype value never showed at 32 px. reflectedTooBright is sphere-only. 5 generator tests + 2 renderer tests
 - [x] M1.5 `src/generators/light-pick-correct.ts` (`pick-correct`; 4 options: correct / mirrored-or-opposite / pillow / other side; payload `{lamp, options[{id, image: LightDirectionPayload}]}`, `LightDirectionPayload` gained optional `error`), 4 tests incl. 1,000-seed uniqueness; preview case added (green strip marks the correct option). Contact sheet looked at: fine
 - [x] M1.4 `src/generators/light-direction.ts` (registered in `generators/index.ts`; payload = render params, `renderPayload` redraws; random form/hue/hue-shift/stage/mirroring; difficulty 1–5 picks shapes + low contrast), 5 tests incl. 1,000-seed uniqueness; `npm run preview -- <id> [count] [difficulty]` writes `tools/out/<id>.png` (add a case in `renderInstance` per generator). Contact sheet looked at: all 5 forms fine. Only 8 directions; 16 + elevation need renderer work
 - [x] M1.3 `src/render/forms.ts`: `cubeForm`, `cylinderForm` (ported), `coneForm`, `torusForm` (ray-marched, tilted 58°), `FORMS` registry map + `FormId`; 10 tests in `tests/forms.test.ts` (footprint, unit normals, lamp-side brighter). ASCII-checked cone/torus; PNG contact sheet comes with M1.4

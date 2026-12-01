@@ -60,7 +60,16 @@ export function sphereForm(): FormSpec {
   };
 }
 
-export type ShadingError = 'pillow' | 'castWrong' | 'mixed';
+/**
+ * Deliberate mistakes for the spot-the-error drills.
+ * - pillow: brightness from distance to the centre, ignoring the lamp
+ * - castWrong: cast shadow on the lamp side (needs a lamp with dx != 0 and dy >= 0)
+ * - mixed: a second, stray highlight from the mirrored lamp (needs dx != 0)
+ * - banding: light-aware, but each ramp colour hugs the outline as an equal-width stripe
+ * - reflectedTooBright: reflected light as bright as the lit side (curved forms only)
+ * - noCoreShadow: the darkest shadow band is missing, the form never turns away
+ */
+export type ShadingError = 'pillow' | 'castWrong' | 'mixed' | 'banding' | 'reflectedTooBright' | 'noCoreShadow';
 
 export interface ShadeOptions {
   form: FormSpec;
@@ -79,6 +88,9 @@ export function bandOf(d: number, flat = false): number {
   const b = d > 0.9 ? 5 : d > 0.7 ? 4 : d > 0.25 ? 3 : d > -0.1 ? 2 : 1;
   return flat ? Math.min(b, 4) : b;
 }
+
+/** Lambert value below which curved surfaces get reflected light. -0.45 (the prototype's value) is almost never reached by a non-outline pixel at 32 px. */
+const REFLECT_D = -0.3;
 
 export function renderShaded(opts: ShadeOptions): PixelBuffer {
   if (opts.ramp.length < 6) throw new Error('shading needs a 6-colour ramp');
@@ -104,6 +116,21 @@ export function renderShaded(opts: ShadeOptions): PixelBuffer {
   for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) surf[y * SIZE + x] = form.surface(x, y);
   const at = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < SIZE && y < SIZE && surf[y * SIZE + x] != null;
 
+  // Distance (in steps, 4-neighbour) from each form pixel to the outside; the outline ring is 0.
+  const edge = new Array<number>(SIZE * SIZE).fill(-1);
+  const queue: number[] = [];
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+    if (surf[y * SIZE + x] && (!at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1))) {
+      edge[y * SIZE + x] = 0; queue.push(y * SIZE + x);
+    }
+  }
+  for (let qi = 0; qi < queue.length; qi++) {
+    const i = queue[qi]!, x = i % SIZE, y = Math.floor(i / SIZE);
+    for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]] as const) {
+      if (at(nx, ny) && edge[ny * SIZE + nx] === -1) { edge[ny * SIZE + nx] = edge[i]! + 1; queue.push(ny * SIZE + nx); }
+    }
+  }
+
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
       const s = surf[y * SIZE + x];
@@ -118,7 +145,9 @@ export function renderShaded(opts: ShadeOptions): PixelBuffer {
       } else {
         const d = dot(s.n, light);
         b = bandOf(d, s.flat);
-        if (s.curved && d < -0.45) b = 2; // reflected light on the shadow side
+        if (s.curved && d < REFLECT_D) b = error === 'reflectedTooBright' ? 4 : 2; // reflected light on the shadow side
+        if (error === 'noCoreShadow') b = Math.max(b, 2);
+        if (error === 'banding') b = Math.min(b, 1 + edge[y * SIZE + x]! ); // stripes parallel to the outline
         if (error === 'mixed' && dot(s.n, mixedLight) > 0.86) b = 5; // stray highlight
       }
       out.set(x, y, ramp[b]!);
