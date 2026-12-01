@@ -12,3 +12,15 @@ schemas stay the single source of truth.
 
 ## 2026-12-01 — One invalid item rejects its whole file
 Item files are validated as a unit. Simpler error reporting; keep files small and themed.
+
+## 2026-12-01 — Exercises may name graders that don't exist yet
+`autoChecks` only need `grader: <string>` to pass `content:check`; there is no registry cross-check yet. M05
+exercises were authored ahead of the graders (milestone M5). When graders land, add a check that every
+`grader` id is registered, and expect to adjust the parameter names used in the specs (`expected`, `tolerance`,
+`maxScore`) to the real grader signatures. Reference images for exercises (`reference:`) are left out until
+sprites exist; the schema does not check that the file exists either.
+
+## 2026-12-01 — Lessons parsed in the browser without `yaml`
+`core/markdown.ts` reads flat `key: value` front matter and flow-map demo params (`{ a: 1, b: [x, y] }`) itself,
+so the bundle ships no YAML parser. Lessons that need nested front matter or block-style demo params would need
+this parser extended, or a build-time step like the one for items.

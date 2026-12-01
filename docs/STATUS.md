@@ -4,16 +4,17 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (under ~80 lines). Update it at the end of every task, before committing.
 
 ## Current milestone
-**M4 — Module M05 (shading) complete, the reference module** (see CLAUDE.md §6 M05, §8, §11). M0-M3 are done.
+**M5 — Analysis toolkit + PNG exercise flow + review packet** (see CLAUDE.md §4.4, §4.5, §11). M0-M4 are done.
 
 ## Next up (ordered; take the first unchecked item)
 - [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions (keys 1-9 only cover nine); the renderer already takes `angle` (degrees clockwise from top). Skip if not wanted; M05 already has 6 generators
-- [ ] M4.5 M05 exercise specs + boss (`module.yaml` `boss:`); graders come in M5, so exercises can be authored with `autoChecks` that reference graders not built yet only if `content:check` allows it (decide)
+- [ ] M5.1 Analysis toolkit (CLAUDE.md §4.4): start with palette extraction/colour count, connected components, orphans; each with tests; then graders `canvas-size`, `palette-subset`, `palette-count`, `orphans` (fixtures under `tests/fixtures/graders/<id>/pass|fail/`). The M05 exercise specs already name `light-direction`, `pillow`, `light-consistency` graders; parameters may need adjusting
 
 ## In progress
 (nothing)
 
 ## Done
+- [x] M4.5 M05 exercises and boss: 5 exercise specs in `content/packs/core/05-shading/exercises/` (shade-one-sphere easy, shade-three-forms, one-sphere-four-lights core, fix-pillow-shading, boss-shade-set), palette `content/palettes/drills-ramp-warm.yaml`, `boss:` in module.yaml (20 items, 0.8, 600 s, boss exercise). Decision: autoChecks may name graders not built yet (docs/decisions.md). The boss *quiz* flow itself (timed 20 questions, unlocking) isn't implemented in the UI; only the data exists. M4 complete: 3 lessons, 47 items, 6 generators, 5 exercises
 - [x] M4.4 M05 items: 47 (was 14) in `items/{fundamentals,errors,forms,scenes}.yaml`, all mcq, every distractor explained (`content:check --strict` clean), 4 with variants/slots. Written by me, not reviewed by the maintainer: worth a theory skim. Only `mcq` is authored so far; other item types (pick-correct etc.) are generator-only because `EXPANDERS` in `core/items.ts` only has mcq
 - [x] M4.3b `shade()` takes `angle` (any degrees, clockwise from top) and `elevation` (default 37°; higher = shorter cast shadow, lighter faces). New generator `light-elevation` (`spot-error`; low/mid/high lamp, 2 options at difficulty <= 2, jitter grows with difficulty, directions with a sideways component so the shadow length is readable). `SpotErrorPayload.options[].id` widened to string. 6 generators now (light-direction, light-pick-correct, shading-spot-error, tone-click, multi-object-consistency, light-elevation); module.yaml lists all. Known: a very low lamp on a sphere shows stripes that look like banding; acceptable for now
 - [x] M4.3a `multi-object-consistency` generator (`click-pixel`; 3 forms in a 96x32 scene, one lit from a different lamp, min angle gap shrinks with difficulty, odd form must differ from its own shared-lamp render by >= 24 px; new `light-scene` renderer; wrong clicks explained per object/floor). Tests incl. 1,000-seed uniqueness at difficulty 1/3/5; contact sheet looked at, fine
