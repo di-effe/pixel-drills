@@ -1,0 +1,17 @@
+id: hud-bar
+title: A health bar and counter
+skills: [ui.readability, ui.icons]
+canvas: { w: 64, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw a HUD strip: a heart icon, a health bar with a frame, and a coin counter (icon and three digits). Use a dark outline on all text and icons so that it reads over any background.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+rubric:
+  - "The digits have a clear gap and a strong value contrast"
+  - "The icons are recognisable at 1x and share one outline style"
+  - "The bar shows state by value or length, not only by colour"
+reviewPrompt: |
+  Is this HUD easy to read over a busy background? Comment on contrast, outlines and icon style.

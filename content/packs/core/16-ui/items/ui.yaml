@@ -1,0 +1,681 @@
+# M16 authored items: pixel fonts, HUD readability, frames, icons.
+
+- id: ui-job
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 1
+  prompt: "What is the first job of game UI?"
+  options:
+    - { id: a, text: "To give the player the information they need, clearly and quickly", correct: true }
+    - { id: b, text: "To show off the art style" }
+    - { id: c, text: "To fill the empty parts of the screen" }
+    - { id: d, text: "To use as many colours as possible" }
+  explain:
+    correct: "Readability comes before decoration."
+    perOption:
+      b: "Style serves readability."
+      c: "Space is not a problem to fill."
+      d: "Extra colours reduce clarity."
+
+- id: ui-font-sizes
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 1
+  prompt: "Which sizes are common for tiny pixel fonts?"
+  options:
+    - { id: a, text: "3x5 and 5x7", correct: true }
+    - { id: b, text: "1x1 and 2x2" }
+    - { id: c, text: "64x64" }
+    - { id: d, text: "Any, as long as it is scaled" }
+  explain:
+    correct: "These sizes give clear glyphs at the smallest scale."
+    perOption:
+      b: "Too small to draw a glyph."
+      c: "That is a sprite, not a font."
+      d: "Scaling after the fact breaks the pixels."
+
+- id: ui-3x5
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 2
+  prompt: "What can a 3x5 font usually show?"
+  options:
+    - { id: a, text: "Digits and capital letters", correct: true }
+    - { id: b, text: "A full alphabet with accents" }
+    - { id: c, text: "Only the digit 1" }
+    - { id: d, text: "Whole words in one glyph" }
+  explain:
+    correct: "It is too small for lower case and descenders."
+    perOption:
+      b: "It has no room for that."
+      c: "It has more glyphs."
+      d: "Not a glyph."
+
+- id: ui-5x7
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 2
+  prompt: "Why is 5x7 a popular pixel font size?"
+  options:
+    - { id: a, text: "It fits a full alphabet and stays readable at 1x", correct: true }
+    - { id: b, text: "It is the smallest possible font" }
+    - { id: c, text: "It needs no spacing" }
+    - { id: d, text: "Every engine requires it" }
+  explain:
+    correct: "It is a good balance of size and detail."
+    perOption:
+      b: "3x5 is smaller."
+      c: "Spacing is still needed."
+      d: "No engine requires it."
+
+- id: ui-gap
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 1
+  prompt: "How much space should be between glyphs in a small pixel font?"
+  options:
+    - { id: a, text: "At least one empty column", correct: true }
+    - { id: b, text: "None, so the text is compact" }
+    - { id: c, text: "Exactly half a pixel" }
+    - { id: d, text: "As much as a whole glyph" }
+  explain:
+    correct: "Without a gap, glyphs merge."
+    perOption:
+      b: "The glyphs would merge."
+      c: "Half pixels do not exist."
+      d: "Too wide to read as a word."
+
+- id: ui-linegap
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 2
+  prompt: "How much space should be between lines of pixel text?"
+  options:
+    - { id: a, text: "At least one empty row", correct: true }
+    - { id: b, text: "No space" }
+    - { id: c, text: "Half a glyph height" }
+    - { id: d, text: "The same as the glyph height" }
+  explain:
+    correct: "Lines need room for descenders and clarity."
+    perOption:
+      b: "Lines would touch."
+      c: "Too much for small fonts, usually."
+      d: "Too loose."
+
+- id: ui-scale-font
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 2
+  prompt: "Can you scale a pixel font by 1.5?"
+  options:
+    - { id: a, text: "No, scale by whole numbers only", correct: true }
+    - { id: b, text: "Yes, it keeps the shapes" }
+    - { id: c, text: "Yes, with a blur filter" }
+    - { id: d, text: "Only for numbers" }
+  explain:
+    correct: "Non-integer scaling distorts the pixels."
+    perOption:
+      b: "It makes uneven pixels."
+      c: "Blur breaks pixel art."
+      d: "Digits are affected as well."
+
+- id: ui-lookalike
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 2
+  prompt: "Which pair of glyphs is easy to confuse in a small font?"
+  options:
+    - { id: a, text: "0 and O", correct: true }
+    - { id: b, text: "A and 7" }
+    - { id: c, text: "1 and W" }
+    - { id: d, text: "2 and M" }
+  explain:
+    correct: "They have the same shape at small sizes."
+    perOption:
+      b: "They differ clearly."
+      c: "They differ clearly."
+      d: "They differ clearly."
+
+- id: ui-lookalike-fix
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 3
+  prompt: "How do you tell 0 from O in a small font?"
+  options:
+    - { id: a, text: "Add a slash or a dot, or draw 0 narrower than O", correct: true }
+    - { id: b, text: "Draw them in different colours" }
+    - { id: c, text: "Make them the same" }
+    - { id: d, text: "Remove one of them" }
+  explain:
+    correct: "A small change makes the glyphs unique."
+    perOption:
+      b: "Colour is not part of the glyph."
+      c: "They would be confused."
+      d: "The font needs both."
+
+- id: ui-test-font
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 3
+  prompt: "How do you test a new pixel font?"
+  options:
+    - { id: a, text: "Type the alphabet and some numbers, view them at 1x and look for pairs you can confuse", correct: true }
+    - { id: b, text: "Zoom to 800% and admire it" }
+    - { id: c, text: "Count the pixels used" }
+    - { id: d, text: "Convert it to greyscale" }
+  explain:
+    correct: "Legibility is tested at game scale."
+    perOption:
+      b: "The player sees it at 1x."
+      c: "That does not test legibility."
+      d: "Greyscale does not test glyph shape."
+
+- id: ui-monospace
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 3
+  prompt: "What is a monospaced pixel font?"
+  options:
+    - { id: a, text: "Every glyph has the same width", correct: true }
+    - { id: b, text: "A font in one colour" }
+    - { id: c, text: "A font with no outline" }
+    - { id: d, text: "A font with only digits" }
+  explain:
+    correct: "It is simple to align, such as score counters."
+    perOption:
+      b: "That is a single colour."
+      c: "Not related."
+      d: "It can have any glyphs."
+
+- id: ui-hud-value
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 1
+  prompt: "What matters most for HUD text over gameplay?"
+  options:
+    - { id: a, text: "A large value difference from what is behind it", correct: true }
+    - { id: b, text: "A bright hue" }
+    - { id: c, text: "A large number of colours" }
+    - { id: d, text: "A thin font" }
+  explain:
+    correct: "Value contrast reads at any size."
+    perOption:
+      b: "Hue alone is not enough."
+      c: "Extra colours do not help."
+      d: "Thin strokes vanish."
+
+- id: ui-hud-outline
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 1
+  prompt: "How do you keep HUD text readable over a busy backdrop?"
+  options:
+    - { id: a, text: "Give it a one-pixel dark outline, a shadow or a panel behind it", correct: true }
+    - { id: b, text: "Make it flicker" }
+    - { id: c, text: "Make it a very light grey only" }
+    - { id: d, text: "Make it larger than the screen" }
+  explain:
+    correct: "They cut the text out of the background."
+    perOption:
+      b: "Flicker is distracting."
+      c: "It would disappear over light areas."
+      d: "Nonsense."
+
+- id: ui-hud-edge
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 2
+  prompt: "Where does the HUD usually go?"
+  options:
+    - { id: a, text: "At the edges of the screen", correct: true }
+    - { id: b, text: "In the centre" }
+    - { id: c, text: "On top of the player" }
+    - { id: d, text: "Anywhere, at random" }
+  explain:
+    correct: "It stays out of the action."
+    perOption:
+      b: "It hides the gameplay."
+      c: "It hides the player."
+      d: "The player must know where to look."
+
+- id: ui-hud-calm
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 2
+  prompt: "Which style does a good HUD have?"
+  options:
+    - { id: a, text: "Few colours, flat shapes, no distracting animation", correct: true }
+    - { id: b, text: "Many bright animated colours" }
+    - { id: c, text: "A different style from the game" }
+    - { id: d, text: "A thick texture" }
+  explain:
+    correct: "It must not compete with the game."
+    perOption:
+      b: "They draw the eye away."
+      c: "It should match the game."
+      d: "Texture adds noise."
+
+- id: ui-hud-colour-only
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 2
+  prompt: "A health bar shows low health only by turning from green to red. What is the problem?"
+  options:
+    - { id: a, text: "Colour-blind players may not see it, so show it by length or value too", correct: true }
+    - { id: b, text: "Nothing, red means danger for everyone" }
+    - { id: c, text: "The bar uses too many pixels" }
+    - { id: d, text: "The bar should be blue" }
+  explain:
+    correct: "Do not rely on colour alone."
+    perOption:
+      b: "Colour vision differs."
+      c: "Not the problem."
+      d: "Not the problem."
+
+- id: ui-hud-flash
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 3
+  prompt: "When should a HUD element flash or animate?"
+  options:
+    - { id: a, text: "When it carries urgent information, such as very low health", correct: true }
+    - { id: b, text: "All the time, to look lively" }
+    - { id: c, text: "Never, in any game" }
+    - { id: d, text: "Only the score" }
+  explain:
+    correct: "Motion must mean something."
+    perOption:
+      b: "It becomes noise."
+      c: "It is useful for alerts."
+      d: "Only when it matters."
+
+- id: ui-hud-size
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 3
+  prompt: "What happens if HUD digits are only 3 px tall on a 640x360 screen?"
+  options:
+    - { id: a, text: "They are hard to read, so use a bigger font for important numbers", correct: true }
+    - { id: b, text: "They are fine, 3 px is enough" }
+    - { id: c, text: "They fit more numbers" }
+    - { id: d, text: "They look sharper" }
+  explain:
+    correct: "Size must match the viewing scale."
+    perOption:
+      b: "Hard to read at that size."
+      c: "Readability matters more."
+      d: "Sharpness does not help at that size."
+
+- id: ui-hud-mixed
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 4
+  prompt: "A HUD font is 5x7 and the dialogue font is 8x12 pixels wide per glyph. What is the issue?"
+  options:
+    - { id: a, text: "Two pixel scales or styles in one UI feel inconsistent unless chosen on purpose", correct: true }
+    - { id: b, text: "Nothing, bigger is always better" }
+    - { id: c, text: "The HUD is too large" }
+    - { id: d, text: "The dialogue is too small" }
+  explain:
+    correct: "Keep a consistent system for fonts."
+    perOption:
+      b: "Consistency matters."
+      c: "The problem is mixed styles."
+      d: "The problem is mixed styles."
+
+- id: ui-9-def
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 1
+  prompt: "What is a 9-slice frame?"
+  options:
+    - { id: a, text: "A frame cut into 9 parts so that it can be scaled to any size without distorting the border", correct: true }
+    - { id: b, text: "A frame with nine colours" }
+    - { id: c, text: "A frame of nine pixels" }
+    - { id: d, text: "A frame that has nine corners" }
+  explain:
+    correct: "Corners stay, edges and centre repeat."
+    perOption:
+      b: "It is about cutting, not colours."
+      c: "It is a method, not a size."
+      d: "It has four corners."
+
+- id: ui-9-corners
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 2
+  prompt: "What happens to the corners of a 9-slice frame when the box grows?"
+  options:
+    - { id: a, text: "They are copied unchanged", correct: true }
+    - { id: b, text: "They are stretched" }
+    - { id: c, text: "They are tiled" }
+    - { id: d, text: "They disappear" }
+  explain:
+    correct: "Corners keep their shape."
+    perOption:
+      b: "They would be distorted."
+      c: "They would repeat inside the box."
+      d: "The frame would lose its corners."
+
+- id: ui-9-edges
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 2
+  prompt: "What happens to the edges of a 9-slice frame?"
+  options:
+    - { id: a, text: "They repeat their middle pixels along the side", correct: true }
+    - { id: b, text: "They are scaled by the box size" }
+    - { id: c, text: "They are drawn again each time" }
+    - { id: d, text: "They are removed" }
+  explain:
+    correct: "The border thickness stays the same."
+    perOption:
+      b: "The border would get thicker."
+      c: "The point is to reuse them."
+      d: "The border would vanish."
+
+- id: ui-9-stretch
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 2
+  prompt: "What is wrong with scaling a whole frame to a bigger box?"
+  options:
+    - { id: a, text: "The border becomes thicker on one axis and the pixels are distorted", correct: true }
+    - { id: b, text: "Nothing, it is faster" }
+    - { id: c, text: "It makes the colours darker" }
+    - { id: d, text: "It adds colours" }
+  explain:
+    correct: "Non-uniform scaling breaks the pixel art."
+    perOption:
+      b: "It breaks the look."
+      c: "Colours are unchanged."
+      d: "Not true."
+
+- id: ui-9-tile
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 3
+  prompt: "What is wrong with repeating the whole frame as tiles in the box?"
+  options:
+    - { id: a, text: "The corners appear inside the box", correct: true }
+    - { id: b, text: "It makes the box smaller" }
+    - { id: c, text: "It uses too many colours" }
+    - { id: d, text: "Nothing, it is the standard method" }
+  explain:
+    correct: "A 9-slice repeats only the middle of the edges."
+    perOption:
+      b: "The size is unchanged."
+      c: "The colours are unchanged."
+      d: "It is not."
+
+- id: ui-9-pattern
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 3
+  prompt: "You decorate the edge of a 9-slice frame with a repeating pattern. What must you check?"
+  options:
+    - { id: a, text: "That the pattern repeats cleanly, at the length of the repeat", correct: true }
+    - { id: b, text: "That the pattern is red" }
+    - { id: c, text: "That the pattern has exactly 9 parts" }
+    - { id: d, text: "That the pattern is random" }
+  explain:
+    correct: "A pattern that breaks when repeated spoils the frame."
+    perOption:
+      b: "Colour is not the issue."
+      c: "The number of parts is not the point."
+      d: "Random patterns do not repeat."
+
+- id: ui-9-corner-size
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 3
+  prompt: "How big must the corner cuts of a 9-slice be?"
+  options:
+    - { id: a, text: "Big enough to contain the whole corner decoration, such as the rounded part", correct: true }
+    - { id: b, text: "As small as possible" }
+    - { id: c, text: "Half of the frame" }
+    - { id: d, text: "Zero" }
+  explain:
+    correct: "If the cut is too small, the corner is stretched."
+    perOption:
+      b: "Part of the corner would be repeated."
+      c: "The edges would vanish."
+      d: "There would be no corners."
+
+- id: ui-9-int
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 4
+  prompt: "A 9-slice box is drawn at 2x scale in the engine. What should you do?"
+  options:
+    - { id: a, text: "Use whole numbers for the scale, so that the pixels stay square", correct: true }
+    - { id: b, text: "Use 1.5x for a softer look" }
+    - { id: c, text: "Blur it" }
+    - { id: d, text: "Rotate the box by 1 degree" }
+  explain:
+    correct: "Non-integer scale breaks pixels."
+    perOption:
+      b: "The pixels would distort."
+      c: "Blur breaks pixel art."
+      d: "Rotation distorts the pixels."
+
+- id: ui-panel-calm
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 2
+  prompt: "What should the fill of a text panel be like?"
+  options:
+    - { id: a, text: "Calm and low in contrast, so that the text stands out", correct: true }
+    - { id: b, text: "Busy with a pattern" }
+    - { id: c, text: "As bright as the text" }
+    - { id: d, text: "Transparent over bright gameplay" }
+  explain:
+    correct: "A busy fill competes with text."
+    perOption:
+      b: "The text would be harder to read."
+      c: "The text would disappear."
+      d: "The backdrop changes under the text."
+
+- id: ui-button-state
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 3
+  prompt: "How do you show the state of a button (hover, pressed, disabled)?"
+  options:
+    - { id: a, text: "Change the value (lighter, darker, greyed), not only the hue", correct: true }
+    - { id: b, text: "Change only the hue slightly" }
+    - { id: c, text: "Do not show it" }
+    - { id: d, text: "Make it flash" }
+  explain:
+    correct: "Value changes are visible to everyone."
+    perOption:
+      b: "Hard to see for many players."
+      c: "Players need feedback."
+      d: "Flash is for urgent info."
+
+- id: ui-button-form
+  type: mcq
+  skills: [ui.frames]
+  difficulty: 3
+  prompt: "What gives a button some form at small sizes?"
+  options:
+    - { id: a, text: "A dark border and a lighter inner line", correct: true }
+    - { id: b, text: "A gradient with 20 colours" }
+    - { id: c, text: "A blur" }
+    - { id: d, text: "A thicker font" }
+  explain:
+    correct: "Highlights suggest a raised surface."
+    perOption:
+      b: "Too many colours for small sizes."
+      c: "Blur breaks pixel art."
+      d: "Font size is a different matter."
+
+- id: ui-icon-size
+  type: mcq
+  skills: [ui.icons]
+  difficulty: 1
+  prompt: "What size are UI icons usually?"
+  options:
+    - { id: a, text: "8x8 to 16x16", correct: true }
+    - { id: b, text: "128x128" }
+    - { id: c, text: "1x1" }
+    - { id: d, text: "Any size, mixed in one set" }
+  explain:
+    correct: "Small and readable."
+    perOption:
+      b: "That is not UI icon size."
+      c: "Too small."
+      d: "Sets must match."
+
+- id: ui-icon-silhouette
+  type: mcq
+  skills: [ui.icons]
+  difficulty: 2
+  prompt: "What makes a UI icon readable at a small size?"
+  options:
+    - { id: a, text: "A bold, simple silhouette in one or two colours", correct: true }
+    - { id: b, text: "Many fine details" }
+    - { id: c, text: "A gradient" }
+    - { id: d, text: "A long label inside it" }
+  explain:
+    correct: "Detail disappears at small sizes."
+    perOption:
+      b: "They disappear."
+      c: "It adds noise."
+      d: "There is no room for text."
+
+- id: ui-icon-set
+  type: mcq
+  skills: [ui.icons]
+  difficulty: 2
+  prompt: "What must the icons of a UI set share?"
+  options:
+    - { id: a, text: "The same size, outline style and light", correct: true }
+    - { id: b, text: "Nothing, variety is good" }
+    - { id: c, text: "The same shape" }
+    - { id: d, text: "The same colour only" }
+  explain:
+    correct: "They must look like one family."
+    perOption:
+      b: "Sets must look consistent."
+      c: "Then they could not be told apart."
+      d: "That is not enough."
+
+- id: ui-icon-colour
+  type: mcq
+  skills: [ui.icons]
+  difficulty: 3
+  prompt: "A red and a green icon differ only in hue. What is the risk?"
+  options:
+    - { id: a, text: "Colour-blind players may confuse them: they also need a different shape or value", correct: true }
+    - { id: b, text: "None, red and green are opposites" }
+    - { id: c, text: "The icons are too large" }
+    - { id: d, text: "They need more colours" }
+  explain:
+    correct: "Do not rely on colour alone."
+    perOption:
+      b: "Many players cannot tell them apart."
+      c: "Size is not the issue."
+      d: "More colours would not fix it."
+
+- id: ui-icon-grey
+  type: mcq
+  skills: [ui.icons]
+  difficulty: 3
+  prompt: "How do you test whether UI icons are distinct enough?"
+  options:
+    - { id: a, text: "View them in greyscale at 1x", correct: true }
+    - { id: b, text: "Zoom to 1600%" }
+    - { id: c, text: "Count their pixels" }
+    - { id: d, text: "Show them to nobody" }
+  explain:
+    correct: "If they are still different, they will read."
+    perOption:
+      b: "Players do not see them like that."
+      c: "Not a test."
+      d: "Test them."
+
+- id: ui-mixed-style
+  type: mcq
+  skills: [ui.icons]
+  difficulty: 4
+  prompt: "A game has pixel art icons and a smooth vector HUD frame. What is the issue?"
+  options:
+    - { id: a, text: "Mixed styles make the UI look like a different game", correct: true }
+    - { id: b, text: "Nothing, vector is cleaner" }
+    - { id: c, text: "The icons are too small" }
+    - { id: d, text: "The frame needs a pattern" }
+  explain:
+    correct: "UI should match the art style."
+    perOption:
+      b: "It breaks the look."
+      c: "The problem is mixed styles."
+      d: "The problem is mixed styles."
+
+- id: ui-fonts-one
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 2
+  prompt: "A game uses three different pixel fonts for its menu. What is the usual advice?"
+  options:
+    - { id: a, text: "Use one font family, with a size or two, so the UI looks consistent", correct: true }
+    - { id: b, text: "Use as many fonts as possible" }
+    - { id: c, text: "Use a different font per screen" }
+    - { id: d, text: "Use a font with no spacing" }
+  explain:
+    correct: "A UI system needs a few clear levels."
+    perOption:
+      b: "Mixed fonts look messy."
+      c: "The look would be inconsistent."
+      d: "Spacing is needed."
+
+- id: ui-outline-text
+  type: mcq
+  skills: [ui.fonts]
+  difficulty: 2
+  prompt: "Should small text have an outline?"
+  options:
+    - { id: a, text: "Only when it sits on a changing backdrop; on a calm panel, the panel does the job", correct: true }
+    - { id: b, text: "Always, with a thick outline" }
+    - { id: c, text: "Never" }
+    - { id: d, text: "Only for numbers" }
+  explain:
+    correct: "An outline is a tool for contrast."
+    perOption:
+      b: "A thick outline eats the glyph at small sizes."
+      c: "It is very useful over busy backdrops."
+      d: "The rule applies to all text."
+
+- id: ui-contrast-panel
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 3
+  prompt: "Light text sits on a light, busy backdrop. What is the best fix?"
+  options:
+    - { id: a, text: "Put a dark panel or a dark outline behind the text", correct: true }
+    - { id: b, text: "Make the text lighter" }
+    - { id: c, text: "Make the text larger" }
+    - { id: d, text: "Make the backdrop busier" }
+  explain:
+    correct: "It restores the value gap."
+    perOption:
+      b: "It is already near the backdrop."
+      c: "Size does not fix contrast."
+      d: "That makes it worse."
+
+- id: ui-safe-area
+  type: mcq
+  skills: [ui.readability]
+  difficulty: 3
+  prompt: "Why keep HUD elements a few pixels from the screen edge?"
+  options:
+    - { id: a, text: "Screens and windows may crop the edge, and a margin looks cleaner", correct: true }
+    - { id: b, text: "To save memory" }
+    - { id: c, text: "To make the HUD bigger" }
+    - { id: d, text: "The engine requires it" }
+  explain:
+    correct: "A safe margin avoids cut-off information."
+    perOption:
+      b: "Margins do not save memory."
+      c: "The size is unchanged."
+      d: "No engine requires it."

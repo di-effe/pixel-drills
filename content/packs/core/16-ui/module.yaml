@@ -1,0 +1,17 @@
+id: m16-ui
+title: UI, fonts & HUD
+order: 16
+skills:
+  - { id: ui.readability, title: HUD readability, lesson: 'lessons/01-text.md#hud' }
+  - { id: ui.fonts, title: Pixel fonts, lesson: 'lessons/01-text.md#fonts' }
+  - { id: ui.frames, title: Nine-slice frames, lesson: 'lessons/02-frames.md#nine-slice' }
+  - { id: ui.icons, title: UI icons, lesson: 'lessons/02-frames.md#icons' }
+lessons: [lessons/01-text.md, lessons/02-frames.md]
+generators:
+  - id: font-legibility-ab
+    skills: [ui.fonts, ui.readability]
+  - id: nine-slice-spot
+    skills: [ui.frames]
+  - id: hud-contrast-ab
+    skills: [ui.readability]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-dialogue-ui.yaml }

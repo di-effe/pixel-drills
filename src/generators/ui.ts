@@ -77,7 +77,7 @@ export const nineSliceSpot: Generator = (rng, params, ctx): QuestionInstance => 
         stretched: 'The whole frame was scaled, so the border is thicker on the long sides than on the short sides, and the pixels are no longer square. Scaling by a non-integer factor breaks pixel art.',
         tiled: 'The frame was repeated as tiles, so corners and edges appear in the middle of the box. A 9-slice repeats only the middle of the edges, never the corners.',
       },
-      lessonRef: `${LESSON}#nine-slice`,
+      lessonRef: 'm16-ui/lessons/02-frames.md#nine-slice',
     },
     provenance: { generatorId: 'nine-slice-spot', seed, params: { difficulty, border, n, w, h } },
   };

@@ -1,0 +1,17 @@
+id: nine-slice-box
+title: A 9-slice dialogue frame
+skills: [ui.frames]
+canvas: { w: 16, h: 16 }
+palette: any, max 4 colours
+brief: |
+  Draw a 16x16 frame that can be 9-sliced with 4 px corners: a dark border, a light inner line and a calm fill. The edges must repeat without a visible pattern break.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+rubric:
+  - "The four corners are identical when mirrored"
+  - "Stretching the middle of an edge keeps the border even"
+  - "The fill is calm, so text on it is easy to read"
+reviewPrompt: |
+  Will this frame work as a 9-slice at any size? Check the corners and the edges.

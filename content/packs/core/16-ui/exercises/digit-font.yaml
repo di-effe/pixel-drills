@@ -1,0 +1,17 @@
+id: digit-font
+title: A 5x7 digit font
+skills: [ui.fonts]
+canvas: { w: 59, h: 9 }
+palette: any, max 2 colours
+brief: |
+  Draw the digits 0 to 9 in a 5x7 font, in one row, with one empty column between glyphs. Use one ink colour on a transparent or flat background. Make 0 and 8 clearly different, and 1 easy to tell from 7.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 2 }
+rubric:
+  - "There is an empty column between every pair of digits"
+  - "Every digit is 5 pixels wide and 7 pixels tall"
+  - "I can tell each digit from the others at 1x"
+reviewPrompt: |
+  Critique this 5x7 digit font: spacing, shape clarity, and which pairs could be confused.

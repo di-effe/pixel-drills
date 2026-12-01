@@ -1,0 +1,17 @@
+id: icon-set-ui
+title: Four UI icons
+skills: [ui.icons]
+canvas: { w: 64, h: 16 }
+palette: any, max 6 colours
+brief: |
+  Draw four 16x16 UI icons: sound, settings, pause and close. Use the same outline, one palette and one level of detail. Each must differ by shape, not only by colour.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: orphans, max: 4 }
+rubric:
+  - "The four icons share an outline style and a light"
+  - "I can tell them apart in greyscale"
+reviewPrompt: |
+  Do these four icons look like one set? Check outline, detail level and recognisability.

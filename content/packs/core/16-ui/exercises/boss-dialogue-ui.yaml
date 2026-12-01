@@ -1,0 +1,18 @@
+id: boss-dialogue-ui
+title: "Boss: a dialogue box and HUD"
+skills: [ui.readability, ui.fonts, ui.frames, ui.icons]
+canvas: { w: 128, h: 48 }
+palette: any, max 10 colours
+brief: |
+  Draw a dialogue box (a 9-slice frame at 96x32) with a line of text in your 5x7 font, and a HUD strip of a heart icon and a three-digit counter above it. Use one palette of at most ten colours.
+  Check it at 1x over a busy background. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 10 }
+  - { grader: orphans, max: 6 }
+rubric:
+  - "The frame has an even border on all sides"
+  - "The text has a clear gap between glyphs and strong contrast with the panel"
+  - "The HUD stays readable over a busy backdrop"
+reviewPrompt: |
+  Critique this dialogue box and HUD: border evenness, text legibility, contrast and icon style.
