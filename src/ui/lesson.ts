@@ -15,6 +15,22 @@ export function parseLessonRef(ref: string): { moduleId: string; path: string; a
 
 const QUIZ_LENGTH = 5;
 
+/** `#/lessons`: every lesson, grouped by module in course order. */
+export function mountLessonList(host: HTMLElement): void {
+  const lessons = bundledLessons();
+  const groups = [...bundledModules()].sort((a, b) => a.def.order - b.def.order).map((m) => ({
+    title: m.def.title,
+    items: m.def.lessons.flatMap((path) => {
+      const found = lessons.find((l) => l.moduleId === m.def.id && l.path === path);
+      return found ? [{ title: parseLesson(found.raw).meta.title ?? path, href: `#/lesson/${m.def.id}/${path}` }] : [];
+    }),
+  })).filter((g) => g.items.length);
+  host.append(
+    el('h2', {}, 'Lessons'),
+    el('p', {}, 'Short theory pages with live demos, in course order. Start at the top; each page ends with a quiz on what it covers.'),
+    ...groups.flatMap((g) => [el('h3', {}, g.title), el('ul', {}, ...g.items.map((i) => el('li', {}, el('a', { href: i.href }, i.title))))]));
+}
+
 /** Lesson reader: Markdown, live demos, and "quiz me on this page". Route `#/lesson/<ref>`. */
 export function mountLesson(host: HTMLElement, ref: string): () => void {
   const cleanups: (() => void)[] = [];
@@ -38,7 +54,7 @@ export function mountLesson(host: HTMLElement, ref: string): () => void {
   const quizBtn = el('button', { type: 'button', class: 'next-btn', onclick: () => { quizBtn.hidden = true; void runQuiz(); } }, 'Quiz me on this page');
 
   host.replaceChildren(
-    el('p', { class: 'note' }, el('a', { href: '#/' }, 'Home'), ` › ${mod.def.title}`),
+    el('p', { class: 'note' }, el('a', { href: '#/lessons' }, 'Lessons'), ` › ${mod.def.title}`),
     el('h2', {}, lesson.meta.title ?? parsed.path), body,
     ...(pool.length ? [el('p', {}, quizBtn)] : []), quiz);
 
