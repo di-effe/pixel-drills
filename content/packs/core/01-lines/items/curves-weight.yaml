@@ -3,6 +3,7 @@
   type: mcq
   skills: [lines.curves]
   difficulty: 1
+  figure: { renderer: lines-figure, params: { arc: [20, 20] } }
   prompt: "How do the run lengths of a smooth curve behave?"
   options:
     - { id: a, text: "They change gradually: shorter and shorter toward a turn, then longer again", correct: true }
@@ -54,6 +55,7 @@
   type: mcq
   skills: [lines.curves, lines.ratios]
   difficulty: 3
+  figure: { renderer: lines-figure, params: { arc: [22, 22] } }
   prompt: "A quarter arc starts flat and ends vertical. Where on the arc are the runs shortest?"
   options:
     - { id: a, text: "Around the 45° point, where the line is a diagonal", correct: true }
