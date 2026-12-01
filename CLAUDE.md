@@ -696,3 +696,4 @@ The project is developed in public on GitHub.
 - 2026-12-01 — Sessions are no longer one-task: work through STATUS tasks until about 200k tokens of context, committing after each task.
 - 2026-12-01 — Authored `mcq` items can carry a reference `figure` (renderer id + params); used by M01 where a beginner needs to see the line or arc.
 - 2026-12-01 — Exercises can be drawn in a built-in editor (up to 64×64, §4.5); the PNG flow with an external editor stays the main path.
+- 2026-12-01 — GitHub Pages deploy added (`.github/workflows/pages.yml`): `dist/` is published from `main` after tests and `content:check`.

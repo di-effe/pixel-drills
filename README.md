@@ -49,6 +49,9 @@ npm run preview -- <generatorId> [count] [difficulty]   # contact sheet PNG in t
 # UI smoke test in headless Chromium: see the header of tools/ui-smoke.mjs
 ```
 
+`.github/workflows/pages.yml` publishes the build to GitHub Pages on every push to `main` (tests and
+`content:check` must pass first). One-time setup: repo Settings > Pages > Source = "GitHub Actions".
+
 Runs fully offline; no CDNs, telemetry or accounts. Progress is stored in localStorage;
 use Export/Import in the app to keep a backup.
 
