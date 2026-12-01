@@ -10,6 +10,8 @@ lessons: [lessons/01-clusters.md, lessons/02-materials.md]
 generators:
   - id: orphans-click
     skills: [clusters.orphans, clusters.clean]
+  - id: fix-orphans
+    skills: [clusters.orphans, clusters.clean]
   - id: noise-ab
     skills: [texture.noise-control, clusters.clean]
   - id: material-identify
