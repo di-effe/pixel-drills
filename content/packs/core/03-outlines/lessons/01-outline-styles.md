@@ -5,9 +5,9 @@ title: Outline styles
 An outline is a line around the edge of a sprite. It separates the sprite from its background and decides how heavy or soft it feels. There are three main choices, and each one is a trade-off.
 
 ## Styles {#styles}
-- **No outline.** The edge is just the colour of the form. It looks soft and blends with the scene, but it needs strong value contrast against the background, or the sprite dissolves.
+- **No outline.** The edge is just the colour of the form. It looks soft and blends with the scene, but it needs strong value contrast (a clear difference in lightness) against the background, or the sprite dissolves.
 - **Black (or near-black) outline.** One dark colour all the way round. It reads on any background and gives a bold, graphic look. On a bright, saturated sprite it can feel heavy, like a cut-out sticker.
-- **Coloured outline.** A dark colour taken from the sprite's own palette, usually the darkest end of its ramp, often hue-shifted. It is softer than black and keeps the sprite's colours together, at the cost of a little contrast.
+- **Coloured outline.** A dark colour taken from the sprite's own palette (the set of colours it uses), usually the darkest end of its ramp (a short row of colours from dark to light), often hue-shifted (its hue nudged a little, explained in the Colour module). It is softer than black and keeps the sprite's colours together, at the cost of a little contrast.
 
 ```figure
 renderer: outline-form

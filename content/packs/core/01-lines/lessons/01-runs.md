@@ -136,7 +136,7 @@ Use the playground above: choose "Plant a jaggy" and compare the run list with t
 How to fix one: count the runs, find the odd one, and move pixels along the line until it matches its neighbours. If the lengths cannot all match, spread the difference as evenly as you can (2, 3, 2, 3 rather than 2, 2, 2, 5).
 
 ## Doubles {#doubles}
-A **double** is an extra pixel that sits at the inside of an L-corner. It touches one neighbour above or below and another beside it. Remove it and the line stays connected, so the pixel only adds weight: the line looks thicker in that spot.
+A **double** is an extra pixel that sits at the inside of an **L-corner**, a spot where the line bends like the letter L. It touches one neighbour above or below and another beside it. Remove it and the line stays connected, so the pixel only adds weight: the line looks thicker in that spot.
 
 ```figure
 renderer: lines-figure
@@ -150,11 +150,11 @@ caption: The red pixel is a double. It sits in the inside of an L-corner and mak
 scale: 10
 ```
 
-A pixel-perfect 1-px line has none. Most editors can do this for you while you draw: in Aseprite the pencil has a "Pixel-perfect" option. Turn it on for line work. Fills and thick strokes are different; there, L-corners are normal.
+A **pixel-perfect** line, a 1-px line with no doubles, has none. Most editors can do this for you while you draw: in Aseprite (a popular pixel art editor) the pencil has a "Pixel-perfect" option. Turn it on for line work. Fills and thick strokes are different; there, L-corners are normal.
 
 Choose "Plant a double" in the playground to see one.
 
 ## Checklist {#checklist}
 1. Count the runs. Is there one rhythm?
 2. Look for L-corners. Remove any double.
-3. Check at 1× zoom. If it reads as straight there, it is straight.
+3. Check at 1× zoom, which means the picture at its real size: one screen pixel for each pixel of art. If it reads as straight there, it is straight.

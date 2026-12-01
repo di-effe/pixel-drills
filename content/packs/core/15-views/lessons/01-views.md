@@ -8,7 +8,7 @@ A game picks one **camera view** and every picture in it must follow that view. 
 - **Side view**: the camera looks straight at the side. You see the front face only, as a flat shape standing on a ground line. Platformers and fighting games use it.
 - **Top-down**: the camera looks straight down. You see the top face only. Walls and trees show only their tops, which is hard to read, so many games avoid the pure form.
 - **Three-quarter** (the view of many top-down adventure games): the camera looks down at a slight angle. You see the top face and the front face, both as plain rectangles, one above the other.
-- **Isometric**: the camera looks at the corner of the object from above. You see the top, the left face and the right face. The top is a rhombus, and the slanted edges follow a 2:1 slope.
+- **Isometric**: the camera looks at the corner of the object from above. You see the top, the left face and the right face. The top is a rhombus (a diamond shape), and the slanted edges follow a 2:1 slope.
 
 ```figure
 renderer: crate

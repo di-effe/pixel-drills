@@ -31,7 +31,7 @@ scale: 8
 
 Work from the largest primitive to the smallest. Get the big shapes and their proportions right first, then add the small ones. Details placed on a weak base shape never rescue it.
 
-Mix primitive types in one object. A shape built only from circles looks soft and bland; a circle next to a straight edge or a point gives contrast, and contrast is what makes a shape interesting.
+Mix primitive types in one object. A shape built only from circles looks soft and bland; a circle next to a straight edge or a point gives contrast (a clear difference between two things), and contrast is what makes a shape interesting.
 
 ## Silhouette {#silhouette}
 The **silhouette** is the object's outline filled with one flat colour. It is the first thing a player sees, and at 16×16 it is almost the only thing. If the silhouette is unclear, no amount of shading will fix it.

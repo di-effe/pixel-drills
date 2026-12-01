@@ -53,7 +53,7 @@ scale: 5
 ```
 
 ## Limited palettes and shared ramps {#limits}
-Pixel art gets its look from a **limited palette**: 8, 16 or 32 colours for a whole game. Fewer colours force clear decisions, and a shared palette makes sprites, tiles and backgrounds match.
+Pixel art gets its look from a **limited palette**: 8, 16 or 32 colours for a whole game. Fewer colours force clear decisions, and a shared palette makes sprites, tiles (small pictures repeated to cover a floor or wall) and backgrounds match.
 
 Share ramps: instead of a new ramp for every object, let several objects use the same ramp (skin and wood might share one warm ramp). It saves colours and unifies the picture.
 
@@ -64,4 +64,4 @@ caption: A 16-colour palette: four ramps of four steps. Every object in the game
 scale: 5
 ```
 
-There is a large free collection of ready-made palettes on Lospec. You can use one as is, or take a few ramps from it. Credit the palette's author when you publish.
+There is a large free collection of ready-made palettes on Lospec (a website with free palettes). You can use one as is, or take a few ramps from it. Credit the palette's author when you publish.

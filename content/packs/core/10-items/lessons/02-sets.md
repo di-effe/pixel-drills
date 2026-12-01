@@ -31,7 +31,7 @@ scale: 9
 
 Pick one palette or a small number of shared ramps. Several icons can reuse the same ramps, such as one for metal, one for wood and one for cloth. A colour that appears in only one icon draws the eye to it.
 
-Keep the same level of detail, the same outline style and the same size and pixel density. A highly detailed icon next to a flat one breaks the set, even when the colours match.
+Keep the same level of detail, the same outline style and the same size and pixel density (every pixel drawn at the same scale). A highly detailed icon next to a flat one breaks the set, even when the colours match.
 
 ## Perspective {#perspective}
 Choose one viewing angle for the set. Most icon sets use a front view, or a slightly raised front view where the top of an object is visible. Do not mix a straight side view with a top-down one. A chest seen from above and a sword seen from the side look as if they come from two different games.

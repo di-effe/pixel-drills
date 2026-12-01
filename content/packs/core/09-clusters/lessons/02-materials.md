@@ -5,7 +5,7 @@ title: Noise control and materials
 Texture is clusters with a purpose. The skill is controlling how much of it you add.
 
 ## Noise control {#noise}
-Random speckle is the quickest way to look textured and the quickest way to look dirty. Noise is pixels with no pattern: clumps, gaps and orphans. A controlled texture repeats a few cluster shapes with some variety in size and spacing, and keeps the contrast low enough not to fight with the form. Rule of thumb: texture should be quieter than the shape it sits on. If the texture is the first thing you see, reduce its contrast or its density.
+Random speckle is the quickest way to look textured and the quickest way to look dirty. Noise is pixels with no pattern: clumps, gaps and orphans. A controlled texture repeats a few cluster shapes with some variety in size and spacing (how far apart the marks are), and keeps the contrast low enough not to fight with the form. Rule of thumb: texture should be quieter than the shape it sits on. If the texture is the first thing you see, reduce its contrast or its density.
 
 ```figure
 renderer: clusters

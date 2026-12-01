@@ -2,7 +2,7 @@
 id: depth
 title: Depth and parallax
 ---
-A background has one job: it makes the world feel deep without getting in the way of the game. Two tools do most of the work: atmospheric perspective and parallax.
+A background has one job: it makes the world feel deep without getting in the way of the game. Two tools do most of the work: atmospheric perspective (far things look paler and softer) and parallax (far layers move more slowly than near ones).
 
 ## Atmospheric perspective {#atmospheric}
 Air and haze soften what is far away. Distant hills lose contrast and move toward the colour of the sky. Near hills keep their full contrast and colour.

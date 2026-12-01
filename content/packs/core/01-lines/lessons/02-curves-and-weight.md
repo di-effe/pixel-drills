@@ -126,7 +126,7 @@ How to fix a bump:
 - Re-check by drawing the curve again at a larger size if the shape is too small to read.
 
 ## Line weight {#weight}
-Line weight is how thick the line is. In pixel art you mostly choose between 1 px and 2 px. A 1-px line is crisp and is the default for outlines on small sprites. A 2-px line is bolder and reads better on large shapes or at a distance.
+Line weight is how thick the line is. In pixel art you mostly choose between 1 px and 2 px. A 1-px line is crisp and is the default for outlines (the line around the edge of a shape) on small sprites (the small pictures that make up game characters and objects). A 2-px line is bolder and reads better on large shapes or at a distance.
 
 ```figure
 renderer: lines-figure
@@ -151,7 +151,7 @@ scale: 8
 
 You can break the rule on purpose:
 - thicker lines on the shadow side of a form, to suggest weight
-- a thin line for inner details and a thicker line for the silhouette
+- a thin line for inner details and a thicker line for the silhouette (the outer shape)
 - tapering a line toward its end (below)
 
 ```figure
@@ -161,4 +161,4 @@ caption: A taper. The stroke is 5 px thick at the left and ends in a 1-px tip, w
 scale: 10
 ```
 
-Do it as a choice, and make it the same way everywhere. Later, anti-aliasing will give you more ways to soften or taper lines; for now, practise keeping weight even.
+Do it as a choice, and make it the same way everywhere. Later, anti-aliasing (smoothing an edge with in-between colours) will give you more ways to soften or taper lines; for now, practise keeping weight even.

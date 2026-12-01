@@ -2,7 +2,7 @@
 id: text
 title: Pixel fonts and HUD text
 ---
-Text is the part of the screen the player reads the most. At pixel sizes every glyph is a handful of pixels, so a few rules matter a lot.
+Text is the part of the screen the player reads the most. At pixel sizes every glyph (a letter or digit) is a handful of pixels, so a few rules matter a lot.
 
 ## Pixel fonts {#fonts}
 - **Sizes.** Common sizes are 3x5 (digits and capitals only, very small) and 5x7 (a full alphabet, with descenders on a separate row). Pick one size and use it everywhere.
@@ -24,7 +24,7 @@ scale: 9
 ```
 
 ## HUD readability {#hud}
-A HUD sits over gameplay that moves and changes colour.
+A HUD (heads-up display: score, health and other information drawn over the game) sits over gameplay that moves and changes colour.
 - **Value contrast first.** Text must be much lighter or darker than whatever is behind it, in value, not only in hue.
 - **Outline, shadow or panel.** A one-pixel dark outline (or a drop shadow, or a plain panel behind the text) keeps text readable on any backdrop.
 - **Stay out of the action.** Put the HUD at the edges. Do not cover the characters or the enemies.

@@ -31,7 +31,7 @@ scale: 8
 ```
 
 ## The grayscale test {#grayscale}
-To check value, turn the picture grey (most editors have a desaturate or grayscale view, or you can put a grey layer set to "color" mode on top). Then ask:
+To check value, turn the picture grey (most editors have a desaturate (remove the colour) or grayscale view, or you can put a grey layer set to "color" mode on top). Then ask:
 - Can I still read every shape?
 - Is the focal point still the focal point?
 - Do any two neighbouring colours turn into the same grey?

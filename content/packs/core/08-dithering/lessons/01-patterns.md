@@ -6,7 +6,7 @@ title: Dither patterns
 
 ## The patterns {#patterns}
 - **Checkerboard (50%).** Every other pixel, alternating by row. The simplest pattern, and the one that blends best.
-- **Ordered (Bayer) patterns.** A fixed threshold matrix gives evenly spread dots. A 2x2 matrix gives 0, 25, 50, 75 and 100% coverage. A 4x4 matrix gives 17 levels, in steps of 1/16. Each pattern contains the sparser ones: going from 25% to 50% only adds dots.
+- **Ordered (Bayer) patterns.** A fixed threshold matrix gives evenly spread dots. A 2x2 matrix gives 0, 25, 50, 75 and 100% coverage (the share of pixels that use the second colour). A 4x4 matrix gives 17 levels, in steps of 1/16. Each pattern contains the sparser ones: going from 25% to 50% only adds dots.
 - **Lines.** Alternate rows or columns. Reads as stripes, so it suits cloth or scanlines more than smooth shading.
 - **Noise (random).** Dots placed by chance. Clumps and gaps appear, and they read as dirt, not as a smooth blend. Avoid it for gradients.
 

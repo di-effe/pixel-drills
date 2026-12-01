@@ -7,7 +7,7 @@ A tile is a small image the game repeats to fill a floor, a wall or a sky. Commo
 ## Seamless edges {#seams}
 A tile is **seamless** when its right edge continues into its left edge, and its bottom edge into its top edge. The game puts the tile next to itself, so the last column meets the first column.
 - **Draw with wrapping on.** Aseprite has a tiled mode. Anything that leaves one edge comes back on the opposite edge, so you can see the join while you draw.
-- **Check a 3x3 repeat.** One tile hides its own seams. Nine tiles show them: a visible line, a cut-off shape or a colour jump at the border.
+- **Check a 3x3 repeat.** One tile hides its own seams (the places where copies join badly). Nine tiles show them: a visible line, a cut-off shape or a colour jump at the border.
 - **Shapes cross edges.** A stone or a tuft of grass that touches the edge must continue on the other side with the same colours.
 - **Do not outline the tile.** A dark border around the whole tile turns into a grid of lines when repeated. Outlines belong around objects inside the tile.
 

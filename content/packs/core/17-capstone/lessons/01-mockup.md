@@ -41,4 +41,4 @@ scale: 8
 - View the mockup at 1x and in greyscale.
 - Look for tile seams and repeated patterns.
 - Find the hero, the enemies and the items in two seconds. If you cannot, change the background first.
-- Export the review packet and ask for a critique of what you cannot judge yourself.
+- Export the review packet (the text the app copies for you to paste into a chat) and ask for a critique of what you cannot judge yourself.

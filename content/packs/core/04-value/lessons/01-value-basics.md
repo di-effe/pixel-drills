@@ -7,7 +7,7 @@ Colour has three separate properties: hue (which colour), saturation (how vivid)
 ## Value {#value}
 Value is how light a colour looks, with the colour taken away. Imagine a photo turned to grey: the grey of each colour is its value.
 
-Value is not the same as the "V" in HSV. HSV's V is the brightness of the strongest colour channel. A vivid yellow and a vivid blue can both have V = 100%, yet the yellow looks far lighter than the blue. The eye sees yellow and green as light, and blue and purple as dark. The drills in this course measure value with OKLab lightness, which follows what the eye sees.
+Value is not the same as the "V" in HSV (a colour model many colour pickers use, with hue, saturation and V). HSV's V is the brightness of the strongest colour channel. A vivid yellow and a vivid blue can both have V = 100%, yet the yellow looks far lighter than the blue. The eye sees yellow and green as light, and blue and purple as dark. The drills in this course measure value with OKLab lightness (a measure of lightness built to match the eye), which follows what the eye sees.
 
 ```figure
 renderer: value-bars
