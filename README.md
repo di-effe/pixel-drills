@@ -9,6 +9,8 @@ dithering, texture, tiles, characters and animation.
 > Content and progress formats may still change, so a saved progress file or portfolio may stop loading.
 > Feedback is welcome through the issue templates.
 
+**Try it in your browser: <https://di-effe.github.io/pixel-drills/>**
+
 ![Home page: a welcome for new learners with a suggested start, today's session and the module map](docs/screenshot-home.png)
 
 ![A practice question: where is the light coming from?](docs/screenshot-practice.png)
