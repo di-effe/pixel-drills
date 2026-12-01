@@ -1,0 +1,19 @@
+id: m01-lines
+title: Lines
+order: 1
+skills:
+  - { id: lines.straight, title: Straight lines read as straight, lesson: 'lessons/01-runs.md#runs' }
+  - { id: lines.ratios, title: Run lengths and ratios, lesson: 'lessons/01-runs.md#ratios' }
+  - { id: lines.jaggies, title: Jaggies, lesson: 'lessons/01-runs.md#jaggies' }
+  - { id: lines.doubles, title: Doubles and pixel-perfect lines, lesson: 'lessons/01-runs.md#doubles' }
+  - { id: lines.curves, title: Curves, lesson: 'lessons/02-curves-and-weight.md#curves' }
+  - { id: lines.weight, title: Line weight, lesson: 'lessons/02-curves-and-weight.md#weight' }
+lessons: [lessons/01-runs.md, lessons/02-curves-and-weight.md]
+generators:
+  - id: line-ratio-jaggies
+    skills: [lines.jaggies, lines.ratios]
+  - id: line-pick-clean
+    skills: [lines.jaggies, lines.doubles, lines.straight]
+  - id: doubles-click
+    skills: [lines.doubles]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-clean-long-line.yaml }

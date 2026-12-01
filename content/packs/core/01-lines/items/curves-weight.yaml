@@ -1,0 +1,153 @@
+# M01 authored items: curves and line weight.
+- id: curve-definition
+  type: mcq
+  skills: [lines.curves]
+  difficulty: 1
+  prompt: "How do the run lengths of a smooth curve behave?"
+  options:
+    - { id: a, text: "They change gradually: shorter and shorter toward a turn, then longer again", correct: true }
+    - { id: b, text: "They are all the same length" }
+    - { id: c, text: "They are random, because a curve has no rule" }
+    - { id: d, text: "They alternate long, short, long, short" }
+  explain:
+    correct: "A curve is a line whose angle keeps changing, so its runs change with it, one step at a time. A smooth curve has a steady change."
+    perOption:
+      b: "Equal runs make a straight line. A curve needs its runs to change."
+      c: "Random runs look like a wobble. Curves have a clear rule: the lengths change gradually."
+      d: "A long-short-long-short pattern means the angle is not changing steadily. It reads as a wobble."
+
+- id: curve-bump
+  type: mcq
+  skills: [lines.curves]
+  difficulty: 2
+  prompt: "Along a curve, the run lengths go 6, 4, 1, 3, 2, 1. What is wrong?"
+  options:
+    - { id: a, text: "The 1 breaks the steady change (4, then 1, then back up to 3): a bump", correct: true }
+    - { id: b, text: "The first run is too long" }
+    - { id: c, text: "A curve cannot contain a run of 1" }
+    - { id: d, text: "Nothing: curves have uneven runs" }
+  explain:
+    correct: "The lengths shrink 6, 4, then drop to 1 and jump back to 3. That change of direction reads as a kink in the curve. A smooth version would be 6, 4, 3, 2, 1."
+    perOption:
+      b: "A long first run is normal at the flat part of a curve. The problem is later."
+      c: "Runs of 1 are normal where a curve passes through the 45° diagonal."
+      d: "Uneven runs are the norm for a curve, but they still have to change in one direction at a time."
+
+- id: curve-never
+  type: mcq
+  skills: [lines.curves]
+  difficulty: 2
+  prompt: "Which run sequence would a smooth curve segment never contain?"
+  options:
+    - { id: a, text: "1, 3, 1", correct: true }
+    - { id: b, text: "6, 4, 3, 2" }
+    - { id: c, text: "1, 1, 2, 3" }
+    - { id: d, text: "4, 3, 2, 2, 1" }
+  explain:
+    correct: "1, 3, 1 goes up and then straight back down: a spike inside the curve. The eye sees it as a bump."
+    perOption:
+      b: "Lengths shrinking steadily: a normal approach into a turn."
+      c: "Lengths growing steadily after the turn: normal."
+      d: "A pause at 2, 2 is fine: the change is still in one direction."
+
+- id: curve-at-45
+  type: mcq
+  skills: [lines.curves, lines.ratios]
+  difficulty: 3
+  prompt: "A quarter arc starts flat and ends vertical. Where on the arc are the runs shortest?"
+  options:
+    - { id: a, text: "Around the 45° point, where the line is a diagonal", correct: true }
+    - { id: b, text: "At the start, where the line is flat" }
+    - { id: c, text: "At the end, where the line is vertical" }
+    - { id: d, text: "Evenly along the whole arc" }
+  explain:
+    correct: "At 45° runs are 1 pixel long, in both directions. Before that the long stretches run horizontally; after it they run vertically."
+    perOption:
+      b: "A flat part has long horizontal runs."
+      c: "A vertical part has long vertical runs."
+      d: "If the runs were even the line would be straight, not curved."
+
+- id: curve-size
+  type: mcq
+  skills: [lines.curves]
+  difficulty: 3
+  prompt: "Why are small curves, such as an 8-pixel arc, hard to make look smooth?"
+  options:
+    - { id: a, text: "There are too few pixels to change the run length by single steps", correct: true }
+    - { id: b, text: "Small curves cannot use runs" }
+    - { id: c, text: "Editors do not allow curves under 16 px" }
+    - { id: d, text: "Curves need at least 4 colours" }
+  explain:
+    correct: "A smooth curve needs a run of 3, 2, 1 and so on. With only a few pixels there is no room for that gradual change, so you accept a slightly rougher arc or adjust the size."
+    perOption:
+      b: "Runs are how every pixel line works at every size."
+      c: "Editors have no minimum for pixel work."
+      d: "Colour count is unrelated to the shape of the arc."
+
+- id: weight-definition
+  type: mcq
+  skills: [lines.weight]
+  difficulty: 1
+  prompt: "What is *line weight*?"
+  options:
+    - { id: a, text: "How thick a line is, in pixels", correct: true }
+    - { id: b, text: "How dark the line colour is" }
+    - { id: c, text: "How many lines are in a picture" }
+    - { id: d, text: "How long the line is" }
+  explain:
+    correct: "Line weight is the thickness of the line. In pixel art it is usually 1 px or 2 px."
+    perOption:
+      b: "Darkness is the line's value. Weight is its thickness."
+      c: "The number of lines is a design choice, not the weight."
+      d: "Length and weight are independent."
+
+- id: weight-consistent
+  type: mcq
+  skills: [lines.weight]
+  difficulty: 2
+  prompt: "A sprite has a 1-px outline on its head and a 2-px outline on its legs, with no reason for the change. What is the problem?"
+  options:
+    - { id: a, text: "Inconsistent line weight: the parts look like they come from different drawings", correct: true }
+    - { id: b, text: "The 2-px outline is always wrong" }
+    - { id: c, text: "The 1-px outline has too many doubles" }
+    - { id: d, text: "Outlines must be the same colour as the fill" }
+  explain:
+    correct: "Within one picture, the weight should follow a rule. A change without a reason breaks the sense that it is one object."
+    perOption:
+      b: "2-px outlines are a fine style. The problem is mixing weights without a reason."
+      c: "Doubles are about L-corners, not weight differences between two parts."
+      d: "Outline colour is a separate choice, covered in the Outlines module."
+
+- id: weight-break
+  type: mcq
+  skills: [lines.weight]
+  difficulty: 3
+  prompt: "Which of these is a good reason to vary line weight inside one picture?"
+  options:
+    - { id: a, text: "A thicker outline on the shadow side of a form to suggest weight, used the same way everywhere", correct: true }
+    - { id: b, text: "Each line was drawn on a different day" }
+    - { id: c, text: "The pencil size was changed by accident" }
+    - { id: d, text: "A thicker line hides a mistake in the shape" }
+  explain:
+    correct: "Varying weight works when it follows a rule you apply consistently: for example thicker on the shadow side, or a thicker silhouette and thinner inner lines."
+    perOption:
+      b: "That is not a reason a viewer can see. The picture should follow one rule."
+      c: "An accident is a mistake, not a choice."
+      d: "Hiding a mistake leaves the shape wrong. Fix the shape instead."
+
+- id: weight-pick
+  type: mcq
+  skills: [lines.weight, lines.straight]
+  difficulty: 2
+  prompt: "You need a line that reads clearly on a large shape seen from far away. Which weight is the better default?"
+  options:
+    - { id: a, text: "2 px: bolder lines survive small display sizes better", correct: true }
+    - { id: b, text: "0.5 px: thinner is always cleaner" }
+    - { id: c, text: "1 px: it is always best" }
+    - { id: d, text: "Any weight, because viewers do not notice" }
+  explain:
+    correct: "On big shapes a 1-px line can look thin and weak. A 2-px line holds its place at a distance."
+    perOption:
+      b: "There are no half pixels. The smallest line is 1 px."
+      c: "1 px suits small sprites. On large shapes it may vanish at a distance."
+      d: "Viewers feel the weight even if they cannot name it. It changes how readable the picture is."

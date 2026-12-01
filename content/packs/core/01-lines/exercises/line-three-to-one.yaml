@@ -1,0 +1,17 @@
+id: line-three-to-one
+title: Draw a 3:1 line
+skills: [lines.ratios, lines.jaggies]
+canvas: { w: 32, h: 16 }
+palette: any, max 1 colour
+brief: |
+  Draw one straight line in a single colour on a transparent background, with runs of 3 pixels. The first and last runs may be shorter.
+  Draw it going down from left to right, then try it going up. Export one of them as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: line-consistency, ratio: "3:1", maxJaggies: 0 }
+  - { grader: doubles, max: 0 }
+rubric:
+  - "Every run in the middle of the line has the same length"
+reviewPrompt: |
+  Critique this 3:1 line: run rhythm, doubles, how it reads at 1x.

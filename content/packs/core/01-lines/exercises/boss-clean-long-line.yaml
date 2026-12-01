@@ -1,0 +1,20 @@
+id: boss-clean-long-line
+title: "Boss: one long clean line"
+skills: [lines.ratios, lines.jaggies, lines.doubles, lines.straight]
+canvas: { w: 48, h: 24 }
+palette: any, max 1 colour
+brief: |
+  Draw one long straight line, 1 px thick, from the left edge to the right edge, at any angle you like but not horizontal.
+  It has to pass every check: one rhythm of runs, no doubles, no stray pixels. Use what you learned in the drills.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: orphans, max: 0 }
+  - { grader: line-consistency, maxJaggies: 0 }
+  - { grader: doubles, max: 0 }
+rubric:
+  - "You can name the ratio of your line"
+  - "It reads as straight at 1x"
+reviewPrompt: |
+  Critique this line as a final check of the Lines module: rhythm, doubles, readability at 1x.

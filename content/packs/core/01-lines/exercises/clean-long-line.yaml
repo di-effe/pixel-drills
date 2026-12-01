@@ -1,0 +1,18 @@
+id: clean-long-line
+title: A clean line at an angle between the ratios
+skills: [lines.ratios, lines.jaggies, lines.doubles]
+canvas: { w: 40, h: 24 }
+palette: any, max 1 colour
+brief: |
+  Draw a straight line, 1 px thick, from the left edge to the right edge, at an angle between 2:1 and 3:1.
+  The runs will alternate (2, 3, 2, 3, …). Keep the pattern regular. No extra pixels at corners.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: line-consistency, maxJaggies: 0 }
+  - { grader: doubles, max: 0 }
+rubric:
+  - "The pattern of runs repeats from one end to the other"
+reviewPrompt: |
+  Critique this line: does the alternating rhythm hold, are there jaggies or doubles?

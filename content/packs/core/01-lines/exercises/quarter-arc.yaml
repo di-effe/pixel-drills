@@ -1,0 +1,18 @@
+id: quarter-arc
+title: Draw a smooth quarter arc
+skills: [lines.curves]
+canvas: { w: 24, h: 24 }
+palette: any, max 1 colour
+brief: |
+  Draw a quarter of a circle, 1 px thick, in a single colour on a transparent background: flat at the top, vertical at the bottom.
+  Aim for run lengths that shrink toward the 45° point and grow again after it (for example 6, 4, 3, 2, 1, 1, 2, 3, 4).
+  No bumps. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: curve-monotonic, maxTurns: 1 }
+rubric:
+  - "The curve looks round, not like two straight lines meeting at a corner"
+  - "No spot where the curve flattens or bulges"
+reviewPrompt: |
+  Critique this arc: do the run lengths change steadily, is there a bump, does it read as a curve at 1x?

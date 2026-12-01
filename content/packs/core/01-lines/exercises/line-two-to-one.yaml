@@ -1,0 +1,19 @@
+id: line-two-to-one
+title: Draw a 2:1 line
+skills: [lines.ratios, lines.straight]
+canvas: { w: 32, h: 16 }
+palette: any, max 1 colour
+brief: |
+  Draw one straight line in a single colour on a transparent background. Every run must be 2 pixels long
+  (2 pixels across, then 1 step up or down). The first and last runs may be shorter. Start near the left edge and end near the right.
+  Turn on the pixel-perfect pencil option. Export a PNG at 1x scale and drop it here.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: line-consistency, ratio: "2:1", maxJaggies: 0 }
+  - { grader: doubles, max: 0 }
+rubric:
+  - "The line starts and ends where you meant it to"
+  - "At 1x zoom it reads as straight"
+reviewPrompt: |
+  Critique this 2:1 line as a pixel art teacher: is the rhythm of runs steady, are there doubles, does it read as straight at 1x?

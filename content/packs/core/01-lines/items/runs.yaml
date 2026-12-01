@@ -1,0 +1,298 @@
+# M01 authored items: runs, ratios, straight lines, jaggies, doubles.
+- id: run-definition
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 1
+  prompt: "In a pixel line, what is a *run*?"
+  variants:
+    - prompt: "Which description matches a *run* in a pixel line?"
+  options:
+    - { id: a, text: "A stretch of pixels along the line before it steps one pixel sideways", correct: true }
+    - { id: b, text: "The total number of pixels in the line" }
+    - { id: c, text: "One pixel that is darker than the others" }
+    - { id: d, text: "The speed at which the line was drawn" }
+  explain:
+    correct: "A run is the stretch of consecutive pixels in one row (or column) before the line steps to the next. The list of run lengths describes the line."
+    perOption:
+      b: "That is the line's length. A run is only one stretch between two steps."
+      c: "Colour has nothing to do with runs. Runs are about position."
+      d: "Drawing speed is not part of the pixels. A run is a property of the finished line."
+
+- id: ratio-from-runs
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 1
+  slots: { n: ["2", "3", "4"] }
+  prompt: "A line has runs of {n} pixels, each followed by a step of 1 pixel. What ratio is it?"
+  options:
+    - { id: a, text: "2:1" }
+    - { id: b, text: "3:1" }
+    - { id: c, text: "4:1" }
+    - { id: d, text: "1:1" }
+  answers: { "2": a, "3": b, "4": c }
+  explain:
+    correct: "The ratio is run length to step. Runs of {n} with a step of 1 make a {n}:1 line."
+    perOption:
+      a: "A 2:1 line has runs of 2. Count the pixels in one run here."
+      b: "A 3:1 line has runs of 3. Count the pixels in one run here."
+      c: "A 4:1 line has runs of 4. Count the pixels in one run here."
+      d: "A 1:1 line has runs of 1: it is the 45° diagonal."
+
+- id: ratio-flattest
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 1
+  prompt: "Which of these lines is closest to horizontal?"
+  options:
+    - { id: a, text: "A 4:1 line (runs of 4)", correct: true }
+    - { id: b, text: "A 3:1 line (runs of 3)" }
+    - { id: c, text: "A 2:1 line (runs of 2)" }
+    - { id: d, text: "A 1:1 line (runs of 1)" }
+  explain:
+    correct: "The longer the run, the flatter the line. A 4:1 line rises about 14° from horizontal."
+    perOption:
+      b: "3:1 is about 18°, steeper than 4:1."
+      c: "2:1 is about 27°, steeper than 4:1."
+      d: "1:1 is the 45° diagonal, the steepest of these."
+
+- id: ratio-diagonal
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 1
+  prompt: "Which ratio is a perfect 45° diagonal?"
+  options:
+    - { id: a, text: "1:1", correct: true }
+    - { id: b, text: "2:1" }
+    - { id: c, text: "1:0" }
+    - { id: d, text: "3:2" }
+  explain:
+    correct: "Runs of 1 and steps of 1 move one pixel across for every pixel up or down: 45°."
+    perOption:
+      b: "2:1 moves two pixels across per step, so it is flatter, about 27°."
+      c: "1:0 is a straight horizontal or vertical line: there are no steps at all."
+      d: "A 3:2 line would be steeper than 45° along x; it would have runs shorter than the steps, which is a steep line, not a diagonal."
+
+- id: ratio-mixed
+  type: mcq
+  skills: [lines.ratios, lines.straight]
+  difficulty: 3
+  prompt: "A line has runs 2, 3, 2, 3, 2, 3. Is it a clean line?"
+  options:
+    - { id: a, text: "Yes: the pattern repeats, so it is a regular line between 2:1 and 3:1", correct: true }
+    - { id: b, text: "No: all runs must be the same length" }
+    - { id: c, text: "No: it has two jaggies per step" }
+    - { id: d, text: "Only if it starts with a run of 3" }
+  explain:
+    correct: "A repeating pattern such as 2, 3, 2, 3 is a rhythm: the ratio is 2.5:1. It reads as straight. Lines at angles between the simple ratios have to alternate like this."
+    perOption:
+      b: "Only the simple ratios have identical runs. An angle between two ratios needs alternating runs; a repeating pattern still reads as straight."
+      c: "A jaggy is a run that breaks the pattern. In 2, 3, 2, 3 every run belongs to the pattern."
+      d: "The order within a repeating pattern does not matter for how straight the line looks."
+
+- id: straight-single-run
+  type: mcq
+  skills: [lines.straight]
+  difficulty: 1
+  prompt: "A horizontal line is drawn as one unbroken row of pixels. How many runs does it have?"
+  options:
+    - { id: a, text: "One", correct: true }
+    - { id: b, text: "One for every pixel" }
+    - { id: c, text: "Two: the start and the end" }
+    - { id: d, text: "None: runs only exist in diagonal lines" }
+  explain:
+    correct: "With no steps, the whole line is one run. That makes horizontal and vertical lines the cleanest lines possible."
+    perOption:
+      b: "A run is a stretch between steps. There are no steps here, so the pixels all belong to one run."
+      c: "Start and end are not steps. The line never moves sideways, so it is one run."
+      d: "Runs exist in every line. A horizontal line is just the case with a single run."
+
+- id: jaggy-definition
+  type: mcq
+  skills: [lines.jaggies]
+  difficulty: 1
+  prompt: "What is a *jaggy* in a pixel line?"
+  variants:
+    - prompt: "Which description matches a *jaggy*?"
+  options:
+    - { id: a, text: "A run that is longer or shorter than the rest and breaks the line's rhythm", correct: true }
+    - { id: b, text: "Any diagonal line made of square pixels" }
+    - { id: c, text: "A line drawn with too many colours" }
+    - { id: d, text: "A pixel that is a different colour from the background" }
+  explain:
+    correct: "A jaggy is a run that breaks the pattern of its neighbours. It shows as a bulge or a kink in a line that should be straight."
+    perOption:
+      b: "All diagonal pixel lines look stepped. That is not a jaggy: a jaggy is a step that is out of rhythm."
+      c: "Colour count is a palette matter. Jaggies are about the length of runs."
+      d: "Every line pixel differs from the background. Jaggies are about rhythm, not contrast."
+
+- id: jaggy-find
+  type: mcq
+  skills: [lines.jaggies]
+  difficulty: 2
+  prompt: "The runs of a line are 3, 3, 3, 5, 3, 3. Which run is the jaggy?"
+  options:
+    - { id: a, text: "The run of 5", correct: true }
+    - { id: b, text: "The first run of 3" }
+    - { id: c, text: "The last run of 3" }
+    - { id: d, text: "There is none: all lines have some runs longer than others" }
+  explain:
+    correct: "The line has a 3:1 rhythm. The run of 5 is two pixels longer than its neighbours, so it bulges: that is the jaggy."
+    perOption:
+      b: "The first run of 3 matches the rhythm. Look for the run that differs."
+      c: "The last run of 3 matches the rhythm. Look for the run that differs."
+      d: "Small variations in an alternating pattern are fine, but a jump of two pixels (3 to 5) is a break in the rhythm."
+
+- id: jaggy-ends
+  type: mcq
+  skills: [lines.jaggies]
+  difficulty: 3
+  prompt: "A 3:1 line has runs 1, 3, 3, 3, 2. The first and last runs are shorter. Are they jaggies?"
+  options:
+    - { id: a, text: "No: the ends are partial runs, because the line starts and stops part-way through a run", correct: true }
+    - { id: b, text: "Yes: every run must be exactly 3" }
+    - { id: c, text: "Yes: but only the first one" }
+    - { id: d, text: "No: jaggies only happen in curves" }
+  explain:
+    correct: "A line can begin or end in the middle of a run. Shorter end runs are normal. Only a run in the middle that breaks the rhythm, or an end run longer than the rest, is a jaggy."
+    perOption:
+      b: "Interior runs must match; the ends can be shorter because the line simply stops there."
+      c: "Neither end is a jaggy. Both are partial runs."
+      d: "Jaggies are most visible in straight lines, where any break in rhythm is obvious."
+
+- id: jaggy-fix
+  type: mcq
+  skills: [lines.jaggies]
+  difficulty: 3
+  prompt: "A line should be about 2.5:1 but its runs read 2, 2, 2, 2, 5. What is the best fix?"
+  options:
+    - { id: a, text: "Spread the pixels so the runs alternate, like 2, 3, 2, 3", correct: true }
+    - { id: b, text: "Delete the run of 5" }
+    - { id: c, text: "Make every run 5" }
+    - { id: d, text: "Leave it: the eye will not notice at game size" }
+  explain:
+    correct: "The same pixels spread evenly give a repeating rhythm. Uneven lengths show as a kink even at 1×; an even spread reads as straight."
+    perOption:
+      b: "That breaks the line apart and changes its length. Move pixels between runs instead."
+      c: "That changes the angle of the whole line. The target was about 2.5:1."
+      d: "Straight lines are the most sensitive to rhythm breaks. A run of 5 among 2s shows clearly even at small sizes."
+
+- id: jaggy-small
+  type: mcq
+  skills: [lines.jaggies, lines.straight]
+  difficulty: 2
+  prompt: "Why is a jaggy easier to see in a line than in a noisy texture?"
+  options:
+    - { id: a, text: "Because the eye expects a regular rhythm in a line, so any break stands out", correct: true }
+    - { id: b, text: "Because lines are always drawn in higher contrast" }
+    - { id: c, text: "Because textures contain no pixels that touch" }
+    - { id: d, text: "Because jaggies only exist in lines" }
+  explain:
+    correct: "Our eyes predict where a straight line goes. A run that breaks the pattern violates that prediction and draws attention. In texture there is no expected rhythm."
+    perOption:
+      b: "Contrast is not the reason. A jaggy is visible in a low-contrast line too."
+      c: "Textures contain touching pixels. The difference is that nothing predicts where the next pixel goes."
+      d: "Similar rhythm breaks can occur elsewhere, such as along a curve or an edge, but a straight line makes them most obvious."
+
+- id: double-definition
+  type: mcq
+  skills: [lines.doubles]
+  difficulty: 1
+  prompt: "What is a *double* in a 1-px line?"
+  variants:
+    - prompt: "Which description matches a *double* (an L-corner)?"
+  options:
+    - { id: a, text: "An extra pixel at the inside of an L-corner that makes the line look thicker there", correct: true }
+    - { id: b, text: "Two lines drawn on top of each other" }
+    - { id: c, text: "A line that is two colours" }
+    - { id: d, text: "A run that is exactly twice as long as its neighbours" }
+  explain:
+    correct: "A double touches one neighbour vertically and another horizontally. It can be removed without breaking the line, so it only adds weight."
+    perOption:
+      b: "That would be a duplicate line. A double is a single extra pixel inside one line."
+      c: "Colour is not involved. A double is about how pixels touch."
+      d: "A run twice as long as its neighbours is a jaggy. A double is an extra pixel."
+
+- id: double-remove
+  type: mcq
+  skills: [lines.doubles]
+  difficulty: 2
+  prompt: "Which pixel of an L-shaped corner in a 1-px line can you remove without breaking the line?"
+  options:
+    - { id: a, text: "The one in the inner corner of the L", correct: true }
+    - { id: b, text: "The pixel at the end of the horizontal arm" }
+    - { id: c, text: "The pixel at the end of the vertical arm" }
+    - { id: d, text: "Any of them: the line is always repaired" }
+  explain:
+    correct: "The corner pixel touches both arms. The arm ends touch each other diagonally, so the line stays connected without it. Removing it gives a pixel-perfect line."
+    perOption:
+      b: "Removing the end of an arm shortens the line or breaks its connection."
+      c: "Removing the end of an arm shortens the line or breaks its connection."
+      d: "Only the corner pixel is redundant. The other pixels carry the line."
+
+- id: double-when-ok
+  type: mcq
+  skills: [lines.doubles]
+  difficulty: 3
+  prompt: "When are L-corners normal and not a problem?"
+  options:
+    - { id: a, text: "In thick strokes and filled shapes, where the pixels belong to an area rather than a 1-px line", correct: true }
+    - { id: b, text: "Never: they are always an error" }
+    - { id: c, text: "Only in diagonal lines" }
+    - { id: d, text: "Only at the end of a line" }
+  explain:
+    correct: "Doubles matter for 1-px lines, where one extra pixel adds visible weight. A filled area has L-corners everywhere and that is fine."
+    perOption:
+      b: "In fills and thick strokes they cannot be avoided, and nobody counts them as errors."
+      c: "Diagonals are where pixel-perfect lines avoid L-corners. They are not the exception."
+      d: "Line ends are not special for doubles. The rule is about 1-px lines in general."
+
+- id: pixel-perfect-tool
+  type: mcq
+  skills: [lines.doubles]
+  difficulty: 2
+  prompt: "What does a 'pixel-perfect' pencil option do while you draw a freehand line?"
+  options:
+    - { id: a, text: "It removes the extra pixel of L-corners so the stroke stays one pixel thick", correct: true }
+    - { id: b, text: "It smooths the line by blending the colours" }
+    - { id: c, text: "It snaps the line to the nearest 45° angle" }
+    - { id: d, text: "It makes every run the same length" }
+  explain:
+    correct: "The option deletes the redundant corner pixel when your stroke turns. The result has no doubles, but the run rhythm is still up to you."
+    perOption:
+      b: "That would be anti-aliasing or blur, which adds colours. Pixel-perfect only removes pixels."
+      c: "Snapping angles is a different feature, usually a modifier key when drawing a straight line."
+      d: "The option removes doubles but does not equalise runs: you still need to check for jaggies."
+
+- id: clean-check
+  type: mcq
+  skills: [lines.straight, lines.jaggies, lines.doubles]
+  difficulty: 2
+  prompt: "Select every property of a clean 1-px straight line."
+  options:
+    - { id: a, text: "One rhythm of runs from end to end (end runs excepted)", correct: true }
+    - { id: b, text: "No extra pixels at L-corners", correct: true }
+    - { id: c, text: "It reads as straight at 1× zoom", correct: true }
+    - { id: d, text: "Every run has a different length" }
+    - { id: e, text: "It uses several shades so the steps blend" }
+  explain:
+    correct: "A clean line has a steady rhythm, no doubles and reads as straight at game size. Those three checks cover most line problems."
+    perOption:
+      d: "Different lengths along the line means there is no rhythm: that reads as wobbly."
+      e: "Blending steps with extra shades is anti-aliasing. It is a later technique and not part of a clean 1-px line."
+
+- id: straight-zoom
+  type: mcq
+  skills: [lines.straight]
+  difficulty: 2
+  prompt: "You are drawing a line zoomed in at 800%. How should you judge whether it is straight?"
+  options:
+    - { id: a, text: "Check the run lengths, then look at the 1× preview", correct: true }
+    - { id: b, text: "Only look at it at 800%: that shows the most detail" }
+    - { id: c, text: "Trust the first pixel placed" }
+    - { id: d, text: "Only check that the ends are in the right place" }
+  explain:
+    correct: "Counting runs checks the rhythm exactly; the 1× preview shows what a player sees. Both are needed, because zoom hides how the whole line reads."
+    perOption:
+      b: "At high zoom you see pixels, not a line. Small rhythm breaks can hide until you look at game size."
+      c: "The first pixel says nothing about the rhythm of the rest of the line."
+      d: "The ends being right says nothing about the pixels between them."
