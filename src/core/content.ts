@@ -24,6 +24,8 @@ export interface LoadedContent {
   modules: LoadedModule[];
   palettes: { file: string; palette: Palette }[];
   problems: Problem[];
+  /** Quality nags that don't fail the build (use `content:check -- --strict` to fail on them). */
+  warnings: Problem[];
 }
 
 function walk(dir: string, ext: string): string[] {
@@ -60,10 +62,19 @@ export function splitFrontMatter(text: string): { data: unknown; body: string } 
   return m ? { data: parse(m[1] ?? ''), body: m[2] ?? '' } : { data: undefined, body: text };
 }
 
+/** Wrong options of an mcq item that lack a `perOption` explanation (CLAUDE.md §7.5). */
+export function unexplainedDistractors(item: Item): string[] {
+  if (item.type !== 'mcq' || !item.options) return [];
+  // With an answers table, an option is a distractor only if no slot value makes it correct.
+  const everCorrect = new Set<string>(item.answers ? Object.values(item.answers).flat().map(String) : item.options.filter((o) => o.correct).map((o) => o.id));
+  return item.options.filter((o) => !everCorrect.has(o.id) && !item.explain.perOption?.[o.id]).map((o) => o.id);
+}
+
 /** Load and validate everything under `<root>/content`. Never throws on bad content; collects problems. */
 export function loadContent(root: string): LoadedContent {
   const problems: Problem[] = [];
-  const out: LoadedContent = { modules: [], palettes: [], problems };
+  const warnings: Problem[] = [];
+  const out: LoadedContent = { modules: [], palettes: [], problems, warnings };
 
   for (const file of walk(join(root, 'content/palettes'), '.yaml')) {
     const palette = readYaml(file, PaletteSchema, root, problems);
@@ -101,6 +112,11 @@ export function loadContent(root: string): LoadedContent {
     for (const { file, item } of mod.items) {
       for (const s of item.skills) {
         if (!skillIds.has(s)) problems.push({ file, message: `item "${item.id}" uses undeclared skill "${s}"` });
+      }
+    }
+    for (const { file, item } of mod.items) {
+      for (const id of unexplainedDistractors(item)) {
+        warnings.push({ file, message: `item "${item.id}": distractor "${id}" has no explain.perOption entry` });
       }
     }
     out.modules.push(mod);

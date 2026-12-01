@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadContent } from '../src/core/content';
+import { loadContent, unexplainedDistractors } from '../src/core/content';
+import { ItemSchema } from '../src/core/schemas';
 
 const repo = new URL('..', import.meta.url).pathname;
 
@@ -26,5 +27,18 @@ describe('content', () => {
     expect(msgs).toMatch(/at least one correct/);
     expect(msgs).toMatch(/undeclared skill "zzz"/);
     expect(msgs).toMatch(/explain/);
+  });
+  it('the shipped items explain every distractor', () => {
+    expect(loadContent(repo).warnings).toEqual([]);
+  });
+  it('finds distractors without explanations, including with an answers table', () => {
+    const base = { id: 'x', type: 'mcq', skills: ['s'], difficulty: 1, prompt: 'p' };
+    const plain = ItemSchema.parse({ ...base, options: [{ id: 'a', correct: true }, { id: 'b' }, { id: 'c' }], explain: { correct: 'c', perOption: { b: 'no' } } });
+    expect(unexplainedDistractors(plain)).toEqual(['c']);
+    const slotted = ItemSchema.parse({
+      ...base, slots: { k: ['1', '2'] }, answers: { 1: 'a', 2: 'b' },
+      options: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], explain: { correct: 'c' },
+    });
+    expect(unexplainedDistractors(slotted)).toEqual(['c']); // a and b are each correct for some slot value
   });
 });

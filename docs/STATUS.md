@@ -10,7 +10,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 - [ ] M4.1 Lesson reader: Markdown renderer (headings with `{#anchor}`, lists, bold/italic/code, ```demo blocks), `demos` registry + first widget `light-stage` (drag the lamp, watch the bands move; reuse `shade()` with `LIGHT_DIRS`), routes `#/lesson/<module>/<file>#anchor` (the feedback "Show me the theory" links use `lessonRef` = `m05-shading/lessons/01-one-light.md#reading`), "quiz me on this page" (items/generators by the lesson's skills). Lessons load like items (glob + `?raw`; add a front-matter splitter that doesn't need `yaml`)
 - [ ] M4.2 M05 lessons (own words, CLAUDE.md §7.4/§10.6): 01-one-light, 02-forms, 03-common-errors; fill `lessons:` in module.yaml and `lesson:` on skills
 - [ ] M4.3 More M05 generators (target >= 6): `multi-object-consistency` (3 objects, click the odd one out; click-pixel), 16 directions + elevation for `light-direction` (renderer work), `shading-fix`/others from CLAUDE.md §6. Each: tests incl. 1,000-seed uniqueness, preview sheet looked at
-- [ ] M4.4 M05 items up to >= 40 (now 14 in `content/packs/core/05-shading/items/`), each distractor explained, variants where useful; `content:check` should warn when a distractor lacks `perOption`
+- [ ] M4.4 M05 items up to >= 40 (now 14 in `content/packs/core/05-shading/items/`), each distractor explained, variants where useful (`content:check` now warns on a missing `perOption`; `-- --strict` fails on warnings)
 - [ ] M4.5 M05 exercise specs + boss (`module.yaml` `boss:`); graders come in M5, so exercises can be authored with `autoChecks` that reference graders not built yet only if `content:check` allows it (decide)
 
 ## In progress
