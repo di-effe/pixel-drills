@@ -2,6 +2,8 @@ import { generators, renderers } from '../core/registry';
 import { curveClickBump, curveMonotonic } from './curve-monotonic';
 import { circleClickBump, circlePickBest } from './circles';
 import { silhouetteGuess } from './silhouette-guess';
+import { OUTLINE_DOUBLES, outlineDoublesClick, outlineStyleIdentify, renderOutlineDoubles, seloutPickCorrect } from './outlines';
+import { OUTLINE_STYLED, renderOutlined } from '../render/outlines';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { linePickClean } from './line-pick-clean';
@@ -29,9 +31,14 @@ generators.register('curve-click-bump', curveClickBump);
 generators.register('circle-pick-best', circlePickBest);
 generators.register('circle-click-bump', circleClickBump);
 generators.register('silhouette-guess', silhouetteGuess);
+generators.register('outline-style-identify', outlineStyleIdentify);
+generators.register('selout-pick-correct', seloutPickCorrect);
+generators.register('outline-doubles-click', outlineDoublesClick);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
 renderers.register(LIGHT_SCENE, renderScene);
 renderers.register(LINE_PIXELS, renderLinePixels);
 renderers.register(LINES_FIGURE, renderLinesFigure);
+renderers.register(OUTLINE_STYLED, renderOutlined);
+renderers.register(OUTLINE_DOUBLES, renderOutlineDoubles);
