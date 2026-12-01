@@ -1,0 +1,23 @@
+id: boss-shade-set
+title: "Boss: a lit set of four"
+skills: [shading.forms, shading.light-direction, shading.cast-shadow, shading.multiple-lights]
+canvas: { w: 64, h: 40 }
+palette: any, max 8 colours
+brief: |
+  Draw four different forms (for example a sphere, a cube, a cylinder and a cone) standing on one floor,
+  all lit by a single lamp that you choose. You may pick any palette of at most 8 colours; use hue shifting if you can.
+  Include a highlight, a core shadow, a cast shadow and an occlusion shadow where each form meets the floor.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 4 }
+  - { grader: pillow, maxScore: 0.4 }
+  - { grader: light-consistency, regions: auto, tolerance: 45 }
+rubric:
+  - "One lamp: every highlight and every cast shadow agree"
+  - "Each curved form has a core shadow just past the terminator"
+  - "The reflected light, if used, is darker than the midtone"
+  - "The forms are grounded by cast shadows and occlusion"
+  - "No banding on any form"
+reviewPrompt: |
+  Critique this boss piece as a pixel art teacher against the lessons on light, forms and common errors. Name the strongest and weakest form.

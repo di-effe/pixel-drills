@@ -1,0 +1,20 @@
+id: fix-pillow-shading
+title: Fix pillow shading
+skills: [shading.pillow, shading.light-direction]
+canvas: { w: 24, h: 24 }
+palette: content/palettes/drills-ramp-warm.yaml
+brief: |
+  Start by drawing a sphere shaded the wrong way: lightest in the middle and darker toward every edge. Keep it as a before picture.
+  Redraw it with one lamp at the top-left: move the highlight toward the lamp, make the bottom-right side the shadow side, and add a cast shadow.
+  Keep the outline and the shape.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-subset, palette: content/palettes/drills-ramp-warm.yaml }
+  - { grader: orphans, max: 2 }
+  - { grader: pillow, maxScore: 0.4 }
+  - { grader: light-direction, expected: top-left, regions: auto, tolerance: 45 }
+rubric:
+  - "You can tell where the lamp is without a label"
+  - "The darkest form tone is on the side away from the lamp"
+reviewPrompt: |
+  Compare the starting pillow-shaded sphere with the fixed version. Did the fix introduce banding or lose the form?

@@ -1,0 +1,24 @@
+id: shade-three-forms
+title: Shade a sphere, a cube and a cylinder
+skills: [shading.forms, shading.light-direction, shading.cast-shadow]
+canvas: { w: 64, h: 24 }
+palette: content/palettes/drills-ramp-warm.yaml
+brief: |
+  Draw the three forms side by side, each about 18 px, lit from the top-left.
+  Use the 6-colour ramp. Give each form a cast shadow to the bottom-right.
+  The cube's faces take one tone each. The sphere and cylinder step through highlight, light, halftone and core shadow.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-subset, palette: content/palettes/drills-ramp-warm.yaml }
+  - { grader: orphans, max: 3 }
+  - { grader: light-direction, expected: top-left, regions: auto, tolerance: 45 }
+  - { grader: pillow, maxScore: 0.4 }
+rubric:
+  - "All three forms agree on the lamp position"
+  - "The cube has three clearly different face tones"
+  - "The cylinder's tone bands run along its length"
+  - "The core shadow sits along the terminator, not at the edge"
+  - "The reflected light is subtle (darker than the midtone)"
+  - "The cast shadows fall to the bottom-right"
+reviewPrompt: |
+  Critique this shading study as a pixel art teacher: light consistency, form, cluster cleanliness.

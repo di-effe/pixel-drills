@@ -1,0 +1,21 @@
+id: one-sphere-four-lights
+title: The same sphere under four lights
+skills: [shading.light-direction, shading.terminator, shading.cast-shadow]
+canvas: { w: 80, h: 24 }
+palette: content/palettes/drills-ramp-warm.yaml
+brief: |
+  Draw the same sphere four times, about 16 px each, lit from the top-left, top-right, bottom-left and bottom-right.
+  Keep the shape, the ramp and the size identical; only the light changes.
+  Move the highlight, the terminator, the core shadow and the cast shadow together.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-subset, palette: content/palettes/drills-ramp-warm.yaml }
+  - { grader: orphans, max: 4 }
+  - { grader: light-direction, expected: [top-left, top-right, bottom-left, bottom-right], regions: auto, tolerance: 45 }
+rubric:
+  - "Each highlight is toward its lamp"
+  - "The core shadow is always on the side opposite the lamp"
+  - "Cast shadows fall away from each lamp"
+  - "The four spheres are the same size and shape"
+reviewPrompt: |
+  Critique this set of four lighting studies: is the light direction of each sphere unambiguous, and are the tones moved consistently?

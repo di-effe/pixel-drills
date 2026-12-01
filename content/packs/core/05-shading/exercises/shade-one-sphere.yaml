@@ -1,0 +1,24 @@
+id: shade-one-sphere
+title: Shade one sphere
+skills: [shading.light-direction, shading.forms]
+canvas: { w: 24, h: 24 }
+palette: content/palettes/drills-ramp-warm.yaml
+brief: |
+  Draw one sphere about 16 px across, lit from the top-left, using the 6-colour ramp
+  (darkest first: outline, core shadow, shadow, mid, light, highlight).
+  Add a cast shadow on the floor to the bottom-right in the outline colour or the darkest tone.
+  Before drawing, decide where the lamp is and keep it for the whole piece.
+  Export a PNG at 1x scale and drop it here.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-subset, palette: content/palettes/drills-ramp-warm.yaml }
+  - { grader: orphans, max: 2 }
+  - { grader: light-direction, expected: top-left, regions: auto, tolerance: 45 }
+  - { grader: pillow, maxScore: 0.4 }
+rubric:
+  - "The highlight sits toward the top-left, not in the centre"
+  - "The core shadow is a band just inside the bottom-right edge, not on the outline"
+  - "The cast shadow falls to the bottom-right"
+  - "The tones are different sizes, not equal stripes following the outline"
+reviewPrompt: |
+  Critique this single shaded sphere as a pixel art teacher: is the light direction clear, does the form read as round, is there pillow shading or banding?

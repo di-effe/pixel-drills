@@ -27,3 +27,4 @@ generators:
     skills: [shading.multiple-lights, shading.light-direction]
   - id: light-elevation
     skills: [shading.light-direction, shading.cast-shadow]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-shade-set.yaml }
