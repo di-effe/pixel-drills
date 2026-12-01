@@ -1,9 +1,11 @@
 import './ui/style.css';
 import './generators';
+import './graders';
 import './questions';
 import { loadProgress, saveProgress, type Progress } from './core/progress';
 import { mountHome } from './ui/dashboard';
 import './ui/demos';
+import { mountExercise, mountExerciseList } from './ui/exercise';
 import { mountLesson } from './ui/lesson';
 import { debug } from './ui/debug';
 import { el } from './ui/dom';
@@ -32,10 +34,12 @@ function route(): void {
   const page = el('main');
   const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'),
     el('a', { href: '#/' }, 'Home'), el('a', { href: '#/session/10' }, 'Session'),
-    el('a', { href: '#/practice' }, 'Practice'), el('a', { href: '#/settings' }, 'Settings'));
+    el('a', { href: '#/practice' }, 'Practice'), el('a', { href: '#/exercises' }, 'Exercises'), el('a', { href: '#/settings' }, 'Settings'));
   app.replaceChildren(nav, page);
   const sessionN = /^#\/session(?:\/(\d+))?$/.exec(location.hash);
   if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, { progress, save });
+  else if (location.hash.startsWith('#/exercise/')) unmount = mountExercise(page, decodeURIComponent(location.hash.slice('#/exercise/'.length)));
+  else if (location.hash === '#/exercises') mountExerciseList(page);
   else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
   else if (location.hash.startsWith('#/settings')) mountSettings(page, { progress, save, refresh: route });
   else if (location.hash.startsWith('#/lesson/')) unmount = mountLesson(page, location.hash.slice('#/lesson/'.length));

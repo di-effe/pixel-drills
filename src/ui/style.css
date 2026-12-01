@@ -92,3 +92,16 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .demo .controls { justify-content: center; }
 .demo button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
 .demo .px-figure { flex-wrap: wrap; align-items: center; }
+
+/* exercises */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dropzone { display: block; margin: 12px 0; padding: 28px 16px; text-align: center; border: 2px dashed var(--border); border-radius: 10px; background: var(--panel); cursor: pointer; }
+.dropzone:hover, .dropzone.over, .dropzone:focus-visible { border-color: var(--accent); }
+.check-list { list-style: none; padding: 0; }
+.check-list li { padding: 8px 10px; margin: 6px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.rubric-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.rubric-row span { flex: 1 1 260px; }
+.ex-feedback { width: 100%; box-sizing: border-box; margin-top: 8px; font: inherit; background: var(--panel); color: inherit; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+.gallery { display: flex; flex-wrap: wrap; gap: 12px; }
+.gallery figure { margin: 0; max-width: 180px; }
+.attempt-img { image-rendering: pixelated; width: 160px; min-height: 40px; object-fit: contain; background: repeating-conic-gradient(#8884 0 25%, #0000 0 50%) 0 0 / 16px 16px; }
