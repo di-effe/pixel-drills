@@ -119,3 +119,7 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .slider-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
 .slider-input { flex: 1; min-width: 120px; }
 .slider-readout { min-width: 4ch; font-weight: 600; }
+
+/* pair-match */
+.pair-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .pair-cols { grid-template-columns: 1fr; } }

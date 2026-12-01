@@ -48,7 +48,23 @@ const mcq: Expander = (item, subst, slotKey, rng) => {
   };
 };
 
-export const EXPANDERS: Record<string, Expander> = { mcq };
+/**
+ * pair-match: match each left term to its right text. Both columns are shuffled. Payload `{ left, right }`
+ * (ids = pair ids); answer = the right-column ids in the order of the shuffled left column.
+ */
+const pairMatch: Expander = (item, subst, _slotKey, rng) => {
+  const pairs = item.pairs ?? [];
+  const left = rng.shuffle(pairs);
+  return {
+    payload: {
+      left: left.map((x) => ({ id: x.id, text: subst(x.left) })),
+      right: rng.shuffle(pairs).map((x) => ({ id: x.id, text: subst(x.right) })),
+    },
+    answer: left.map((x) => x.id),
+  };
+};
+
+export const EXPANDERS: Record<string, Expander> = { mcq, 'pair-match': pairMatch };
 
 export function expandItem(item: Item, rng: Rng, ctx: ExpandContext): QuestionInstance {
   const expand = EXPANDERS[item.type];

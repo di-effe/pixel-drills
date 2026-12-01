@@ -25,6 +25,8 @@ export const ItemSchema = z
     difficulty,
     prompt: z.string().min(1),
     options: z.array(OptionSchema).optional(),
+    /** `pair-match` items: each pair has an id (keys `explain.perOption`), a left term and its matching right text. */
+    pairs: z.array(z.object({ id: z.string(), left: z.string(), right: z.string() })).optional(),
     slots: z.record(z.string(), z.array(z.string())).optional(),
     answers: z.record(z.string(), z.unknown()).optional(),
     explain: ExplainSchema,
@@ -36,6 +38,13 @@ export const ItemSchema = z
     author: z.string().optional(),
   })
   .superRefine((item, ctx) => {
+    if (item.type === 'pair-match') {
+      const pairs = item.pairs ?? [];
+      if (pairs.length < 2 || pairs.length > 6) ctx.addIssue({ code: 'custom', message: 'pair-match item needs 2 to 6 pairs' });
+      if (new Set(pairs.map((x) => x.id)).size !== pairs.length) ctx.addIssue({ code: 'custom', message: 'pair-match pair ids must be unique' });
+      if (new Set(pairs.map((x) => x.right)).size !== pairs.length) ctx.addIssue({ code: 'custom', message: 'pair-match right texts must be unique' });
+      return;
+    }
     if (item.type !== 'mcq') return;
     const ids = new Set(item.options?.map((o) => o.id));
     if ((item.options?.length ?? 0) < 2) ctx.addIssue({ code: 'custom', message: 'mcq item needs at least 2 options' });
