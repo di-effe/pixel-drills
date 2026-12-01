@@ -11,4 +11,5 @@ Format: one section per tagged release. Nothing is tagged yet.
 - Optional built-in drawing editor for exercises up to 64×64 (tools, palette, drafts, PNG import and download).
 - Accessibility: text size setting (Normal, Large, Extra large) with A−/A+ buttons in the menu; all text is sized in rem.
 - GitHub Pages deploy workflow, favicon.
+- Home redesign: quiet hero, a numbered path (Lessons, Practice, Exercises, Session) and topic tiles with pixel icons; topic-scoped Practice and Exercises links.
 - Licences: MIT for code, CC BY-SA 4.0 for `content/`.

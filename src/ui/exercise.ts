@@ -1,4 +1,4 @@
-import { bundledExercises, bundledPalette } from '../core/content-bundle';
+import { bundledExercises, bundledModules, bundledPalette } from '../core/content-bundle';
 import type { PixelImage, QuestionUi } from '../core/registry';
 import { attemptStore, newAttemptId, rubricLines, type Attempt } from '../exercises/attempts';
 import { describeCheck } from '../exercises/describe';
@@ -14,15 +14,23 @@ import { zoom } from './zoom-state';
 const MARK_COLOUR = { orphan: '#ff3b30', jaggy: '#ff9500', double: '#ffd60a', other: '#0a84ff' } as const;
 const MARK_NAME = { orphan: 'orphan (red)', jaggy: 'jaggy (orange)', double: 'double (yellow)', other: 'other (blue)' } as const;
 
-/** `#/exercises`: every exercise, grouped by module. */
+/** `#/exercises`: every exercise grouped by topic (module); `#/exercises?topic=<moduleId>` shows one topic. */
 export function mountExerciseList(host: HTMLElement): void {
   const all = bundledExercises();
+  const topic = new URLSearchParams(location.hash.split('?')[1] ?? '').get('topic');
+  const mods = [...bundledModules()].sort((a, b) => a.def.order - b.def.order)
+    .filter((m) => (!topic || m.def.id === topic) && all.some((e) => e.moduleId === m.def.id));
+  const one = topic ? mods[0] : undefined;
   host.append(
-    el('h2', {}, 'Exercises'),
-    el('p', {}, 'Draw in your pixel art editor, export a PNG at 1× scale, and drop it here. Small canvases (up to 64×64) can also be drawn right here in the built-in editor. Rules that code can measure are checked automatically; the rest is a self-review you can send to Claude.'),
-    ...(all.length ? [el('ul', {}, ...all.map(({ moduleId, exercise: e }) =>
-      el('li', {}, el('a', { href: `#/exercise/${e.id}` }, e.title), el('span', { class: 'note' }, ` ${moduleId} · ${e.canvas.w}×${e.canvas.h}`))))]
-      : [el('p', {}, 'No exercises yet.')]));
+    el('h2', {}, one ? `Exercises: ${one.def.title}` : 'Exercises'),
+    ...(one ? [el('p', { class: 'note' }, el('a', { href: '#/exercises' }, 'All exercises'))] : []),
+    el('p', {}, 'Draw it yourself, then get it checked. Draw in the built-in editor (canvases up to 64×64) or in your own pixel art editor and drop the PNG here (export at 1× scale). Rules that code can measure are checked automatically; the rest is a self-review you can send to Claude.'),
+    ...(mods.length ? mods.flatMap((m) => [
+      el('h3', {}, m.def.title),
+      el('ul', {}, ...all.filter((e) => e.moduleId === m.def.id)
+        .sort((a, b) => (a.exercise.order ?? 99) - (b.exercise.order ?? 99))
+        .map(({ exercise: e }) => el('li', {}, el('a', { href: `#/exercise/${e.id}` }, e.title), el('span', { class: 'note' }, ` ${e.canvas.w}×${e.canvas.h}`)))),
+    ]) : [el('p', {}, 'No exercises yet.')]));
 }
 
 /** `#/exercise/<id>`: brief, checklist, PNG drop zone, annotated results, rubric, review packet, history. */

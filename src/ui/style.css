@@ -161,3 +161,55 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .backup-last.stale { color: var(--bad); }
 .restore-btn { font-weight: 600; }
 .backup-msg { min-height: 1.5em; }
+
+/* Home: hero, the three ways, module tiles */
+.pixel-icon, .hero canvas { image-rendering: pixelated; display: block; }
+.hero { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between; padding: 28px 0 24px; margin: 4px 0 20px; border-bottom: 1px solid var(--border); }
+.hero-text { flex: 1 1 320px; min-width: 0; }
+.hero-title { margin: 0; font-size: clamp(1.6rem, 4.5vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.hero-tag { margin: 8px 0 18px; color: var(--muted); font-size: 1.05rem; }
+.hero .today { background: none; border: 0; padding: 0; margin: 0; }
+.hero .stats { margin: 10px 0 0; color: var(--muted); }
+.hero canvas.hero-forms { max-width: 100%; height: auto; flex: 0 0 auto; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+.way { display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text); text-decoration: none; }
+.way:hover, .tile-main:hover { border-color: var(--accent); }
+.way .pixel-icon { background: #2a2540; border-radius: 8px; padding: 4px; }
+.way-body { display: flex; flex-direction: column; min-width: 0; }
+.way strong { font-size: 1.1rem; }
+.way-line { color: var(--muted); font-size: 0.9rem; }
+.badge { margin-left: 8px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+.path { margin: 4px 0 12px; color: var(--muted); }
+.how { margin: 8px 0 4px; color: var(--muted); }
+.how summary { cursor: pointer; }
+.how > :not(summary) { color: var(--text); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 20px; }
+.tile { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.tile-main { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; color: var(--text); text-decoration: none; border: 1px solid transparent; border-radius: 8px; }
+.tile-icon { background: hsl(var(--h), 32%, 20%); border-radius: 8px; padding: 6px; display: inline-flex; }
+.tile-title { font-weight: 600; line-height: 1.25; }
+.tile-bar { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+.tile-bar span { display: block; height: 100%; background: var(--good); }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dot { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--border); font-size: 0.55rem; line-height: 12px; text-align: center; background: color-mix(in srgb, var(--good) calc(var(--m) * 100%), var(--panel-2)); }
+.dot.empty { background: transparent; border-style: dashed; }
+.dot.mastered { border-color: var(--good); }
+.dot.due { border-color: var(--bad); }
+.tile-boss { margin: 0; font-size: 0.85rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .way .pixel-icon, .tile-icon .pixel-icon { transition: transform 0.18s steps(2); }
+  .way:hover .pixel-icon, .tile-main:hover .pixel-icon { transform: translateY(-3px); }
+}
+.tile-boss a { color: var(--muted); text-decoration-style: dotted; }
+.tile-boss a:hover { color: var(--accent); }
+
+/* numbered path cards and the per-topic steps */
+.way-num { display: inline-block; min-width: 1.4em; margin-right: 6px; text-align: center; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+.tile-steps { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.85rem; margin-top: auto; }
+.tile-steps a { color: var(--accent); }
+.tile-main { cursor: default; }
+.tile-main:hover { border-color: transparent; }
+/* four path cards in a row: icon above text, badge in the corner */
+.ways { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.way { position: relative; flex-direction: column; align-items: flex-start; gap: 10px; }
+.way .badge { position: absolute; top: 10px; right: 10px; margin: 0; white-space: nowrap; }

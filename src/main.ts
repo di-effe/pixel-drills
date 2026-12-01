@@ -67,7 +67,7 @@ function route(): void {
   if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, { progress, save });
   else if (location.hash.startsWith('#/boss/')) unmount = mountBoss(page, decodeURIComponent(location.hash.slice('#/boss/'.length)), route, { progress, save });
   else if (location.hash.startsWith('#/exercise/')) unmount = mountExercise(page, decodeURIComponent(location.hash.slice('#/exercise/'.length)));
-  else if (location.hash === '#/exercises') mountExerciseList(page);
+  else if (location.hash === '#/exercises' || location.hash.startsWith('#/exercises?')) mountExerciseList(page);
   else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
   else if (location.hash.startsWith('#/settings')) mountSettings(page, { progress, save, refresh: route });
   else if (location.hash === '#/lessons') mountLessonList(page);
