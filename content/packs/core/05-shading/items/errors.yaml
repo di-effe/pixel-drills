@@ -1,0 +1,102 @@
+# M05 authored items, second batch: common shading mistakes and how forms take light.
+- id: pillow-signs
+  type: mcq
+  skills: [shading.pillow]
+  difficulty: 3
+  prompt: "Which of these are signs of *pillow shading*? Select all that apply."
+  options:
+    - { id: a, text: "The lightest pixels sit near the centre of the shape", correct: true }
+    - { id: b, text: "The tones get darker toward the edge all the way around", correct: true }
+    - { id: c, text: "Moving the lamp in your head would not change the picture", correct: true }
+    - { id: d, text: "A core shadow sits on the side away from the lamp" }
+    - { id: e, text: "A cast shadow falls on the floor away from the lamp" }
+  explain:
+    correct: "Pillow shading follows the shape's centre, not the lamp: lightest in the middle, darker toward the edge on every side. Without a lit side and a shadow side, the light has no direction."
+    perOption:
+      d: "A core shadow on the side away from the lamp is correct shading. Pillow shading has no such side."
+      e: "A cast shadow that points away from the lamp is a correct light cue. A pillow-shaded shape can still have one, so it does not identify the error."
+
+- id: banding-definition
+  type: mcq
+  skills: [shading.banding]
+  difficulty: 3
+  prompt: "What is *banding* in pixel art shading?"
+  options:
+    - { id: a, text: "Ramp colours drawn as equal-width stripes that run parallel to the outline instead of following the form", correct: true }
+    - { id: b, text: "Using too few colours in a palette" }
+    - { id: c, text: "A hard outline drawn in a band around the sprite" }
+    - { id: d, text: "A dithered gradient between two tones" }
+  explain:
+    correct: "Banding stacks tones as even stripes that copy the silhouette. The stripes look like contour lines or an onion, because their shape comes from the edge, not from how the surface turns toward the light."
+    perOption:
+      b: "A small palette is fine, and often a goal. Banding can happen with any number of colours."
+      c: "A band-shaped outline is a style choice. Banding is about interior tones copying the edge."
+      d: "Dithering mixes two tones in a pattern. Banding is hard even stripes of one tone each."
+
+- id: banding-fix
+  type: mcq
+  skills: [shading.banding, shading.forms]
+  difficulty: 4
+  prompt: "A shaded sphere shows banding: each tone is a stripe of equal width hugging the outline. What is the best fix?"
+  options:
+    - { id: a, text: "Redraw the tone shapes to follow the light: a large lit area, a curved terminator, and tones that thin or widen with the form", correct: true }
+    - { id: b, text: "Add more colours so the stripes are thinner" }
+    - { id: c, text: "Make the outline thicker to hide the stripes" }
+    - { id: d, text: "Blur the stripes together with a soft brush" }
+  explain:
+    correct: "Tone shapes should come from the light: a big lit region, a curved terminator across the form, a core shadow beyond it. Varying band widths and letting them end against the terminator breaks the outline-copying look."
+    perOption:
+      b: "More colours give more stripes, not better shapes. The problem is the shape of the tones."
+      c: "A thicker outline hides detail but leaves the interior tones wrong."
+      d: "Blurring adds in-between colours and ruins a pixel art palette; the shapes are still wrong."
+
+- id: mixed-light-error
+  type: mcq
+  skills: [shading.multiple-lights, shading.cast-shadow]
+  difficulty: 2
+  prompt: "A ball has its highlight at the top-left, but its cast shadow falls to the *left* of it. What is wrong?"
+  options:
+    - { id: a, text: "The light direction is inconsistent: a lamp at the top-left casts the shadow toward the bottom-right", correct: true }
+    - { id: b, text: "Nothing: shadows can fall in any direction" }
+    - { id: c, text: "The highlight is too small" }
+    - { id: d, text: "The ball needs a darker outline" }
+  explain:
+    correct: "The highlight says the lamp is at the top-left, so the cast shadow must fall away from it, toward the bottom-right. When the cues disagree, the image reads as two lights, or as a mistake."
+    perOption:
+      b: "For one light source the cast shadow direction is fixed by the lamp position."
+      c: "The size of the highlight is not the issue; its position disagrees with the shadow."
+      d: "An outline colour does not fix contradicting light cues."
+
+- id: flat-face-tones
+  type: mcq
+  skills: [shading.forms, shading.light-direction]
+  difficulty: 3
+  prompt: "On a cube lit from the top-left, why does each visible face usually get one flat tone, while a sphere needs a gradient of tones?"
+  options:
+    - { id: a, text: "A flat face meets the light at the same angle everywhere, a curved surface changes angle across its width", correct: true }
+    - { id: b, text: "Cubes are always shaded in only three colours by convention" }
+    - { id: c, text: "Cube faces are further from the lamp than a sphere's surface" }
+    - { id: d, text: "A sphere reflects more light than a cube" }
+  explain:
+    correct: "How bright a surface is depends on the angle between it and the light. On a plane that angle is constant, so one tone covers the face. On a curved surface the angle changes continuously, so the tones step through a range."
+    perOption:
+      b: "Three visible faces often get three tones, but that follows from the angles, not a convention."
+      c: "Distance to the lamp is not what separates flat from curved surfaces here."
+      d: "Both reflect the same material light; it is the changing surface angle that matters."
+
+- id: occlusion-shadow
+  type: mcq
+  skills: [shading.ambient-occlusion, shading.cast-shadow]
+  difficulty: 3
+  prompt: "Where does the *occlusion shadow* (contact shadow) appear, and how does it look?"
+  options:
+    - { id: a, text: "Where two surfaces meet or a crevice blocks light, such as right under the ball; it is the darkest part of the shadow area", correct: true }
+    - { id: b, text: "On the lit side of the object, replacing the highlight" }
+    - { id: c, text: "Around the whole outline of the object, evenly" }
+    - { id: d, text: "Only on objects lit from below" }
+  explain:
+    correct: "Occlusion darkening happens where light cannot reach: contact points, creases and corners. A dark patch where an object touches the floor helps it sit on the ground."
+    perOption:
+      b: "The lit side gets light directly; occlusion is about blocked light, not the lit side."
+      c: "An even dark band around the outline is just an outline or a vignette, not occlusion."
+      d: "Occlusion appears for any lighting direction; it depends on geometry, not on the lamp position."

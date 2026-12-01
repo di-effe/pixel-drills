@@ -1,0 +1,23 @@
+id: m05-shading
+title: Light & shading
+order: 5
+skills:
+  - { id: shading.light-direction, title: Reading the light direction }
+  - { id: shading.forms, title: Form tones on basic shapes }
+  - { id: shading.terminator, title: The terminator }
+  - { id: shading.core-shadow, title: Core shadow }
+  - { id: shading.reflected, title: Reflected light }
+  - { id: shading.cast-shadow, title: Cast shadows }
+  - { id: shading.ambient-occlusion, title: Occlusion shadows }
+  - { id: shading.pillow, title: Pillow shading }
+  - { id: shading.banding, title: Banding }
+  - { id: shading.multiple-lights, title: Multiple lights }
+  - { id: shading.materials, title: Materials and light }
+lessons: []
+generators:
+  - id: light-direction
+    skills: [shading.light-direction]
+  - id: light-pick-correct
+    skills: [shading.light-direction, shading.pillow]
+  - id: shading-spot-error
+    skills: [shading.pillow, shading.banding, shading.core-shadow, shading.reflected, shading.cast-shadow]

@@ -1,0 +1,156 @@
+# M05 authored items, first batch: vocabulary and the one-light rule.
+- id: pillow-definition
+  type: mcq
+  skills: [shading.pillow]
+  difficulty: 1
+  prompt: "What is *pillow shading*?"
+  options:
+    - { id: a, text: "Shading from the centre outward, ignoring the light source", correct: true }
+    - { id: b, text: "Shading with a soft dithered gradient" }
+    - { id: c, text: "Using the same light direction for every object" }
+    - { id: d, text: "Darkening the bottom of an object to ground it" }
+  explain:
+    correct: "Pillow shading makes the middle lightest and the edges darkest, regardless of where the light is. The form looks puffy and flat."
+    perOption:
+      b: "That's dithering, a different technique. It can be used well or badly."
+      c: "That's the opposite: one consistent light direction is the goal, not an error."
+      d: "That's closer to an occlusion shadow or a contact shadow, which is good practice."
+  variants:
+    - prompt: "Which description matches *pillow shading*?"
+    - prompt: "An artist shades every shape lightest at the centre and darkest at the edges, whatever the lamp does. What is this mistake called?"
+
+- id: one-light-rule
+  type: mcq
+  skills: [shading.light-direction, shading.multiple-lights]
+  difficulty: 1
+  prompt: "You are shading a single sprite for a game. What is the safest starting point?"
+  options:
+    - { id: a, text: "One main light direction, used for every form in the sprite", correct: true }
+    - { id: b, text: "A different light direction for each shape, so each looks interesting" }
+    - { id: c, text: "No light direction: shade each form by its own outline" }
+    - { id: d, text: "Light from the bottom, because shadows are more dramatic" }
+  explain:
+    correct: "A single main light gives every highlight, core shadow and cast shadow the same logic, so the eye reads the sprite as one solid object in one place. Extra lights come later and must be deliberate."
+    perOption:
+      b: "Mixed directions make the forms look pasted together; the viewer feels something is wrong without knowing why."
+      c: "Shading from the outline is how pillow shading starts. The lamp should decide the shading."
+      d: "Light from below is possible, but it is an unusual, spooky look. It is a deliberate choice, not a safe default."
+  variants:
+    - prompt: "Which choice keeps shading believable when you are new to it?"
+
+- id: terminator-definition
+  type: mcq
+  skills: [shading.terminator]
+  difficulty: 2
+  prompt: "What is the *terminator* on a shaded form?"
+  options:
+    - { id: a, text: "The line where the lit side turns into the shadow side", correct: true }
+    - { id: b, text: "The outline drawn around the whole form" }
+    - { id: c, text: "The edge of the cast shadow on the floor" }
+    - { id: d, text: "The brightest spot, where the light hits head-on" }
+  explain:
+    correct: "The terminator is where a surface turns from facing the light to facing away from it. On a sphere it is a curved band across the form; the core shadow sits just beyond it."
+    perOption:
+      b: "That's the outline. The terminator is inside the form, not around it."
+      c: "That's the edge of the cast shadow. It lies on another surface, not on the form itself."
+      d: "That's the highlight, the opposite end of the light range."
+
+- id: core-shadow-location
+  type: mcq
+  skills: [shading.core-shadow, shading.reflected]
+  difficulty: 2
+  prompt: "On a ball lit from the top-left, where does the darkest part of the form itself usually sit?"
+  options:
+    - { id: a, text: "A band just past the terminator, slightly inside the bottom-right edge", correct: true }
+    - { id: b, text: "Right on the bottom-right outline" }
+    - { id: c, text: "In the exact centre of the ball" }
+    - { id: d, text: "On the top-left edge, next to the highlight" }
+  explain:
+    correct: "The core shadow is the darkest tone on the form and sits just beyond the terminator. Right at the very edge, light bounced back from the surroundings usually lifts the tone a little (reflected light), so the darkest band is not the outermost row."
+    perOption:
+      b: "At the extreme edge reflected light lifts the tone. A very dark band here is the start of a hard outline look, not the core shadow."
+      c: "The centre of a lit-from-top-left ball is lit or half-lit. Darkest-in-the-middle is not how light behaves."
+      d: "The top-left edge faces the lamp, so it is lit. The highlight and light tones live there."
+
+- id: reflected-light-brightness
+  type: mcq
+  skills: [shading.reflected]
+  difficulty: 2
+  prompt: "A thin lighter band runs along the shadow-side edge of a sphere. It stands for light bouncing off the ground and nearby surfaces. How bright should it be?"
+  options:
+    - { id: a, text: "Darker than the midtone, so it never competes with the lit side", correct: true }
+    - { id: b, text: "As bright as the highlight, because light is light" }
+    - { id: c, text: "Exactly the same as the core shadow, so it disappears" }
+    - { id: d, text: "Brighter than the lit side, to show a second lamp" }
+  explain:
+    correct: "Reflected light is secondary and weak. Keep it clearly darker than the midtone: it softens the shadow edge and shows the form turning, without confusing the main light direction."
+    perOption:
+      b: "A reflected tone that bright flattens the form and looks like a second light on the wrong side."
+      c: "Then there is no reflected light at all. The band is only worth drawing if it is visibly lighter than the core shadow."
+      d: "Brighter than the lit side would mean a second, stronger lamp. That breaks the one-light rule."
+
+- id: form-shadow-vs-cast-shadow
+  type: mcq
+  skills: [shading.cast-shadow, shading.core-shadow]
+  difficulty: 2
+  prompt: "Which one is the *cast shadow*?"
+  options:
+    - { id: a, text: "The dark shape the object throws onto the floor or a wall", correct: true }
+    - { id: b, text: "The dark side of the object itself" }
+    - { id: c, text: "The darkest pixels touching where the object meets the floor" }
+    - { id: d, text: "The outline colour" }
+  explain:
+    correct: "A cast shadow is thrown onto another surface, away from the lamp. The dark side of the object itself is the form shadow (with its core shadow)."
+    perOption:
+      b: "That's the form shadow, part of the object. It is shaded with the object's own ramp."
+      c: "That's the occlusion shadow (contact shadow). It is the darkest part of the cast shadow area, but it is its own concept."
+      d: "The outline is a drawing choice, not a shadow."
+
+- id: cast-shadow-direction
+  type: mcq
+  skills: [shading.cast-shadow, shading.light-direction]
+  difficulty: 1
+  slots: { light: [top-left, top-right, bottom-right, bottom-left] }
+  prompt: "The light comes from the {light}. Where does the cast shadow fall?"
+  options:
+    - { id: a, text: "Toward the bottom-right" }
+    - { id: b, text: "Toward the bottom-left" }
+    - { id: c, text: "Toward the top-left" }
+    - { id: d, text: "Toward the top-right" }
+  answers:
+    top-left: a
+    top-right: b
+    bottom-right: c
+    bottom-left: d
+  explain:
+    correct: "A cast shadow falls directly away from the lamp: from the {light}, it ends up on the opposite side."
+    perOption:
+      a: "Bottom-right is only right when the light is at the top-left. The shadow points away from the lamp."
+      b: "Bottom-left is only right when the light is at the top-right. The shadow points away from the lamp."
+      c: "Top-left is only right when the light is at the bottom-right. The shadow points away from the lamp."
+      d: "Top-right is only right when the light is at the bottom-left. The shadow points away from the lamp."
+
+- id: highlight-position
+  type: mcq
+  skills: [shading.light-direction, shading.forms]
+  difficulty: 1
+  slots: { light: [top-left, top-right, bottom-left, bottom-right] }
+  prompt: "A sphere is lit from the {light}. Where is its highlight?"
+  options:
+    - { id: a, text: "Toward the top-left of the sphere's centre" }
+    - { id: b, text: "Toward the top-right of the sphere's centre" }
+    - { id: c, text: "Toward the bottom-left of the sphere's centre" }
+    - { id: d, text: "Toward the bottom-right of the sphere's centre" }
+  answers:
+    top-left: a
+    top-right: b
+    bottom-left: c
+    bottom-right: d
+  explain:
+    correct: "The highlight sits where the surface faces the lamp, so it is shifted from the centre toward the {light}."
+    perOption:
+      a: "That is the highlight position for a light at the top-left. Here the lamp is elsewhere."
+      b: "That is the highlight position for a light at the top-right. Here the lamp is elsewhere."
+      c: "That is the highlight position for a light at the bottom-left. Here the lamp is elsewhere."
+      d: "That is the highlight position for a light at the bottom-right. Here the lamp is elsewhere."
+  hint: "The brightest spot is on the side of the form that faces the lamp."
