@@ -23,6 +23,9 @@ export function mountSettings(host: HTMLElement, deps: SettingsDeps): void {
   const themeSel = el('select', { id: 'set-theme' },
     ...(['auto', 'dark', 'light'] as const).map((t) => el('option', { value: t, selected: p.settings.theme === t }, t === 'auto' ? 'Follow the system' : t === 'dark' ? 'Dark' : 'Light')));
   themeSel.onchange = () => set({ theme: themeSel.value as 'auto' | 'dark' | 'light' });
+  const SIZES = [['normal', 'Normal'], ['large', 'Large (125%)'], ['xlarge', 'Extra large (150%)']] as const;
+  const textSel = el('select', { id: 'set-text' }, ...SIZES.map(([v, label]) => el('option', { value: v, selected: p.settings.textSize === v }, label)));
+  textSel.onchange = () => set({ textSize: textSel.value as 'normal' | 'large' | 'xlarge' });
   const debugBox = el('input', { type: 'checkbox', id: 'set-debug', checked: p.settings.debug });
   debugBox.onchange = () => set({ debug: debugBox.checked });
 
@@ -93,6 +96,7 @@ export function mountSettings(host: HTMLElement, deps: SettingsDeps): void {
     el('div', { class: 'settings-grid' },
       el('label', { for: 'set-zoom' }, 'Default zoom'), zoomSel,
       el('label', { for: 'set-theme' }, 'Theme'), themeSel,
+      el('label', { for: 'set-text' }, 'Text size'), textSel,
       el('label', { for: 'set-debug' }, 'Debug: show seed and params'), debugBox),
     el('h3', {}, 'Your data'),
     el('p', {}, 'Progress lives in this browser. Export a backup now and then; import restores it.'),

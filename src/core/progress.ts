@@ -18,6 +18,8 @@ export const ProgressSchema = z.object({
   settings: z.object({
     defaultZoom: z.enum(['1x', 'large']),
     theme: z.enum(['auto', 'dark', 'light']),
+    /** Accessibility: text size. Absent in older exports. */
+    textSize: z.enum(['normal', 'large', 'xlarge']).default('normal'),
     debug: z.boolean(),
   }),
 });
@@ -29,7 +31,7 @@ export const emptyProgress = (): Progress => ({
   seen: {},
   streak: { count: 0 },
   bosses: {},
-  settings: { defaultZoom: 'large', theme: 'auto', debug: false },
+  settings: { defaultZoom: 'large', theme: 'auto', textSize: 'normal', debug: false },
 });
 
 const KEY = 'pixel-drills:progress';

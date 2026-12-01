@@ -167,3 +167,14 @@ describe('isNewLearner', () => {
     expect(isNewLearner({ ...p, streak: { count: 1 } })).toBe(false);
   });
 });
+
+describe('text size setting', () => {
+  it('defaults to normal, and an older export without it still loads', () => {
+    expect(emptyProgress().settings.textSize).toBe('normal');
+    const old = JSON.parse(JSON.stringify(emptyProgress())) as { settings: Record<string, unknown> };
+    delete old.settings.textSize;
+    const r = ProgressSchema.safeParse(old);
+    expect(r.success && r.data.settings.textSize).toBe('normal');
+    expect(ProgressSchema.safeParse({ ...old, settings: { ...old.settings, textSize: 'huge' } }).success).toBe(false);
+  });
+});

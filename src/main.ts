@@ -23,6 +23,8 @@ let unmount: (() => void) | undefined;
 function applySettings(p: Progress): void {
   if (p.settings.theme === 'auto') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = p.settings.theme;
+  if (p.settings.textSize === 'normal') delete document.documentElement.dataset.text;
+  else document.documentElement.dataset.text = p.settings.textSize;
   zoom.set(p.settings.defaultZoom === 'large');
   debug.set(p.settings.debug);
 }
