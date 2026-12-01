@@ -7,7 +7,6 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 **M1 — Renderers + prototype port** (see CLAUDE.md §11)
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] M1.1 Pixel buffer + palette ramp helpers (`src/render/`), with tests
 - [ ] M1.2 Port `reference/shading-quiz.html` renderer: normals → Lambert → bands (sphere first)
 - [ ] M1.3 Add cube, cylinder, cone, torus renderers
 - [ ] M1.4 `light-direction` generator + uniqueness test (1,000 seeds) + preview tool (`npm run preview -- <id>`)
@@ -17,6 +16,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (nothing)
 
 ## Done
+- [x] M1.1 `src/render/`: `PixelBuffer` (RGBA, integer `scaled`, `drawToCanvas`), `colour.ts` (hex/HSV/OKLab L), `ramp.ts` (`buildRamp` with hue shift); 9 tests
 - [x] M0 Skeleton: Vite+TS, RNG, registries, Zod schemas, content loader, `content:check`,
       progress store (export/import), licences, README/CONTRIBUTING/CI/templates
 
@@ -24,6 +24,8 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (none)
 
 ## Notes for the next session
+- M1.2 hint: `reference/shading-quiz.html` is ~280 lines; read it whole, port normals → Lambert → bands into `src/render/shading.ts` using `PixelBuffer` and `Ramp` (outline = ramp[0]; reflected light where d < -0.45 on curved surfaces; cast-shadow ellipse offset away from the light).
+- Ramps: index 0 darkest (outline colour), last lightest.
 - Tests: `npm test`; all checks: `npm run typecheck && npm test && npm run content:check && npm run build`
 - Commits: engine and content separate; conventional prefixes; no push unless asked.
 - Technical decisions go in `docs/decisions.md`, not here.
