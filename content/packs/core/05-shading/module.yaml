@@ -2,7 +2,7 @@ id: m05-shading
 title: Light & shading
 order: 5
 skills:
-  - { id: shading.light-direction, title: Reading the light direction }
+  - { id: shading.light-direction, title: Reading the light direction, lesson: 'lessons/01-one-light.md#reading' }
   - { id: shading.forms, title: Form tones on basic shapes }
   - { id: shading.terminator, title: The terminator }
   - { id: shading.core-shadow, title: Core shadow }
@@ -13,7 +13,7 @@ skills:
   - { id: shading.banding, title: Banding }
   - { id: shading.multiple-lights, title: Multiple lights }
   - { id: shading.materials, title: Materials and light }
-lessons: []
+lessons: [lessons/01-one-light.md]
 generators:
   - id: light-direction
     skills: [shading.light-direction]
