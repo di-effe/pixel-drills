@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '../src/core/rng';
-import { generators } from '../src/core/registry';
+import { generators, questionTypes } from '../src/core/registry';
+import '../src/questions';
 import '../src/generators';
 import { renderImage, type ImageRef } from '../src/render/image-ref';
 import { greyOfL, valueOf } from '../src/render/value';
@@ -57,7 +58,7 @@ describe('readability-ab', () => {
       const q = make('readability-ab', s, 1 + (s % 5));
       const gap = (o: { image: ImageRef }) => { const p = o.image.params as { bg: string; fg: string }; return Math.abs(valueOf(p.bg) - valueOf(p.fg)); };
       const [a, b] = (q.payload as Opts).options;
-      const [good, bad] = q.answer === '0' ? [a!, b!] : [b!, a!];
+      const [good, bad] = (q.answer as { pick: string }).pick === '0' ? [a!, b!] : [b!, a!];
       expect(gap(good), `seed ${s}`).toBeGreaterThan(gap(bad) + 0.15);
     }
   });
@@ -118,5 +119,31 @@ describe('slider-luminance', () => {
     const seen = new Set<string>();
     for (let s = 1; s <= 1000; s++) seen.add(JSON.stringify(make('slider-luminance', s).payload));
     expect(seen.size).toBeGreaterThanOrEqual(1000);
+  });
+});
+
+describe('compare-ab', () => {
+  const def = questionTypes.get('compare-ab');
+  it('needs both the right version and the right reason; wrong parts are explained', () => {
+    const q = make('readability-ab', 3);
+    const a = q.answer as { pick: string; why: string };
+    const other = a.pick === '0' ? '1' : '0';
+    expect(def.check(q, a)).toBe(true);
+    expect(def.check(q, { pick: other, why: 'value' })).toBe(false);
+    expect(def.check(q, { pick: a.pick, why: 'hue' })).toBe(false);
+    expect(def.check(q, { pick: a.pick })).toBe(false);
+    expect(def.check(q, null)).toBe(false);
+    expect(def.choiceKeys!(q, { pick: other, why: 'hue' })).toEqual([other, 'hue']);
+    expect(def.choiceKeys!(q, a)).toEqual([]);
+    for (const k of def.choiceKeys!(q, { pick: other, why: 'saturation' })) expect(q.explain.perOption![k]).toBeTruthy();
+  });
+  it('shuffles the reasons but always offers the right one', () => {
+    const orders = new Set<string>();
+    for (let s = 1; s <= 40; s++) {
+      const rs = (make('readability-ab', s).payload as { reasons: { id: string }[] }).reasons.map((r) => r.id);
+      expect(rs).toContain('value');
+      orders.add(rs.join());
+    }
+    expect(orders.size).toBeGreaterThan(3);
   });
 });

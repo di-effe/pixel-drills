@@ -78,7 +78,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
       for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) {
         const px = im.get(x, y); row.set(i * 34 + 1 + x, y, px.rgb, px.a);
       }
-      if (p.options[i]!.id === q.answer) for (let x = 0; x < 32; x++) row.set(i * 34 + 1 + x, 34, [60, 220, 90]);
+      if (p.options[i]!.id === ((q.answer as { pick?: string }).pick ?? q.answer)) for (let x = 0; x < 32; x++) row.set(i * 34 + 1 + x, 34, [60, 220, 90]);
     });
     return row;
   }

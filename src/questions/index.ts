@@ -1,5 +1,6 @@
 import { questionTypes } from '../core/registry';
 import { clickPixel } from './click-pixel';
+import { compareAb } from './compare-ab';
 import { dirRing } from './dir-ring';
 import { fixPixels } from './fix-pixels';
 import { mcq } from './mcq';
@@ -19,3 +20,4 @@ questionTypes.register(order.id, order);
 questionTypes.register(sliderEstimate.id, sliderEstimate);
 questionTypes.register(pairMatch.id, pairMatch);
 questionTypes.register(fixPixels.id, fixPixels);
+questionTypes.register(compareAb.id, compareAb);

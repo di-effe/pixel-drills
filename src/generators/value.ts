@@ -126,15 +126,28 @@ export const readabilityAb: Generator = (rng: Rng, params, ctx): QuestionInstanc
   return {
     id: `${ctx.source}:readability-ab:${seed}`,
     skill: ['value.contrast', 'value.grayscale-test'],
-    type: 'pick-correct',
+    type: 'compare-ab',
     difficulty,
-    prompt: 'The same shape on two backgrounds. Which one is **easier to read at 1×**?',
-    payload: { options: [{ id: '0', image: ref(opts[0]!) }, { id: '1', image: ref(opts[1]!) }] },
-    answer: goodFirst ? '0' : '1',
+    prompt: 'The same shape on two backgrounds. Which one is **easier to read at 1×**, and why?',
+    payload: {
+      options: [{ id: '0', image: ref(opts[0]!) }, { id: '1', image: ref(opts[1]!) }],
+      reasons: rng.shuffle([
+        { id: 'value', label: 'The shape and the background differ more in value (lightness)' },
+        { id: 'hue', label: 'The two hues are further apart on the colour wheel' },
+        { id: 'saturation', label: 'The colours are more saturated' },
+        { id: 'brightness', label: 'Both colours are brighter overall' },
+      ]),
+    },
+    answer: { pick: goodFirst ? '0' : '1', why: 'value' },
     hint: 'Do not judge by how different the hues are. Imagine both pictures in grey: where would the shape disappear?',
     explain: {
       correct: `The shape and its background differ by ${pct(gv)} in value, so it stands out even without colour.`,
-      perOption: { [goodFirst ? '1' : '0']: `The hues differ, but the values are only ${pct(bv)} apart. In grey the shape would nearly vanish, and in play it would shimmer or blur into the background.` },
+      perOption: {
+        [goodFirst ? '1' : '0']: `The hues differ, but the values are only ${pct(bv)} apart. In grey the shape would nearly vanish, and in play it would shimmer or blur into the background.`,
+        hue: 'Hue difference does not make a shape readable by itself: two very different hues can have the same value, and then the edge disappears in grey. Value is what carries shape at small sizes.',
+        saturation: 'Saturation changes how vivid a colour is, not how light it is. A vivid shape on a vivid background of the same value still blends.',
+        brightness: 'Overall brightness is not the point: what matters is the gap between the shape and its background. Two bright colours of the same value read badly.',
+      },
       lessonRef: 'm04-value/lessons/02-contrast-and-readability.md#contrast',
     },
     provenance: { generatorId: 'readability-ab', seed, params: { difficulty } },

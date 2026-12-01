@@ -128,3 +128,4 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .editor-tools { flex-wrap: wrap; margin-bottom: 8px; }
 .swatch-btn[aria-pressed="true"] { outline: 2px solid var(--accent, #ffd400); outline-offset: 1px; }
 .swatch { display: inline-block; width: 1.1em; height: 1.1em; border: 1px solid rgba(255,255,255,0.5); vertical-align: middle; }
+.pick-btn.picked { outline: 2px solid var(--accent, #ffd400); }
