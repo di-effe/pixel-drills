@@ -14,6 +14,8 @@ import { buildRamp } from './ramp';
 import { renderOutlined, type OutlineStyle } from './outlines';
 import { type ShadingError } from './shading';
 import { repeatGrid, withSeam, wrappedTile } from './tiles';
+import { mixHex, renderScene, type HillLayer } from './scene';
+import { greyHex } from './value';
 import { frameSource, nineSlice, outlineText, stretchFrame, textGrid, tileFrame } from './ui';
 
 /**
@@ -161,11 +163,30 @@ export function renderPixelText(p: Record<string, unknown>): PixelBuffer {
   if (busy) for (let y = 0; y < buf.height; y++) for (let x = 0; x < buf.width; x++) { const px = buf.get(x, y); if (px.rgb.every((v, i) => v === hexToRgb(STAGE)[i])) buf.set(x, y, (x + y) % 3 === 0 ? [120, 140, 90] : [90, 110, 70]); }
   return buf;
 }
+// --- backgrounds
+/**
+ * { mode: depth|flat|flipped|fog|single, sky?, near?, hero?: hex, heroX?, grey?: true, w?, h? } hill layers fading toward the sky colour.
+ * depth: each layer closer to the viewer has more contrast; flat: all layers one colour; flipped: far layers stronger than near ones;
+ * fog: every layer close to the sky; single: one ground layer (for separation figures). `hero` adds a figure standing on the ground.
+ */
+export function renderHills(p: Record<string, unknown>): PixelBuffer {
+  const w = num(p.w, 56), h = num(p.h, 36), sky = str(p.sky, '#bcd8f0'), near = str(p.near, '#2f4a5a'), mode = str(p.mode, 'depth');
+  const T: Record<string, number[]> = { depth: [0.28, 0.55, 0.85], flat: [0.6, 0.6, 0.6], flipped: [0.85, 0.55, 0.28], fog: [0.08, 0.16, 0.3] };
+  const t = T[mode] ?? T.depth!;
+  const shapes: [number, number, number, number][] = [[Math.round(h * 0.38), 3, 1, 0.5], [Math.round(h * 0.52), 3.5, 2, 2.1], [Math.round(h * 0.68), 3, 3, 4.2]];
+  const layers: HillLayer[] = mode === 'single'
+    ? [{ hex: near, base: Math.round(h * 0.3), amp: 1.5, freq: 1, phase: 1 }]
+    : shapes.map(([base, amp, freq, phase], i) => ({ hex: mixHex(sky, near, t[i]!), base, amp, freq, phase }));
+  const hero = p.hero ? { hex: str(p.hero, '#e04638'), x: num(p.heroX, 24), y: mode === 'single' ? Math.round(h * 0.4) : Math.round(h * 0.4) } : undefined;
+  const img = renderScene({ w, h, sky, layers, ...(hero ? { figure: hero } : {}) });
+  if (p.grey) for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const px = img.get(x, y); const g = hexToRgb(greyHex(rgbToHex(px.rgb as unknown as RGB))); img.set(x, y, g); }
+  return img;
+}
 void blank; void discMask; void maskPixels;
 export const registerLessonFigures = (): void => {
   const reg = (id: string, fn: (p: Record<string, unknown>) => PixelBuffer): void => { if (!renderers.has(id)) renderers.register(id, fn as never); };
   reg('pixel-art', renderPixelArt); reg('lit-form', renderLitForm); reg('outline-form', renderOutlineForm); reg('crate', renderCrate); reg('character', renderCharacter);
   reg('dither', renderDitherFigure); reg('aa-disc', renderAaDisc); reg('clusters', renderClusterFigure); reg('material', renderMaterial); reg('tile-repeat', renderTileRepeat);
-  reg('ui-frame', renderFrame); reg('pixel-text', renderPixelText);
+  reg('ui-frame', renderFrame); reg('pixel-text', renderPixelText); reg('hills', renderHills);
 };
 registerLessonFigures();

@@ -17,6 +17,7 @@ mkdirSync('tools/out', { recursive: true });
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.md') && (!only || f.includes(only)))) {
   const items = parseLesson(readFileSync(`${dir}/${file}`, 'utf8')).blocks.flatMap((b) => (b.kind === 'figure' ? b.items : []));
   if (!items.length) { console.log(`${file}: no figures`); continue; }
+  items.forEach((it, i) => console.log(`  ${i + 1}. ${it.caption?.slice(0, 70)}`));
   const imgs = items.map((it) => ({ it, img: renderImage({ renderer: it.renderer, params: it.params }) }));
   const scale = (w: number): number => it_scale(w);
   const it_scale = (w: number): number => Math.max(2, Math.min(8, Math.floor(150 / w)));
