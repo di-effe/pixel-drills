@@ -4,6 +4,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 1
+  hint: "Looking at a crate from the front, the side or above shows different parts of it. What decides which?"
   prompt: "What is a camera view in a 2D game?"
   options:
     - { id: a, text: "The angle from which the world is shown, which decides the faces of an object you see", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 1
+  hint: "In a pure side view you look straight at the crate. How many faces can you see?"
   prompt: "Which faces of a crate do you see in a pure side view?"
   options:
     - { id: a, text: "Only the front face", correct: true }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 2
+  hint: "A side view shows things standing on something. What can you add to say so?"
   prompt: "What often helps a side view read as a side view?"
   options:
     - { id: a, text: "A ground line under the object", correct: true }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 1
+  hint: "Which kinds of games show the world as a side slice?"
   prompt: "Which kind of game uses the side view most often?"
   options:
     - { id: a, text: "Platformers and fighting games", correct: true }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [view.top-down]
   difficulty: 1
+  hint: "From straight above you look down at the crate. Which face do you see?"
   prompt: "Which faces of a crate do you see in a pure top-down view?"
   options:
     - { id: a, text: "Only the top face", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [view.top-down]
   difficulty: 2
+  hint: "From straight above, you only see the tops of things. Why is that a problem for characters?"
   prompt: "Why is a pure top-down view hard for walls and characters?"
   options:
     - { id: a, text: "You only see the tops, so they are hard to recognise", correct: true }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [view.top-down]
   difficulty: 2
+  hint: "A crate from above is a square, like a floor tile. What detail tells them apart?"
   prompt: "How can you make a top-down crate not look like a floor tile?"
   options:
     - { id: a, text: "Give it a pattern, such as planks or an X brace, and a darker edge", correct: true }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 1
+  hint: "A three-quarter view tilts down a little. Which two faces are visible?"
   prompt: "Which faces do you see in a three-quarter view?"
   options:
     - { id: a, text: "The top and the front, as two rectangles", correct: true }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 2
+  hint: "In this view the top is seen at a slant, so it appears shortened. By roughly how much?"
   prompt: "How tall is the top face of a crate in three-quarter view, compared with the front face?"
   options:
     - { id: a, text: "About half as tall", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 2
+  hint: "Light from above hits the top most directly. Which face is brightest?"
   prompt: "Which face is the lightest in a three-quarter crate lit from above?"
   options:
     - { id: a, text: "The top face", correct: true }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 3
+  hint: "Characters are often drawn as front faces in these games. Is that acceptable?"
   prompt: "Many three-quarter games draw characters as simple front faces. Is this a mix of views?"
   options:
     - { id: a, text: "It is an accepted simplification if you do it consistently", correct: true }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 3
+  hint: "Floor tiles in this view keep a certain shape. Which one?"
   prompt: "What shape are floor tiles in a three-quarter view?"
   options:
     - { id: a, text: "Squares, while the objects on them are taller than wide", correct: true }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 1
+  hint: "An isometric box shows how many faces?"
   prompt: "Which faces do you see in an isometric view?"
   options:
     - { id: a, text: "The top, the left and the right faces", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 2
+  hint: "The top of an isometric box is tilted. What shape does it have, and how wide against tall?"
   prompt: "What shape is the top of an isometric box?"
   options:
     - { id: a, text: "A rhombus, twice as wide as it is tall", correct: true }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 1
+  hint: "Isometric pixel art has a standard slope. How many across for each one down?"
   prompt: "What line ratio is standard for isometric pixel art?"
   options:
     - { id: a, text: "2:1: two pixels across for one down", correct: true }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 2
+  hint: "On a clean 2:1 line every row has the same length. How many pixels?"
   prompt: "What do the rows of a clean 2:1 line look like?"
   options:
     - { id: a, text: "Every row is exactly 2 pixels long", correct: true }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 2
+  hint: "One row of 3 among rows of 2 breaks the rhythm. What is it called?"
   prompt: "A 2:1 line has one row of 3 pixels among the rows of 2. What is it?"
   options:
     - { id: a, text: "A jaggy", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "Edges that run parallel in the object should look alike on the screen. What must be the same?"
   prompt: "What must be true of parallel edges in an isometric box?"
   options:
     - { id: a, text: "They use the same runs", correct: true }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "A 1:1 edge is steeper than a 2:1 edge. Would the faces then fit together?"
   prompt: "Why not use 45-degree (1:1) edges for an isometric box?"
   options:
     - { id: a, text: "They do not match the 2:1 slope, and the faces would not line up", correct: true }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "Light from the top left. Which face of an isometric box gets the most light, which the least?"
   prompt: "A light comes from the top left. How should the faces of an isometric box be shaded?"
   options:
     - { id: a, text: "Top lightest, left face medium, right face darkest", correct: true }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "An isometric floor tile is a flattened diamond. How do its width and height relate?"
   prompt: "What size is a typical isometric floor tile?"
   options:
     - { id: a, text: "Twice as wide as it is tall, such as 32x16", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "Which part of an isometric box do you draw first, so the other faces grow from it?"
   prompt: "In what order do you draw an isometric box?"
   options:
     - { id: a, text: "Rhombus top first, then the left and right faces from its edges", correct: true }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 1
+  hint: "If a scene uses several camera views, what happens to the feeling of one world?"
   prompt: "What is the problem when a scene mixes views?"
   options:
     - { id: a, text: "It stops looking like one world", correct: true }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 2
+  hint: "A tree in a different view from the floor. Which should you change?"
   prompt: "A side-view tree stands on a top-down floor. What do you do?"
   options:
     - { id: a, text: "Redraw the tree in the same view as the floor", correct: true }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 3
+  hint: "The UI is on top of the game, not in it. Does it have to follow the world's view?"
   prompt: "Can a game's UI icons use a different view from the world?"
   options:
     - { id: a, text: "Yes, because the UI is not part of the world", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 3
+  hint: "Besides the view, two things should match across all objects. Which?"
   prompt: "What should you keep the same across all objects, besides the view?"
   options:
     - { id: a, text: "The light direction and the pixel size", correct: true }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 3
+  hint: "A house drawn at double the pixel size of the characters. What breaks?"
   prompt: "A house in a three-quarter game is drawn at double the pixel size of the characters. What is wrong?"
   options:
     - { id: a, text: "The scale is mixed, so the world looks inconsistent", correct: true }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 2
+  hint: "A top rectangle above a front rectangle. Which view shows exactly those two faces?"
   prompt: "You see a top rectangle above a front rectangle, with straight edges. Which view?"
   options:
     - { id: a, text: "Three-quarter", correct: true }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 2
+  hint: "Three faces and slanted edges. Which view?"
   prompt: "You see three faces and slanted edges. Which view?"
   options:
     - { id: a, text: "Isometric", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [view.top-down]
   difficulty: 2
+  hint: "Only a square top, no sides. Which view?"
   prompt: "You see only a square top and no sides. Which view?"
   options:
     - { id: a, text: "Top-down", correct: true }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 1
+  hint: "A platformer is played running and jumping sideways. Which view suits it?"
   prompt: "Which view is best for a platformer?"
   options:
     - { id: a, text: "Side view", correct: true }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 2
+  hint: "An adventure game wants readable characters and a floor you can walk on. Which view is common?"
   prompt: "Which view is common for a top-down adventure game with readable characters?"
   options:
     - { id: a, text: "Three-quarter", correct: true }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 2
+  hint: "Games on a grid with buildings often use a diamond grid. Which view?"
   prompt: "Which view is common in tactical or city-building games on a grid?"
   options:
     - { id: a, text: "Isometric", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "Compare the work: how many faces must be drawn cleanly, and with what slope?"
   prompt: "Why does isometric art take more work than three-quarter?"
   options:
     - { id: a, text: "Every object needs three clean faces with 2:1 edges, and cannot be mirrored in the same way", correct: true }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [view.top-down]
   difficulty: 3
+  hint: "A top-down crate has planks on top. How should they run?"
   prompt: "Where should the planks of a top-down crate run?"
   options:
     - { id: a, text: "In one direction across the top, with a darker edge", correct: true }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [view.side]
   difficulty: 3
+  hint: "A side-view crate needs to feel grounded. What goes under it?"
   prompt: "What can you add under a side-view crate to ground it?"
   options:
     - { id: a, text: "A short dark shadow on the ground line", correct: true }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 4
+  hint: "Left and right faces have the same shape, mirrored. What makes them differ?"
   prompt: "The left face of an isometric box is the mirror of the right face in shape. What differs?"
   options:
     - { id: a, text: "The value: one face is lit and the other is in shade", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [view.three-quarter]
   difficulty: 4
+  hint: "The map and the battle are separate screens. Is each consistent in itself?"
   prompt: "A game switches from a map in top-down view to a battle scene in side view. Is this a mix?"
   options:
     - { id: a, text: "No, they are separate screens, each consistent in itself", correct: true }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "An isometric edge is made of rows. What do you count?"
   prompt: "How do you check a drawn isometric edge?"
   options:
     - { id: a, text: "Count the pixels in each row", correct: true }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [view.isometric]
   difficulty: 3
+  hint: "A rhombus top is twice as wide as it is tall. If it is 20 wide, how tall is it?"
   prompt: "An isometric rhombus top is 20 pixels wide. How tall should it be?"
   options:
     - { id: a, text: "10 pixels", correct: true }
