@@ -1,0 +1,190 @@
+# M02 authored items: more primitives, ellipses and shape planning.
+- id: primitives-mushroom
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 1
+  prompt: "Which primitives build a simple mushroom?"
+  variants:
+    - prompt: "A mushroom is drawn from two primitives. Which pair?"
+  options:
+    - { id: a, text: "A half circle for the cap and a rectangle for the stem", correct: true }
+    - { id: b, text: "Two triangles pointing at each other" }
+    - { id: c, text: "A full circle and a second, identical circle" }
+    - { id: d, text: "One tall rectangle only" }
+  explain:
+    correct: "A wide, rounded cap on a narrow straight stem is the mushroom silhouette. The cap is wider than the stem, and that contrast is what you read."
+    perOption:
+      b: "Two triangles make an hourglass or a bow tie."
+      c: "Two identical circles stacked look like a snowman or a figure eight, with no cap and stem contrast."
+      d: "A tall rectangle has no cap, so nothing says mushroom."
+
+- id: primitives-key
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 2
+  prompt: "You plan a key icon from primitives. Which plan works best?"
+  options:
+    - { id: a, text: "A ring for the bow, a long thin rectangle for the shaft, two small rectangles for the teeth", correct: true }
+    - { id: b, text: "One large triangle" }
+    - { id: c, text: "Two equal circles joined by a line" }
+    - { id: d, text: "A square with a smaller square inside" }
+  explain:
+    correct: "The bow is a round shape, the shaft is long and straight, and the teeth are small blocks. Each part gets one primitive and the proportions are easy to plan."
+    perOption:
+      b: "A triangle gives no ring and no teeth, so the key reading is lost."
+      c: "Two equal circles read as a dumbbell or glasses. The key needs one big round part and a long shaft."
+      d: "A square in a square is a frame or a window."
+
+- id: primitives-largest-first
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 2
+  prompt: "Your sprite's body is the right shape, but the head is too small. When should you fix the proportions?"
+  options:
+    - { id: a, text: "Now, while the shapes are still simple primitives", correct: true }
+    - { id: b, text: "After shading, because then you can judge it properly" }
+    - { id: c, text: "Never: small errors disappear at 1×" }
+    - { id: d, text: "After adding the final outline" }
+  explain:
+    correct: "Changing a plain shape costs a few pixels. Once there is shading and an outline, every change means redoing them too. Work big to small and fix proportions first."
+    perOption:
+      b: "Shading hides the base shape. A wrong proportion is easiest to see, and cheapest to fix, in flat shapes."
+      c: "Proportions are the part that does survive at 1×. Details vanish, but the overall shape is what remains."
+      d: "The outline would have to be redrawn. Fix the shape before anything is built on it."
+
+- id: primitives-same-size
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 2
+  prompt: "A tree is built from three circles of exactly the same size. What is the main weakness?"
+  options:
+    - { id: a, text: "It is bland: equal sizes give no rhythm or focus", correct: true }
+    - { id: b, text: "Circles cannot be used for foliage" }
+    - { id: c, text: "It uses too many primitives" }
+    - { id: d, text: "Equal circles always create orphan pixels" }
+  explain:
+    correct: "Varying sizes gives a shape rhythm: one large, one medium, one small. Equal shapes look mechanical, like copied stamps."
+    perOption:
+      b: "Foliage is a classic use of circles. The problem is that they are all alike."
+      c: "Three is not too many. A good shape is judged by variety, not by count."
+      d: "Orphan pixels come from stray single pixels, not from the choice of primitives."
+
+- id: primitives-triangle-use
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 3
+  prompt: "What does a triangle primitive usually add to an object, compared with a circle?"
+  options:
+    - { id: a, text: "A sense of direction and a sharp, energetic edge", correct: true }
+    - { id: b, text: "A softer, friendlier look" }
+    - { id: c, text: "A look of stability and weight in every case" }
+    - { id: d, text: "Nothing: triangles are only for roofs" }
+  explain:
+    correct: "Points draw the eye along their direction and feel sharp. Circles feel soft and calm. Mixing the two gives contrast. This is a design rule of thumb, not a law."
+    perOption:
+      b: "Softness is the circle's quality. Points feel sharper."
+      c: "A triangle standing on its base is stable, but one balanced on a point is not. Orientation decides."
+      d: "Triangles show up in blades, leaves, hats, wings and flames, not only roofs."
+
+- id: ellipse-axes
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { art: ["..xxxxxx..", ".xxxxxxxx.", "xxxxxxxxxx", "xxxxxxxxxx", ".xxxxxxxx.", "..xxxxxx.."] } }
+  prompt: "This ellipse is symmetric left-right and top-bottom. Which property must still hold?"
+  options:
+    - { id: a, text: "The run lengths change in one direction only, as on a circle", correct: true }
+    - { id: b, text: "Every edge run has the same length" }
+    - { id: c, text: "The width must be exactly double the height" }
+    - { id: d, text: "It must have a one pixel bump at each axis" }
+  explain:
+    correct: "An ellipse follows the circle rule: from the flat top to the vertical side the steps get steadily shorter or longer, and never reverse."
+    perOption:
+      b: "Equal runs make a straight diagonal, not a curve."
+      c: "Any ratio can work. Two to one is just a common choice."
+      d: "A bump is a flaw. Curves need smooth, monotonic steps."
+
+- id: ellipse-vs-circle-scale
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 3
+  prompt: "You stretch a clean 10 px circle to 10 × 16 with a non-integer resize in your editor. What usually goes wrong?"
+  options:
+    - { id: a, text: "Uneven steps and blurry or doubled rows: it must be redrawn pixel by pixel", correct: true }
+    - { id: b, text: "Nothing: pixel circles stretch perfectly" }
+    - { id: c, text: "The circle becomes a perfect ellipse automatically" }
+    - { id: d, text: "Only the colours change" }
+  explain:
+    correct: "Stretching by a non-integer factor copies some rows and not others, or blends colours. The run lengths become uneven. Draw the ellipse directly so every step is intentional."
+    perOption:
+      b: "Pixel art does not scale freely. Only whole-number scaling keeps the pixels clean."
+      c: "The result is uneven, not a clean ellipse."
+      d: "Colours may blur too, but the shape is the first problem."
+
+- id: circle-odd-centre
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 3
+  prompt: "You need a circle that is centred exactly on one pixel, for example a gem on a pixel grid. Which diameters allow that?"
+  options:
+    - { id: a, text: "Odd diameters: 5, 7, 9 and so on", correct: true }
+    - { id: b, text: "Even diameters only" }
+    - { id: c, text: "Any diameter" }
+    - { id: d, text: "None: a pixel circle never has a centre pixel" }
+  explain:
+    correct: "An odd width has a middle column, and an odd height a middle row, so the centre is one pixel. An even width centres on the line between two pixels."
+    perOption:
+      b: "Even sizes have no middle pixel: the centre falls between two."
+      c: "The parity matters. Even diameters have a corner or edge centre."
+      d: "Odd circles do have a single centre pixel."
+
+- id: shape-big-medium-small
+  type: mcq
+  skills: [shapes.primitives, shapes.silhouette]
+  difficulty: 3
+  prompt: "A character's silhouette feels dull. Which change to the primitives most improves it?"
+  options:
+    - { id: a, text: "Make one shape clearly larger, one medium and one small, instead of all similar", correct: true }
+    - { id: b, text: "Make every shape the same size for balance" }
+    - { id: c, text: "Add more small shapes everywhere" }
+    - { id: d, text: "Round all corners" }
+  explain:
+    correct: "Large, medium and small shapes give a clear hierarchy: the eye knows where to look first. Similar sizes feel flat."
+    perOption:
+      b: "Equal sizes look even but dull."
+      c: "Lots of small shapes make noise and weaken the overall reading."
+      d: "Rounding everything removes the contrast of straight edges and points."
+
+- id: silhouette-negative-space
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 3
+  prompt: "In a silhouette, what is *negative space*?"
+  options:
+    - { id: a, text: "The empty gaps around and between parts, such as between an arm and the body", correct: true }
+    - { id: b, text: "The darkest part of the shading" }
+    - { id: c, text: "Pixels that were erased by mistake" }
+    - { id: d, text: "The outline colour" }
+  explain:
+    correct: "Gaps are part of the shape. A well-placed gap shows where an arm, leg or handle ends. Without it, the parts merge into one blob."
+    perOption:
+      b: "Darkness belongs to value and shading, not to the silhouette."
+      c: "Erased pixels are just missing pixels. Negative space is deliberate."
+      d: "The outline is the edge between positive and negative space, not the space itself."
+
+- id: silhouette-tiny-sprite
+  type: mcq
+  skills: [shapes.silhouette, shapes.primitives]
+  difficulty: 2
+  prompt: "At 8×8, you can afford about three primitives. How do you choose them?"
+  options:
+    - { id: a, text: "Keep the ones that define the object and drop the rest", correct: true }
+    - { id: b, text: "Shrink every primitive of the large version" }
+    - { id: c, text: "Use the three smallest ones" }
+    - { id: d, text: "Add one pixel of each detail" }
+  explain:
+    correct: "At tiny sizes you must decide what the object is. Keep the defining shapes, such as the blade of a sword, and drop the secondary ones."
+    perOption:
+      b: "Shrinking everything leaves details too small to read."
+      c: "The small shapes are usually the least important ones."
+      d: "Single-pixel details turn into noise at this size."
