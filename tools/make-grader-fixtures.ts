@@ -20,7 +20,12 @@ function lineRows(runs: number[]): string[] {
   let x = 0;
   return runs.map((n) => { const row = '.'.repeat(x) + 'a'.repeat(n) + '.'.repeat(w - x - n); x += n; return row; });
 }
+const disc = (d: number, ex = 2) => { const r = d / 2; return Array.from({ length: d }, (_, y) => [...Array(d)].map((_, x) => (Math.abs(x + .5 - r) ** ex + Math.abs(y + .5 - r) ** ex <= r ** ex ? 'a' : '.')).join('')); };
 const fixtures: Record<string, Record<string, string[]>> = {
+  'circle-clean/pass/d9': { f: disc(9) },
+  'circle-clean/pass/d12': { f: disc(12) },
+  'circle-clean/fail/bump': { f: disc(11).map((r, i) => (i === 0 ? r.slice(0, 1) + 'a' + r.slice(2) : r)) },
+  'circle-clean/fail/square': { f: disc(12, 4) },
   'canvas-size/pass/8x8': { f: Array(8).fill('aaaaaaaa') },
   'canvas-size/fail/16x16-scaled': { f: Array(16).fill('aaaaaaaaaaaaaaaa') },
   'palette-subset/pass/ramp': { f: ['aabb', 'bbcc', 'cc..', '....'] },

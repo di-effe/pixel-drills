@@ -1,6 +1,7 @@
 import { graders } from '../core/registry';
 import { banding } from './banding';
 import { canvasSize } from './canvas-size';
+import { circleClean } from './circles';
 import { curveMonotonic } from './curve-monotonic';
 import { doubles } from './doubles';
 import { hueShiftGrader } from './hue-shift';
@@ -27,3 +28,4 @@ graders.register('hue-shift', hueShiftGrader);
 graders.register('curve-monotonic', curveMonotonic);
 graders.register('light-consistency', lightConsistency);
 graders.register('banding', banding);
+graders.register('circle-clean', circleClean);

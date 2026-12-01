@@ -18,6 +18,7 @@ export function describeCheck(check: Exercise['autoChecks'][number], exercise: E
     case 'doubles': return `At most ${c.max ?? 0} double${c.max === 1 ? '' : 's'} (L-corners that thicken a 1-px line)`;
     case 'line-consistency': return `${c.ratio ? `Run ratio ${c.ratio}; ` : ''}clean line, at most ${c.maxJaggies ?? 0} jaggies`;
     case 'curve-monotonic': return 'Smooth curve: run lengths grow or shrink steadily';
+    case 'circle-clean': return `${c.count ? `${c.count} separate circles; e` : 'E'}ach one is a filled circle: symmetric left-right and top-bottom, corners trimmed evenly`;
     case 'tile-seams': return `Tile repeats without visible seams (at most ${c.maxBreaks ?? 0} breaks)`;
     case 'hue-shift': return `The ramp's hue shifts steadily (at least ${c.minShift ?? 10}°)`;
     default: return `Check: ${NAMED(c.grader)}`;
