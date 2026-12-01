@@ -265,3 +265,17 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 /* Exercises page extras */
 .ex-meta { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
 .boss-badge { background: transparent; color: var(--accent); border: 1px solid var(--accent); margin-left: 8px; }
+
+/* Practice page */
+.pick-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+.pick-tile { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+.pick-tile .pixel-icon { background: #2a2540; border-radius: 6px; padding: 2px; }
+.pick-tile .tile-icon { padding: 2px; flex: 0 0 auto; }
+.pick-tile[aria-pressed="true"], .level-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--panel-2); outline: 2px solid var(--accent); outline-offset: -2px; }
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 4px; max-width: 560px; }
+.level-btn { display: flex; flex-direction: column; align-items: center; padding: 6px 4px; border-radius: 10px; }
+.level-btn span { font-size: 0.8rem; color: var(--muted); }
+.practice-go { margin: 14px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.practice-now { margin: 4px 0; color: var(--muted); }
+.practice-summary { font-weight: 600; margin: 8px 0; }
+@media (max-width: 420px) { .level-btn span { font-size: 0.65rem; } }
