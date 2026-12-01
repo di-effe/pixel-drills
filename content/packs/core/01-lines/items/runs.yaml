@@ -3,6 +3,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 1
+  figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 3] } }
   prompt: "In a pixel line, what is a *run*?"
   variants:
     - prompt: "Which description matches a *run* in a pixel line?"
@@ -95,6 +96,7 @@
   type: mcq
   skills: [lines.straight]
   difficulty: 1
+  figure: { renderer: lines-figure, params: { art: ["xxxxxxxxxxxx"] } }
   prompt: "A horizontal line is drawn as one unbroken row of pixels. How many runs does it have?"
   options:
     - { id: a, text: "One", correct: true }
@@ -112,6 +114,7 @@
   type: mcq
   skills: [lines.jaggies]
   difficulty: 1
+  figure: { renderer: lines-figure, params: { runs: [3, 3, 5, 3, 3], markRun: 2 } }
   prompt: "What is a *jaggy* in a pixel line?"
   variants:
     - prompt: "Which description matches a *jaggy*?"
@@ -274,6 +277,7 @@
   type: mcq
   skills: [lines.straight, lines.jaggies, lines.doubles]
   difficulty: 2
+  figure: { renderer: lines-figure, params: { runs: [2, 3, 2, 3, 2, 3] } }
   prompt: "Select every property of a clean 1-px straight line."
   options:
     - { id: a, text: "One rhythm of runs from end to end (end runs excepted)", correct: true }
@@ -303,3 +307,252 @@
       b: "At high zoom you see pixels, not a line. Small rhythm breaks can hide until you look at game size."
       c: "The first pixel says nothing about the rhythm of the rest of the line."
       d: "The ends being right says nothing about the pixels between them."
+
+- id: ratio-angle
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 2
+  slots: { n: ["2", "3", "4"] }
+  figure: { renderer: lines-figure, params: { ratio: "{n}", length: 18 } }
+  prompt: "A line has runs of {n} pixels and steps 1 pixel each time. About what angle is it from horizontal?"
+  options:
+    - { id: a, text: "About 27°" }
+    - { id: b, text: "About 18°" }
+    - { id: c, text: "About 14°" }
+    - { id: d, text: "45°" }
+  answers: { "2": a, "3": b, "4": c }
+  explain:
+    correct: "The line rises 1 pixel for every {n} it travels, so its angle from horizontal is about arctan(1/{n}): 27° for 2:1, 18° for 3:1, 14° for 4:1."
+    perOption:
+      a: "27° belongs to a 2:1 line (runs of 2). Compare with the run length in the picture."
+      b: "18° belongs to a 3:1 line (runs of 3). Compare with the run length in the picture."
+      c: "14° belongs to a 4:1 line (runs of 4). Compare with the run length in the picture."
+      d: "45° is only the 1:1 diagonal, where runs are 1 pixel long."
+
+- id: ratio-between
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 3
+  figure: { renderer: lines-figure, params: { runs: [3, 4, 3, 4, 3, 4] } }
+  prompt: "A line has runs 3, 4, 3, 4, 3, 4. Where does its angle lie?"
+  options:
+    - { id: a, text: "Between a 3:1 and a 4:1 line, about 3.5:1", correct: true }
+    - { id: b, text: "It is a 4:1 line" }
+    - { id: c, text: "It is a 3:1 line" }
+    - { id: d, text: "It has no angle, because the runs are not equal" }
+  explain:
+    correct: "Alternating 3 and 4 averages 3.5 pixels per step, so the angle sits between the 3:1 and 4:1 lines, and the repeating pattern keeps it clean."
+    perOption:
+      b: "Only every second run is 4. The average is lower."
+      c: "Only every second run is 3. The average is higher."
+      d: "Every line has an angle. Alternating runs are how pixel lines reach angles between the simple ratios."
+
+- id: ratio-from-endpoints
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 3
+  prompt: "A line must go 12 pixels across and 4 pixels up. Which ratio do you aim for?"
+  options:
+    - { id: a, text: "3:1: runs of 3, because 12 ÷ 4 = 3", correct: true }
+    - { id: b, text: "4:1: runs of 4" }
+    - { id: c, text: "1:3: runs of 1" }
+    - { id: d, text: "12:4 = 12 pixels per run" }
+  explain:
+    correct: "Divide the distance along the main axis by the number of steps: 12 ÷ 4 = 3. That gives runs of about 3 pixels."
+    perOption:
+      b: "4 is the vertical distance, which counts the steps, not the run length."
+      c: "Runs of 1 would make a 45° diagonal, 12 across and 12 up."
+      d: "12:4 is the same as 3:1, but the run length is the result of the division (3), not 12."
+
+- id: ratio-steep
+  type: mcq
+  skills: [lines.ratios, lines.straight]
+  difficulty: 3
+  figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 3], steep: true } }
+  prompt: "This steep line is made of vertical runs of 3 pixels, each followed by a step sideways. How do you describe its ratio?"
+  options:
+    - { id: a, text: "3:1, measured along the vertical axis: the same rhythm as a flat 3:1 line, turned on its side", correct: true }
+    - { id: b, text: "1:3, a different kind of line that follows other rules" }
+    - { id: c, text: "1:1, because it is steep" }
+    - { id: d, text: "It has no ratio: only horizontal lines do" }
+  explain:
+    correct: "Ratios are counted along whichever axis the line travels furthest on. A steep 3:1 line is a flat 3:1 line mirrored across the diagonal, and all the same rules apply."
+    perOption:
+      b: "Some people write it as 1:3, but the rule is the same: a run of 3, then one step. Count runs along the long axis."
+      c: "1:1 means runs of 1 pixel, the 45° diagonal. These runs are 3 pixels long."
+      d: "Steep lines have run lengths too: they are just vertical instead of horizontal."
+
+- id: ratio-vertical
+  type: mcq
+  skills: [lines.ratios, lines.straight]
+  difficulty: 1
+  prompt: "What ratio does a perfectly vertical line have?"
+  options:
+    - { id: a, text: "1:0: one long run and no steps", correct: true }
+    - { id: b, text: "1:1" }
+    - { id: c, text: "0:1" }
+    - { id: d, text: "It depends on how long it is" }
+  explain:
+    correct: "A vertical (or horizontal) line has no steps sideways at all, so it is a single run: 1:0."
+    perOption:
+      b: "1:1 is the 45° diagonal, which steps every pixel."
+      c: "0:1 would be a line that never advances along its axis, which is just a dot."
+      d: "Length does not change the ratio. No steps at all means 1:0 whether the line is 5 or 50 pixels long."
+
+- id: jaggy-short
+  type: mcq
+  skills: [lines.jaggies]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { runs: [4, 4, 1, 4, 4] } }
+  prompt: "The runs of this line are 4, 4, 1, 4, 4. What is wrong?"
+  options:
+    - { id: a, text: "The run of 1 is far shorter than the rest: it makes a kink, a jaggy", correct: true }
+    - { id: b, text: "Nothing: a short run just adds variety" }
+    - { id: c, text: "The runs of 4 are too long" }
+    - { id: d, text: "The line has doubles" }
+  explain:
+    correct: "A run that is much shorter than its neighbours breaks the rhythm just like one that is too long. At game size it reads as a small kink."
+    perOption:
+      b: "Variety is the problem here. A straight line needs one steady rhythm."
+      c: "The runs of 4 are fine: they set the rhythm. The odd one is the run of 1."
+      d: "There are no L-corners here, only a run that breaks the rhythm."
+
+- id: jaggy-vs-long
+  type: mcq
+  skills: [lines.jaggies]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { runs: [2, 2, 5, 2, 2] } }
+  prompt: "This line has runs 2, 2, 5, 2, 2. What do you call the run of 5?"
+  options:
+    - { id: a, text: "A jaggy", correct: true }
+    - { id: b, text: "A double" }
+    - { id: c, text: "An orphan pixel" }
+    - { id: d, text: "A partial run, like at the ends of a line" }
+  explain:
+    correct: "A run in the middle that is much longer than its neighbours is a jaggy: it bulges out of the line's rhythm."
+    perOption:
+      b: "A double is one extra pixel at an L-corner. Here the pixels sit in a row; the run is just too long."
+      c: "An orphan is a single pixel unlike all its neighbours. This run touches the rest of the line."
+      d: "Only the first and last runs can be partial. This one is in the middle."
+
+- id: double-vs-jaggy
+  type: mcq
+  skills: [lines.doubles, lines.jaggies]
+  difficulty: 3
+  figure: { renderer: lines-figure, params: { pixels: [[0,0],[1,0],[2,1],[3,1],[4,2],[5,2],[6,3],[7,3],[3,2]] } }
+  prompt: "Most of this line has runs of 2, but one extra pixel hangs below the end of a run. What kind of flaw is it?"
+  options:
+    - { id: a, text: "A double: the extra pixel forms an L-corner and thickens the line", correct: true }
+    - { id: b, text: "A jaggy: one run is longer than the others" }
+    - { id: c, text: "Not a flaw: the pixel adds detail" }
+    - { id: d, text: "An orphan pixel" }
+  explain:
+    correct: "The extra pixel touches the run above it and the next run beside it, forming an L. Remove it and the line stays connected, so it only adds weight: a double."
+    perOption:
+      b: "The runs themselves are all 2 long. The flaw is an added pixel, not a longer run."
+      c: "In a 1-px line, an extra pixel at a corner reads as a thick spot, not as detail."
+      d: "An orphan touches nothing. This pixel touches the line on two sides."
+
+- id: diagonal-no-doubles
+  type: mcq
+  skills: [lines.doubles, lines.ratios]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { runs: [1, 1, 1, 1, 1, 1, 1, 1] } }
+  prompt: "Does a clean 1:1 diagonal line contain doubles?"
+  options:
+    - { id: a, text: "No: each pixel touches the next only at a corner", correct: true }
+    - { id: b, text: "Yes: every pixel is a double, because it touches two neighbours" }
+    - { id: c, text: "Only the pixels in the middle of the line" }
+    - { id: d, text: "Yes: diagonals always need extra pixels to stay connected" }
+  explain:
+    correct: "On a pure diagonal each pixel touches its neighbours only diagonally, never along a side. A double needs a pixel that touches neighbours on a side in two directions, so there are none."
+    perOption:
+      b: "Touching two neighbours is normal for any line pixel. A double is specifically an L: one neighbour on a vertical side and one on a horizontal side."
+      c: "The middle pixels look just like the rest of the diagonal."
+      d: "Corner contact keeps the line connected. Adding pixels would make it thicker."
+
+- id: line-tool-even
+  type: mcq
+  skills: [lines.straight, lines.jaggies]
+  difficulty: 2
+  prompt: "In an editor, how can you get the most even rhythm of runs for a long straight line between two points?"
+  options:
+    - { id: a, text: "Use the editor's line tool: it spreads the steps evenly between the end points", correct: true }
+    - { id: b, text: "Draw it freehand, slowly" }
+    - { id: c, text: "Draw it freehand and rely on the pixel-perfect option" }
+    - { id: d, text: "Draw the two end pixels and fill the rest in at random" }
+  explain:
+    correct: "A line tool computes the pixels mathematically, so the runs are as even as the angle allows (the end runs may be shorter). Freehand strokes pick up every wobble of the hand."
+    perOption:
+      b: "Slow hands still wobble: freehand lines pick up small rhythm breaks."
+      c: "The pixel-perfect option removes doubles. It does not even out the runs."
+      d: "Random pixels have no rhythm, which is exactly what makes a line look crooked."
+
+- id: curve-ends
+  type: mcq
+  skills: [lines.curves]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { arc: [22, 22] } }
+  prompt: "Where are the longest straight stretches of this quarter arc?"
+  options:
+    - { id: a, text: "At both ends: the flat start and the vertical end", correct: true }
+    - { id: b, text: "Around the 45° point" }
+    - { id: c, text: "Only at the flat start" }
+    - { id: d, text: "They are all the same length" }
+  explain:
+    correct: "Near the ends the curve is almost straight (nearly horizontal or nearly vertical), so its stretches are long. They shrink toward the 45° point."
+    perOption:
+      b: "At 45° the stretches are shortest, 1 pixel."
+      c: "The vertical end is just as straight as the flat start, only turned on its side."
+      d: "If all stretches were equal, the line would be straight, not curved."
+
+- id: curve-fix-sequence
+  type: mcq
+  skills: [lines.curves]
+  difficulty: 3
+  prompt: "A curve heading toward its 45° point has stretches 4, 2, 3, 1. Which sequence is the smooth version?"
+  options:
+    - { id: a, text: "4, 3, 2, 1", correct: true }
+    - { id: b, text: "4, 2, 3, 1 is already smooth" }
+    - { id: c, text: "4, 1, 3, 2" }
+    - { id: d, text: "2, 4, 3, 1" }
+  explain:
+    correct: "Heading toward the turn the stretches should only get shorter: 4, 3, 2, 1."
+    perOption:
+      b: "The 2 then 3 grows again before the turn: a bump."
+      c: "4, 1, 3, 2 drops to 1 and climbs back up, which makes a spike before the turn."
+      d: "2, 4, 3, 1 starts by growing, so the curve flattens out first and then turns."
+
+- id: weight-small-sprite
+  type: mcq
+  skills: [lines.weight]
+  difficulty: 2
+  prompt: "You are drawing a 16×16 sprite. Which outline weight is the usual choice?"
+  options:
+    - { id: a, text: "1 px: a 2-px outline would eat a big share of such a small shape", correct: true }
+    - { id: b, text: "3 px: it is easier to see" }
+    - { id: c, text: "2 px, because thicker always reads better" }
+    - { id: d, text: "No outline can ever be used at this size" }
+  explain:
+    correct: "On a 16-pixel sprite a 2-px outline on each side uses 4 of the 16 pixels across, leaving little room for the form itself. A 1-px outline is the usual choice."
+    perOption:
+      b: "Three pixels of outline on each side would leave only 10 pixels for the shape."
+      c: "Thicker reads better only when the shape is big enough to spare the pixels."
+      d: "Outlines work at small sizes. 1 px is the standard weight there."
+
+- id: weight-taper
+  type: mcq
+  skills: [lines.weight]
+  difficulty: 3
+  prompt: "Why might an artist taper a line toward its end on purpose?"
+  options:
+    - { id: a, text: "To suggest movement or lightness, and to guide the eye away from the line end", correct: true }
+    - { id: b, text: "To hide jaggies in the line" }
+    - { id: c, text: "Because lines must always be thinner at the end" }
+    - { id: d, text: "To save pixels in the sprite sheet" }
+  explain:
+    correct: "A line that thins out feels light or fast: hair, tails and smears use it. It is a choice made for the look, and it works best when it is used the same way across the whole picture."
+    perOption:
+      b: "Tapering does not fix jaggies. The run rhythm still has to be right."
+      c: "There is no such rule. Many lines keep one weight from start to end."
+      d: "Sprite sheets are not limited by the pixels in a line. Tapering is about the look."
