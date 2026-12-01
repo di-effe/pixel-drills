@@ -78,8 +78,11 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
         el('p', { class: 'verdict' }, correct ? '✓ Correct' : '✗ Not quite'),
         el('p', {}, ...inline(q.explain.correct)),
       ];
-      const why = !correct ? q.explain.perOption?.[String(chosen)] : undefined;
-      if (why) lines.splice(1, 0, el('p', { class: 'why-wrong' }, el('strong', {}, 'Your pick: '), ...inline(why)));
+      // For each wrong pick (several in a multi-select) show why that option is wrong.
+      const right = new Set((Array.isArray(q.answer) ? q.answer : [q.answer]).map(String));
+      const wrongPicks = (Array.isArray(chosen) ? chosen : [chosen]).map(String).filter((id) => !right.has(id));
+      const whys = correct ? [] : wrongPicks.flatMap((id) => (q.explain.perOption?.[id] ? [q.explain.perOption[id]!] : []));
+      whys.forEach((why, i) => lines.splice(1 + i, 0, el('p', { class: 'why-wrong' }, el('strong', {}, 'Your pick: '), ...inline(why))));
       if (q.explain.lessonRef) {
         lines.push(el('p', {}, el('a', { class: 'theory-link', href: `#/lesson/${q.explain.lessonRef}` }, 'Show me the theory')));
       }

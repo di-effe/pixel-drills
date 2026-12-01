@@ -1,5 +1,8 @@
 import { generators } from '../core/registry';
+import { bundledModules } from '../core/content-bundle';
+import { expandItem } from '../core/items';
 import { createRng } from '../core/rng';
+import type { QuestionInstance } from '../core/types';
 import type { Difficulty } from '../core/types';
 import { el } from './dom';
 import { runQuestion } from './question-runner';
@@ -9,8 +12,21 @@ export function mountPractice(host: HTMLElement): () => void {
   let ctl = new AbortController();
   let tally = { right: 0, total: 0 };
 
-  const genSel = el('select', { id: 'gen', 'aria-label': 'Generator' },
-    ...generators.ids().map((id) => el('option', { value: id }, id)));
+  const modules = bundledModules().filter((m) => m.items.length > 0);
+  const genSel = el('select', { id: 'gen', 'aria-label': 'Question source' },
+    ...generators.ids().map((id) => el('option', { value: `gen:${id}` }, `Generator: ${id}`)),
+    ...modules.map((m) => el('option', { value: `items:${m.def.id}` }, `Authored: ${m.def.title} (${m.items.length})`)));
+
+  /** One question from the chosen source. Authored items near the chosen level come first; else any item. */
+  function makeQuestion(seed: number, difficulty: Difficulty): QuestionInstance {
+    const rng = createRng(seed);
+    const [kind, id] = genSel.value.split(':') as ['gen' | 'items', string];
+    if (kind === 'gen') return generators.get(id)(rng, { seed, difficulty }, { source: 'practice' });
+    const all = modules.find((m) => m.def.id === id)!.items;
+    const near = all.filter((i) => Math.abs(i.item.difficulty - difficulty) <= 1);
+    const { item, file } = rng.pick(near.length ? near : all);
+    return expandItem(item, rng, { source: 'practice', seed, file });
+  }
   const diffSel = el('select', { id: 'diff', 'aria-label': 'Difficulty' },
     ...[1, 2, 3, 4, 5].map((d) => el('option', { value: d, selected: d === 3 }, `Difficulty ${d}`)));
   const score = el('span', { class: 'score' }, '');
@@ -21,7 +37,7 @@ export function mountPractice(host: HTMLElement): () => void {
     el('h2', {}, 'Practice'),
     el('p', {}, 'Free drill. Nothing here changes your progress.'),
     el('div', { class: 'controls' },
-      el('label', { for: 'gen' }, 'Generator '), genSel, ' ',
+      el('label', { for: 'gen' }, 'Source '), genSel, ' ',
       el('label', { for: 'diff' }, 'Level '), diffSel, ' ', start, ' ', score),
     stage);
 
@@ -29,7 +45,7 @@ export function mountPractice(host: HTMLElement): () => void {
     while (!mine.signal.aborted) {
       const seed = Math.floor(Math.random() * 2 ** 31);
       const difficulty = Number(diffSel.value) as Difficulty;
-      const q = generators.get(genSel.value)(createRng(seed), { seed, difficulty }, { source: 'practice' });
+      const q = makeQuestion(seed, difficulty);
       const out = await runQuestion(stage, q, { progressLabel: `Question ${tally.total + 1}`, signal: mine.signal });
       if (mine.signal.aborted) return;
       tally.total++;

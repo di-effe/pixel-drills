@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { slotKeys } from './items';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9.\-]*$/, 'lowercase letters, digits, "-" and "."');
 const difficulty = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]);
@@ -27,14 +28,27 @@ export const ItemSchema = z
     slots: z.record(z.string(), z.array(z.string())).optional(),
     answers: z.record(z.string(), z.unknown()).optional(),
     explain: ExplainSchema,
+    hint: z.string().optional(),
     variants: z.array(z.object({ prompt: z.string() })).optional(),
     source: z.string().optional(),
     author: z.string().optional(),
   })
   .superRefine((item, ctx) => {
-    if (item.type === 'mcq') {
+    if (item.type !== 'mcq') return;
+    const ids = new Set(item.options?.map((o) => o.id));
+    if ((item.options?.length ?? 0) < 2) ctx.addIssue({ code: 'custom', message: 'mcq item needs at least 2 options' });
+    if (ids.size !== (item.options?.length ?? 0)) ctx.addIssue({ code: 'custom', message: 'mcq option ids must be unique' });
+    if (!item.answers) {
       const n = item.options?.filter((o) => o.correct).length ?? 0;
-      if (n < 1) ctx.addIssue({ code: 'custom', message: 'mcq item needs at least one correct option' });
+      if (n < 1) ctx.addIssue({ code: 'custom', message: 'mcq item needs at least one correct option (or an answers table)' });
+      return;
+    }
+    // Slotted item: every combination of slot values needs an answers entry naming real option ids.
+    for (const key of slotKeys(item.slots)) {
+      const a = item.answers[key];
+      const list = a === undefined ? [] : (Array.isArray(a) ? a : [a]).map(String);
+      if (list.length === 0) ctx.addIssue({ code: 'custom', message: `answers has no entry for "${key}"` });
+      for (const id of list) if (!ids.has(id)) ctx.addIssue({ code: 'custom', message: `answers["${key}"] names unknown option "${id}"` });
     }
   });
 export type Item = z.infer<typeof ItemSchema>;

@@ -27,14 +27,14 @@ await send('Emulation.setDeviceMetricsOverride', { width, height: 1100, deviceSc
 await send('Page.navigate', { url: 'http://localhost:4173/#/practice' }); await sleep(800);
 await send('Page.reload'); await sleep(800);
 const results = {};
-for (const gen of ['light-direction', 'light-pick-correct', 'shading-spot-error']) {
+for (const gen of ['gen:light-direction', 'gen:light-pick-correct', 'gen:shading-spot-error', 'items:m05-shading']) {
   await ev(`(()=>{const s=document.getElementById('gen');s.value='${gen}';const d=document.getElementById('diff');d.value='3';[...document.querySelectorAll('button')].find(b=>b.textContent==='Start drill').click();})()`);
   await sleep(300);
-  await shot(`${gen}-1-question`);
+  await shot(`${gen.replace(':', '-')}-1-question`);
   await key('h'); await sleep(100);
-  await key('z'); await sleep(100); await shot(`${gen}-2-1x-hint`); await key('z'); await sleep(100);
+  await key('z'); await sleep(100); await shot(`${gen.replace(':', '-')}-2-1x-hint`); await key('z'); await sleep(100);
   await key('2'); await sleep(200);   // answer with number key
-  await shot(`${gen}-3-feedback`);
+  await shot(`${gen.replace(':', '-')}-3-feedback`);
   results[gen] = await ev(`document.querySelector('.feedback')?.innerText?.slice(0,160)`);
   await key('Enter'); await sleep(200);
   results[gen + ':next'] = await ev(`document.querySelector('.q-meta span')?.textContent`);

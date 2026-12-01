@@ -44,6 +44,8 @@ button:disabled { cursor: default; }
 .choice-list { display: flex; flex-direction: column; gap: 8px; min-width: 240px; flex: 1; }
 .choice-btn { display: flex; align-items: center; text-align: left; gap: 6px; }
 .choice-btn .mark { margin-left: auto; font-size: 13px; }
+.choice-btn.picked { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.note { color: var(--muted); margin: 4px 0; }
 .right { border-color: var(--good) !important; box-shadow: inset 0 0 0 2px var(--good); }
 .wrong { border-color: var(--bad) !important; box-shadow: inset 0 0 0 2px var(--bad); }
 .feedback { margin-top: 12px; }
