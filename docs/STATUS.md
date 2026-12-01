@@ -7,6 +7,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 **M6 — Modules M01–M04** is done (all four modules have 40 items). Next big step: M7 (CLAUDE.md §11). M0-M5 are done.
 
 ## Next up (ordered; take the first unchecked item)
+- [ ] M7.4 `fix-pixels` type + mini editor (do this next). Plan: small grid (<= 32x32) on a canvas at integer scale + 1x preview, fixed palette swatches, pencil/eraser, click/drag + keyboard cursor (arrows, Space paints, E erases, Z zoom), undo; payload `{ image/grid, palette, task }`; answer = a grader spec run on the edited pixels (reuse `src/graders` via `runChecks`, e.g. `line-consistency`, `doubles`, `orphans`), pass = right. Model it on `questions/click-pixel.ts` (grid + cursor) and `ui/figure.ts` (`pixelFigureEx` overlay hook). Keep the editing logic in a pure module (`src/ui/mini-editor-model.ts`) with tests. Then `compare-ab`, `anim-scrub`, `draw-to-spec`
 - [ ] M7 (mini editor): add the M01 `fix-line` drill (repair a jaggy line in the mini editor) when `fix-pixels` exists; it is the only M01 item from CLAUDE.md §6 still open
 - [ ] M6.3b M02 leftovers: 40 items reached; still optional: figures and variants for the silhouette items
 - [ ] M6.4c (optional) M03: figures/variants for the new items; `outline.inner` still has no generator
