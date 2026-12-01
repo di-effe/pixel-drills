@@ -9,7 +9,26 @@ title: Contrast and readability
 
 Both matter. A picture with plenty of global contrast can still have a sprite that vanishes, if the sprite and its own background have the same value. A pair of colours with different hues but the same value (a red on a green, say) is nearly invisible in grey, and it often vibrates in a way that is hard to look at.
 
+```figure
+renderer: value-bars
+params: { bg: "#169e43", bars: ["#e04638", "#e04638", "#e04638", "#e04638"] }
+caption: A red on a green: clear in colour.
+scale: 5
+---
+renderer: value-bars
+params: { bg: "#169e43", bars: ["#e04638", "#e04638", "#e04638", "#e04638"], grey: true }
+caption: The same picture in grey. The two have the same value, so the bars disappear.
+scale: 5
+```
+
 **The focal point.** The eye goes first to the strongest local contrast. Put the highest contrast where you want the player to look, such as the character, a key item or a door. Keep contrast lower elsewhere.
+
+```figure
+renderer: pixel-art
+params: { art: ["............................", "............................", "...aa........bb.......wwww..", "..aaaa......bbbb.....wwwwww.", "..aaaa......bbbb.....wwwwww.", "...aa........bb.......wwww..", "............................", "............................"], palette: { a: "#454d6e", b: "#4a5275", w: "#ffffff" } }
+caption: Three shapes with low local contrast and one with the highest. The eye goes straight to the bright one.
+scale: 8
+```
 
 ## The grayscale test {#grayscale}
 To check value, turn the picture grey (most editors have a desaturate or grayscale view, or you can put a grey layer set to "color" mode on top). Then ask:
@@ -19,9 +38,33 @@ To check value, turn the picture grey (most editors have a desaturate or graysca
 
 If something fails in grey, fix it with value, not with a stronger hue. Colour can only add to a picture that already works in grey.
 
+```figure
+renderer: value-bars
+params: { bg: "#4a5a8a", bars: ["#d9c26a", "#d9c26a", "#d9c26a", "#d9c26a"] }
+caption: Strong value contrast: it reads in colour and in grey.
+scale: 5
+---
+renderer: value-bars
+params: { bg: "#4a5a8a", bars: ["#d9c26a", "#d9c26a", "#d9c26a", "#d9c26a"], grey: true }
+caption: In grey it still reads: yellow is light, blue is dark.
+scale: 5
+```
+
 Also check at 1×. Contrast that is clear when zoomed in can still fail at the size the player sees.
 
 ## Positive and negative space {#space}
 **Positive space** is the object. **Negative space** is the empty area around and between its parts. Both are shapes, and the eye reads them together. A gap between an arm and a body is negative space, and it is what lets the arm read as separate.
 
 Keep negative space deliberate: leave a gap where parts should separate, and fill it where parts should merge. When you cannot read a shape, look at the negative space; it often shows the problem faster.
+
+```figure
+renderer: character
+params: { heads: 4, view: front, silhouette: true }
+caption: Legs together: the positive space is one block.
+scale: 9
+---
+renderer: character
+params: { heads: 4, view: front, spread: 4, legGap: 2, silhouette: true }
+caption: A gap of negative space between the legs, and between the arms and the body: the parts read as separate.
+scale: 9
+```

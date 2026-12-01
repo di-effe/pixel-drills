@@ -3,7 +3,7 @@ import '../src/generators';
 import { renderers } from '../src/core/registry';
 import { renderImage } from '../src/render/image-ref';
 
-const colours = (img: { width: number; height: number; get(x: number, y: number): { rgb: number[] } }): number => {
+const colours = (img: { width: number; height: number; get(x: number, y: number): { rgb: readonly number[] } }): number => {
   const s = new Set<string>();
   for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) s.add(img.get(x, y).rgb.join(','));
   return s.size;
