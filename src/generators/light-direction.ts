@@ -5,7 +5,7 @@ import type { PixelBuffer } from '../render/buffer';
 import { hsvToRgb, rgbToHex } from '../render/colour';
 import { FORMS, type FormId } from '../render/forms';
 import { buildRamp, rampFromHex } from '../render/ramp';
-import { LIGHT_NAMES, mirrorDir, renderShaded } from '../render/shading';
+import { LIGHT_NAMES, mirrorDir, renderShaded, type ShadingError } from '../render/shading';
 
 /**
  * Generator `light-direction`: a shaded form, the learner says where the lamp is.
@@ -22,6 +22,7 @@ export interface LightDirectionPayload {
   dir: number;      // light index as rendered, before mirroring
   mirrored: boolean; // image is flipped left-right after rendering
   directions: 8;
+  error?: ShadingError; // optional shading mistake (used by light-pick-correct)
 }
 
 const DEFAULT_SHAPES: Record<number, FormId[]> = {
@@ -40,6 +41,7 @@ export function renderPayload(p: LightDirectionPayload): PixelBuffer {
     form: FORMS[p.form](),
     ramp: rampFromHex(p.ramp),
     dir: p.dir,
+    error: p.error,
     stage: hexToTuple(p.stage),
     shadow: hexToTuple(p.shadow),
   });

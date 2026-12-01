@@ -9,6 +9,7 @@ import { createRng } from '../src/core/rng';
 import { generators } from '../src/core/registry';
 import '../src/generators';
 import { renderPayload, type LightDirectionPayload } from '../src/generators/light-direction';
+import type { LightPickPayload } from '../src/generators/light-pick-correct';
 import { PixelBuffer } from '../src/render/buffer';
 import type { QuestionInstance } from '../src/core/types';
 
@@ -46,6 +47,20 @@ export function encodePng(b: PixelBuffer): Buffer {
 
 function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
   if (id === 'light-direction') return renderPayload(q.payload as LightDirectionPayload);
+  if (id === 'light-pick-correct') {
+    // One row of the 4 options; the correct one gets a green strip along the bottom.
+    const p = q.payload as LightPickPayload;
+    const imgs = p.options.map((o) => renderPayload(o.image));
+    const row = new PixelBuffer(imgs.length * 34, 36);
+    row.fill([24, 24, 24]);
+    imgs.forEach((im, i) => {
+      for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) {
+        const px = im.get(x, y); row.set(i * 34 + 1 + x, y, px.rgb, px.a);
+      }
+      if (p.options[i]!.id === q.answer) for (let x = 0; x < 32; x++) row.set(i * 34 + 1 + x, 34, [60, 220, 90]);
+    });
+    return row;
+  }
   throw new Error(`preview-generator: no renderer for "${id}"`);
 }
 
