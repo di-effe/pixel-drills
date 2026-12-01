@@ -1,0 +1,16 @@
+id: crate-side-top
+title: A crate from the side and from above
+skills: [view.side, view.top-down]
+canvas: { w: 48, h: 24 }
+palette: any, max 6 colours
+brief: |
+  Draw a 16x16 wooden crate twice: once in side view, standing on a ground line, and once top-down. Use planks or an X brace so the top-down crate does not read as a floor tile. Share one palette.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+rubric:
+  - "The side view is a flat face on a ground line"
+  - "The top-down view shows only the top, with a pattern"
+reviewPrompt: |
+  Do these two crates look like the same object seen from two views?

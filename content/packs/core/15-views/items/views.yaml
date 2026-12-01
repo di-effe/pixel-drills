@@ -1,0 +1,681 @@
+# M15 authored items: camera views, isometric lines, consistency.
+
+- id: vw-def
+  type: mcq
+  skills: [view.side]
+  difficulty: 1
+  prompt: "What is a camera view in a 2D game?"
+  options:
+    - { id: a, text: "The angle from which the world is shown, which decides the faces of an object you see", correct: true }
+    - { id: b, text: "The size of the screen" }
+    - { id: c, text: "The palette of the game" }
+    - { id: d, text: "The frame rate" }
+  explain:
+    correct: "All art in the game follows one view."
+    perOption:
+      b: "Screen size is a separate thing."
+      c: "Palette is colour."
+      d: "Frame rate is about time."
+
+- id: vw-side-faces
+  type: mcq
+  skills: [view.side]
+  difficulty: 1
+  prompt: "Which faces of a crate do you see in a pure side view?"
+  options:
+    - { id: a, text: "Only the front face", correct: true }
+    - { id: b, text: "The top and the front" }
+    - { id: c, text: "The top only" }
+    - { id: d, text: "Top, left and right" }
+  explain:
+    correct: "The camera looks straight at the side."
+    perOption:
+      b: "That is three-quarter."
+      c: "That is top-down."
+      d: "That is isometric."
+
+- id: vw-side-ground
+  type: mcq
+  skills: [view.side]
+  difficulty: 2
+  prompt: "What often helps a side view read as a side view?"
+  options:
+    - { id: a, text: "A ground line under the object", correct: true }
+    - { id: b, text: "A rhombus on top" }
+    - { id: c, text: "A very dark outline" }
+    - { id: d, text: "More colours" }
+  explain:
+    correct: "Without it, a square could be a top-down tile."
+    perOption:
+      b: "That belongs to isometric."
+      c: "An outline does not show the view."
+      d: "Colours do not show the view."
+
+- id: vw-side-games
+  type: mcq
+  skills: [view.side]
+  difficulty: 1
+  prompt: "Which kind of game uses the side view most often?"
+  options:
+    - { id: a, text: "Platformers and fighting games", correct: true }
+    - { id: b, text: "Puzzle games on a grid only" }
+    - { id: c, text: "Strategy games only" }
+    - { id: d, text: "None" }
+  explain:
+    correct: "The ground is a line and gravity pulls down."
+    perOption:
+      b: "Many use top-down."
+      c: "They use other views."
+      d: "It is a common view."
+
+- id: vw-top-faces
+  type: mcq
+  skills: [view.top-down]
+  difficulty: 1
+  prompt: "Which faces of a crate do you see in a pure top-down view?"
+  options:
+    - { id: a, text: "Only the top face", correct: true }
+    - { id: b, text: "Only the front" }
+    - { id: c, text: "The top and the front" }
+    - { id: d, text: "Three slanted faces" }
+  explain:
+    correct: "The camera looks straight down."
+    perOption:
+      b: "That is side view."
+      c: "That is three-quarter."
+      d: "That is isometric."
+
+- id: vw-top-wall
+  type: mcq
+  skills: [view.top-down]
+  difficulty: 2
+  prompt: "Why is a pure top-down view hard for walls and characters?"
+  options:
+    - { id: a, text: "You only see the tops, so they are hard to recognise", correct: true }
+    - { id: b, text: "They become too big" }
+    - { id: c, text: "The palette gets too small" }
+    - { id: d, text: "The ground disappears" }
+  explain:
+    correct: "Things lose their recognisable fronts."
+    perOption:
+      b: "Size is not the issue."
+      c: "Colour is not the issue."
+      d: "The ground is clearly visible."
+
+- id: vw-top-pattern
+  type: mcq
+  skills: [view.top-down]
+  difficulty: 2
+  prompt: "How can you make a top-down crate not look like a floor tile?"
+  options:
+    - { id: a, text: "Give it a pattern, such as planks or an X brace, and a darker edge", correct: true }
+    - { id: b, text: "Make it a different size" }
+    - { id: c, text: "Add a ground line" }
+    - { id: d, text: "Draw it as a rhombus" }
+  explain:
+    correct: "A pattern shows it is an object."
+    perOption:
+      b: "Size alone is not enough."
+      c: "That belongs to the side view."
+      d: "That is isometric."
+
+- id: vw-tq-faces
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 1
+  prompt: "Which faces do you see in a three-quarter view?"
+  options:
+    - { id: a, text: "The top and the front, as two rectangles", correct: true }
+    - { id: b, text: "Only the front" }
+    - { id: c, text: "Three faces with slanted edges" }
+    - { id: d, text: "Only the top" }
+  explain:
+    correct: "The camera looks down at a small angle."
+    perOption:
+      b: "That is side view."
+      c: "That is isometric."
+      d: "That is top-down."
+
+- id: vw-tq-top
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 2
+  prompt: "How tall is the top face of a crate in three-quarter view, compared with the front face?"
+  options:
+    - { id: a, text: "About half as tall", correct: true }
+    - { id: b, text: "Twice as tall" }
+    - { id: c, text: "Exactly as tall" }
+    - { id: d, text: "One pixel high at all sizes" }
+  explain:
+    correct: "The top is foreshortened."
+    perOption:
+      b: "The top would dominate."
+      c: "That would be a top-down view."
+      d: "It must scale with the box."
+
+- id: vw-tq-light
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 2
+  prompt: "Which face is the lightest in a three-quarter crate lit from above?"
+  options:
+    - { id: a, text: "The top face", correct: true }
+    - { id: b, text: "The front face" }
+    - { id: c, text: "Both are the same" }
+    - { id: d, text: "The bottom" }
+  explain:
+    correct: "It faces the light most directly."
+    perOption:
+      b: "The front is darker than the top."
+      c: "Faces facing different ways have different values."
+      d: "The bottom is not visible."
+
+- id: vw-tq-cheat
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 3
+  prompt: "Many three-quarter games draw characters as simple front faces. Is this a mix of views?"
+  options:
+    - { id: a, text: "It is an accepted simplification if you do it consistently", correct: true }
+    - { id: b, text: "No, characters are always three-quarter" }
+    - { id: c, text: "Yes, and it is always wrong" }
+    - { id: d, text: "It depends on the palette" }
+  explain:
+    correct: "The convention is shared by many games."
+    perOption:
+      b: "Often they are flat fronts."
+      c: "Consistency makes it work."
+      d: "Palette does not decide this."
+
+- id: vw-tq-tiles
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 3
+  prompt: "What shape are floor tiles in a three-quarter view?"
+  options:
+    - { id: a, text: "Squares, while the objects on them are taller than wide", correct: true }
+    - { id: b, text: "Rhombuses" }
+    - { id: c, text: "Circles" }
+    - { id: d, text: "Triangles" }
+  explain:
+    correct: "The ground is seen at a slant, but drawn as flat squares."
+    perOption:
+      b: "Those are isometric."
+      c: "Not a tile shape."
+      d: "Not a tile shape."
+
+- id: vw-iso-faces
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 1
+  prompt: "Which faces do you see in an isometric view?"
+  options:
+    - { id: a, text: "The top, the left and the right faces", correct: true }
+    - { id: b, text: "Only the front" }
+    - { id: c, text: "Only the top" }
+    - { id: d, text: "Front and top as rectangles" }
+  explain:
+    correct: "The camera looks at a corner from above."
+    perOption:
+      b: "That is side view."
+      c: "That is top-down."
+      d: "That is three-quarter."
+
+- id: vw-iso-top
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 2
+  prompt: "What shape is the top of an isometric box?"
+  options:
+    - { id: a, text: "A rhombus, twice as wide as it is tall", correct: true }
+    - { id: b, text: "A square" }
+    - { id: c, text: "A rectangle" }
+    - { id: d, text: "A triangle" }
+  explain:
+    correct: "Edges run at 2:1."
+    perOption:
+      b: "That is a top-down view."
+      c: "That is three-quarter."
+      d: "Not a box face."
+
+- id: vw-iso-ratio
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 1
+  prompt: "What line ratio is standard for isometric pixel art?"
+  options:
+    - { id: a, text: "2:1: two pixels across for one down", correct: true }
+    - { id: b, text: "1:1" }
+    - { id: c, text: "1:0" }
+    - { id: d, text: "5:1" }
+  explain:
+    correct: "It is clean and close to 30 degrees."
+    perOption:
+      b: "That is 45 degrees."
+      c: "That is a horizontal line."
+      d: "Too flat."
+
+- id: vw-iso-run
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 2
+  prompt: "What do the rows of a clean 2:1 line look like?"
+  options:
+    - { id: a, text: "Every row is exactly 2 pixels long", correct: true }
+    - { id: b, text: "Rows alternate between 1 and 3" }
+    - { id: c, text: "Rows get longer toward the end" }
+    - { id: d, text: "Every row is 1 pixel" }
+  explain:
+    correct: "Equal runs give a clean line."
+    perOption:
+      b: "That is a wobble."
+      c: "That is a curve."
+      d: "That is 1:1."
+
+- id: vw-iso-jaggy
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 2
+  prompt: "A 2:1 line has one row of 3 pixels among the rows of 2. What is it?"
+  options:
+    - { id: a, text: "A jaggy", correct: true }
+    - { id: b, text: "An anti-aliasing step" }
+    - { id: c, text: "A correct variation" }
+    - { id: d, text: "A different ratio" }
+  explain:
+    correct: "An irregular run breaks the line."
+    perOption:
+      b: "AA uses colours, not run lengths."
+      c: "Variations are not allowed in a clean line."
+      d: "The ratio is the same, the run is wrong."
+
+- id: vw-iso-parallel
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "What must be true of parallel edges in an isometric box?"
+  options:
+    - { id: a, text: "They use the same runs", correct: true }
+    - { id: b, text: "They can differ a little" }
+    - { id: c, text: "They must be different colours" }
+    - { id: d, text: "They should alternate between 2:1 and 1:1" }
+  explain:
+    correct: "Edges of one direction must match exactly."
+    perOption:
+      b: "Differences show as jaggies."
+      c: "Colour does not matter here."
+      d: "The projection must stay consistent."
+
+- id: vw-iso-45
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "Why not use 45-degree (1:1) edges for an isometric box?"
+  options:
+    - { id: a, text: "They do not match the 2:1 slope, and the faces would not line up", correct: true }
+    - { id: b, text: "They are not clean lines" }
+    - { id: c, text: "They use too many pixels" }
+    - { id: d, text: "Editors cannot draw them" }
+  explain:
+    correct: "The 2:1 line is the standard."
+    perOption:
+      b: "They are clean, but a different projection."
+      c: "The count is lower, not higher."
+      d: "They can."
+
+- id: vw-iso-light
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "A light comes from the top left. How should the faces of an isometric box be shaded?"
+  options:
+    - { id: a, text: "Top lightest, left face medium, right face darkest", correct: true }
+    - { id: b, text: "Right face lightest" }
+    - { id: c, text: "All the same" }
+    - { id: d, text: "Top darkest" }
+  explain:
+    correct: "The right face points away from the light."
+    perOption:
+      b: "That would be light from the right."
+      c: "There would be no form."
+      d: "The top faces the sky."
+
+- id: vw-iso-tile
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "What size is a typical isometric floor tile?"
+  options:
+    - { id: a, text: "Twice as wide as it is tall, such as 32x16", correct: true }
+    - { id: b, text: "A square, such as 16x16" }
+    - { id: c, text: "Taller than wide" }
+    - { id: d, text: "Any size" }
+  explain:
+    correct: "The rhombus follows the 2:1 slope."
+    perOption:
+      b: "That is a top-down tile."
+      c: "That does not match the slope."
+      d: "The 2:1 proportion is the rule."
+
+- id: vw-iso-build
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "In what order do you draw an isometric box?"
+  options:
+    - { id: a, text: "Rhombus top first, then the left and right faces from its edges", correct: true }
+    - { id: b, text: "Right face first" }
+    - { id: c, text: "Front rectangle first" }
+    - { id: d, text: "Outline the whole box in one stroke" }
+  explain:
+    correct: "The top defines the edge slopes."
+    perOption:
+      b: "It has no reference."
+      c: "There is no front rectangle."
+      d: "Faces need separate edges."
+
+- id: vw-mix-def
+  type: mcq
+  skills: [view.side]
+  difficulty: 1
+  prompt: "What is the problem when a scene mixes views?"
+  options:
+    - { id: a, text: "It stops looking like one world", correct: true }
+    - { id: b, text: "It uses too many colours" }
+    - { id: c, text: "It is slower to draw" }
+    - { id: d, text: "The engine cannot show it" }
+  explain:
+    correct: "All parts of a scene should share a view."
+    perOption:
+      b: "The colour count is the same."
+      c: "The problem is the look."
+      d: "Engines show anything."
+
+- id: vw-mix-tree
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 2
+  prompt: "A side-view tree stands on a top-down floor. What do you do?"
+  options:
+    - { id: a, text: "Redraw the tree in the same view as the floor", correct: true }
+    - { id: b, text: "Make the tree bigger" }
+    - { id: c, text: "Add a dark outline" }
+    - { id: d, text: "Leave it, trees do not matter" }
+  explain:
+    correct: "Pick one view for the whole map."
+    perOption:
+      b: "Size does not fix the view."
+      c: "An outline does not change the view."
+      d: "Every object counts."
+
+- id: vw-mix-ui
+  type: mcq
+  skills: [view.side]
+  difficulty: 3
+  prompt: "Can a game's UI icons use a different view from the world?"
+  options:
+    - { id: a, text: "Yes, because the UI is not part of the world", correct: true }
+    - { id: b, text: "No, never" }
+    - { id: c, text: "Only in menus" }
+    - { id: d, text: "Only if the palette is the same" }
+  explain:
+    correct: "Icons are shown on a flat layer."
+    perOption:
+      b: "The UI is a separate layer."
+      c: "Any UI layer."
+      d: "The palette is not the criterion."
+
+- id: vw-mix-consistent
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 3
+  prompt: "What should you keep the same across all objects, besides the view?"
+  options:
+    - { id: a, text: "The light direction and the pixel size", correct: true }
+    - { id: b, text: "The number of colours per object" }
+    - { id: c, text: "The file names" }
+    - { id: d, text: "The frame rate" }
+  explain:
+    correct: "Consistency is more than the view."
+    perOption:
+      b: "Objects may have different counts."
+      c: "Names do not affect the look."
+      d: "It is about animation."
+
+- id: vw-mix-scale
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 3
+  prompt: "A house in a three-quarter game is drawn at double the pixel size of the characters. What is wrong?"
+  options:
+    - { id: a, text: "The scale is mixed, so the world looks inconsistent", correct: true }
+    - { id: b, text: "Nothing, bigger things use bigger pixels" }
+    - { id: c, text: "The house needs more colours" }
+    - { id: d, text: "The house should be isometric" }
+  explain:
+    correct: "One pixel size per scene."
+    perOption:
+      b: "Pixel size must be shared."
+      c: "Colour is not the problem."
+      d: "The problem is scale."
+
+- id: vw-id-two-faces
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 2
+  prompt: "You see a top rectangle above a front rectangle, with straight edges. Which view?"
+  options:
+    - { id: a, text: "Three-quarter", correct: true }
+    - { id: b, text: "Isometric" }
+    - { id: c, text: "Side view" }
+    - { id: d, text: "Top-down" }
+  explain:
+    correct: "Two faces, straight edges."
+    perOption:
+      b: "Isometric has three faces with slanted edges."
+      c: "Side view shows only the front."
+      d: "Top-down shows only the top."
+
+- id: vw-id-three-faces
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 2
+  prompt: "You see three faces and slanted edges. Which view?"
+  options:
+    - { id: a, text: "Isometric", correct: true }
+    - { id: b, text: "Three-quarter" }
+    - { id: c, text: "Side view" }
+    - { id: d, text: "Top-down" }
+  explain:
+    correct: "Three faces with a rhombus on top."
+    perOption:
+      b: "That has two faces and straight edges."
+      c: "That shows one face."
+      d: "That shows one face."
+
+- id: vw-id-one-top
+  type: mcq
+  skills: [view.top-down]
+  difficulty: 2
+  prompt: "You see only a square top and no sides. Which view?"
+  options:
+    - { id: a, text: "Top-down", correct: true }
+    - { id: b, text: "Side view" }
+    - { id: c, text: "Three-quarter" }
+    - { id: d, text: "Isometric" }
+  explain:
+    correct: "Only the top face shows."
+    perOption:
+      b: "A side view shows the front face on a ground line."
+      c: "Three-quarter shows a front face too."
+      d: "Isometric shows three faces."
+
+- id: vw-pick-platformer
+  type: mcq
+  skills: [view.side]
+  difficulty: 1
+  prompt: "Which view is best for a platformer?"
+  options:
+    - { id: a, text: "Side view", correct: true }
+    - { id: b, text: "Top-down" }
+    - { id: c, text: "Isometric" }
+    - { id: d, text: "Three-quarter" }
+  explain:
+    correct: "It shows gravity and the ground line."
+    perOption:
+      b: "The jump arc would be hard to show."
+      c: "It does not read jumps well."
+      d: "It is used for adventure games."
+
+- id: vw-pick-adventure
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 2
+  prompt: "Which view is common for a top-down adventure game with readable characters?"
+  options:
+    - { id: a, text: "Three-quarter", correct: true }
+    - { id: b, text: "Side view" }
+    - { id: c, text: "Pure top-down only" }
+    - { id: d, text: "Pure isometric only" }
+  explain:
+    correct: "The fronts of objects stay visible."
+    perOption:
+      b: "It has no depth to walk into."
+      c: "Characters would be hard to read."
+      d: "It is one option, but not the common choice."
+
+- id: vw-pick-strategy
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 2
+  prompt: "Which view is common in tactical or city-building games on a grid?"
+  options:
+    - { id: a, text: "Isometric", correct: true }
+    - { id: b, text: "Side view" }
+    - { id: c, text: "Only text" }
+    - { id: d, text: "None" }
+  explain:
+    correct: "The grid reads clearly, with depth."
+    perOption:
+      b: "A grid map is not viewed from the side."
+      c: "Not a view."
+      d: "Isometric is common."
+
+- id: vw-effort
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "Why does isometric art take more work than three-quarter?"
+  options:
+    - { id: a, text: "Every object needs three clean faces with 2:1 edges, and cannot be mirrored in the same way", correct: true }
+    - { id: b, text: "It needs more colours" }
+    - { id: c, text: "It needs a larger canvas" }
+    - { id: d, text: "It cannot be animated" }
+  explain:
+    correct: "The art is more constrained."
+    perOption:
+      b: "The count is similar."
+      c: "Not necessarily."
+      d: "It can be animated."
+
+- id: vw-crate-planks
+  type: mcq
+  skills: [view.top-down]
+  difficulty: 3
+  prompt: "Where should the planks of a top-down crate run?"
+  options:
+    - { id: a, text: "In one direction across the top, with a darker edge", correct: true }
+    - { id: b, text: "Across the front only" }
+    - { id: c, text: "Along the ground" }
+    - { id: d, text: "They are not drawn" }
+  explain:
+    correct: "It shows the top material."
+    perOption:
+      b: "There is no front."
+      c: "Planks are part of the crate."
+      d: "A pattern makes it a crate."
+
+- id: vw-side-shadow
+  type: mcq
+  skills: [view.side]
+  difficulty: 3
+  prompt: "What can you add under a side-view crate to ground it?"
+  options:
+    - { id: a, text: "A short dark shadow on the ground line", correct: true }
+    - { id: b, text: "A rhombus" }
+    - { id: c, text: "A bright halo" }
+    - { id: d, text: "Nothing, it would float" }
+  explain:
+    correct: "The shadow tells it stands there."
+    perOption:
+      b: "That is isometric."
+      c: "That does not ground it."
+      d: "A shadow helps."
+
+- id: vw-mirror-iso
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 4
+  prompt: "The left face of an isometric box is the mirror of the right face in shape. What differs?"
+  options:
+    - { id: a, text: "The value: one face is lit and the other is in shade", correct: true }
+    - { id: b, text: "The size" }
+    - { id: c, text: "The slope" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "The shapes mirror, the shading does not."
+    perOption:
+      b: "The sizes are equal."
+      c: "The slope mirrors."
+      d: "The light changes the value."
+
+- id: vw-view-change
+  type: mcq
+  skills: [view.three-quarter]
+  difficulty: 4
+  prompt: "A game switches from a map in top-down view to a battle scene in side view. Is this a mix?"
+  options:
+    - { id: a, text: "No, they are separate screens, each consistent in itself", correct: true }
+    - { id: b, text: "Yes, never do it" }
+    - { id: c, text: "Yes, unless the palette matches" }
+    - { id: d, text: "It depends on the frame rate" }
+  explain:
+    correct: "Views must not mix within one scene."
+    perOption:
+      b: "Separate screens are fine."
+      c: "Palette is not the criterion."
+      d: "Irrelevant."
+
+- id: vw-line-test
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "How do you check a drawn isometric edge?"
+  options:
+    - { id: a, text: "Count the pixels in each row", correct: true }
+    - { id: b, text: "Zoom out to 25%" }
+    - { id: c, text: "Check the palette" }
+    - { id: d, text: "Rotate the canvas" }
+  explain:
+    correct: "Every run must be 2."
+    perOption:
+      b: "Zoom hides the runs."
+      c: "Palette does not show the runs."
+      d: "Rotation changes the pixels."
+
+- id: vw-iso-width
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 3
+  prompt: "An isometric rhombus top is 20 pixels wide. How tall should it be?"
+  options:
+    - { id: a, text: "10 pixels", correct: true }
+    - { id: b, text: "20 pixels" }
+    - { id: c, text: "5 pixels" }
+    - { id: d, text: "40 pixels" }
+  explain:
+    correct: "The top is twice as wide as it is tall (2:1)."
+    perOption:
+      b: "That would be a square diamond at 1:1."
+      c: "That is 4:1, too flat."
+      d: "That is taller than wide."

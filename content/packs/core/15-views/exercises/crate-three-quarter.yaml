@@ -1,0 +1,16 @@
+id: crate-three-quarter
+title: A crate in three-quarter view
+skills: [view.three-quarter]
+canvas: { w: 24, h: 24 }
+palette: any, max 6 colours
+brief: |
+  Draw a crate in three-quarter view: a front face and a top face half as tall, the top lighter than the front.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+rubric:
+  - "The top face is lighter than the front face"
+  - "The top is about half as tall as the front"
+reviewPrompt: |
+  Is this crate a clear three-quarter view? Check face shapes and light.

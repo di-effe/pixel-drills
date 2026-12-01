@@ -1,0 +1,18 @@
+id: iso-crate
+title: An isometric crate
+skills: [view.isometric]
+canvas: { w: 32, h: 32 }
+palette: any, max 6 colours
+brief: |
+  Draw an isometric crate with a rhombus top, a left face and a right face. Every slanted edge must be a clean 2:1 line: runs of exactly 2 pixels. Light from the top left.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: orphans, max: 2 }
+rubric:
+  - "Every slanted edge uses runs of exactly 2 pixels"
+  - "The top is lightest, the left face is medium and the right is darkest"
+  - "Parallel edges use the same runs"
+reviewPrompt: |
+  Critique this isometric crate: line runs, face shapes and light.

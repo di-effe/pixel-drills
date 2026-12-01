@@ -1,0 +1,18 @@
+id: boss-crate-views
+title: "Boss: one crate in three views"
+skills: [view.side, view.top-down, view.three-quarter, view.isometric]
+canvas: { w: 96, h: 32 }
+palette: any, max 8 colours
+brief: |
+  Draw one crate in three views side by side: side view, three-quarter and isometric. Use one palette of at most eight colours, one wood texture and one light from the top left.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 4 }
+rubric:
+  - "Each view shows the right faces (front only, front and top, three faces)"
+  - "The isometric edges use clean 2:1 runs"
+  - "The three crates share one palette and one light"
+reviewPrompt: |
+  Critique these three crate views: correct faces, clean isometric lines and consistent light.

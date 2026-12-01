@@ -1,0 +1,16 @@
+id: iso-lines
+title: Six clean 2:1 lines
+skills: [view.isometric]
+canvas: { w: 64, h: 32 }
+palette: any, max 2 colours
+brief: |
+  Draw six separate 2:1 lines on one sheet: three going down to the right and three going down to the left. Each must be a staircase of rows of exactly 2 pixels.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 2 }
+rubric:
+  - "Every row of every line is exactly 2 pixels long"
+  - "The left-going lines are mirrors of the right-going ones"
+reviewPrompt: |
+  Check the runs of these lines. Are all of them exactly 2 pixels?

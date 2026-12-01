@@ -1,0 +1,17 @@
+id: m15-views
+title: Perspective & views
+order: 15
+skills:
+  - { id: view.side, title: Side view, lesson: 'lessons/01-views.md#views' }
+  - { id: view.top-down, title: Top-down view, lesson: 'lessons/01-views.md#views' }
+  - { id: view.three-quarter, title: Three-quarter view, lesson: 'lessons/01-views.md#views' }
+  - { id: view.isometric, title: Isometric 2:1, lesson: 'lessons/01-views.md#isometric' }
+lessons: [lessons/01-views.md, lessons/02-drawing.md]
+generators:
+  - id: view-identify
+    skills: [view.side, view.top-down, view.three-quarter, view.isometric]
+  - id: iso-line-pick
+    skills: [view.isometric]
+  - id: view-mix-spot
+    skills: [view.side, view.top-down, view.three-quarter, view.isometric]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-crate-views.yaml }
