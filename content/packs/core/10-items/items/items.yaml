@@ -4,6 +4,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 1
+  hint: "An icon is seen small, in a crowd of others. What must it manage in a glance?"
   prompt: "What is the main job of an item icon?"
   options:
     - { id: a, text: "To be recognised at a glance, at a small size", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 1
+  hint: "Think of an inventory grid in a game. How big is each little picture?"
   prompt: "At what size are item icons typically drawn in games?"
   options:
     - { id: a, text: "512x512 pixels" }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 1
+  hint: "Before any detail or colour, what do you settle first?"
   prompt: "What do you draw first for a new icon?"
   options:
     - { id: a, text: "The highlights" }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 2
+  hint: "Remove everything except the outline. What do you do to the icon to see only that?"
   prompt: "How do you test an icon's silhouette?"
   options:
     - { id: a, text: "Add more shading until it looks right" }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 1
+  hint: "Describe a potion bottle from the outline only. What are its parts, top to bottom?"
   prompt: "What makes the silhouette of a potion bottle?"
   options:
     - { id: a, text: "A round body with a narrow neck and a stopper", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 2
+  hint: "At this size, small features vanish. What do you do to keep them?"
   prompt: "Why exaggerate features such as a key's teeth or a potion's neck?"
   options:
     - { id: a, text: "Because realism is forbidden" }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 2
+  hint: "Readable icons keep it simple. Which icon has only a few clear colour roles?"
   prompt: "Which icon is the most readable?"
   options:
     - { id: a, text: "Eight colours of equal strength" }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 1
+  hint: "At small sizes one property of colour does most of the work. Which?"
   prompt: "What matters most for readability at small sizes?"
   options:
     - { id: a, text: "Having the most saturated colours" }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 1
+  hint: "Remove the colour and look at what is left. How?"
   prompt: "How can you test whether an icon has enough value contrast?"
   options:
     - { id: a, text: "Convert it to greyscale and check that it keeps its form", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 2
+  hint: "In colour it looks fine, in grey it is flat. What does that say about the colours' lightness?"
   prompt: "An icon looks fine in colour but flat in greyscale. What does that say?"
   options:
     - { id: a, text: "The icon has too many colours" }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 2
+  hint: "If all the colours are close in lightness, what happens between the lit and the shadow sides?"
   prompt: "What happens when all an icon's colours are squeezed into a narrow value range?"
   options:
     - { id: a, text: "The icon looks sharper" }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 2
+  hint: "The slot behind the icon can be any colour. What helps the edge stand out?"
   prompt: "Why do many icons have a dark or selectively coloured outline?"
   options:
     - { id: a, text: "To use up the colour budget" }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 2
+  hint: "Icons are read at the size players see them. At what zoom, and next to what?"
   prompt: "At which zoom do you judge icon readability?"
   options:
     - { id: a, text: "At 1x, next to the other icons and on the real background", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 3
+  hint: "The potion disappears on a dark slot. What can you add that separates it?"
   prompt: "A potion icon vanishes on a dark inventory slot. What is a likely fix?"
   options:
     - { id: a, text: "Make the icon darker" }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 3
+  hint: "You only have 16 pixels. Where do they matter most?"
   prompt: "You have 16x16 pixels for a book icon. Where do you spend them?"
   options:
     - { id: a, text: "On readable page text" }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 1
+  hint: "A set of icons should look lit by the same world. What do they all share?"
   prompt: "What should all icons in a set share?"
   options:
     - { id: a, text: "Exactly the same shape" }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 1
+  hint: "A set is one family. Where do all its colours come from?"
   prompt: "How should the colours of a set be chosen?"
   options:
     - { id: a, text: "From one shared palette, with shared ramps for materials", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 2
+  hint: "One icon uses colours no other icon has. What does it look like next to the rest?"
   prompt: "One icon in a set uses a colour family no other icon uses. What is the effect?"
   options:
     - { id: a, text: "It makes the set look richer" }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 2
+  hint: "Three icons are lit from one side and one from the other. What is wrong with the odd one?"
   prompt: "Three icons are lit from the top left and the fourth from the bottom right. What is wrong?"
   options:
     - { id: a, text: "Nothing: variety is good" }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 2
+  hint: "One icon has much finer detail than the rest. Does it look like it belongs?"
   prompt: "A set has four flat-shaded icons and one with fine texture. What does that cause?"
   options:
     - { id: a, text: "It looks more premium" }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 3
+  hint: "Some icons have outlines, some do not. What does that say about the set?"
   prompt: "A set mixes black outlines and no outlines. What is the effect?"
   options:
     - { id: a, text: "The icons look inconsistent, as if made by different artists", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 2
+  hint: "Pixels should be one size across the set. Why?"
   prompt: "Why keep one pixel density across a whole set?"
   options:
     - { id: a, text: "Because editors require it" }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 2
+  hint: "A front view next to a top-down view. What does that look like in one game?"
   prompt: "Why pick one viewing angle for a set?"
   options:
     - { id: a, text: "Because angles are copyrighted" }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 3
+  hint: "The chest shows its top, the sword shows its side. Are they in the same view?"
   prompt: "A chest drawn with its top visible sits next to a sword drawn from the straight side. Is that fine?"
   options:
     - { id: a, text: "Yes, always" }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 2
+  hint: "To judge a set you need to see it together, at game size. How?"
   prompt: "How do you check a set for consistency?"
   options:
     - { id: a, text: "Put all the icons side by side at 1x and compare light, palette, detail and view", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 3
+  hint: "Two icons both have metal. What would make it the same material?"
   prompt: "Two icons both contain metal. How should the metal be coloured?"
   options:
     - { id: a, text: "A different ramp for each" }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 3
+  hint: "Sharing colours across icons saves something and unifies the set. What?"
   prompt: "What is a benefit of shared ramps across a set?"
   options:
     - { id: a, text: "It makes every icon identical" }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 3
+  hint: "Icons live in the game, not in your editor. Where should you look at the finished one?"
   prompt: "Where should you look at a finished icon before calling it done?"
   options:
     - { id: a, text: "On an empty white canvas only" }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 4
+  hint: "A rare item can be shown without more detail. What can you add within the palette?"
   prompt: "How can you show an item is rare without more detail?"
   options:
     - { id: a, text: "With a distinct accent colour or glow, within the set's palette", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 3
+  hint: "A shared grid keeps sizes equal. What does it keep uniform?"
   prompt: "Why draw a whole icon set on one canvas grid, such as 16x16 cells?"
   options:
     - { id: a, text: "Because it makes files compress better" }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 3
+  hint: "Two icons have the same value and different hues. Small, in grey, what happens?"
   prompt: "Two icons have the same value but different hues. At small sizes..."
   options:
     - { id: a, text: "They are always easy to tell apart" }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 2
+  hint: "The set is lit from the top left. Where does the highlight belong on each form?"
   prompt: "Where does an icon's highlight belong in a set lit from the top left?"
   options:
     - { id: a, text: "On the bottom right" }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 3
+  hint: "A shadow on some icons and not others would look wrong. What is the rule for sets?"
   prompt: "Should icons in a set have cast shadows?"
   options:
     - { id: a, text: "Only if the set does so consistently, in the same direction", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 3
+  hint: "Build from the basic to the fine: shape first. What is the order after that?"
   prompt: "What is a sensible order when drawing an icon?"
   options:
     - { id: a, text: "Highlight, then silhouette" }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 3
+  hint: "A messy icon at 1x has too much going on. What do you do first?"
   prompt: "An icon looks messy at 1x. What is the usual fix?"
   options:
     - { id: a, text: "Add more small details" }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 4
+  hint: "Items must differ, but still match. What can change, and what must stay shared?"
   prompt: "How can items in one set still look different from each other?"
   options:
     - { id: a, text: "By changing the light for each" }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 2
+  hint: "A sword is long and thin, which disappears at small sizes. What do you exaggerate?"
   prompt: "Which proportion trick helps a sword icon read at 16x16?"
   options:
     - { id: a, text: "A thick, clearly longer blade and an oversized hilt", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [items.icons]
   difficulty: 2
+  hint: "Describe a key from its outline: what are its parts?"
   prompt: "Which parts make a key readable?"
   options:
     - { id: a, text: "A single line" }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [items.perspective-consistency]
   difficulty: 3
+  hint: "One icon much darker than its neighbours stands out. What range should they share?"
   prompt: "Why should icons in one set have a similar overall brightness range?"
   options:
     - { id: a, text: "So the file is smaller" }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [items.readability]
   difficulty: 3
+  hint: "An icon meets many backgrounds. Which two extremes should you check it against?"
   prompt: "How can you check an icon against different backgrounds?"
   options:
     - { id: a, text: "Check it on white only" }
