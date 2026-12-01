@@ -1,36 +1,49 @@
+import './ui/style.css';
+import './generators';
+import './questions';
 import { loadProgress, exportProgress, importProgress, saveProgress } from './core/progress';
+import { el } from './ui/dom';
+import { mountPractice } from './ui/practice';
 
 const app = document.getElementById('app')!;
 let progress = loadProgress();
+let unmount: (() => void) | undefined;
 
-function render(): void {
-  app.replaceChildren();
-  const h1 = document.createElement('h1');
-  h1.textContent = 'Pixel Drills';
-  const p = document.createElement('p');
-  p.textContent = 'Skeleton running. Sessions arrive in milestone 2.';
+function home(host: HTMLElement): void {
+  const exportBtn = el('button', {
+    type: 'button',
+    onclick: () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([exportProgress(progress)], { type: 'application/json' }));
+      a.download = 'progress-pixel-drills.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    },
+  }, 'Export progress');
 
-  const exportBtn = document.createElement('button');
-  exportBtn.textContent = 'Export progress';
-  exportBtn.onclick = () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([exportProgress(progress)], { type: 'application/json' }));
-    a.download = 'progress-pixel-drills.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
-
-  const file = document.createElement('input');
-  file.type = 'file';
-  file.accept = 'application/json';
-  file.ariaLabel = 'Import progress';
+  const file = el('input', { type: 'file', accept: 'application/json', 'aria-label': 'Import progress' });
   file.onchange = async () => {
     const f = file.files?.[0];
     if (!f) return;
     const r = importProgress(await f.text());
-    if (r.ok) { progress = r.progress; saveProgress(progress); render(); }
+    if (r.ok) { progress = r.progress; saveProgress(progress); route(); }
     else alert(`Import failed: ${r.error}`);
   };
-  app.append(h1, p, exportBtn, file);
+  host.append(
+    el('p', {}, 'Train your eye for pixel art. Sessions and the module map arrive in a later milestone; for now, try ',
+      el('a', { href: '#/practice' }, 'Practice'), '.'),
+    exportBtn, ' ', file);
 }
-render();
+
+function route(): void {
+  unmount?.();
+  unmount = undefined;
+  const page = el('main');
+  const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'), el('a', { href: '#/' }, 'Home'), el('a', { href: '#/practice' }, 'Practice'));
+  app.replaceChildren(nav, page);
+  if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
+  else if (location.hash.startsWith('#/lesson/')) page.append(el('p', {}, 'Lessons arrive with the lesson reader (milestone 4).'));
+  else home(page);
+}
+window.addEventListener('hashchange', route);
+route();

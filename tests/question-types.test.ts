@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { createRng } from '../src/core/rng';
+import { generators, questionTypes } from '../src/core/registry';
+import '../src/generators';
+import '../src/questions';
+import { tokenizeInline } from '../src/ui/inline-md';
+
+describe('question types', () => {
+  it('registers dir-ring, pick-correct and spot-error', () => {
+    expect(questionTypes.ids()).toEqual(expect.arrayContaining(['dir-ring', 'pick-correct', 'spot-error']));
+  });
+  it('every generator emits a registered type whose check accepts its own answer and rejects others', () => {
+    for (const id of generators.ids()) {
+      for (let s = 1; s <= 30; s++) {
+        const q = generators.get(id)(createRng(s), { seed: s, difficulty: 1 + (s % 5) }, { source: 'test' });
+        const def = questionTypes.get(q.type);
+        expect(def.check(q, q.answer), `${id} #${s}`).toBe(true);
+        expect(def.check(q, '__nope__'), `${id} #${s}`).toBe(false);
+        expect(q.hint, `${id} has a hint`).toBeTruthy();
+      }
+    }
+  });
+});
+
+describe('inline markdown', () => {
+  it('tokenizes bold, italic, code and plain text', () => {
+    expect(tokenizeInline('a **b** *c* `d` e')).toEqual([
+      { kind: 'text', text: 'a ' }, { kind: 'strong', text: 'b' }, { kind: 'text', text: ' ' },
+      { kind: 'em', text: 'c' }, { kind: 'text', text: ' ' }, { kind: 'code', text: 'd' }, { kind: 'text', text: ' e' },
+    ]);
+  });
+  it('never produces HTML: angle brackets stay text', () => {
+    expect(tokenizeInline('<b>x</b>')).toEqual([{ kind: 'text', text: '<b>x</b>' }]);
+  });
+});

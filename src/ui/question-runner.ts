@@ -1,0 +1,129 @@
+import { questionTypes, type QuestionUi, type QuestionView } from '../core/registry';
+import type { QuestionInstance } from '../core/types';
+import { el, inline } from './dom';
+import { zoom } from './zoom-state';
+
+export interface QuestionOutcome {
+  correct: boolean;
+  chosen: unknown;
+  hintUsed: boolean;
+  ms: number;
+}
+
+export interface RunOptions {
+  /** e.g. "Question 3 of 10". */
+  progressLabel?: string;
+  nextLabel?: string;
+  /** Abort when the view goes away: listeners are removed and the promise never settles. */
+  signal?: AbortSignal;
+}
+
+const debugOn = (): boolean => new URLSearchParams(location.search).has('debug');
+
+/**
+ * Shows one question: prompt, the type's own UI, hint (H), zoom toggle (Z), then a feedback panel
+ * with the explanation. Enter moves on. Resolves when the learner presses Next.
+ */
+export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOptions = {}): Promise<QuestionOutcome> {
+  const def = questionTypes.get(q.type);
+  return new Promise((resolve) => {
+    const started = performance.now();
+    let answered = false, finished = false, hintUsed = false;
+    let view: QuestionView | undefined;
+    let result: { correct: boolean; chosen: unknown } | undefined;
+    const zoomCbs: (() => void)[] = [];
+    const keyCbs: ((e: KeyboardEvent) => boolean)[] = [];
+    const unsubZoom = zoom.subscribe(() => zoomCbs.forEach((cb) => cb()));
+
+    const ui: QuestionUi = {
+      zoomLarge: () => zoom.large,
+      onZoom: (cb) => { zoomCbs.push(cb); },
+      onKey: (cb) => { keyCbs.push(cb); },
+      submit(chosen) {
+        if (answered) return;
+        answered = true;
+        const correct = def.check(q, chosen);
+        result = { correct, chosen };
+        view?.reveal(chosen, correct);
+        showFeedback(correct, chosen);
+      },
+    };
+
+    const zoomBtn = el('button', { type: 'button', class: 'tool-btn', onclick: () => zoom.toggle() });
+    const syncZoomBtn = (): void => {
+      zoomBtn.textContent = zoom.large ? 'Zoom: large (Z)' : 'Zoom: 1× game scale (Z)';
+      zoomBtn.setAttribute('aria-pressed', String(!zoom.large));
+    };
+    syncZoomBtn();
+    zoomCbs.push(syncZoomBtn);
+
+    const hintBox = el('p', { class: 'hint', hidden: true, role: 'note' });
+    const hintBtn = q.hint
+      ? el('button', { type: 'button', class: 'tool-btn', onclick: () => showHint() }, 'Show hint (H)')
+      : null;
+    const showHint = (): void => {
+      if (!q.hint || answered || hintUsed) return;
+      hintUsed = true;
+      hintBox.hidden = false;
+      hintBox.replaceChildren(el('strong', {}, 'Hint: '), ...inline(q.hint), ' (a hint lowers your score)');
+      if (hintBtn) hintBtn.disabled = true;
+    };
+
+    const feedback = el('div', { class: 'feedback', 'aria-live': 'polite' });
+    const body = el('div', { class: 'q-body' });
+    const next = el('button', { type: 'button', class: 'next-btn', onclick: () => finish() }, opts.nextLabel ?? 'Next (Enter)');
+
+    function showFeedback(correct: boolean, chosen: unknown): void {
+      const lines: Node[] = [
+        el('p', { class: 'verdict' }, correct ? '✓ Correct' : '✗ Not quite'),
+        el('p', {}, ...inline(q.explain.correct)),
+      ];
+      const why = !correct ? q.explain.perOption?.[String(chosen)] : undefined;
+      if (why) lines.splice(1, 0, el('p', { class: 'why-wrong' }, el('strong', {}, 'Your pick: '), ...inline(why)));
+      if (q.explain.lessonRef) {
+        lines.push(el('p', {}, el('a', { class: 'theory-link', href: `#/lesson/${q.explain.lessonRef}` }, 'Show me the theory')));
+      }
+      if (debugOn()) {
+        lines.push(el('pre', { class: 'debug' }, `${q.id}\n${JSON.stringify(q.provenance)}`));
+      }
+      feedback.className = `feedback ${correct ? 'is-right' : 'is-wrong'}`;
+      feedback.replaceChildren(...lines, next);
+      next.focus();
+    }
+
+    function cleanup(): void {
+      document.removeEventListener('keydown', onKey);
+      unsubZoom();
+    }
+
+    function finish(): void {
+      if (finished || !answered || !result) return;
+      finished = true;
+      cleanup();
+      resolve({ ...result, hintUsed, ms: Math.round(performance.now() - started) });
+    }
+
+    function onKey(e: KeyboardEvent): void {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'z') { zoom.toggle(); e.preventDefault(); return; }
+      if (k === 'h') { showHint(); e.preventDefault(); return; }
+      if (k === 'enter' && answered) { e.preventDefault(); finish(); return; }
+      if (!answered) for (const cb of keyCbs) if (cb(e)) { e.preventDefault(); return; }
+    }
+    document.addEventListener('keydown', onKey);
+    opts.signal?.addEventListener('abort', () => { finished = true; cleanup(); });
+
+    host.replaceChildren(el('section', { class: 'question', 'aria-label': 'Question' },
+      el('div', { class: 'q-meta' },
+        opts.progressLabel ? el('span', {}, opts.progressLabel) : null,
+        el('span', {}, `Difficulty ${q.difficulty}/5`),
+        el('span', {}, q.skill.slice(0, 2).join(', '))),
+      el('p', { class: 'prompt' }, ...inline(q.prompt)),
+      el('div', { class: 'tools' }, zoomBtn, hintBtn),
+      hintBox, body, feedback));
+    view = def.mount(body, q, ui);
+  });
+}

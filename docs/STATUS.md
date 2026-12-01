@@ -7,12 +7,15 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 **M1 — Renderers + prototype port** (see CLAUDE.md §11)
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] M2.1 Question type `mcq` (registry + UI + feedback panel; see CLAUDE.md §5, §9). Check src/questions/ and src/ui/ for what exists first
+- [ ] M2.2 Authored items in the browser: loader for `content/` via `import.meta.glob(?raw)` (the node loader uses fs), item slots/variants expansion + option shuffle, `mcq` question type (+ a few real M05 items so it can be tried); wire authored items into Practice
+- [ ] M2.3 `click-pixel` question type (zoomed grid, tolerance radius) + a generator for it (e.g. `tone-click` or `orphans-click`)
+- [ ] M2.4 Session runner proper: a mixed session of N questions with end summary (scheduler comes in M3)
 
 ## In progress
 (nothing)
 
 ## Done
+- [x] M2.1 Question-type framework + UI: `QuestionTypeDef {id, check, mount}` / `QuestionUi` in `core/registry.ts`; `ImageRef {renderer, params}` + `renderers` registry (`render/image-ref.ts`) so generic types draw any generator's images (light generators register `light-shaded`); `QuestionInstance.hint`. UI: `src/ui/` (dom helpers, `inline-md` tokenizer, `zoom-state` persisted, `figure` = canvas at integer scale + 1x preview, `question-runner` with hint H / zoom Z / Enter / digit keys / feedback panel / `?debug`, `practice` view, hash router in `main.ts`, `style.css` dark+light, 360px OK). Types: `dir-ring`, `pick-correct`, `spot-error` in `src/questions/`. Verified in headless Chromium at 900 and 360 px (`tools/ui-smoke.mjs`, no console errors). 4 new tests
 - [x] M1.6 `src/generators/shading-spot-error.ts` (`spot-error`; ids none/pillow/castWrong/mixedHighlight/banding/reflectedTooBright/noCoreShadow, errors unlock by difficulty; lamp/form chosen so the error is always visible, tests diff against the clean render). Renderer: new errors banding/reflectedTooBright/noCoreShadow (edge-distance BFS); reflected-light threshold changed -0.45 -> -0.3 (`REFLECT_D`) because the prototype value never showed at 32 px. reflectedTooBright is sphere-only. 5 generator tests + 2 renderer tests
 - [x] M1.5 `src/generators/light-pick-correct.ts` (`pick-correct`; 4 options: correct / mirrored-or-opposite / pillow / other side; payload `{lamp, options[{id, image: LightDirectionPayload}]}`, `LightDirectionPayload` gained optional `error`), 4 tests incl. 1,000-seed uniqueness; preview case added (green strip marks the correct option). Contact sheet looked at: fine
 - [x] M1.4 `src/generators/light-direction.ts` (registered in `generators/index.ts`; payload = render params, `renderPayload` redraws; random form/hue/hue-shift/stage/mirroring; difficulty 1–5 picks shapes + low contrast), 5 tests incl. 1,000-seed uniqueness; `npm run preview -- <id> [count] [difficulty]` writes `tools/out/<id>.png` (add a case in `renderInstance` per generator). Contact sheet looked at: all 5 forms fine. Only 8 directions; 16 + elevation need renderer work
@@ -26,7 +29,9 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (none)
 
 ## Notes for the next session
-- M1.6 hint: reuse `renderPayload` (now takes `error`) and the preview tool; `renderShaded` already supports errors pillow/castWrong/mixed. 16 directions + elevation (hard mode) not yet supported by the renderer.
+- UI verification: see header of `tools/ui-smoke.mjs` (vite preview + headless chromium over CDP; screenshots to `tools/out/`, look at them).
+- Theory link goes to `#/lesson/<ref>`; the lesson reader (M4) doesn't exist yet, the router shows a placeholder.
+- (done) M1.6 hint: reuse `renderPayload` (now takes `error`) and the preview tool; `renderShaded` already supports errors pillow/castWrong/mixed. 16 directions + elevation (hard mode) not yet supported by the renderer.
 - (done) M1.2 hint: `reference/shading-quiz.html` is ~280 lines; read it whole, port normals → Lambert → bands into `src/render/shading.ts` using `PixelBuffer` and `Ramp` (outline = ramp[0]; reflected light where d < -0.45 on curved surfaces; cast-shadow ellipse offset away from the light).
 - Ramps: index 0 darkest (outline colour), last lightest.
 - Tests: `npm test`; all checks: `npm run typecheck && npm test && npm run content:check && npm run build`

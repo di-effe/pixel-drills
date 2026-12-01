@@ -19,6 +19,7 @@ npm run build        # static site in dist/, servable by any static server
 npm test             # unit tests
 npm run content:check   # validate all content against the schemas
 npm run content:status  # regenerate docs/content-status.md
+npm run preview -- <generatorId> [count] [difficulty]   # contact sheet PNG in tools/out/
 ```
 
 Runs fully offline; no CDNs, telemetry or accounts. Progress is stored in localStorage;
