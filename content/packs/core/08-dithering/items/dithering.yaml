@@ -4,6 +4,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 1
+  hint: "Dithering uses only the colours you already have. How does it make the eye see another one?"
   prompt: "What is dithering?"
   options:
     - { id: a, text: "Mixing two palette colours in a pattern of single pixels so the eye blends them into an in-between colour", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 1
+  hint: "With few colours, a smooth change is hard. What does dithering let you show?"
   prompt: "What is the main reason to dither?"
   options:
     - { id: a, text: "To make a sprite look more detailed at any size" }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 1
+  hint: "A chessboard has two colours in equal share. What fraction is one colour?"
   prompt: "What coverage does a perfect checkerboard have?"
   options:
     - { id: a, text: "25%" }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 1
+  hint: "Think of a chessboard. How does each row relate to the one above?"
   prompt: "How is a checkerboard dither built?"
   options:
     - { id: a, text: "Every other row filled completely" }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 2
+  hint: "Ordered means decided in advance. What does the matrix fix for every coverage level?"
   prompt: "What is an ordered (Bayer) dither?"
   options:
     - { id: a, text: "A fixed threshold matrix that spreads dots evenly at each coverage level", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 2
+  hint: "A 2x2 block has four cells. Counting from none filled to all filled, how many states?"
   prompt: "How many coverage levels does a 2x2 Bayer matrix give (counting 0% and 100%)?"
   options:
     - { id: a, text: "2" }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 3
+  hint: "A 4x4 block has sixteen cells. How many states from none filled to all filled?"
   prompt: "How many coverage levels does a 4x4 Bayer matrix give (counting 0% and 100%)?"
   options:
     - { id: a, text: "16" }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 3
+  hint: "Going from a sparser to a denser Bayer pattern, do the old dots move or stay?"
   prompt: "Going from a 25% to a 50% Bayer pattern, what happens to the dots?"
   options:
     - { id: a, text: "All the dots move to new positions" }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 1
+  hint: "Noise means no order. How are the dots placed?"
   prompt: "What is noise dither?"
   options:
     - { id: a, text: "Dots placed at random positions", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 2
+  hint: "Random placement means some areas get clumps and others gaps. How does that read?"
   prompt: "Why does noise dither look worse than ordered dither in a gradient?"
   options:
     - { id: a, text: "It uses more colours" }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [dither.texture]
   difficulty: 2
+  hint: "Alternating rows is not a grid of dots. What do the lines remind you of?"
   prompt: "A pattern of alternating rows of two colours is best described as..."
   options:
     - { id: a, text: "A checkerboard" }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 1
+  hint: "Of all the pixels in an area, which share is the second colour?"
   prompt: "What does 'coverage' mean in dithering?"
   options:
     - { id: a, text: "The size of the canvas" }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 2
+  hint: "Four dots in sixteen cells: what fraction?"
   prompt: "A 4x4 repeat of a pattern has 4 dots of the second colour. What is the coverage?"
   options:
     - { id: a, text: "25%", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 2
+  hint: "Eight dots in sixteen cells: what fraction?"
   prompt: "A 4x4 repeat has 8 dots of the second colour, spread evenly. What is the coverage?"
   options:
     - { id: a, text: "25%" }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 2
+  hint: "If the two colours are alike, what does the eye do with the pattern?"
   prompt: "Two colours are close in value. How does a dither between them look?"
   options:
     - { id: a, text: "Harsh: the dots stand out" }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 3
+  hint: "If the two colours are very different, what happens to the pattern's visibility?"
   prompt: "Two colours far apart in value are dithered. What do you see?"
   options:
     - { id: a, text: "A perfectly smooth blend" }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 2
+  hint: "A gradient steps up through patterns. How should the steps be spaced?"
   prompt: "What is the right way to dither a gradient between two flat colours?"
   options:
     - { id: a, text: "Step through ordered patterns of increasing coverage, in bands of equal width", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 2
+  hint: "Compare the two band widths. What should the transition be like instead?"
   prompt: "In a dithered gradient, the 25% band is 8 px wide and the 50% band is 3 px wide. What is the fault?"
   options:
     - { id: a, text: "Dithering cannot use 25% and 50% together" }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 2
+  hint: "No dithering means no in-between tone at all. What is such an edge?"
   prompt: "A 'gradient' goes straight from flat colour A to flat colour B with no dithering. What is it?"
   options:
     - { id: a, text: "A 100% dither" }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 3
+  hint: "Using several styles in one gradient: does it look planned or accidental?"
   prompt: "A gradient uses checker in one band, lines in another and noise in a third. What is wrong?"
   options:
     - { id: a, text: "The three bands should use random patterns" }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 2
+  hint: "A pattern needs space to blend. What happens when the form is only sixteen pixels?"
   prompt: "Should you dither a 16x16 character?"
   options:
     - { id: a, text: "Usually no: the pattern is too big for the form and reads as noise", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 2
+  hint: "Dither needs room for a smooth change. Which kind of area gives that?"
   prompt: "Which area is the best fit for a dither?"
   options:
     - { id: a, text: "The eyes of a 16x16 character" }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 3
+  hint: "When a dithered area moves, what do the individual dots do from frame to frame?"
   prompt: "Why do dithered areas often clash with animation?"
   options:
     - { id: a, text: "Dithering uses too many frames" }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 4
+  hint: "Moving parts and dither do not mix. Which part of the picture can keep it?"
   prompt: "A dithered cloak moves in a walk cycle and shimmers. What is a safe fix?"
   options:
     - { id: a, text: "Add more dither colours" }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 3
+  hint: "Think about what many dots do to the picture, to your time, and to motion."
   prompt: "Why do many pixel art games use dithering only sparingly?"
   options:
     - { id: a, text: "It adds visual noise, costs time to keep clean, and can clash with animation", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [dither.texture]
   difficulty: 1
+  hint: "A regular pattern can suggest a surface. Think of cloth or stripes."
   prompt: "How can a dither pattern be used as a texture?"
   options:
     - { id: a, text: "By randomising every pixel" }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [dither.texture]
   difficulty: 2
+  hint: "A fine grid looks like mesh. Which simple pattern is a grid of dots?"
   prompt: "Which dither pattern suggests a metal mesh or a fine grid?"
   options:
     - { id: a, text: "Alternating whole rows" }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [dither.texture]
   difficulty: 2
+  hint: "A material texture is regular. What is wrong with random clumps in it?"
   prompt: "A cloth texture uses a dither pattern but has random clumps. What is the fix?"
   options:
     - { id: a, text: "Add more colours" }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [dither.texture]
   difficulty: 3
+  hint: "At the edge of a form a pattern should respect the shape. What should it do?"
   prompt: "At the edge of a form, a texture pattern should..."
   options:
     - { id: a, text: "Stop or follow the form, not run across the outline", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 3
+  hint: "One deals with an area of tone, the other with the stair-steps on an edge."
   prompt: "How is dithering different from anti-aliasing?"
   options:
     - { id: a, text: "They are the same thing" }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 3
+  hint: "A mid-tone costs a palette slot. What do you gain by dithering instead?"
   prompt: "Why dither instead of adding a mid-tone to the palette?"
   options:
     - { id: a, text: "A mid-tone is not allowed in pixel art" }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 3
+  hint: "A 50% Bayer pattern is the simplest of them. What does it look like?"
   prompt: "What shape do the dots take in a Bayer 50% pattern?"
   options:
     - { id: a, text: "Vertical stripes" }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 2
+  hint: "A quarter of sixteen cells is four. How are they spaced?"
   prompt: "What does a 25% Bayer pattern look like on a 4x4 repeat?"
   options:
     - { id: a, text: "Four evenly spread dots, none touching", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 2
+  hint: "A pattern with 75% is mostly the second colour. What is it the opposite of?"
   prompt: "A pattern covers 75% of its cells with the second colour. Equivalent to..."
   options:
     - { id: a, text: "The 50% pattern" }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 3
+  hint: "Zoomed in you see dots. Where do you see whether they blend?"
   prompt: "How does zooming in change how you judge a dither?"
   options:
     - { id: a, text: "Zoom has no effect" }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 2
+  hint: "Four colours, three transitions. Where do two neighbouring colours meet?"
   prompt: "A pixel art sky goes from deep blue to pale blue with 4 colours. Where does dithering belong?"
   options:
     - { id: a, text: "Across the whole sky as noise" }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [dither.gradients]
   difficulty: 3
+  hint: "Flat bands with no dither. What visible problem does that make?"
   prompt: "A gradient is made of hard flat bands with no dither. What does it show?"
   options:
     - { id: a, text: "Banding: visible steps", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 3
+  hint: "A pattern is a rhythm. What does one wrong dot do to it?"
   prompt: "Why must a dither pattern be pixel-exact?"
   options:
     - { id: a, text: "Because the editor refuses irregular patterns" }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [dither.patterns]
   difficulty: 3
+  hint: "A matrix fill can do what you would do by hand. What does it do better?"
   prompt: "Your editor has a pattern fill with a Bayer matrix. What is the advantage over drawing the dither by hand?"
   options:
     - { id: a, text: "It chooses the colours for you" }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [dither.when]
   difficulty: 4
+  hint: "The two colours are very close and the area is tiny. Is the cost worth it?"
   prompt: "A gradient between two very close colours is 4 px tall. Should you dither it?"
   options:
     - { id: a, text: "Yes, with a 4x4 Bayer matrix" }
