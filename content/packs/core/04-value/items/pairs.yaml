@@ -1,0 +1,18 @@
+# M04 pair-match items.
+- id: value-terms-match
+  type: pair-match
+  skills: [value.scale, value.contrast, value.grayscale-test]
+  difficulty: 2
+  prompt: "Match each value term to its meaning."
+  pairs:
+    - { id: value, left: "Value", right: "How light or dark a colour looks, whatever its hue" }
+    - { id: contrast, left: "Contrast", right: "The difference in value between two neighbouring areas" }
+    - { id: gray, left: "Grayscale test", right: "Viewing the picture without colour to check its value structure" }
+    - { id: neg, left: "Negative space", right: "The empty areas around and between shapes" }
+  explain:
+    correct: "Value is the property you are judging, contrast is the difference between two values, the grayscale test is how you check both, and negative space is the shape of what is left empty."
+    perOption:
+      value: "Value is separate from hue and saturation."
+      contrast: "High contrast means a big value gap, which reads clearly at 1×."
+      gray: "If the shapes merge in grey, the value structure is weak, whatever the colours."
+      neg: "Gaps are part of the silhouette and help separate parts."

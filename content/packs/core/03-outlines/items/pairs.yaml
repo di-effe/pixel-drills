@@ -1,0 +1,18 @@
+# M03 pair-match items.
+- id: outline-style-match
+  type: pair-match
+  skills: [outline.full, outline.selective, outline.colour]
+  difficulty: 2
+  prompt: "Match each outline style to how it behaves."
+  pairs:
+    - { id: black, left: "Full black outline", right: "One near-black colour all the way round, whatever the light" }
+    - { id: coloured, left: "Coloured outline", right: "A dark colour from the sprite's own ramp, softer than black" }
+    - { id: selout, left: "Selective outline (sel-out)", right: "Lighter on the lit edges, dark on the shadow side" }
+    - { id: none, left: "No outline", right: "The fill alone separates the shape from the background" }
+  explain:
+    correct: "The styles differ in how much they separate the sprite from the background and how closely they follow the light. Full outlines read best on busy backgrounds; sel-out and no outline need more room and more control."
+    perOption:
+      black: "The black outline ignores the light, which keeps edges strong and consistent."
+      coloured: "A coloured outline keeps the palette together and is softer than black."
+      selout: "Sel-out follows the light by lightening the edge that faces it."
+      none: "Without an outline the fill must contrast with the background, which you cannot control."
