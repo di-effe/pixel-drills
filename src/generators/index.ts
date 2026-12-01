@@ -1,5 +1,7 @@
 import { generators, renderers } from '../core/registry';
 import { curveClickBump, curveMonotonic } from './curve-monotonic';
+import { circleClickBump, circlePickBest } from './circles';
+import { silhouetteGuess } from './silhouette-guess';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { linePickClean } from './line-pick-clean';
@@ -24,6 +26,9 @@ generators.register('line-pick-clean', linePickClean);
 generators.register('doubles-click', doublesClick);
 generators.register('curve-monotonic', curveMonotonic);
 generators.register('curve-click-bump', curveClickBump);
+generators.register('circle-pick-best', circlePickBest);
+generators.register('circle-click-bump', circleClickBump);
+generators.register('silhouette-guess', silhouetteGuess);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
