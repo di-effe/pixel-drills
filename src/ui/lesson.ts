@@ -80,7 +80,7 @@ export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): (
       const src = rng.pick(pool);
       const seed = Math.floor(Math.random() * 2 ** 31);
       const q = src.make(seed, (src.difficulty ?? rng.int(1, 3)) as Difficulty);
-      await runQuestion(quiz, q, { progressLabel: `Quiz ${i + 1} of ${QUIZ_LENGTH}`, signal: ctl.signal });
+      await runQuestion(quiz, q, { progressLabel: `Quiz ${i + 1} of ${QUIZ_LENGTH}`, signal: ctl.signal, scored: false });
     }
     if (!ctl.signal.aborted) {
       quiz.replaceChildren(el('p', {}, 'Quiz done. It does not change your progress; use a session for that.'));

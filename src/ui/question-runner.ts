@@ -15,6 +15,8 @@ export interface RunOptions {
   /** e.g. "Question 3 of 10". */
   progressLabel?: string;
   nextLabel?: string;
+  /** False where nothing is scored (Practice, the lesson quiz): the hint then does not warn about the score. Default true. */
+  scored?: boolean;
   /** Abort when the view goes away: listeners are removed and the promise never settles. */
   signal?: AbortSignal;
 }
@@ -58,13 +60,13 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
 
     const hintBox = el('p', { class: 'hint', hidden: true, role: 'note' });
     const hintBtn = q.hint
-      ? el('button', { type: 'button', class: 'tool-btn', onclick: () => showHint() }, 'Show hint (H)')
+      ? el('button', { type: 'button', class: 'tool-btn', title: 'A nudge about how to look at it, not the answer', onclick: () => showHint() }, 'Show hint (H)')
       : null;
     const showHint = (): void => {
       if (!q.hint || answered || hintUsed) return;
       hintUsed = true;
       hintBox.hidden = false;
-      hintBox.replaceChildren(el('strong', {}, 'Hint: '), ...inline(q.hint), ' (a hint lowers your score)');
+      hintBox.replaceChildren(el('strong', {}, 'Hint: '), ...inline(q.hint), opts.scored === false ? '' : ' (a hint lowers your score)');
       if (hintBtn) hintBtn.disabled = true;
     };
 

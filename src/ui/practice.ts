@@ -104,7 +104,7 @@ export function mountPractice(host: HTMLElement): () => void {
       const seed = Math.floor(Math.random() * 2 ** 31);
       const difficulty = Number(diffSel.value) as Difficulty;
       const q = makeQuestion(seed, difficulty);
-      const out = await runQuestion(stage, q, { progressLabel: `Question ${tally.total + 1}`, signal: mine.signal });
+      const out = await runQuestion(stage, q, { progressLabel: `Question ${tally.total + 1}`, signal: mine.signal, scored: false });
       if (mine.signal.aborted) return;
       tally.total++;
       if (out.correct) tally.right++;
