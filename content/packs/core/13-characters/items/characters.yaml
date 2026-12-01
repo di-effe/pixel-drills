@@ -4,6 +4,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 1
+  hint: "To compare bodies, artists use the head as a ruler. How many of them make the full height?"
   prompt: "How are character proportions usually measured?"
   options:
     - { id: a, text: "In heads: the total height divided by the head height", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 1
+  hint: "Chibi means cute and compact. Is the head big or small compared with the body?"
   prompt: "Which proportion is chibi?"
   options:
     - { id: a, text: "About 2 to 3 heads tall", correct: true }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 1
+  hint: "Think of an adult in a figure-drawing class. How many heads tall are they?"
   prompt: "How many heads tall is a realistic adult figure?"
   options:
     - { id: a, text: "About 7 to 8", correct: true }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 2
+  hint: "At 16 pixels, the face needs room. What do you give the head so the eyes fit?"
   prompt: "Why do many games choose 3 to 4 heads for a 16x16 character?"
   options:
     - { id: a, text: "The head is big enough for eyes, and the body is still readable", correct: true }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 2
+  hint: "Divide the height by the number of heads. How tall is one?"
   prompt: "A character is 32 px tall and 8 heads tall. How tall is the head?"
   options:
     - { id: a, text: "4 px", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 2
+  hint: "Eight heads in 16 pixels. How big is one head, and is there space for a face?"
   prompt: "Why is a realistic 8-head proportion hard at 16 px?"
   options:
     - { id: a, text: "The head is only 2 px, with no room for a face", correct: true }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 2
+  hint: "You need room for a face at 16 pixels. Which proportion gives the head more pixels?"
   prompt: "Your canvas is 16x16 and you want a clear face. What is the best proportion?"
   options:
     - { id: a, text: "Chibi or cartoon, with a head of 4 to 6 px", correct: true }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 2
+  hint: "A game's cast should share a rule. What does one hero at 3 heads and enemies at 7 look like?"
   prompt: "A game has a hero with 3 heads and enemies with 7 heads. What is the problem?"
   options:
     - { id: a, text: "The characters look like they come from different games", correct: true }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 3
+  hint: "As the head grows relative to the body, what happens to the legs?"
   prompt: "What usually happens to the legs when you go from realistic to chibi?"
   options:
     - { id: a, text: "They get much shorter in relation to the head", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [chars.proportions]
   difficulty: 3
+  hint: "Scaling the 16x16 up looks blocky. What is the better way to get a 32x32 version?"
   prompt: "What is the best way to draw the same hero at 32x32 after a 16x16 version?"
   options:
     - { id: a, text: "Redraw it, spending the extra pixels where they help", correct: true }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 1
+  hint: "Fill a character with one flat colour. What remains?"
   prompt: "What is a silhouette?"
   options:
     - { id: a, text: "The outline of a character filled with a single colour", correct: true }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 1
+  hint: "A silhouette test removes colour and detail. How do you do that, and at what size?"
   prompt: "How do you test the silhouette of a design?"
   options:
     - { id: a, text: "Fill it with black and view it at 1x", correct: true }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 2
+  hint: "Arms pressed against the torso. What does the outline show?"
   prompt: "In a key pose the arms are pressed against the torso. What is the effect on the silhouette?"
   options:
     - { id: a, text: "The arms disappear in the outline", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 2
+  hint: "A walking figure with legs together is one block. What would make it read?"
   prompt: "What makes a walking pose easy to read in silhouette?"
   options:
     - { id: a, text: "A gap between the legs", correct: true }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 2
+  hint: "Two characters that look alike in a silhouette. What do you give one of them?"
   prompt: "How do you make two characters easy to tell apart?"
   options:
     - { id: a, text: "Give each a different feature that sticks out of the body", correct: true }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 3
+  hint: "A sword held flat on the body is lost in the shape. Where should it be held?"
   prompt: "A sword is held flat against the hero's body. How can the silhouette be improved?"
   options:
     - { id: a, text: "Hold it away from the body, so the blade shows in the outline", correct: true }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 3
+  hint: "Colour can disguise a weak shape. Which do you design first?"
   prompt: "Why test the silhouette before adding colour?"
   options:
     - { id: a, text: "Colour can hide a weak shape, and the shape is the first thing the player reads", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 3
+  hint: "A silhouette is seen against something. Where does it matter most?"
   prompt: "Where does the silhouette of a character matter the most?"
   options:
     - { id: a, text: "Against the background it appears on in the game", correct: true }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 3
+  hint: "A huge head and tiny arms against the body. What happens to the arms in the outline?"
   prompt: "A chibi character has a huge head and tiny arms against the body. What is the risk?"
   options:
     - { id: a, text: "The arms get lost in the outline", correct: true }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [chars.silhouette]
   difficulty: 4
+  hint: "A select screen shows a pose. Which pose shows limbs and props clearly?"
   prompt: "Which pose is the best for a character-select screen?"
   options:
     - { id: a, text: "A pose with limbs and props away from the body", correct: true }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 1
+  hint: "Look at a character facing you. What comes in pairs, side by side?"
   prompt: "What does a front view of a character show?"
   options:
     - { id: a, text: "A symmetrical body, with two eyes and two legs side by side", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 1
+  hint: "From the side, what narrows, and what does the foot point at?"
   prompt: "What are the signs of a side view?"
   options:
     - { id: a, text: "A narrower body, one eye and a foot pointing in the walking direction", correct: true }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 2
+  hint: "Some characters from the side, some from the front, in one game. How does the scene look?"
   prompt: "A game has a hero drawn from the side and enemies drawn from the front. What is the result?"
   options:
     - { id: a, text: "The scene looks inconsistent", correct: true }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 2
+  hint: "Side-view games need left and right. What do many do with one drawing?"
   prompt: "How do many side-view games draw characters facing left?"
   options:
     - { id: a, text: "They mirror the right-facing sprite", correct: true }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 3
+  hint: "Mirroring flips everything. What details must not be flipped?"
   prompt: "When should you not mirror a sprite?"
   options:
     - { id: a, text: "When it has details that matter on one side, such as text, a scar or a held item", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 3
+  hint: "Four directions, but left and right are mirrors. How many drawings do you need?"
   prompt: "A top-down game needs the hero to walk in four directions. How many views do you draw at a minimum?"
   options:
     - { id: a, text: "Three: front, back and one side, with the side mirrored", correct: true }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 3
+  hint: "A three-quarter view has no symmetry. What does that do to your workload?"
   prompt: "Why is the three-quarter view more work than the front or the side?"
   options:
     - { id: a, text: "Nothing is symmetrical and every part has its own foreshortening", correct: true }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [chars.views]
   difficulty: 3
+  hint: "Turning the character should not change its height. What does a 2 px difference cause?"
   prompt: "The side view of your hero is 2 px taller than the front view. What is wrong?"
   options:
     - { id: a, text: "The views do not match in height, so the character jumps when it turns", correct: true }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [chars.small-scale]
   difficulty: 1
+  hint: "Eyes on a 16x16 sprite are tiny. How many pixels, and what colour?"
   prompt: "How are eyes drawn on a 16x16 character?"
   options:
     - { id: a, text: "One or two pixels in a dark colour", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [chars.small-scale]
   difficulty: 2
+  hint: "At this size, do more face details help or add noise?"
   prompt: "Should a 16x16 character have a nose and a mouth?"
   options:
     - { id: a, text: "No, they add noise at that size", correct: true }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [chars.small-scale]
   difficulty: 2
+  hint: "On a head, are the eyes at the top, the middle, or somewhere else?"
   prompt: "Where do the eyes sit on the head, about?"
   options:
     - { id: a, text: "A little below the middle of the head", correct: true }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [chars.small-scale]
   difficulty: 2
+  hint: "Small hands and feet vanish at small sizes. What do you do to them?"
   prompt: "What should you do with hands and feet at small sizes?"
   options:
     - { id: a, text: "Draw them a little bigger than real", correct: true }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [chars.small-scale]
   difficulty: 3
+  hint: "A one-pixel outline on a character separates something from something. What?"
   prompt: "What does a one-pixel outline do for a character?"
   options:
     - { id: a, text: "It separates it from the ground and the background", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [chars.palette]
   difficulty: 1
+  hint: "A small character with a few colours. How many roughly?"
   prompt: "How many colours does a small game character often use?"
   options:
     - { id: a, text: "About 6 to 10", correct: true }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [chars.palette]
   difficulty: 2
+  hint: "A character palette is made of short ramps. How many steps does each need?"
   prompt: "How is a character palette best organised?"
   options:
     - { id: a, text: "As short ramps: one per main part, with 2 to 3 steps", correct: true }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [chars.palette]
   difficulty: 2
+  hint: "The hero and the NPCs both have skin. Why not make it the same ramp?"
   prompt: "Why share a skin ramp between the hero and the NPCs?"
   options:
     - { id: a, text: "The palette stays small and the cast looks like one world", correct: true }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [chars.palette]
   difficulty: 3
+  hint: "Shirt and trousers with the same value. What does grey show?"
   prompt: "Shirt and trousers have the same value but different hues. What is the risk?"
   options:
     - { id: a, text: "In greyscale they merge into one block", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [chars.palette]
   difficulty: 3
+  hint: "A green hero in a green forest. What can you change to make them stand out?"
   prompt: "A green hero stands in a green forest. What should you change?"
   options:
     - { id: a, text: "Give the hero a main colour that differs from the level, in value or hue", correct: true }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [chars.palette]
   difficulty: 3
+  hint: "Hair and skin of equal value. What happens to the shape of the head in grey?"
   prompt: "Hair and skin have the same value. What is the issue?"
   options:
     - { id: a, text: "The head loses its shape in greyscale", correct: true }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [chars.small-scale]
   difficulty: 3
+  hint: "Check a tiny character at its real size and without colour. How?"
   prompt: "How do you check that a tiny character reads well?"
   options:
     - { id: a, text: "View it at 1x and in greyscale, next to the level it appears in", correct: true }
