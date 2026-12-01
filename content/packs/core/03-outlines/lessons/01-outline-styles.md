@@ -1,0 +1,23 @@
+---
+id: outline-styles
+title: Outline styles
+---
+An outline is a line around the edge of a sprite. It separates the sprite from its background and decides how heavy or soft it feels. There are three main choices, and each one is a trade-off.
+
+## Styles {#styles}
+- **No outline.** The edge is just the colour of the form. It looks soft and blends with the scene, but it needs strong value contrast against the background, or the sprite dissolves.
+- **Black (or near-black) outline.** One dark colour all the way round. It reads on any background and gives a bold, graphic look. On a bright, saturated sprite it can feel heavy, like a cut-out sticker.
+- **Coloured outline.** A dark colour taken from the sprite's own palette, usually the darkest end of its ramp, often hue-shifted. It is softer than black and keeps the sprite's colours together, at the cost of a little contrast.
+
+Whatever you pick, use the same style on every sprite that shares a scene. Mixing black outlines and no outlines in one picture looks like two different games.
+
+An outer outline also costs space. A 16 px sprite with a 1 px outline has 14 px left inside. Plan the size with the outline included.
+
+## Selective outlines {#selout}
+A **selective outline** (sel-out) changes colour along the edge. On the side facing the light the outline is lighter, close to the colour of the form there. On the shadow side it stays dark. The outline stops being a separate line and starts to look like part of the lit form.
+
+The rule: **the outline follows the light**. If the light is at the top-left, the top and left edges are lighter and the bottom and right edges are darkest. If the outline's light side disagrees with the shading, the sprite looks lit from two places at once.
+
+The trade-off: on the lit side the outline is lighter, so against a bright background that edge loses contrast. Check your sel-out on the backgrounds the sprite will actually be seen on.
+
+Sel-out works best on larger sprites. At 8×8 or 16×16 the edge pixels are so few that a plain dark outline reads more clearly.

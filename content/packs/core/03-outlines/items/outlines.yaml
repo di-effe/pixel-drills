@@ -1,0 +1,376 @@
+# M03 authored items: outline styles, sel-out, clean outlines, inner lines.
+- id: outline-black-def
+  type: mcq
+  skills: [outline.full, outline.colour]
+  difficulty: 1
+  prompt: "What is a full black outline?"
+  options:
+    - { id: a, text: "One near-black colour drawn all the way round the sprite", correct: true }
+    - { id: b, text: "An outline that gets darker where the shadow is" }
+    - { id: c, text: "An outline made of several different colours" }
+    - { id: d, text: "A dark background behind the sprite" }
+  explain:
+    correct: "A full outline uses one colour on every side, whatever the light. Black (or near-black) is the classic choice."
+    perOption:
+      b: "That describes a selective outline, where the colour changes with the light."
+      c: "Several colours is a coloured or selective outline. A full black outline is a single colour."
+      d: "The background is not the outline. The outline is part of the sprite's edge."
+
+- id: outline-coloured-def
+  type: mcq
+  skills: [outline.colour]
+  difficulty: 1
+  prompt: "What is usually used as the colour of a coloured outline?"
+  options:
+    - { id: a, text: "The darkest colour of the sprite's own ramp, often hue-shifted", correct: true }
+    - { id: b, text: "The brightest colour of the ramp" }
+    - { id: c, text: "A random bright colour for contrast" }
+    - { id: d, text: "The same colour as the background" }
+  explain:
+    correct: "A dark colour from the sprite's own palette keeps the colours together. It is softer than black and still separates the sprite from its background."
+    perOption:
+      b: "A bright outline is lighter than the fill, so the shape looks inside-out."
+      c: "A random colour clashes with the palette and pulls attention to the edge."
+      d: "That would make the edge disappear. It is the 'no outline' effect, not a coloured outline."
+
+- id: outline-none-when
+  type: mcq
+  skills: [outline.full]
+  difficulty: 2
+  prompt: "When can you leave the outline out?"
+  options:
+    - { id: a, text: "When the sprite has strong value contrast against every background it will be seen on", correct: true }
+    - { id: b, text: "Always: outlines are old-fashioned" }
+    - { id: c, text: "Never: every sprite needs an outline" }
+    - { id: d, text: "Only for sprites smaller than 8 px" }
+  explain:
+    correct: "Without an outline, the edge is separated from the background only by value. If that contrast is strong everywhere, the silhouette still reads."
+    perOption:
+      b: "Style is not the question. Readability is."
+      c: "Many games ship outline-free art. It works when contrast does the job."
+      d: "Tiny sprites often need an outline more, because they have so few pixels to separate."
+
+- id: outline-black-vs-coloured
+  type: mcq
+  skills: [outline.colour]
+  difficulty: 2
+  prompt: "A saturated yellow sprite looks like a heavy sticker with a black outline. What is a common alternative?"
+  options:
+    - { id: a, text: "A dark coloured outline, such as a deep orange-brown from the same ramp", correct: true }
+    - { id: b, text: "A white outline" }
+    - { id: c, text: "A thicker black outline" }
+    - { id: d, text: "A second black outline outside the first" }
+  explain:
+    correct: "A dark tint of the sprite's own colours separates it from the background while staying soft."
+    perOption:
+      b: "A white outline is lighter than the fill, so the shape reads inside-out and glows."
+      c: "A thicker outline makes the heavy look worse."
+      d: "Two outlines add more weight and use up more of the sprite's size."
+
+- id: outline-selout-def
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 1
+  prompt: "What is a selective outline (sel-out)?"
+  options:
+    - { id: a, text: "An outline whose colour changes along the edge: lighter on the lit side, darker on the shadow side", correct: true }
+    - { id: b, text: "An outline drawn only around part of the sprite" }
+    - { id: c, text: "An outline that you select and move in the editor" }
+    - { id: d, text: "Two outlines, one inside the other" }
+  explain:
+    correct: "The outline follows the light. Where light hits, the edge takes a lighter colour. In shadow it stays dark."
+    perOption:
+      b: "A sel-out covers the whole edge. It just changes colour."
+      c: "'Select' refers to the choice of colour per area, not an editor tool."
+      d: "A sel-out is one outline with changing colour."
+
+- id: outline-selout-direction
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 2
+  prompt: "The light comes from the top-left. Where is a sel-out lightest?"
+  variants:
+    - prompt: "A form is lit from the top-left. Which edges of its sel-out are the lightest?"
+  options:
+    - { id: a, text: "The top and left edges", correct: true }
+    - { id: b, text: "The bottom and right edges" }
+    - { id: c, text: "The top and right edges" }
+    - { id: d, text: "All edges equally" }
+  explain:
+    correct: "The edge facing the lamp is lit, so its outline takes a lighter colour. The bottom and right stay darkest."
+    perOption:
+      b: "Those edges face away from the lamp. They are the darkest part of a sel-out."
+      c: "The right edge faces away from a top-left lamp. Only one side matches."
+      d: "Equal edges make a coloured outline, not a sel-out."
+
+- id: outline-selout-conflict
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 3
+  prompt: "A sphere is shaded with the light at the top-left, but its sel-out is lightest at the bottom-right. What does the viewer see?"
+  options:
+    - { id: a, text: "The form looks lit from two places at once, and the outline fights the shading", correct: true }
+    - { id: b, text: "Nothing wrong: the outline is separate from the light" }
+    - { id: c, text: "A more realistic reflected light" }
+    - { id: d, text: "A softer outline" }
+  explain:
+    correct: "The outline is part of the form. If its light side disagrees with the shading, the eye reads two light sources."
+    perOption:
+      b: "In a sel-out the outline is lit like the rest of the form, so it has to agree."
+      c: "Reflected light is a subtle feature inside the form, not a lighter outline on the shadow side."
+      d: "The softness is the same. The problem is the direction."
+
+- id: outline-selout-risk
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 3
+  prompt: "What is the main risk of a sel-out?"
+  options:
+    - { id: a, text: "The lit edge is lighter, so it can lose contrast against a bright background", correct: true }
+    - { id: b, text: "It always makes the sprite larger" }
+    - { id: c, text: "It cannot be used with more than three colours" }
+    - { id: d, text: "It makes the shadow side disappear" }
+  explain:
+    correct: "On the lit side the outline gets close to the fill and to bright backgrounds. Test the sprite on the backgrounds it will meet."
+    perOption:
+      b: "The outline is still one pixel, so the size does not change."
+      c: "A sel-out needs a few ramp colours, but there is no hard limit of three."
+      d: "The shadow side keeps the darkest outline, so it stays clear."
+
+- id: outline-selout-size
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 3
+  prompt: "Why is a sel-out harder to use on an 8×8 sprite?"
+  options:
+    - { id: a, text: "There are so few edge pixels that the colour change reads as noise, and a plain dark outline is clearer", correct: true }
+    - { id: b, text: "Small sprites have no light direction" }
+    - { id: c, text: "Editors cannot make a sel-out at small sizes" }
+    - { id: d, text: "It needs the sprite to be twice as wide as it is tall" }
+  explain:
+    correct: "A sel-out needs several edge pixels per light level. At 8×8 each edge has only a few, so the changes look like random pixels."
+    perOption:
+      b: "Small sprites can be lit just like large ones."
+      c: "The editor does not care about the size."
+      d: "Proportions are not a factor."
+
+- id: outline-budget
+  type: mcq
+  skills: [outline.full]
+  difficulty: 2
+  prompt: "You need a 16×16 sprite with a 1 px outline. How much room is left inside for the form?"
+  options:
+    - { id: a, text: "14×14, because the outline takes one pixel on each side", correct: true }
+    - { id: b, text: "15×15" }
+    - { id: c, text: "16×16: outlines are drawn outside the canvas" }
+    - { id: d, text: "12×12" }
+  explain:
+    correct: "One pixel of outline on the left and one on the right leaves 14 pixels, and the same top to bottom."
+    perOption:
+      b: "That counts the outline on one side only."
+      c: "The outline is part of the sprite and has to fit inside the canvas."
+      d: "That would be a 2 px outline on each side."
+
+- id: outline-thickness
+  type: mcq
+  skills: [outline.full]
+  difficulty: 1
+  prompt: "How thick is a standard outline in small-sprite pixel art?"
+  options:
+    - { id: a, text: "1 pixel", correct: true }
+    - { id: b, text: "2 pixels" }
+    - { id: c, text: "3 pixels" }
+    - { id: d, text: "It should vary around the sprite" }
+  explain:
+    correct: "A 1 px outline is crisp and costs little space. It is the default for sprites up to about 64 px."
+    perOption:
+      b: "Thicker outlines are a deliberate style choice for large pieces, not the default."
+      c: "Three pixels would eat most of a small sprite."
+      d: "A varying thickness is a style choice made on purpose. Without that, keep it even."
+
+- id: outline-double-definition
+  type: mcq
+  skills: [outline.full]
+  difficulty: 2
+  prompt: "What is a double in an outline?"
+  options:
+    - { id: a, text: "A corner pixel that touches its neighbours both sideways and up or down, so the line looks 2 px thick there", correct: true }
+    - { id: b, text: "Two outlines drawn around the same sprite" }
+    - { id: c, text: "The same colour used twice in the palette" }
+    - { id: d, text: "A pixel that is missing from the outline" }
+  explain:
+    correct: "At a diagonal step the pixels should touch only at corners. The extra L-shaped corner pixel thickens the line."
+    perOption:
+      b: "That is a double outline, which is a different thing."
+      c: "Duplicate palette colours are a separate problem and don't show up in the picture."
+      d: "A missing pixel is a gap. A double is an extra one."
+
+- id: outline-double-fix
+  type: mcq
+  skills: [outline.full]
+  difficulty: 2
+  prompt: "How do you fix a double on a diagonal edge?"
+  options:
+    - { id: a, text: "Remove the corner pixel: its neighbours still touch diagonally", correct: true }
+    - { id: b, text: "Add another pixel next to it" }
+    - { id: c, text: "Make the whole outline 2 px thick so it matches" }
+    - { id: d, text: "Change its colour to the fill colour" }
+  explain:
+    correct: "The pixels before and after the corner touch each other diagonally, so the outline stays closed without it."
+    perOption:
+      b: "A second pixel makes the thick spot bigger."
+      c: "Doubling the whole outline changes the style and uses more room, and the diagonal steps then have doubles of their own."
+      d: "A fill-coloured pixel in the outline leaves a notch."
+
+- id: outline-pixel-perfect
+  type: mcq
+  skills: [outline.full]
+  difficulty: 3
+  prompt: "What does the pixel-perfect mode of a pencil tool do?"
+  options:
+    - { id: a, text: "It removes the corner pixel of an L-shape as you draw, so freehand lines have no doubles", correct: true }
+    - { id: b, text: "It snaps lines to the pixel grid" }
+    - { id: c, text: "It smooths lines with in-between colours" }
+    - { id: d, text: "It makes lines exactly 1 px thick even in curves with gaps" }
+  explain:
+    correct: "Freehand strokes often leave L-corners. Pixel-perfect mode deletes them automatically."
+    perOption:
+      b: "Pixels already sit on the grid."
+      c: "Smoothing with colours is anti-aliasing, which is a different technique."
+      d: "It does not fill gaps. It only removes extra corner pixels."
+
+- id: inner-line-def
+  type: mcq
+  skills: [outline.inner]
+  difficulty: 1
+  prompt: "What are inner lines?"
+  options:
+    - { id: a, text: "Lines inside the outline that separate overlapping parts, such as an arm and a torso", correct: true }
+    - { id: b, text: "A second outline around the first" }
+    - { id: c, text: "Lines that are drawn on the background" }
+    - { id: d, text: "The thin part of an outline" }
+  explain:
+    correct: "Inner lines show where one form ends and another begins inside the sprite."
+    perOption:
+      b: "That is a double outline. Inner lines are inside the shape."
+      c: "The background is outside the sprite."
+      d: "Line thickness is not what makes a line an inner line. Where it sits is."
+
+- id: inner-line-value
+  type: mcq
+  skills: [outline.inner]
+  difficulty: 2
+  prompt: "How should the value of an inner line compare with the outer outline?"
+  options:
+    - { id: a, text: "Lighter, so the outer outline stays the loudest line", correct: true }
+    - { id: b, text: "Darker, so it stands out" }
+    - { id: c, text: "Exactly the same" }
+    - { id: d, text: "It doesn't matter" }
+  explain:
+    correct: "A lighter inner line separates the parts without competing with the silhouette."
+    perOption:
+      b: "A darker inner line becomes the loudest line and breaks the form into pieces."
+      c: "The same value is a valid style, but it makes small sprites look busy and cartoon-like."
+      d: "Value does matter: the eye reads the darkest lines first."
+
+- id: inner-line-count
+  type: mcq
+  skills: [outline.inner]
+  difficulty: 2
+  prompt: "A 16×16 sprite has an inner line around every part. What is the likely problem?"
+  options:
+    - { id: a, text: "Too many lines make it busy and flatten its volume", correct: true }
+    - { id: b, text: "Nothing: more lines mean more detail" }
+    - { id: c, text: "The sprite has too few colours" }
+    - { id: d, text: "The outline is too thin" }
+  explain:
+    correct: "Use an inner line only where two forms overlap and colour alone doesn't separate them. At 16×16 every line is a big part of the picture."
+    perOption:
+      b: "Detail you cannot read is noise."
+      c: "Colour count has nothing to do with the number of lines."
+      d: "The outline's thickness is not the issue here."
+
+- id: outline-darker-than-fill
+  type: mcq
+  skills: [outline.colour]
+  difficulty: 1
+  prompt: "Compared with the fill it surrounds, an outline should usually be..."
+  options:
+    - { id: a, text: "darker", correct: true }
+    - { id: b, text: "lighter" }
+    - { id: c, text: "exactly the same value" }
+    - { id: d, text: "a different hue but the same value" }
+  explain:
+    correct: "A darker outline closes the shape and separates it from the background. It reads as an edge."
+    perOption:
+      b: "A lighter outline reads as a glow, and the shape looks inside-out."
+      c: "Same value gives no separation, so the outline has no effect."
+      d: "Hue alone gives little contrast in grayscale. Value does the separating."
+
+- id: outline-consistent-style
+  type: mcq
+  skills: [outline.full, outline.colour]
+  difficulty: 2
+  prompt: "A tileset has sprites with black outlines and a few others with no outline. What is the problem?"
+  options:
+    - { id: a, text: "The styles clash: the picture looks like it comes from two different games", correct: true }
+    - { id: b, text: "Nothing: variety is always good" }
+    - { id: c, text: "The sprites without an outline are too small" }
+    - { id: d, text: "Black outlines are only allowed on characters" }
+  explain:
+    correct: "Outline style is part of the look of the whole set. Pick one and use it everywhere, or make the exception clear on purpose."
+    perOption:
+      b: "Variety in subject is good. Variety in rendering style breaks the set."
+      c: "Size does not decide the outline style."
+      d: "No such rule exists."
+
+- id: outline-small-readability
+  type: mcq
+  skills: [outline.full]
+  difficulty: 3
+  prompt: "Why do very small sprites (8×8 or 16×16) often keep a full dark outline?"
+  options:
+    - { id: a, text: "A dark outline separates the few pixels from any background, so the silhouette stays readable", correct: true }
+    - { id: b, text: "Small sprites can't hold any other colour" }
+    - { id: c, text: "It makes them look more detailed" }
+    - { id: d, text: "Editors force it" }
+  explain:
+    correct: "At small sizes the silhouette is almost all the player sees. A dark edge makes it readable against light or busy backgrounds."
+    perOption:
+      b: "Small sprites can have many colours. The limit is the pixel count."
+      c: "An outline separates, it doesn't add detail."
+      d: "Editors don't force an outline."
+
+- id: outline-varied-bg
+  type: mcq
+  skills: [outline.full, outline.colour]
+  difficulty: 3
+  prompt: "A sprite will appear on both dark caves and bright snow. Which outline is the safest choice?"
+  options:
+    - { id: a, text: "A dark outline, which stays visible on bright backgrounds, and strong inside values to hold up on dark ones", correct: true }
+    - { id: b, text: "A white outline" }
+    - { id: c, text: "No outline and no contrast" }
+    - { id: d, text: "An outline the same colour as the cave" }
+  explain:
+    correct: "A dark outline is clear against snow. On a dark cave the outline blends in, so the fill itself has to be light enough to read."
+    perOption:
+      b: "A white outline disappears on snow."
+      c: "Without contrast the sprite vanishes on one of the backgrounds."
+      d: "That makes the outline vanish on the cave."
+
+- id: outline-shadow-side
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 2
+  prompt: "On a sel-out, the edge on the shadow side should be..."
+  options:
+    - { id: a, text: "the darkest outline colour", correct: true }
+    - { id: b, text: "the lightest outline colour" }
+    - { id: c, text: "left out entirely" }
+    - { id: d, text: "the highlight colour" }
+  explain:
+    correct: "Away from the light the form is dark, and the outline stays dark with it. That keeps the silhouette closed on that side."
+    perOption:
+      b: "The lightest colour belongs on the lit side."
+      c: "Leaving it out opens the shape. It then relies on contrast with the background."
+      d: "The highlight is the brightest tone on the lit side."

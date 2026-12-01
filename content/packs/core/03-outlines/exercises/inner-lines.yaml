@@ -1,0 +1,18 @@
+id: inner-lines
+title: A chest with inner lines
+skills: [outline.inner, outline.full]
+canvas: { w: 24, h: 20 }
+palette: any, max 6 colours
+brief: |
+  Draw a small treasure chest, about 18 px wide, with a 1 px outline and inner lines separating the lid from the body and the lock from the lid.
+  Make the inner lines lighter than the outline. Use at most 6 colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: orphans, max: 0 }
+  - { grader: outline-clean, maxDoubles: 0 }
+rubric:
+  - "Inner lines are lighter than the outer outline"
+  - "Only the lid, the body and the lock are separated: no extra lines"
+reviewPrompt: |
+  Critique the inner lines of this chest: value compared with the outline, number of lines, readability at 1x.

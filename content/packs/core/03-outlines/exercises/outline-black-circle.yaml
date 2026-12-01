@@ -1,0 +1,18 @@
+id: outline-black-circle
+title: A circle with a clean black outline
+skills: [outline.full]
+canvas: { w: 16, h: 16 }
+palette: any, max 2 colours
+brief: |
+  Draw a circle about 12 px across: a flat fill colour with a 1 px near-black outline all the way round, on a transparent background.
+  Use pixel-perfect mode (or remove the corner pixels by hand) so the outline has no doubles. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 2 }
+  - { grader: orphans, max: 0 }
+  - { grader: outline-clean, maxDoubles: 0 }
+rubric:
+  - "The outline is one pixel thick everywhere"
+  - "The outline is darker than the fill"
+reviewPrompt: |
+  Critique this outlined circle: outline thickness, doubles, symmetry of the circle.

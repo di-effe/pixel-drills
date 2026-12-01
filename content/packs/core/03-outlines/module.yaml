@@ -1,0 +1,17 @@
+id: m03-outlines
+title: Outlines
+order: 3
+skills:
+  - { id: outline.full, title: Full outlines and clean edges, lesson: 'lessons/02-clean-outlines.md#doubles' }
+  - { id: outline.selective, title: Selective outlines (sel-out), lesson: 'lessons/01-outline-styles.md#selout' }
+  - { id: outline.inner, title: Inner lines, lesson: 'lessons/02-clean-outlines.md#inner' }
+  - { id: outline.colour, title: Outline colour, lesson: 'lessons/01-outline-styles.md#styles' }
+lessons: [lessons/01-outline-styles.md, lessons/02-clean-outlines.md]
+generators:
+  - id: outline-style-identify
+    skills: [outline.full, outline.selective, outline.colour]
+  - id: selout-pick-correct
+    skills: [outline.selective]
+  - id: outline-doubles-click
+    skills: [outline.full]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-outline-set.yaml }

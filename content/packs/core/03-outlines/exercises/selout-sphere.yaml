@@ -1,0 +1,19 @@
+id: selout-sphere
+title: A sphere with a selective outline
+skills: [outline.selective, shading.light-direction]
+canvas: { w: 24, h: 24 }
+palette: any, max 9 colours
+brief: |
+  Draw a shaded sphere about 20 px across, lit from the top-left, with a selective outline: the top and left edge lighter,
+  the bottom and right edge darkest. Use a ramp of up to 6 colours plus up to 3 outline colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 9 }
+  - { grader: orphans, max: 1 }
+  - { grader: outline-clean, maxDoubles: 0 }
+rubric:
+  - "The outline is lightest on the side facing the lamp"
+  - "The outline's light matches the shading"
+  - "The outline is still closed on the shadow side"
+reviewPrompt: |
+  Critique this sel-out: does the outline follow the light direction of the shading, are the transitions even, is it readable at 1x?

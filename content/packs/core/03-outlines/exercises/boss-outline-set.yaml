@@ -1,0 +1,19 @@
+id: boss-outline-set
+title: "Boss: an outlined sprite, done well"
+skills: [outline.full, outline.colour, outline.selective, outline.inner]
+canvas: { w: 32, h: 32 }
+palette: any, max 8 colours
+brief: |
+  Draw one object of your choice, about 24 px, with a flat or shaded fill and a clean outline in the style you think suits it best
+  (black, coloured or selective). Add inner lines only where parts overlap. No doubles, no stray pixels, at most 8 colours.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 0 }
+  - { grader: outline-clean, maxDoubles: 0 }
+rubric:
+  - "I can explain why I chose this outline style"
+  - "It reads at 1x on a light and on a dark background"
+reviewPrompt: |
+  Final check of the Outlines module: outline style choice, cleanliness, inner lines, readability on light and dark backgrounds.

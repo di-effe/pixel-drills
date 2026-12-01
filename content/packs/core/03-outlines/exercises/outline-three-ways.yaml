@@ -1,0 +1,20 @@
+id: outline-three-ways
+title: One sprite, three outline styles
+skills: [outline.full, outline.colour, outline.selective]
+canvas: { w: 56, h: 20 }
+palette: any, max 12 colours
+brief: |
+  Draw the same simple sprite (a ball, a gem or a mushroom, about 14 px) three times, left to right, leaving a gap between copies:
+  1. no outline, 2. a black outline, 3. a dark coloured outline from the sprite's own ramp.
+  Shade each copy the same way. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 12 }
+  - { grader: orphans, max: 0 }
+  - { grader: outline-clean, maxDoubles: 0 }
+rubric:
+  - "The three copies are the same shape and shading, only the outline differs"
+  - "I can say which style reads best at 1x, and why"
+  - "The coloured outline is a darker version of the sprite's colours, not a new colour"
+reviewPrompt: |
+  Compare these three outline styles as a pixel art teacher: readability at 1x, softness, consistency of the copies.
