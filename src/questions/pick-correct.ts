@@ -1,21 +1,22 @@
 import type { QuestionTypeDef } from '../core/registry';
 import type { LightPickPayload } from '../generators/light-pick-correct';
-import { renderImage } from '../render/image-ref';
+import { renderImage, type ImageRef } from '../render/image-ref';
 import { el } from '../ui/dom';
 import { pixelFigure } from '../ui/figure';
 import { digitIndex, sameAnswer } from './shared';
 
-/** `pick-correct`: 2-6 images, pick the right one. Payload: `{ options: { id, image: ImageRef }[] }`. Keys 1-9. */
+/** `pick-correct`: 2-6 images, pick the right one. Payload: `{ options: { id, image: ImageRef }[], reference? }` (`reference` is a picture shown above the options). Keys 1-9. */
 export const pickCorrect: QuestionTypeDef = {
   id: 'pick-correct',
   check: sameAnswer,
   mount(host, q, ui) {
-    const p = q.payload as Pick<LightPickPayload, 'options'>;
+    const p = q.payload as Pick<LightPickPayload, 'options'> & { reference?: ImageRef };
     const buttons = p.options.map((o, i) =>
       el('button', { type: 'button', class: 'pick-btn', 'data-id': o.id, 'aria-label': `Option ${i + 1}`, onclick: () => ui.submit(o.id) },
         el('span', { class: 'pick-key' }, String(i + 1)),
         pixelFigure(renderImage(o.image), ui, 144),
         el('span', { class: 'mark' }, '')));
+    if (p.reference) host.append(el('div', { class: 'item-figure' }, pixelFigure(renderImage(p.reference), ui, 144)));
     host.append(el('div', { class: 'pick-grid', role: 'group', 'aria-label': 'Options' }, ...buttons));
     ui.onKey((e) => {
       const i = digitIndex(e);

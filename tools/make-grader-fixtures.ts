@@ -4,7 +4,7 @@ import { encodePng } from '../tests/helpers/png';
 import { rampFromHex } from '../src/render/ramp';
 import { shade, sphereForm, type ShadingError } from '../src/render/shading';
 
-const COL: Record<string, string> = { a: '#2b0f1e', b: '#c9473f', c: '#ffd98a', x: '#12ab34', p: '#3b1f5e', q: '#a13c6e', r: '#e8774a', s: '#f5d36a', u: '#331a0d', v: '#663319', w: '#994c26', k: '#cc6633', y: '#a3c93a' };
+const COL: Record<string, string> = { a: '#2b0f1e', g: '#000000', h: '#555555', i: '#aaaaaa', j: '#ffffff', m: '#5a5a5a', n: '#ff0000', b: '#c9473f', c: '#ffd98a', x: '#12ab34', p: '#3b1f5e', q: '#a13c6e', r: '#e8774a', s: '#f5d36a', u: '#331a0d', v: '#663319', w: '#994c26', k: '#cc6633', y: '#a3c93a' };
 function draw(rows: string[]) {
   const h = rows.length, w = rows[0]!.length, data = new Uint8ClampedArray(w * h * 4);
   rows.forEach((r, y) => [...r].forEach((ch, x) => {
@@ -22,6 +22,9 @@ function lineRows(runs: number[]): string[] {
 }
 const disc = (d: number, ex = 2) => { const r = d / 2; return Array.from({ length: d }, (_, y) => [...Array(d)].map((_, x) => (Math.abs(x + .5 - r) ** ex + Math.abs(y + .5 - r) ** ex <= r ** ex ? 'a' : '.')).join('')); };
 const fixtures: Record<string, Record<string, string[]>> = {
+  'value-spread/pass/four-greys': { f: ['ghij'] },
+  'value-spread/fail/too-close': { f: ['ghmj'] },
+  'value-spread/fail/has-hue': { f: ['ghnj'] },
   // fill 'b' with a 1-px outline 'a'; the pass outline steps diagonally, the fail one has an L-corner on the left
   'outline-clean/pass/diamond': { f: ['...aa...', '..abba..', '.abbbba.', 'abbbbbba', '.abbbba.', '..abba..', '...aa...'] },
   'outline-clean/fail/l-corner': { f: ['...aa...', '..aabba.', '.abbbba.', 'abbbbbba', '.abbbba.', '..abba..', '...aa...'] },

@@ -4,6 +4,8 @@ import { circleClickBump, circlePickBest } from './circles';
 import { silhouetteGuess } from './silhouette-guess';
 import { OUTLINE_DOUBLES, outlineDoublesClick, outlineStyleIdentify, renderOutlineDoubles, seloutPickCorrect } from './outlines';
 import { OUTLINE_STYLED, renderOutlined } from '../render/outlines';
+import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, renderBars, renderGreyBars, renderSwatch } from '../render/value';
+import { grayscaleMatch, readabilityAb, valueExtreme } from './value';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { linePickClean } from './line-pick-clean';
@@ -34,6 +36,9 @@ generators.register('silhouette-guess', silhouetteGuess);
 generators.register('outline-style-identify', outlineStyleIdentify);
 generators.register('selout-pick-correct', seloutPickCorrect);
 generators.register('outline-doubles-click', outlineDoublesClick);
+generators.register('value-extreme', valueExtreme);
+generators.register('grayscale-match', grayscaleMatch);
+generators.register('readability-ab', readabilityAb);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
@@ -42,3 +47,6 @@ renderers.register(LINE_PIXELS, renderLinePixels);
 renderers.register(LINES_FIGURE, renderLinesFigure);
 renderers.register(OUTLINE_STYLED, renderOutlined);
 renderers.register(OUTLINE_DOUBLES, renderOutlineDoubles);
+renderers.register(VALUE_SWATCH, renderSwatch);
+renderers.register(VALUE_BARS, renderBars);
+renderers.register(VALUE_GREY_BARS, renderGreyBars);

@@ -20,6 +20,7 @@ const SPECS: Record<string, Record<string, unknown>> = {
   'tile-seams': {},
   'circle-clean': {},
   'outline-clean': {},
+  'value-spread': { neutral: true, minRange: 0.5, minGap: 0.1 },
   'hue-shift': { minShift: 10 },
 };
 

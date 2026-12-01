@@ -13,6 +13,7 @@ import { outlineClean } from './outline-clean';
 import { paletteCount } from './palette-count';
 import { paletteSubset } from './palette-subset';
 import { pillow } from './pillow';
+import { valueSpread } from './value-spread';
 import { tileSeamsGrader } from './tile-seams';
 
 /** One registration line per grader. */
@@ -31,3 +32,4 @@ graders.register('light-consistency', lightConsistency);
 graders.register('banding', banding);
 graders.register('circle-clean', circleClean);
 graders.register('outline-clean', outlineClean);
+graders.register('value-spread', valueSpread);
