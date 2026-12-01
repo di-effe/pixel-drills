@@ -8,13 +8,14 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 
 ## Next up (ordered; take the first unchecked item)
 - [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions (keys 1-9 only cover nine); the renderer already takes `angle` (degrees clockwise from top). Skip if not wanted; M05 already has 6 generators
-- [ ] M5.2 More analysis: line tracing + segment ratios, doubles, value/luminance, light-direction estimate, pillow heuristic, tile seams (the M05 exercise specs need `light-direction`, `pillow`, `light-consistency`)
+- [ ] M5.2b Remaining analysis: line tracing + segment ratios, doubles, tile seams, hue-shift check, banding; `light-consistency` grader (needs per-form regions; exercise loader resolves `regions: auto` and palette-file refs)
 - [ ] M5.3 PNG exercise flow UI (CLAUDE.md §4.5): drop zone, annotated overlay, rubric, review packet, IndexedDB attempts
 
 ## In progress
 (nothing)
 
 ## Done
+- [x] M5.2a `analysis/value.ts` (`valueAt`, `paletteValues`, `valueRange`, OKLab L), `analysis/light.ts` (`estimateLight`: least-squares brightness plane -> angle clockwise from top, directional R², radial correlation, `pillow` score = radial²/(radial²+directional); `angleDiff`, `parseAngle`), graders `light-direction` ({expected, tolerance 45, region}) and `pillow` ({maxScore 0.4}). Checked on the real sphere renderer (all 8 lamps within 30°). Limitation: judges the whole opaque area as one object; cast shadows/other forms pull the fit, so multi-form exercises need regions. Fixtures rendered by `tools/make-grader-fixtures.ts`. 157 tests
 - [x] M5.1b Graders `canvas-size` ({w,h}; hints at scaled-up exports), `palette-subset` ({colours} as hex; palette-file resolution belongs to the exercise loader, M5.3), `palette-count` ({max,min}), `orphans` ({max}, returns marks) in `src/graders/`, registered in `src/graders/index.ts` (not imported by main.ts yet). `tests/helpers/png.ts` = Node PNG encode/decode; `tools/make-grader-fixtures.ts` regenerates `tests/fixtures/graders/<id>/pass|fail/*.png`; `tests/graders.test.ts` runs every fixture. 146 tests
 - [x] M5.1a `src/graders/analysis/`: `palette.ts` (`extractPalette`, `colourCount`, `hexAt`, `isOpaque`, alpha cutoff 128), `clusters.ts` (`connectedComponents` 4/8, `orphanPixels` = differs from all 8 neighbours, transparent neighbours count as different, out-of-bounds ignored). 8 tests in `tests/analysis.test.ts` (ASCII-art image helper inside). No graders yet
 - [x] M4.5 M05 exercises and boss: 5 exercise specs in `content/packs/core/05-shading/exercises/` (shade-one-sphere easy, shade-three-forms, one-sphere-four-lights core, fix-pillow-shading, boss-shade-set), palette `content/palettes/drills-ramp-warm.yaml`, `boss:` in module.yaml (20 items, 0.8, 600 s, boss exercise). Decision: autoChecks may name graders not built yet (docs/decisions.md). The boss *quiz* flow itself (timed 20 questions, unlocking) isn't implemented in the UI; only the data exists. M4 complete: 3 lessons, 47 items, 6 generators, 5 exercises

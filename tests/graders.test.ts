@@ -10,6 +10,8 @@ const SPECS: Record<string, Record<string, unknown>> = {
   'palette-subset': { colours: RAMP },
   'palette-count': { max: 3 },
   orphans: { max: 0 },
+  'light-direction': { expected: 'top-left', tolerance: 45 },
+  pillow: { maxScore: 0.4 },
 };
 
 describe('png helper', () => {

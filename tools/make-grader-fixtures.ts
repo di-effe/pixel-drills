@@ -1,6 +1,8 @@
 /** `npx tsx tools/make-grader-fixtures.ts` rewrites tests/fixtures/graders/<id>/pass|fail/*.png (tiny ASCII-drawn images). */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../tests/helpers/png';
+import { rampFromHex } from '../src/render/ramp';
+import { shade, sphereForm, type ShadingError } from '../src/render/shading';
 
 const COL: Record<string, string> = { a: '#2b0f1e', b: '#c9473f', c: '#ffd98a', x: '#12ab34' };
 function draw(rows: string[]) {
@@ -27,4 +29,23 @@ for (const [path, { f }] of Object.entries(fixtures)) {
   const dir = `tests/fixtures/graders/${id}/${side}`;
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}/${name}.png`, encodePng(draw(f!)));
+}
+
+// Rendered spheres on transparency (stage and cast shadow removed, like a learner's export).
+const ramp = rampFromHex(['#2b0f1e', '#5a1a2e', '#8a2b3a', '#c9473f', '#f0874a', '#ffd98a']);
+function sphere(dir: number, error?: ShadingError) {
+  const { image, tones } = shade({ form: sphereForm(), ramp, dir, error });
+  tones.forEach((t, i) => { if (t === 'stage' || t === 'cast') image.data[i * 4 + 3] = 0; });
+  return image;
+}
+const spheres: Record<string, ReturnType<typeof sphere>> = {
+  'light-direction/pass/top-left': sphere(7),
+  'light-direction/fail/bottom-right': sphere(3),
+  'pillow/pass/lit-top-left': sphere(7),
+  'pillow/fail/pillow': sphere(7, 'pillow'),
+};
+for (const [path, img] of Object.entries(spheres)) {
+  const [id, side, name] = path.split('/');
+  mkdirSync(`tests/fixtures/graders/${id}/${side}`, { recursive: true });
+  writeFileSync(`tests/fixtures/graders/${id}/${side}/${name}.png`, encodePng(img));
 }
