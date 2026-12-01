@@ -3,6 +3,8 @@ import './generators';
 import './questions';
 import { loadProgress, saveProgress, type Progress } from './core/progress';
 import { mountHome } from './ui/dashboard';
+import './ui/demos';
+import { mountLesson } from './ui/lesson';
 import { debug } from './ui/debug';
 import { el } from './ui/dom';
 import { mountPractice } from './ui/practice';
@@ -36,7 +38,7 @@ function route(): void {
   if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, { progress, save });
   else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
   else if (location.hash.startsWith('#/settings')) mountSettings(page, { progress, save, refresh: route });
-  else if (location.hash.startsWith('#/lesson/')) page.append(el('p', {}, 'Lessons arrive with the lesson reader (milestone 4).'));
+  else if (location.hash.startsWith('#/lesson/')) unmount = mountLesson(page, location.hash.slice('#/lesson/'.length));
   else mountHome(page, progress);
 }
 window.addEventListener('hashchange', route);
