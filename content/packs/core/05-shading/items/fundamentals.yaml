@@ -3,6 +3,7 @@
   type: mcq
   skills: [shading.pillow]
   difficulty: 1
+  hint: "The name suggests a puffy cushion: tones go from the middle outward. What does it ignore?"
   prompt: "What is *pillow shading*?"
   options:
     - { id: a, text: "Shading from the centre outward, ignoring the light source", correct: true }
@@ -23,6 +24,7 @@
   type: mcq
   skills: [shading.light-direction, shading.multiple-lights]
   difficulty: 1
+  hint: "Think about what keeps a picture believable. How many main lights should it have?"
   prompt: "You are shading a single sprite for a game. What is the safest starting point?"
   options:
     - { id: a, text: "One main light direction, used for every form in the sprite", correct: true }
@@ -42,6 +44,7 @@
   type: mcq
   skills: [shading.terminator]
   difficulty: 2
+  hint: "It is a line on the form where something changes. What are the two sides?"
   prompt: "What is the *terminator* on a shaded form?"
   options:
     - { id: a, text: "The line where the lit side turns into the shadow side", correct: true }
@@ -59,6 +62,7 @@
   type: mcq
   skills: [shading.core-shadow, shading.reflected]
   difficulty: 2
+  hint: "The darkest part of the form is not at its very edge. Where is it, relative to the terminator?"
   prompt: "On a ball lit from the top-left, where does the darkest part of the form itself usually sit?"
   options:
     - { id: a, text: "A band just past the terminator, slightly inside the bottom-right edge", correct: true }
@@ -76,6 +80,7 @@
   type: mcq
   skills: [shading.reflected]
   difficulty: 2
+  hint: "Reflected light must never compete with the lit side. How bright can it be?"
   prompt: "A thin lighter band runs along the shadow-side edge of a sphere. It stands for light bouncing off the ground and nearby surfaces. How bright should it be?"
   options:
     - { id: a, text: "Darker than the midtone, so it never competes with the lit side", correct: true }
@@ -93,6 +98,7 @@
   type: mcq
   skills: [shading.cast-shadow, shading.core-shadow]
   difficulty: 2
+  hint: "One is on the object, one lands somewhere else. Which one is thrown onto another surface?"
   prompt: "Which one is the *cast shadow*?"
   options:
     - { id: a, text: "The dark shape the object throws onto the floor or a wall", correct: true }
@@ -110,6 +116,7 @@
   type: mcq
   skills: [shading.cast-shadow, shading.light-direction]
   difficulty: 1
+  hint: "The shadow falls away from the lamp. Where is the lamp, and so where does it go?"
   slots: { light: [top-left, top-right, bottom-right, bottom-left] }
   prompt: "The light comes from the {light}. Where does the cast shadow fall?"
   options:

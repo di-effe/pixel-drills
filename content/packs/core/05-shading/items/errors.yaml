@@ -3,6 +3,7 @@
   type: mcq
   skills: [shading.pillow]
   difficulty: 3
+  hint: "Ask what would change in the picture if you moved the lamp. If nothing would, the shading is not following a light."
   prompt: "Which of these are signs of *pillow shading*? Select all that apply."
   options:
     - { id: a, text: "The lightest pixels sit near the centre of the shape", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [shading.banding]
   difficulty: 3
+  hint: "Think of tones drawn as neat stripes of equal width. What are the stripes following, if not the form?"
   prompt: "What is *banding* in pixel art shading?"
   options:
     - { id: a, text: "Ramp colours drawn as equal-width stripes that run parallel to the outline instead of following the form", correct: true }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [shading.banding, shading.forms]
   difficulty: 4
+  hint: "Equal stripes ignore the form. How should the tones change so that they follow the light on the form?"
   prompt: "A shaded sphere shows banding: each tone is a stripe of equal width hugging the outline. What is the best fix?"
   options:
     - { id: a, text: "Redraw the tone shapes to follow the light: a large lit area, a curved terminator, and tones that thin or widen with the form", correct: true }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [shading.multiple-lights, shading.cast-shadow]
   difficulty: 2
+  hint: "Follow the light from the highlight. Which way should the shadow then fall, compared with where it falls here?"
   prompt: "A ball has its highlight at the top-left, but its cast shadow falls to the *left* of it. What is wrong?"
   options:
     - { id: a, text: "The light direction is inconsistent: a lamp at the top-left casts the shadow toward the bottom-right", correct: true }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [shading.forms, shading.light-direction]
   difficulty: 3
+  hint: "Think about the angle at which light meets a flat surface everywhere, compared with a round one."
   prompt: "On a cube lit from the top-left, why does each visible face usually get one flat tone, while a sphere needs a gradient of tones?"
   options:
     - { id: a, text: "A flat face meets the light at the same angle everywhere, a curved surface changes angle across its width", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [shading.ambient-occlusion, shading.cast-shadow]
   difficulty: 3
+  hint: "Think about the tightest places where light cannot reach, like the crease where an object sits on the floor."
   prompt: "Where does the *occlusion shadow* (contact shadow) appear, and how does it look?"
   options:
     - { id: a, text: "Where two surfaces meet or a crevice blocks light, such as right under the ball; it is the darkest part of the shadow area", correct: true }

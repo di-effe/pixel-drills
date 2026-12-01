@@ -3,6 +3,7 @@
   type: mcq
   skills: [shading.multiple-lights, shading.light-direction]
   difficulty: 2
+  hint: "Compare the three crates. What does one with its highlight on a different side suggest?"
   prompt: "Three crates share one scene. Two have their highlight on the top-left; the third has it on the top-right. What is the problem?"
   options:
     - { id: a, text: "The third crate implies a second lamp, so the scene's light is inconsistent", correct: true }
@@ -19,6 +20,7 @@
   type: mcq
   skills: [shading.multiple-lights]
   difficulty: 4
+  hint: "Two lights can work if one is clearly the boss. What roles can a second light have?"
   prompt: "When is it acceptable for a sprite to show light from two directions?"
   options:
     - { id: a, text: "When it is a deliberate second light, such as a weaker rim light or a coloured fill, and the main light is still clear", correct: true }
@@ -35,6 +37,7 @@
   type: mcq
   skills: [shading.light-direction, shading.cast-shadow]
   difficulty: 3
+  hint: "A short shadow right under the object means the light comes from steeply above. How high is that?"
   prompt: "The cast shadow under a sphere is short and tucked right beneath it. Where is the lamp?"
   options:
     - { id: a, text: "High, nearly overhead", correct: true }
@@ -51,6 +54,7 @@
   type: mcq
   skills: [shading.light-direction, shading.forms]
   difficulty: 3
+  hint: "Raise the lamp towards overhead. What happens to the length of the shadow and to the lit area?"
   prompt: "What changes on a sphere when you raise the lamp from low to nearly overhead (keeping its direction)?"
   options:
     - { id: a, text: "More of the top gets lit, the highlight moves up, and the cast shadow shortens", correct: true }
@@ -67,6 +71,7 @@
   type: mcq
   skills: [shading.light-direction]
   difficulty: 1
+  hint: "Every tone you pick depends on one decision. What is it?"
   prompt: "You want to shade a new sprite. What is the first decision?"
   options:
     - { id: a, text: "Where the lamp is", correct: true }
@@ -83,6 +88,7 @@
   type: mcq
   skills: [shading.light-direction, shading.pillow]
   difficulty: 2
+  hint: "If you cannot tell where the light comes from, the shading is not telling you. What is it following instead?"
   prompt: "A friend shows you a shaded orb and you cannot tell where the lamp is. What is the most likely cause?"
   options:
     - { id: a, text: "Pillow shading: the lightest tone is in the middle and the edges darken evenly", correct: true }
@@ -99,6 +105,7 @@
   type: mcq
   skills: [shading.pillow, shading.forms]
   difficulty: 2
+  hint: "The highlight sits on the side facing the lamp. Where is the lamp here, and how close to the centre?"
   prompt: "Where should the highlight sit on a sphere lit from the top-left?"
   options:
     - { id: a, text: "Toward the top-left, away from the exact centre", correct: true }
@@ -115,6 +122,7 @@
   type: mcq
   skills: [shading.banding]
   difficulty: 3
+  hint: "Which habit builds each tone as a thin layer that copies the outline?"
   prompt: "Which of these shading habits most often causes banding?"
   options:
     - { id: a, text: "Adding each ramp colour as a thin layer that copies the outline", correct: true }
@@ -131,6 +139,7 @@
   type: mcq
   skills: [shading.banding]
   difficulty: 4
+  hint: "Stripes are the same size. How do you change them without new colours?"
   prompt: "How do you break up banding without adding colours?"
   options:
     - { id: a, text: "Make the tone areas different sizes and shape their edges along the terminator", correct: true }
@@ -147,6 +156,7 @@
   type: mcq
   skills: [shading.cast-shadow, shading.light-direction]
   difficulty: 2
+  hint: "A cast shadow falls away from the lamp. On which side is the lamp here?"
   prompt: "A crate has its highlight on the top-left and its cast shadow also on the left of the floor. What do you change?"
   options:
     - { id: a, text: "Move the cast shadow to the right side, away from the lamp", correct: true }
@@ -163,6 +173,7 @@
   type: mcq
   skills: [shading.reflected]
   difficulty: 3
+  hint: "If the bounce is nearly as bright as the lit side, what stops looking like shadow?"
   prompt: "The reflected light on a ball is nearly as bright as its light tone. What is the likely effect?"
   options:
     - { id: a, text: "The shadow side stops reading as shadow and the form looks flat", correct: true }
@@ -179,6 +190,7 @@
   type: mcq
   skills: [shading.core-shadow, shading.forms]
   difficulty: 3
+  hint: "Look at the shadow side: it has tones but no darkest band. What is the name of that band?"
   prompt: "A ball's shadow side is one flat mid-dark tone with no darker band. What is missing?"
   options:
     - { id: a, text: "A core shadow just past the terminator", correct: true }
@@ -195,6 +207,7 @@
   type: mcq
   skills: [shading.materials]
   difficulty: 4
+  hint: "Polished surfaces reflect their surroundings sharply. What does that do to contrast and edges?"
   prompt: "Compared with a matte ball, how is a polished metal ball usually shaded?"
   options:
     - { id: a, text: "Higher contrast, with a small sharp highlight and hard-edged tone changes", correct: true }
@@ -211,6 +224,7 @@
   type: mcq
   skills: [shading.materials]
   difficulty: 3
+  hint: "A rough surface scatters light. What does that do to the highlight and the steps between tones?"
   prompt: "Which shading suits a rough, matte surface such as clay?"
   options:
     - { id: a, text: "Gentle tone steps, a broad soft highlight and a low-contrast core shadow", correct: true }
@@ -227,6 +241,7 @@
   type: mcq
   skills: [shading.light-direction, shading.forms]
   difficulty: 3
+  hint: "The brightest and darkest areas are swapped from the usual. Where must the light come from?"
   prompt: "A sphere has its highlight at the bottom and its darkest band at the top. Where is the lamp, and how does it feel?"
   options:
     - { id: a, text: "Below the sphere; the light feels unusual and can look eerie", correct: true }
@@ -244,6 +259,7 @@
   skills: [shading.light-direction]
   slots: { side: [left, right, top, bottom] }
   difficulty: 1
+  hint: "The darkest area is the one facing away from the lamp. So where is the lamp?"
   prompt: "A sphere's darkest area is on its {side}. Where is the lamp?"
   options:
     - { id: a, text: "On the left" }
@@ -266,6 +282,7 @@
   type: mcq
   skills: [shading.cast-shadow, shading.forms]
   difficulty: 4
+  hint: "A cast shadow is the floor with less light on it. What do shadows do to hue in the colour module?"
   prompt: "How should the cast shadow colour relate to the floor colour?"
   options:
     - { id: a, text: "A darker, usually slightly cooler version of the floor, not plain black", correct: true }

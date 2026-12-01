@@ -3,6 +3,7 @@
   type: mcq
   skills: [shading.forms]
   difficulty: 2
+  hint: "Walk from the lit spot into the dark in order, then remember the small lift of light bouncing back at the very edge."
   prompt: "A sphere is lit from the top-left. Which order of tones do you meet walking from the highlight toward the bottom-right edge?"
   options:
     - { id: a, text: "Highlight, light, halftone, core shadow, reflected light", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [shading.forms]
   difficulty: 2
+  hint: "Compare it with the light tone around it. If it were big, what would be left of the light tone?"
   prompt: "On a small shaded sphere, how big should the highlight usually be?"
   options:
     - { id: a, text: "A small area, clearly smaller than the light tone around it", correct: true }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [shading.terminator, shading.forms]
   difficulty: 2
+  hint: "A cube has no gradual change: light stops at a line. Where do the lit and the dark faces meet?"
   prompt: "Where is the terminator on a cube that has one bright face and one dark face?"
   options:
     - { id: a, text: "On the edge where the two faces meet", correct: true }
@@ -53,6 +56,7 @@
   type: mcq
   skills: [shading.terminator, shading.light-direction]
   difficulty: 3
+  hint: "The terminator separates the lit half from the dark half. What does it do when the lamp moves around the form?"
   prompt: "You move the lamp from the top-left to the bottom-left of a sphere. What happens to the terminator?"
   options:
     - { id: a, text: "It rotates with the lamp, staying perpendicular to the light direction", correct: true }
@@ -69,6 +73,7 @@
   type: mcq
   skills: [shading.core-shadow]
   difficulty: 2
+  hint: "Light bounces back up at the very edge of the shadow side. What does that do to the darkest band?"
   prompt: "Why should the core shadow not run along the very edge of the form?"
   options:
     - { id: a, text: "The edge can pick up reflected light, so the darkest band sits a little inside it", correct: true }
@@ -85,6 +90,7 @@
   type: mcq
   skills: [shading.reflected]
   difficulty: 2
+  hint: "The shadow side is not lit by the lamp. What else around the object throws light onto it?"
   prompt: "Where does reflected light come from?"
   options:
     - { id: a, text: "Light bouncing off the floor and nearby surfaces back onto the shadow side", correct: true }
@@ -101,6 +107,7 @@
   type: mcq
   skills: [shading.reflected, shading.forms]
   difficulty: 3
+  hint: "Light bounces off what the ball sits on. What colour will it pick up, and how strong is it?"
   prompt: "A ball sits on a bright green floor. What can the reflected light on its shadow side look like?"
   options:
     - { id: a, text: "A faint, slightly greenish lift, still darker than the halftone", correct: true }
@@ -117,6 +124,7 @@
   type: mcq
   skills: [shading.cast-shadow, shading.light-direction]
   difficulty: 3
+  hint: "Long shadows come at the end of the day. Where is the lamp then?"
   prompt: "What does a long cast shadow tell you about the lamp?"
   options:
     - { id: a, text: "The lamp is low, close to the horizon", correct: true }
@@ -133,6 +141,7 @@
   type: mcq
   skills: [shading.cast-shadow]
   difficulty: 1
+  hint: "Think of an object that has no shadow under it. What does it seem to do?"
   prompt: "Besides showing the light direction, what does a cast shadow do for a sprite?"
   options:
     - { id: a, text: "It anchors the object to the ground", correct: true }
@@ -149,6 +158,7 @@
   type: mcq
   skills: [shading.ambient-occlusion]
   difficulty: 2
+  hint: "Look for the place where two surfaces meet and almost no light can get in."
   prompt: "Where would you add an occlusion shadow on a barrel standing on the floor?"
   options:
     - { id: a, text: "In the thin crease where the barrel meets the floor, on every side", correct: true }
@@ -165,6 +175,7 @@
   type: mcq
   skills: [shading.ambient-occlusion, shading.cast-shadow]
   difficulty: 3
+  hint: "One depends on where the lamp is, one does not. Which one?"
   prompt: "How is an occlusion shadow different from a cast shadow?"
   options:
     - { id: a, text: "Occlusion is a dark crease where surfaces meet and does not depend on the lamp; a cast shadow is thrown away from the lamp", correct: true }
@@ -181,6 +192,7 @@
   type: mcq
   skills: [shading.forms]
   difficulty: 2
+  hint: "Rank the faces by how directly they face the lamp: top and left, with the lamp above and to the left."
   prompt: "A cube is lit from above and the left. Which description of its three visible faces is right?"
   options:
     - { id: a, text: "Top face lightest, left face mid, right face darkest", correct: true }
@@ -197,6 +209,7 @@
   type: mcq
   skills: [shading.forms]
   difficulty: 3
+  hint: "Picture the cylinder standing up, lit from the side. Which way does the surface curve, and which way is it straight?"
   prompt: "A cylinder stands upright, lit from the left. In which direction do its tone bands run?"
   options:
     - { id: a, text: "Vertically, along its length", correct: true }
@@ -213,6 +226,7 @@
   type: mcq
   skills: [shading.forms]
   difficulty: 4
+  hint: "A cone is like a cylinder that gets thinner. What happens to its bands as it narrows?"
   prompt: "How do the tone bands of an upright cone differ from those of a cylinder?"
   options:
     - { id: a, text: "They are straight like a cylinder's, but they narrow toward the tip", correct: true }
@@ -229,6 +243,7 @@
   type: mcq
   skills: [shading.forms, shading.ambient-occlusion]
   difficulty: 5
+  hint: "A ring has a hole. Which part of the ring faces the lamp least, so receives the least light?"
   prompt: "A ring (torus) lies tilted toward the viewer, lit from the top-left. Which part usually needs the strongest shadow?"
   options:
     - { id: a, text: "The inner wall of the hole, on the side facing away from the lamp", correct: true }
