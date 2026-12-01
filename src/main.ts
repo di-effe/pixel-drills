@@ -62,7 +62,10 @@ function route(): void {
   const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'),
     el('a', { href: '#/' }, 'Home'), el('a', { href: '#/lessons' }, 'Lessons'), el('a', { href: '#/practice' }, 'Practice'),
     el('a', { href: '#/exercises' }, 'Exercises'), el('a', { href: '#/session/10' }, 'Session'), el('a', { href: '#/settings' }, 'Settings'), textSizeControls());
-  app.replaceChildren(nav, page);
+  const wip = el('div', { class: 'wip', role: 'note' },
+    el('strong', {}, 'Work in progress. '), 'An early version, not ready for daily use: expect bugs, rough edges and unreviewed theory. Saved progress may need a restore after an update. ',
+    el('a', { href: 'https://github.com/di-effe/pixel-drills/issues', target: '_blank', rel: 'noopener noreferrer' }, 'Report a problem'), '.');
+  app.replaceChildren(nav, wip, page);
   const sessionN = /^#\/session(?:\/(\d+))?$/.exec(location.hash);
   if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, { progress, save });
   else if (location.hash.startsWith('#/boss/')) unmount = mountBoss(page, decodeURIComponent(location.hash.slice('#/boss/'.length)), route, { progress, save });

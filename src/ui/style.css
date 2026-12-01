@@ -213,3 +213,10 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .ways { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .way { position: relative; flex-direction: column; align-items: flex-start; gap: 10px; }
 .way .badge { position: absolute; top: 10px; right: 10px; margin: 0; white-space: nowrap; }
+
+/* Work-in-progress notice under the menu: always visible, on every page */
+:root { --warn-bg: #3b2f10; --warn-text: #ffe2a0; --warn-border: #a37a1c; }
+:root[data-theme='light'] { --warn-bg: #fff3cf; --warn-text: #5a4200; --warn-border: #e0b64a; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) { --warn-bg: #fff3cf; --warn-text: #5a4200; --warn-border: #e0b64a; } }
+.wip { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); border-left-width: 6px; border-radius: 8px; padding: 8px 14px; margin: 4px 0 8px; font-size: 0.92rem; }
+.wip a { color: inherit; font-weight: 600; }

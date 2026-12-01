@@ -57,7 +57,7 @@ export function mountHome(host: HTMLElement, progress: Progress): void {
     el('p', { class: 'note' }, 'The path above, one topic at a time. Every topic has its own lessons, practice and exercises, and ends with a boss check. The squares are its skills, filled by how well you know them: ★ mastered, ⏰ review due.'),
     el('div', { class: 'tiles' }, ...rows.map((r) => moduleTile(r, topicLinks(mods, r.id), bossOf.get(r.id), progress.bosses[r.id]))),
     portfolio,
-    el('p', { class: 'note' }, 'Early version: expect rough edges. Progress lives in this browser; ', el('a', { href: '#/settings' }, 'Settings'), ' has backup and restore.'));
+    el('p', { class: 'note' }, 'Progress lives in this browser; ', el('a', { href: '#/settings' }, 'Settings'), ' has backup and restore.'));
 }
 
 /** Where each step of the path goes for one topic; a step is left out when the topic has nothing for it. */
