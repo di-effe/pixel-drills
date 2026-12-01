@@ -3,6 +3,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 2
+  hint: "A blur filter treats the picture like a photo. What does it do to the number of colours and to where they land?"
   prompt: "You apply a blur filter to a pixel art disc. What is the main problem?"
   options:
     - { id: a, text: "It spreads many in-between colours around the whole shape", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "Too much AA smudges the shape. What is the least you need to keep, and where?"
   prompt: "A sprite has lots of AA pixels and looks smudged. What do you do?"
   options:
     - { id: a, text: "Make the colours brighter" }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "One works on the edge of a shape, the other fills an area. Which does which?"
   prompt: "How is anti-aliasing different from dithering?"
   options:
     - { id: a, text: "Dithering only applies to edges" }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 4
+  hint: "Long shallow edges have long runs. What could add a second step of smoothness along them?"
   prompt: "A very long, shallow edge looks jagged even with one AA colour. What helps?"
   options:
     - { id: a, text: "Remove the AA" }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "Look at the steps of a 45 degree line. Are they uneven enough to need help?"
   prompt: "Does a perfect 45 degree diagonal pixel line need AA?"
   options:
     - { id: a, text: "Often little: its steps are already even, and AA can make it look thicker", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "The longer the run along an edge, the more visible each step. Which slopes have the longest runs?"
   prompt: "On which slope does AA help the most?"
   options:
     - { id: a, text: "A horizontal line" }
@@ -105,6 +111,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 2
+  hint: "AA goes in the notches of the stair-steps. How many notches does a quarter of a small disc have?"
   prompt: "A 12 px disc gets AA. About how many extra pixels does that add?"
   options:
     - { id: a, text: "Hundreds" }
@@ -122,6 +129,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 3
+  hint: "AA mixes the shape's colour with something. What is the 'something' when you draw it?"
   prompt: "What background colour does the AA of a sprite assume?"
   options:
     - { id: a, text: "Black" }
@@ -139,6 +147,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 3
+  hint: "Semi-transparent pixels blend with whatever is behind. Is that good or bad when the background changes?"
   prompt: "Can a pixel art sprite with a transparent background have semi-transparent AA pixels?"
   options:
     - { id: a, text: "Yes, but this blends on any background, and many games and styles avoid it", correct: true }
@@ -156,6 +165,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 4
+  hint: "An integer scale copies pixels. What happens with a non-integer scale?"
   prompt: "A sprite with AA is scaled up by a non-integer factor. What happens?"
   options:
     - { id: a, text: "The palette shrinks" }
@@ -173,6 +183,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 3
+  hint: "Think about how big the letters are and what a crisp edge does for reading."
   prompt: "Why do pixel fonts rarely use AA?"
   options:
     - { id: a, text: "AA makes fonts print wrongly" }
@@ -190,6 +201,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "AA should melt into the edge. What does a bright separate dot say about its colour or strength?"
   prompt: "You see AA pixels as separate bright dots at 1x. What does that suggest?"
   options:
     - { id: a, text: "They are perfect" }
@@ -207,6 +219,7 @@
   type: mcq
   skills: [aa.outline]
   difficulty: 4
+  hint: "The sprite is seen on many backgrounds. Which edge is safe, and where can you still smooth?"
   prompt: "For a hero sprite on many backgrounds with a dark outline, a common approach is"
   options:
     - { id: a, text: "Hard outer edge and optional inner AA", correct: true }
@@ -224,6 +237,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "Smoothing is the finishing touch. Which part of the sprite do you settle first, and which last?"
   prompt: "In what order do you do the steps of drawing a smooth round sprite?"
   options:
     - { id: a, text: "AA at the same time as the shape" }
@@ -241,6 +255,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 4
+  hint: "A step has two corners. Can both sides of it be smoothed?"
   prompt: "An AA pixel is added in the notch on the outside. Can the inside of the step also get one?"
   options:
     - { id: a, text: "Only on the outside" }
@@ -258,6 +273,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 1
+  hint: "The name describes what the edge looks like. What does the edge do at each step?"
   prompt: "What is a stair-step?"
   options:
     - { id: a, text: "A pixel of AA" }
@@ -275,6 +291,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 4
+  hint: "Halfway in RGB is a simple mix. What can happen when you mix two opposite hues?"
   prompt: "Should an AA pixel between a warm orange shape and a blue background be exactly halfway in RGB?"
   options:
     - { id: a, text: "It can be, but check it by eye: a mix of complements can go grey and muddy", correct: true }
@@ -292,6 +309,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 2
+  hint: "Look at 1x, not zoomed in. Which edge looks smoothest?"
   prompt: "Which edge looks smoothest at 1x?"
   options:
     - { id: a, text: "One with random dots" }
@@ -309,6 +327,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "More AA blurs the sprite. How much is enough?"
   prompt: "What is the rule of thumb for how much AA to use?"
   options:
     - { id: a, text: "A fixed ten pixels" }

@@ -3,6 +3,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 1
+  hint: "Anti-aliasing fights the jagged look of an edge. What does it add to do that?"
   prompt: "What does anti-aliasing do to a pixel art edge?"
   options:
     - { id: a, text: "Adds in-between colours at the stair-steps so the edge looks smoother", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 1
+  hint: "AA pixels bridge the shape and its surroundings. What colour does a bridge have?"
   prompt: "What colour should the AA pixels have?"
   options:
     - { id: a, text: "Exactly the shape colour" }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 2
+  hint: "A stair-step has an inner corner. Where does the extra pixel go?"
   prompt: "Where does a manual AA pixel go on a staircase edge?"
   options:
     - { id: a, text: "In the middle of the straight runs" }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 2
+  hint: "Compare a filter that affects every pixel with your own control of each pixel."
   prompt: "Why do pixel artists anti-alias by hand and not with a blur filter?"
   options:
     - { id: a, text: "A blur filter is not allowed in editors" }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "On a small shape, how many in-between tones before it starts to look blurred?"
   prompt: "For a small shape on a flat background, how many AA colours is usually enough?"
   options:
     - { id: a, text: "One, sometimes two", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 2
+  hint: "Too much of a good thing: what does AA look like when it surrounds the whole shape?"
   prompt: "What is over-done AA?"
   options:
     - { id: a, text: "AA in a single colour" }
@@ -105,6 +111,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "A bridge colour must sit between two colours. What if it does not?"
   prompt: "An AA pixel is a vivid colour that is not between the shape and the background. How does it look?"
   options:
     - { id: a, text: "It is invisible" }
@@ -122,6 +129,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 3
+  hint: "AA on some notches but not others. What does that look like to the eye?"
   prompt: "A disc has AA in most notches, but two are bare. What is the problem?"
   options:
     - { id: a, text: "Nothing: AA is optional per pixel" }
@@ -139,6 +147,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 2
+  hint: "Smooth is judged at the size the player sees. Which zoom?"
   prompt: "How do you check whether AA looks right?"
   options:
     - { id: a, text: "View the sprite at 1x: smooth edge, no visible separate AA dots", correct: true }
@@ -156,6 +165,7 @@
   type: mcq
   skills: [aa.manual]
   difficulty: 4
+  hint: "AA is a finishing touch. If the steps themselves are wrong, what should you fix first?"
   prompt: "A curve has an ugly bump in its steps. Should you try to hide it with AA?"
   options:
     - { id: a, text: "Add a second outline" }
@@ -173,6 +183,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 2
+  hint: "The background changes under the sprite. Which edge works on all backgrounds?"
   prompt: "A character walks over many different backgrounds. What is the safest choice for its outer edge?"
   options:
     - { id: a, text: "A blur" }
@@ -190,6 +201,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 3
+  hint: "AA colours are mixed with the old background. What do they look like on a new one?"
   prompt: "A sprite anti-aliased against a dark background is put on a light one. What happens?"
   options:
     - { id: a, text: "Nothing, it looks the same" }
@@ -207,6 +219,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 2
+  hint: "In an 8x8 sprite one pixel is a big piece of the shape. What does AA do to it?"
   prompt: "Why do 8x8 sprites usually skip AA?"
   options:
     - { id: a, text: "Each pixel is a big part of the shape, so crisp edges read better", correct: true }
@@ -224,6 +237,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 3
+  hint: "A strict palette allows few colours. What can you do about AA with those colours?"
   prompt: "Your game uses a strict 8 colour palette. What is the best approach to AA?"
   options:
     - { id: a, text: "Use AA in black only" }
@@ -241,6 +255,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 3
+  hint: "Many classic games look crisp on purpose. Why would a game avoid soft edges?"
   prompt: "Why might a game deliberately avoid AA everywhere?"
   options:
     - { id: a, text: "Because AA cannot be exported" }
@@ -258,6 +273,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 2
+  hint: "AA needs a known background. Where is that the case?"
   prompt: "Where does AA work best?"
   options:
     - { id: a, text: "On a small hero sprite over any background" }
@@ -275,6 +291,7 @@
   type: mcq
   skills: [aa.when-not]
   difficulty: 4
+  hint: "You cannot know the background, yet the edge looks jagged. Which part of the sprite can still be smoothed safely?"
   prompt: "A sprite must work on any background, but its edge looks jagged. What can you do?"
   options:
     - { id: a, text: "Use AA only inside the sprite, between its own colours, and keep the outer edge hard", correct: true }
@@ -292,6 +309,7 @@
   type: mcq
   skills: [aa.outline]
   difficulty: 2
+  hint: "Where is the colour next to the AA pixel always the same, whatever the background?"
   prompt: "Where can AA go on an outlined sprite without risking a halo on varied backgrounds?"
   options:
     - { id: a, text: "Nowhere" }
@@ -309,6 +327,7 @@
   type: mcq
   skills: [aa.outline]
   difficulty: 3
+  hint: "Outer AA mixes the outline with the background. How does that work on a different background?"
   prompt: "A sprite has a dark outline and is used on a light background. What does outer AA do?"
   options:
     - { id: a, text: "It removes the outline" }
@@ -326,6 +345,7 @@
   type: mcq
   skills: [aa.outline]
   difficulty: 3
+  hint: "An inner AA pixel bridges two of the sprite's own colours. Which two?"
   prompt: "What colour should an inner AA pixel between a dark outline and a mid fill have?"
   options:
     - { id: a, text: "Lighter than the fill" }
@@ -343,6 +363,7 @@
   type: mcq
   skills: [aa.outline]
   difficulty: 3
+  hint: "The outline's inner edge has stair-steps too. Where does the AA go there?"
   prompt: "Which pixels of a round outline get inner AA?"
   options:
     - { id: a, text: "The fill pixels in the notches of the outline's inner stair-steps", correct: true }
@@ -360,6 +381,7 @@
   type: mcq
   skills: [aa.outline]
   difficulty: 4
+  hint: "A coloured outline already sits between darker and lighter areas. How can that soften the edge by itself?"
   prompt: "A coloured outline can double as AA. How?"
   options:
     - { id: a, text: "By removing the fill" }
