@@ -4,6 +4,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 1
+  hint: "Pixels of one colour that belong together. How must they touch to count as one group?"
   prompt: "What is a cluster in pixel art?"
   options:
     - { id: a, text: "A group of same-coloured pixels that touch by their sides", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 2
+  hint: "Two same-coloured pixels touch only at a corner. Does a corner count as touching for a cluster?"
   prompt: "Two pixels of the same colour touch only at their corners. How many clusters are they?"
   options:
     - { id: a, text: "One, because they touch" }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [clusters.orphans]
   difficulty: 1
+  hint: "Orphan means alone. How many of its neighbours share its colour?"
   prompt: "What is an orphan pixel?"
   options:
     - { id: a, text: "A pixel at the edge of the canvas" }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [clusters.orphans]
   difficulty: 2
+  hint: "The orphan rule checks all eight neighbours. Does a same-coloured pixel at a corner count?"
   prompt: "A pixel has a same-coloured neighbour only at a corner. Is it an orphan?"
   options:
     - { id: a, text: "Yes, always" }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [clusters.orphans]
   difficulty: 1
+  hint: "An unintended lone pixel is a mistake. What are the two ways of making it part of something?"
   prompt: "You find an orphan pixel you did not intend. What do you do?"
   options:
     - { id: a, text: "Remove it, or grow it into a cluster of at least three pixels", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [clusters.orphans]
   difficulty: 2
+  hint: "Rules have exceptions. Which small things in a picture are single points by design?"
   prompt: "When is a lone pixel acceptable?"
   options:
     - { id: a, text: "Never" }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [clusters.orphans]
   difficulty: 2
+  hint: "Many lone pixels over a surface: what does that look like?"
   prompt: "What does a scattering of orphan pixels over a surface do to it?"
   options:
     - { id: a, text: "It looks like a smooth gradient" }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 2
+  hint: "Think about the smallest group that still reads as a shape at game size."
   prompt: "Why should most clusters be at least three pixels big?"
   options:
     - { id: a, text: "Because the palette needs three colours" }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 3
+  hint: "Single-pixel bumps along an edge. How does that edge look?"
   prompt: "A highlight blob has small single-pixel bumps on its edge. What does that cause?"
   options:
     - { id: a, text: "The edge looks ragged and dirty", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 3
+  hint: "A hole inside a solid shape is usually an accident. What do you do about it?"
   prompt: "A one-pixel hole sits inside a shadow cluster. What is the usual fix?"
   options:
     - { id: a, text: "Add three more holes for balance" }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 3
+  hint: "A thin link between two groups of the same colour. What does the eye read them as?"
   prompt: "Two clusters of the same colour are joined by a thin one-pixel bridge. What does it do?"
   options:
     - { id: a, text: "It makes both clusters sharper" }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 2
+  hint: "Every pixel should have a place. What should you ask before placing one?"
   prompt: "Before placing a pixel in a texture, what should you ask?"
   options:
     - { id: a, text: "Which colour is closest on the palette?" }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 1
+  hint: "Noise is the opposite of pattern. What does it look like?"
   prompt: "In pixel art, noise is..."
   options:
     - { id: a, text: "Pixels placed with no pattern: clumps, gaps and orphans", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 2
+  hint: "Random specks give the eye nothing to read. What does that look like?"
   prompt: "Why is random speckle a weak way to texture a surface?"
   options:
     - { id: a, text: "Because random dots use too many colours" }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 2
+  hint: "Control means repeating a few shapes on purpose. What do you vary?"
   prompt: "What makes a texture controlled and not noisy?"
   options:
     - { id: a, text: "As many different pixels as possible" }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 3
+  hint: "The texture is louder than the thing it covers. What do you turn down?"
   prompt: "A rock texture is louder than the rock's own shape. What is the fix?"
   options:
     - { id: a, text: "Raise the contrast of the texture" }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 3
+  hint: "Every mark you add helps, until it does not. What happens past that point?"
   prompt: "What happens when you add more and more texture marks to a surface?"
   options:
     - { id: a, text: "At some point it turns into noise and flattens the form", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 3
+  hint: "Texture marks have a size. What goes wrong if they differ across one scene?"
   prompt: "Why keep the same texture scale across one scene?"
   options:
     - { id: a, text: "Because the editor requires it" }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 2
+  hint: "Noise is a problem for the player. At what zoom do they see it?"
   prompt: "How do you judge whether a texture is too noisy?"
   options:
     - { id: a, text: "Zoom in to 800% and look closely" }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 1
+  hint: "Think of a plank. What direction do the marks run, and how long are they?"
   prompt: "Which marks suggest wood?"
   options:
     - { id: a, text: "A grid of offset blocks" }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 1
+  hint: "Think of how a wall is built. What is the pattern of the joints, row to row?"
   prompt: "What is the key structure of brick or stone blocks?"
   options:
     - { id: a, text: "A grid of mortar lines with each row offset by half a block", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 1
+  hint: "Grass grows up and is lighter where the sun hits. What shape are the marks?"
   prompt: "Which marks suggest grass?"
   options:
     - { id: a, text: "Long horizontal lines" }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 2
+  hint: "Water surfaces are broken into small shapes that move sideways. What do the marks look like?"
   prompt: "Which marks suggest water?"
   options:
     - { id: a, text: "Vertical blades" }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 2
+  hint: "Metal is smooth and shiny. What does that do to contrast and detail?"
   prompt: "What most clearly marks a metal surface?"
   options:
     - { id: a, text: "Soft, low-contrast speckle" }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 2
+  hint: "The marks say wood, the colour says blue. Which does the eye trust?"
   prompt: "A swatch has the right grain for wood but is blue. What does it read as?"
   options:
     - { id: a, text: "Still wood, because structure carries the material", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 2
+  hint: "Colour or shape of the marks: which carries a material more strongly?"
   prompt: "Which carries a material more strongly, mark structure or colour?"
   options:
     - { id: a, text: "Colour, always" }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "Glass is clear with a bright shine. What few marks suggest that?"
   prompt: "How can you suggest glass in a few pixels?"
   options:
     - { id: a, text: "A heavy texture of dots" }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "A regular line pattern can suggest which woven material?"
   prompt: "What can a regular line pattern from dithering suggest?"
   options:
     - { id: a, text: "Water" }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "Look at how the joints line up. In real brickwork, do they?"
   prompt: "A brick wall has its block joints lined up in columns. What is wrong?"
   options:
     - { id: a, text: "The rows are not offset, so it reads as a tile grid, not laid brick", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "Blades scattered with no direction. Does that look like grass or like noise?"
   prompt: "Grass blades are scattered at random angles and positions with no direction. What is the effect?"
   options:
     - { id: a, text: "It looks more natural" }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "Lines one pixel apart on a small swatch. What happens to their readability?"
   prompt: "A wood grain has lines 1 px apart on a 16x16 swatch. What problem might this cause?"
   options:
     - { id: a, text: "It looks perfect at every size" }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "A smooth surface is mostly flat areas with sharp highlights. What does stone have instead?"
   prompt: "Why does metal have fewer texture marks than stone?"
   options:
     - { id: a, text: "Metal needs fewer colours" }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "Different mark sizes make things look like they come from different worlds. What do you match?"
   prompt: "You draw wood, brick and grass swatches for one scene. Why match their mark sizes?"
   options:
     - { id: a, text: "So the materials look like part of the same world", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 2
+  hint: "Before colour, there is something else that says what a material is. What?"
   prompt: "You are texturing a new material. What do you decide first?"
   options:
     - { id: a, text: "The exact colours" }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 3
+  hint: "Both are many marks. What does the texture have that noise has not?"
   prompt: "What is the difference between noise and texture?"
   options:
     - { id: a, text: "Texture uses more colours" }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [clusters.clean]
   difficulty: 2
+  hint: "A smooth clean outline looks planned. What does it say about the shape?"
   prompt: "A shadow cluster has a clean, smooth outline. What does that tell the viewer?"
   options:
     - { id: a, text: "The colour is too dark" }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [clusters.orphans]
   difficulty: 2
+  hint: "You must look at every neighbour, not just the sides. How many, and what are you looking for?"
   prompt: "How do you check a pixel for being an orphan?"
   options:
     - { id: a, text: "Look at all eight neighbours: none shares its colour", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [texture.noise-control]
   difficulty: 3
+  hint: "Dither is also many dots. What makes it read as a tone and not as noise?"
   prompt: "Dither, when done well, differs from noise because..."
   options:
     - { id: a, text: "Dither uses more colours" }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 3
+  hint: "Sand is fine and soft. Which marks suggest it, and how strong are they?"
   prompt: "Which marks suggest sand?"
   options:
     - { id: a, text: "Bold high-contrast stripes" }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [texture.materials]
   difficulty: 4
+  hint: "Fur grows in a direction and follows the body. What do its marks look like?"
   prompt: "How do you suggest fur in a few pixels?"
   options:
     - { id: a, text: "A regular block grid" }
