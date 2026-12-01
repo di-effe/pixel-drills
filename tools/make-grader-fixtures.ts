@@ -62,6 +62,9 @@ const spheres: Record<string, { width: number; height: number; data: Uint8Clampe
   'light-direction/fail/bottom-right': sphere(3),
   'pillow/pass/lit-top-left': sphere(7),
   'pillow/fail/pillow': sphere(7, 'pillow'),
+  'banding/pass/lit-top-left': sphere(7),
+  'banding/fail/banded': sphere(7, 'banding'),
+  'banding/fail/pillow': sphere(7, 'pillow'),
 };
 /** Two spheres side by side, lit from lamp directions `a` and `b`. */
 function pair(a: number, b: number) {

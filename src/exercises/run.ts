@@ -12,14 +12,14 @@ export interface CheckOutcome {
 /** Palette files by repo path (`content/palettes/x.yaml`); a leading slash is ignored. */
 export type PaletteLookup = (ref: string) => Palette | undefined;
 
-const REGION_GRADERS = new Set(['light-direction', 'pillow']);
+const REGION_GRADERS = new Set(['light-direction', 'pillow', 'banding']);
 const MIN_FORM_PIXELS = 12;
 
 /**
  * Resolves what the exercise YAML leaves to the loader, then runs each check:
  *  - `canvas-size` gets the exercise canvas;
  *  - `palette-subset` with `palette: <file>` gets that file's colours (or the exercise palette when none is named);
- *  - `regions: auto` on a per-object grader (light-direction, pillow) runs it once per separate object and
+ *  - `regions: auto` on a per-object grader (light-direction, pillow, banding) runs it once per separate object and
  *    passes only when every object passes.
  * Unknown grader ids give a failed outcome instead of throwing, because exercises may name graders not built yet.
  */

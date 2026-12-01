@@ -14,6 +14,7 @@ export function describeCheck(check: Exercise['autoChecks'][number], exercise: E
     case 'light-direction': return `Each form reads as lit from the ${NAMED(c.expected)} (within ${c.tolerance ?? 45}°)`;
     case 'light-consistency': return `All forms agree on one light direction (within ${c.tolerance ?? 45}°)`;
     case 'pillow': return 'No pillow shading: brightness follows a lamp, not distance from the centre';
+    case 'banding': return 'No banding: tones follow the light, not parallel stripes along the outline';
     case 'doubles': return `At most ${c.max ?? 0} double${c.max === 1 ? '' : 's'} (L-corners that thicken a 1-px line)`;
     case 'line-consistency': return `${c.ratio ? `Run ratio ${c.ratio}; ` : ''}clean line, at most ${c.maxJaggies ?? 0} jaggies`;
     case 'curve-monotonic': return 'Smooth curve: run lengths grow or shrink steadily';

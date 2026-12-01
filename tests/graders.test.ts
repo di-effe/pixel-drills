@@ -12,6 +12,7 @@ const SPECS: Record<string, Record<string, unknown>> = {
   orphans: { max: 0 },
   'light-direction': { expected: 'top-left', tolerance: 45 },
   pillow: { maxScore: 0.4 },
+  banding: { maxScore: 0.3 },
   'light-consistency': { tolerance: 45 },
   doubles: { max: 0 },
   'line-consistency': {},
