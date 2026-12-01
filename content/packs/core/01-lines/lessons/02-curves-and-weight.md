@@ -5,19 +5,102 @@ title: Curves and line weight
 Straight lines have one rhythm. Curves have a rhythm that changes, and the change has to be smooth.
 
 ## Curves {#curves}
-Think of a curve as a line whose angle keeps changing. Its runs change with it. Start at the flat top of a circle: the runs are long. As the curve turns downward the runs get shorter, until they are 1 pixel at the 45° point. Past that the line is steeper than diagonal, so the long stretches now run vertically, and they grow again.
+A straight line is easy because it has one steady rhythm. A **curve** is a line that keeps turning, so its rhythm keeps changing. This section shows how, step by step, using one small curve.
 
-A smooth quarter arc might read 6, 3, 2, 1, 1, 2, 3 (long runs, short runs, then long vertical runs). The lengths fall and rise **steadily**.
+### Walk along it {#walk}
+Imagine you walk along the top-left part of a circle, from the very top round to the right-hand side, and you count your steps.
+- At the **top** the ground is almost flat. You walk several pixels sideways before you have to go down one.
+- Further round, the curve slopes down more. Now you only walk 2 pixels sideways before you go down one.
+- Then you reach a place where you go **one pixel across and one pixel down**, again and again. That is a diagonal.
+- After that the curve is steeper than a diagonal. Now you go several pixels **down** before you shift one pixel sideways.
+
+```figure
+renderer: pixel-art
+params: { art: ["ffff.........", "....ff.......", "......ff.....", "........o....", ".........o...", "..........s..", "..........s..", "...........s.", "...........s.", "............s", "............s", "............s", "............s"], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: The same curve in three colours. Yellow: the flat part. Red: the diagonal part. Blue: the steep part.
+scale: 14
+```
+
+### What is the 45° point? {#fortyfive}
+An angle of 45° is exactly a diagonal: one pixel across for every one pixel down, like the diagonal of a square. You met it in the Runs lesson as the 1:1 line, where every run is 1.
 
 ```figure
 renderer: lines-figure
-params: { arc: [16, 12] }
-caption: A smooth quarter arc. Long runs at the flat start, short runs around the 45° point, long vertical runs at the end. The lengths fall once and rise once.
+params: { ratio: 4, length: 12 }
+caption: Flatter than 45°: long runs sideways.
+scale: 10
+---
+renderer: lines-figure
+params: { runs: [1, 1, 1, 1, 1, 1] }
+caption: Exactly 45°: one across, one down. Every run is 1.
+scale: 10
+---
+renderer: lines-figure
+params: { runs: [4, 4, 4], steep: true }
+caption: Steeper than 45°: long runs going down.
+scale: 10
+```
+
+The **45° point** of a curve is the place where the curve runs along that diagonal. It is the red part in the picture above. On one side of it the curve is flatter than a diagonal, on the other side it is steeper.
+
+```figure
+renderer: pixel-art
+params: { art: [".....g.................", "......g................", ".......g...............", "........g..............", ".........g.............", ".....ffff.g............", ".........ffg...........", "...........ff..........", ".............o.........", "..............o........", "...............f.......", "...............fg......", "................fg.....", "................f.g....", ".................f.g...", ".................f..g..", ".................f...g.", ".................f....g", ".......................", ".......................", ".......................", ".......................", "......................."], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#8aa0d0" } }
+caption: The dim line is a 45° diagonal. It touches the curve at the red pixels: that is the 45° point. Before it the curve is flatter than the diagonal, after it steeper.
+scale: 11
+```
+
+### Read the runs {#readruns}
+Now count the pixels in each straight stretch, starting at the top. Each stretch is a **run**: it goes sideways in the first half of the curve and downward in the second half.
+
+```figure
+renderer: pixel-art
+params: { art: ["pppp.........", "....qq.......", "......pp.....", "........o....", ".........o...", "..........q..", "..........q..", "...........p.", "...........p.", "............q", "............q", "............q", "............q"], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: Each stretch has its own colour so you can count them. From the top: 4, 2, 2, 1, 1, 2, 2, 4. The red ones are the 45° point.
+scale: 14
+```
+
+Read those numbers: **4, 2, 2, 1, 1, 2, 2, 4**. They shrink to 1 at the 45° point and then grow again, the same way down the other side. That is a smooth curve: the lengths fall once and rise once.
+
+### Draw it step by step {#build}
+1. Start at the flat end with the longest run: 4 pixels.
+2. Make each run a little shorter: 2, then 2.
+3. Reach the diagonal: two runs of 1.
+4. Now go back up the same numbers, turned on their side: 2, 2, then 4 pixels going down.
+
+```figure
+renderer: pixel-art
+params: { art: ["pppp.........", ".............", ".............", ".............", ".............", ".............", ".............", ".............", ".............", ".............", ".............", ".............", "............."], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: Step 1: a long flat run of 4.
 scale: 9
+---
+renderer: pixel-art
+params: { art: ["pppp.........", "....qq.......", "......pp.....", ".............", ".............", ".............", ".............", ".............", ".............", ".............", ".............", ".............", "............."], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: Step 2: then 2 and 2.
+scale: 9
+---
+renderer: pixel-art
+params: { art: ["pppp.........", "....qq.......", "......pp.....", "........o....", ".........o...", ".............", ".............", ".............", ".............", ".............", ".............", ".............", "............."], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: Step 3: the diagonal, two runs of 1.
+scale: 9
+---
+renderer: pixel-art
+params: { art: ["pppp.........", "....qq.......", "......pp.....", "........o....", ".........o...", "..........q..", "..........q..", "...........p.", "...........p.", "............q", "............q", "............q", "............q"], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: Step 4: the same numbers back up, going down: 2, 2, 4. Done.
+scale: 9
+```
+
+A bigger circle uses the same idea with more steps in between. Here the numbers are 5, 3, 2, 1, 1, 1, 1, 1, 1, 2, 3, 5. There are more pixels, but the rhythm is the same: down to 1, then back up.
+
+```figure
+renderer: pixel-art
+params: { art: ["ppppp..............", ".....qqq...........", "........pp.........", "..........o........", "...........o.......", "............o......", ".............o.....", "..............o....", "...............o...", "................q..", "................q..", ".................p.", ".................p.", ".................p.", "..................q", "..................q", "..................q", "..................q", "..................q"], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: A bigger arc: 5, 3, 2, 1, 1, 1, 1, 1, 1, 2, 3, 5. More pixels, the same smooth rhythm.
+scale: 10
 ---
 renderer: lines-figure
 params: { disc: 16 }
-caption: A circle is four such arcs, mirrored. Every edge follows the same smooth rhythm.
+caption: A whole circle is four such arcs, mirrored.
 scale: 9
 ```
 
@@ -29,9 +112,9 @@ params: { art: ["xxxx...........", "....xx.........", "......ooo......", "......
 caption: A bump. The stretches read 4, 2, 3, 1, 1, 1, 1, 2, 4. The red stretch of 3 comes after a 2, so the lengths grow again before the turn and the eye sees a flat spot.
 scale: 9
 ---
-renderer: lines-figure
-params: { arc: [15, 13] }
-caption: The same size, fixed. The lengths now only fall, then only rise, so there is no flat spot.
+renderer: pixel-art
+params: { art: ["pppp.........", "....qq.......", "......pp.....", "........o....", ".........o...", "..........q..", "..........q..", "...........p.", "...........p.", "............q", "............q", "............q", "............q"], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
+caption: A smooth arc for comparison: 4, 2, 2, 1, 1, 2, 2, 4. No flat spot.
 scale: 9
 ```
 
