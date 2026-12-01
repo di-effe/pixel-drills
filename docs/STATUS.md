@@ -4,16 +4,20 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (under ~80 lines). Update it at the end of every task, before committing.
 
 ## Current milestone
-**M5 — Analysis toolkit + PNG exercise flow + review packet** (see CLAUDE.md §4.4, §4.5, §11). M0-M4 are done.
+**M6 — Modules M01–M04** (lines, shapes, outlines, value; CLAUDE.md §6, §11). M0-M5 are done (M5 banding grader added; PNG flow works).
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions (keys 1-9 only cover nine); the renderer already takes `angle` (degrees clockwise from top). Skip if not wanted; M05 already has 6 generators
-- [ ] M5.2d (optional): add `banding` to suitable exercise autoChecks (e.g. shade-one-sphere) once the maintainer agrees; `light-consistency` stays out of `shade-three-forms` (cast shadows merge the forms; see Open questions)
+- [ ] M6.2 M01 gaps: `curve-monotonic` generator (pick/spot a curve with a bump; reuse `traceCurve`), 14+ more authored items (26 now; target 40), a `fix-line` question needs the mini editor (M7)
+- [ ] M6.3 M02 Shapes & circles: needs a circle renderer/analysis (closed shapes are not handled by `traceCurve`); generators `circle-pick-best`, `circle-click-bump`, `silhouette-guess`; lessons, items, exercises
+- [ ] M6.4 M03 Outlines, M6.5 M04 Value (the value analysis exists in `analysis/value.ts`)
+- [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions. Skip unless wanted
+- [ ] M5.2d (optional): `banding` is not in any exercise autoChecks: exercises with a cast shadow touching the form merge into one region and distort edge distances (same reason `light-consistency` stays out of `shade-three-forms`)
 
 ## In progress
 (nothing)
 
 ## Done
+- [x] M6.1 M01 Lines: engine `render/lines.ts` (`buildLine`: clean line from `cleanRuns`, planted flaw long/short/double verified with `findJaggies`/`findDoubles`, random transpose/mirror, shared `layout` + `exactLength` for pick questions), renderer `line-pixels`, generators `line-ratio-jaggies` (click-pixel), `doubles-click` (click-pixel), `line-pick-clean` (pick-correct); demo widget `line-playground` (ratio buttons, plant a jaggy/double); tests (1,000-seed uniqueness at 3 difficulties); contact sheets looked at. Content `content/packs/core/01-lines/`: module.yaml (6 skills), 2 lessons (runs/ratios/jaggies/doubles; curves/weight), 26 mcq items (`content:check --strict` clean), 5 exercises (2:1, 3:1, quarter arc, between-ratio line, boss). Verified lesson + demo in Chromium. A new learner now starts at M01 (session test updated). Theory is mine, not reviewed by the maintainer: worth a skim (esp. ratio angles 27/18/14 and the curve-run rules). 201 tests. Limits: exercises are one line per PNG because `traceLine` treats every opaque pixel as one line; `line-consistency` ratio check needs every interior run exactly n
 - [x] M5.2c-banding `analysis/banding.ts` (`bandingScore` = share of brightness variance explained by distance from the outline, rings of equal edge distance; the first attempt compared ring contrast and failed) and grader `banding` ({maxScore 0.3, region}; also in `regions: auto`). Measured on the renderer: clean sphere/torus/cylinder 0.00-0.08, banded 0.26-0.76, pillow 0.91 (message says pillow when pillow > 0.6). Limits: cones clean up to 0.27, cube banding can be 0.07, so use on round forms. 3 fixtures; 193 tests
 - [x] M5.4 Portfolio: `createAttemptStore(backend)` (IndexedDB backend in browser, Map in tests; `latest`, `importAll`), `mergeAttempts`, `rubricLines`; Settings has Export/Import portfolio (separate JSON from progress); Home shows latest 6 pieces; attempt history lists rubric answers. 190 tests; exercise smoke run clean. Not yet checked by eye: Settings/Home portfolio UI in a screenshot
 - [x] M5.3 PNG exercise flow: `exercises/run.ts` (`runChecks`: resolves canvas size, palette files, `regions: auto` per object for light-direction/pillow; unknown graders are skipped, not errors), `exercises/review-packet.ts` (Markdown for a Claude chat), `exercises/describe.ts` (checklist text per grader), `exercises/attempts.ts` (IndexedDB store + JSON helpers), `ui/exercise.ts` (routes `#/exercises`, `#/exercise/<id>`: brief, checklist, drop zone/file input, annotated overlay with circled marks, rubric yes/no, copy packet + download PNG, paste-back feedback, attempt gallery), `bundledExercises/bundledPalette` in content-bundle; `main.ts` now imports `./graders`. `tools/ui-smoke-exercise.mjs` drives it in Chromium (looked at the screenshot, no console errors). 186 tests. Known: Page.navigate with only a hash change doesn't reload in the smoke tools (go via about:blank)
@@ -48,6 +52,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 
 ## Open questions for the user
 - M4.3b (16 light directions): wanted? It needs a 16-position `dir-ring` UI. Skipped for now.
+- M01 boss quiz is data only (like M05); the timed boss flow is not built.
 - To make `light-consistency` usable with cast shadows, either split regions by the shadow's colour (the darkest ramp colour) or require a gap between forms and shadows. Preference?
 
 ## Notes for the next session
