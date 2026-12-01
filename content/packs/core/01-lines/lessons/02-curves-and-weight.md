@@ -92,6 +92,8 @@ scale: 9
 
 A bigger circle uses the same idea with more steps in between. Here the numbers are 5, 3, 2, 1, 1, 1, 1, 1, 1, 2, 3, 5. There are more pixels, but the rhythm is the same: down to 1, then back up.
 
+**Why so many 1s in the middle?** Around the 45° point the curve is neither flat nor steep, so for a while every run rounds to 1. About a quarter of a quarter-arc is like that. A small circle has only two 1s, as in the first example. The bigger the circle, the longer that diagonal stretch lasts. At other sizes the numbers shift a little (a radius-20 arc reads 5, 3, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 3, 5), but the rule is always the same: the lengths fall once and rise once.
+
 ```figure
 renderer: pixel-art
 params: { art: ["ppppp..............", ".....qqq...........", "........pp.........", "..........o........", "...........o.......", "............o......", ".............o.....", "..............o....", "...............o...", "................q..", "................q..", ".................p.", ".................p.", ".................p.", "..................q", "..................q", "..................q", "..................q", "..................q"], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#59678f" } }
