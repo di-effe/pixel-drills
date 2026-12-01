@@ -3,6 +3,7 @@
   type: mcq
   skills: [medium.resolution]
   difficulty: 1
+  hint: "A crisp scale multiplies each pixel by a whole number. Which of the options is one?"
   prompt: "Your sprite is 16×16. Which display scale keeps it crisp?"
   options:
     - { id: a, text: "3× (48×48)", correct: true }

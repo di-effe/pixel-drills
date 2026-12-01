@@ -4,6 +4,7 @@
   type: mcq
   skills: [capstone.planning]
   difficulty: 1
+  hint: "A mockup is built on decisions that apply to everything. Think of the rules a whole scene shares."
   prompt: "What should you decide before drawing a game mockup?"
   options:
     - { id: a, text: "The view, the pixel size, the palette and the light direction", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [capstone.planning]
   difficulty: 1
+  hint: "The first pass is not about detail. What do you place first to check the layout?"
   prompt: "What is the first drawing step of a mockup?"
   options:
     - { id: a, text: "Block in flat-colour shapes for the layout", correct: true }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [capstone.planning]
   difficulty: 2
+  hint: "You paint over what is behind. In what order do you refine the layers?"
   prompt: "In what order do you refine a mockup?"
   options:
     - { id: a, text: "From the background to the foreground, one layer at a time", correct: true }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 1
+  hint: "The hero and the floor use different camera views. What is wrong with the scene?"
   prompt: "A mockup has a side-view hero on a top-down floor. What is wrong?"
   options:
     - { id: a, text: "The view is mixed", correct: true }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 1
+  hint: "Look at the two lit sides. Do the two objects agree on where the lamp is?"
   prompt: "The hero is lit from the top left and the crate beside them from the right. What is wrong?"
   options:
     - { id: a, text: "The light direction is inconsistent", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "Sixty colours across the sprites. What is the likely cause, and what does it say about sharing?"
   prompt: "Each sprite in the mockup has its own colours, 60 in total. What is the issue?"
   options:
     - { id: a, text: "The palette is too large and the assets do not share ramps", correct: true }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "A coin that outweighs a hero. What does the viewer read from the sizes?"
   prompt: "The coin is bigger than the hero. What is wrong?"
   options:
     - { id: a, text: "The scale of the objects does not fit together", correct: true }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "One sprite is drawn at double the pixel size of another. What breaks?"
   prompt: "A house sprite is drawn at 2x the pixel size of the hero. What is wrong?"
   options:
     - { id: a, text: "Mixed pixel sizes in one scene", correct: true }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "Three kinds of outline in one cast. What does that say about the set?"
   prompt: "The hero has a black outline, the enemies have coloured outlines and the items have none. What is the issue?"
   options:
     - { id: a, text: "The outline styles differ, so they do not look like one set", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 1
+  hint: "You want to see only lightness. How can you look at the mockup to check which objects stand out?"
   prompt: "How do you check whether the gameplay objects stand out?"
   options:
     - { id: a, text: "View the mockup in greyscale", correct: true }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "In grey the hero disappears into the ground. Which property must you change?"
   prompt: "The hero vanishes against the ground in greyscale. What do you change first?"
   options:
     - { id: a, text: "The value of the ground or the hero", correct: true }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 1
+  hint: "The mockup is read by the player at the size of the game. At what scale do you judge it?"
   prompt: "At which scale should you judge a mockup?"
   options:
     - { id: a, text: "1x, the scale of the game", correct: true }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "A review packet carries your result in text. What is it for?"
   prompt: "What is the best use of a review packet?"
   options:
     - { id: a, text: "Paste it into a chat to ask for a critique of what you cannot judge yourself", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "A thin line every 16 pixels follows the tile size. What is the cause?"
   prompt: "You see a thin line every 16 pixels across the ground. What is it?"
   options:
     - { id: a, text: "A tile seam, because the tile edges do not match", correct: true }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "One big mark in a regular grid shows the repeat. What breaks it up?"
   prompt: "One big flower appears in a regular grid on the ground. What do you do?"
   options:
     - { id: a, text: "Use smaller marks, variants or decals", correct: true }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "The background is busier and brighter than the hero. Which side should change?"
   prompt: "The background is busier and brighter than the hero. What do you do?"
   options:
     - { id: a, text: "Calm the background and move its value away from the hero", correct: true }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "Distant layers fade towards one colour. Which colour, and which layer is closest to it?"
   prompt: "In a layered background, which layer is closest to the sky colour?"
   options:
     - { id: a, text: "The farthest layer", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "HUD digits vanish over bright grass. What can you put around or behind them?"
   prompt: "HUD digits disappear over bright grass. What is the best fix?"
   options:
     - { id: a, text: "Add a dark outline or a panel behind the digits", correct: true }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "Digits touching each other. What should separate glyphs?"
   prompt: "HUD digits touch each other. What is wrong?"
   options:
     - { id: a, text: "There is no gap, so glyphs merge", correct: true }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "Four items, four different lights. What does that make the set look like?"
   prompt: "Four items in the mockup are drawn with four different lights. What is the problem?"
   options:
     - { id: a, text: "The set is inconsistent and looks pasted together", correct: true }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "A 3-head hero and 7-head enemies. What does the cast look like?"
   prompt: "The hero is 3 heads tall and the enemies are 7 heads tall. What does it do to the look?"
   options:
     - { id: a, text: "They look like they belong to different games", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "Two enemies with nearly the same outline. What does the player do in a fast moment?"
   prompt: "Two enemies have almost the same silhouette. What is the risk?"
   options:
     - { id: a, text: "The player cannot tell them apart at a glance", correct: true }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "Lighter centre, darker edge, light ignored. What is this error called?"
   prompt: "Every sprite is shaded with a lighter centre and darker edges, ignoring the light. What is it called?"
   options:
     - { id: a, text: "Pillow shading", correct: true }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 3
+  hint: "Some sprites smoothed and others not. What does that look like?"
   prompt: "Some sprites have anti-aliased edges and the rest do not. What is the issue?"
   options:
     - { id: a, text: "Inconsistent edge treatment", correct: true }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 3
+  hint: "One noisy dithered sky in a clean scene. What does it clash with?"
   prompt: "One sky is dithered with a noisy pattern and everything else is clean. What is the problem?"
   options:
     - { id: a, text: "The noise does not fit the clean style of the rest", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 3
+  hint: "Shadows that are just darker copies of the same hue look flat. What can you shift?"
   prompt: "Every shadow in the mockup is just a darker version of the same hue. What can improve it?"
   options:
     - { id: a, text: "Shift hue in the ramps: cooler in shadows, warmer in highlights", correct: true }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [capstone.planning]
   difficulty: 2
+  hint: "A limit set before drawing helps in two ways. Which?"
   prompt: "Why choose a limited palette before drawing?"
   options:
     - { id: a, text: "It keeps the look consistent and forces clear value decisions", correct: true }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [capstone.planning]
   difficulty: 2
+  hint: "For a small game, tiles and characters often share a size. Which?"
   prompt: "Which size is a typical tile and character size for a small game?"
   options:
     - { id: a, text: "16x16", correct: true }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 3
+  hint: "A 4-frame idle and a 40-frame idle in one game. What differs?"
   prompt: "The hero has a 4-frame idle and the enemies have a 40-frame idle. What is the issue?"
   options:
     - { id: a, text: "The animation density differs, which breaks consistency", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "A pass is a check. What do you convert, and what do you look at?"
   prompt: "What is a greyscale pass?"
   options:
     - { id: a, text: "Converting a copy to grey to check value contrast", correct: true }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "A fast test for readability: what must the player find, and how quickly?"
   prompt: "What is a quick readability test for a game screen?"
   options:
     - { id: a, text: "Find the hero, the enemies and the items in two seconds", correct: true }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 3
+  hint: "The hero's shadow falls right and the crate's falls left. What does that say about the light?"
   prompt: "The hero's shadow falls to the right but the crate's shadow falls to the left. What is wrong?"
   options:
     - { id: a, text: "Cast shadows disagree with each other and with the light", correct: true }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 3
+  hint: "Mirroring turns the sprite round. What else flips with it?"
   prompt: "Mirroring a hero sprite for the left direction breaks the light. What is the issue?"
   options:
     - { id: a, text: "The light direction flips with the mirror", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [capstone.consistency]
   difficulty: 2
+  hint: "Smooth vector HUD, pixel art world. What is the issue?"
   prompt: "The HUD is drawn in a smooth vector style and the rest in pixel art. What is the issue?"
   options:
     - { id: a, text: "Mixed styles", correct: true }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 3
+  hint: "To make one item the focus, what do you give it that the others do not have?"
   prompt: "How do you draw attention to an important item?"
   options:
     - { id: a, text: "Give it the strongest local contrast or a unique colour", correct: true }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 1
+  hint: "The Pixel Drills checks read your PNG pixel by pixel. At what scale must you export?"
   prompt: "At what scale do you export a PNG for the Pixel Drills checks?"
   options:
     - { id: a, text: "1x", correct: true }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 2
+  hint: "Ten problems at once is a lot. Which one do you fix first?"
   prompt: "After a review you find ten problems. What is a good approach?"
   options:
     - { id: a, text: "Fix the one that affects readability most, then repeat", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [capstone.planning]
   difficulty: 3
+  hint: "A mockup tests more than looks. What does it test about how assets fit together?"
   prompt: "Why does a mockup also test your game's art pipeline?"
   options:
     - { id: a, text: "It shows whether the assets look right together before the engine does", correct: true }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [capstone.review]
   difficulty: 3
+  hint: "When can you stop? Think about the checklist and the grey view at game size."
   prompt: "When is a mockup finished?"
   options:
     - { id: a, text: "When it passes the checklist and the hero, enemies and items read at 1x in greyscale", correct: true }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [capstone.planning]
   difficulty: 1
+  hint: "A flattened PNG cannot be changed in parts. What does keeping layers allow?"
   prompt: "Why save your mockup in layers, not only as a flattened PNG?"
   options:
     - { id: a, text: "You can fix one object or layer without redrawing the rest", correct: true }
