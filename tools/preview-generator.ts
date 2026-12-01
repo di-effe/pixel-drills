@@ -87,6 +87,19 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     const f = q.payload as import('../src/questions/fix-pixels').FixPixelsPayload;
     return require_toDisplay(f, f.bg);
   }
+  if (id === 'anim-wrong-frame' || id === 'anim-order-frames') {
+    // All frames in a row, in playing order; the odd one (wrong-frame) gets a green strip below.
+    const p = q.payload as { frames?: { id: string; image: import('../src/render/image-ref').ImageRef }[]; items?: { id: string; image: import('../src/render/image-ref').ImageRef }[] };
+    const list = p.frames ?? (q.answer as string[]).map((a) => p.items!.find((it) => it.id === a)!);
+    const imgs = list.map((f) => renderImage(f.image));
+    const row = new PixelBuffer(imgs.length * (imgs[0]!.width + 2), imgs[0]!.height + 4);
+    row.fill([24, 24, 24]);
+    imgs.forEach((im, i) => {
+      for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) { const px = im.get(x, y); row.set(i * (im.width + 2) + 1 + x, y, px.rgb, px.a); }
+      if (list[i]!.id === q.answer) for (let x = 0; x < im.width; x++) row.set(i * (im.width + 2) + 1 + x, im.height + 2, [60, 220, 90]);
+    });
+    return row;
+  }
   if (id === 'slider-luminance') return renderImage((q.payload as { image: import('../src/render/image-ref').ImageRef }).image);
   if (id === 'value-order') {
     // The items in the correct order, left to right.
@@ -104,7 +117,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
 
 const [id, countArg, diffArg] = process.argv.slice(2);
 if (!id) throw new Error('usage: npm run preview -- <generatorId> [count] [difficulty]');
-const count = Number(countArg ?? 24), difficulty = Number(diffArg ?? 5), scale = 4, cols = 6;
+const count = Number(countArg ?? 24), difficulty = Number(diffArg ?? 5), scale = id.startsWith('anim-') ? 2 : 4, cols = id.startsWith('anim-') ? 1 : 6;
 const gen = generators.get(id);
 const imgs = Array.from({ length: count }, (_, i) =>
   renderInstance(id, gen(createRng(i + 1), { seed: i + 1, difficulty }, { source: 'preview' })).scaled(scale));

@@ -6,6 +6,8 @@ import { OUTLINE_DOUBLES, outlineDoublesClick, outlineStyleIdentify, renderOutli
 import { OUTLINE_STYLED, renderOutlined } from '../render/outlines';
 import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, renderBars, renderGreyBars, renderSwatch } from '../render/value';
 import { grayscaleMatch, readabilityAb, valueExtreme, valueOrder, sliderLuminance } from './value';
+import { animOrderFrames, animWrongFrame } from './anim';
+import { ANIM_BALL, renderBallFrame } from '../render/anim';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { fixLine } from './fix-line';
@@ -43,6 +45,8 @@ generators.register('value-order', valueOrder);
 generators.register('slider-luminance', sliderLuminance);
 generators.register('grayscale-match', grayscaleMatch);
 generators.register('readability-ab', readabilityAb);
+generators.register('anim-wrong-frame', animWrongFrame);
+generators.register('anim-order-frames', animOrderFrames);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
@@ -51,6 +55,7 @@ renderers.register(LINE_PIXELS, renderLinePixels);
 renderers.register(LINES_FIGURE, renderLinesFigure);
 renderers.register(OUTLINE_STYLED, renderOutlined);
 renderers.register(OUTLINE_DOUBLES, renderOutlineDoubles);
+renderers.register(ANIM_BALL, renderBallFrame);
 renderers.register(VALUE_SWATCH, renderSwatch);
 renderers.register(VALUE_BARS, renderBars);
 renderers.register(VALUE_GREY_BARS, renderGreyBars);
