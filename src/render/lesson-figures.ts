@@ -15,6 +15,7 @@ import { renderOutlined, type OutlineStyle } from './outlines';
 import { type ShadingError } from './shading';
 import { repeatGrid, withSeam, wrappedTile } from './tiles';
 import { mixHex, renderScene, type HillLayer } from './scene';
+import { planHop } from './anim';
 import { greyHex } from './value';
 import { frameSource, nineSlice, outlineText, stretchFrame, textGrid, tileFrame } from './ui';
 
@@ -182,11 +183,37 @@ export function renderHills(p: Record<string, unknown>): PixelBuffer {
   if (p.grey) for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const px = img.get(x, y); const g = hexToRgb(greyHex(rgbToHex(px.rgb as unknown as RGB))); img.set(x, y, g); }
   return img;
 }
+// --- animation
+/**
+ * { frames?: 7, d?: 6, apex?: 20, spacing?: ease|constant, squash?: true, w?: 64 } one hop of a ball drawn as frames in one picture,
+ * alternating two tones so neighbouring frames can be told apart. `ease`: wide spacing near the ground, tight near the top.
+ * `constant`: the same distance every frame (mechanical).
+ */
+export function renderBounceFrames(p: Record<string, unknown>): PixelBuffer {
+  const n = num(p.frames, 7), d = num(p.d, 6), apex = num(p.apex, 20), w = num(p.w, 64);
+  const hop = planHop(n, d, apex, w);
+  const buf = new PixelBuffer(hop.w, hop.h);
+  buf.fill(hexToRgb(STAGE));
+  const ground = hexToRgb('#3a3f58'), tones = [hexToRgb('#f2d16b'), hexToRgb('#e08a4a')];
+  for (let y = hop.groundY; y < hop.h; y++) for (let x = 0; x < hop.w; x++) buf.set(x, y, ground);
+  const constant = str(p.spacing, 'ease') === 'constant', squash = p.squash !== false;
+  hop.frames.forEach((f, i) => {
+    const t = i / (n - 1);
+    const height = constant ? apex * (1 - Math.abs(2 * t - 1)) : apex * 4 * t * (1 - t);
+    const contact = i === 0 || i === n - 1;
+    const rx = squash && contact ? f.rx : d / 2, ry = squash && contact ? f.ry : d / 2;
+    const cy = hop.groundY - ry - height;
+    for (let y = Math.floor(cy - ry) - 1; y <= Math.ceil(cy + ry) + 1; y++) for (let x = Math.floor(f.cx - rx) - 1; x <= Math.ceil(f.cx + rx) + 1; x++) {
+      if (((x + 0.5 - f.cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) buf.set(x, y, tones[i % 2]!);
+    }
+  });
+  return buf;
+}
 void blank; void discMask; void maskPixels;
 export const registerLessonFigures = (): void => {
   const reg = (id: string, fn: (p: Record<string, unknown>) => PixelBuffer): void => { if (!renderers.has(id)) renderers.register(id, fn as never); };
   reg('pixel-art', renderPixelArt); reg('lit-form', renderLitForm); reg('outline-form', renderOutlineForm); reg('crate', renderCrate); reg('character', renderCharacter);
   reg('dither', renderDitherFigure); reg('aa-disc', renderAaDisc); reg('clusters', renderClusterFigure); reg('material', renderMaterial); reg('tile-repeat', renderTileRepeat);
-  reg('ui-frame', renderFrame); reg('pixel-text', renderPixelText); reg('hills', renderHills);
+  reg('ui-frame', renderFrame); reg('pixel-text', renderPixelText); reg('hills', renderHills); reg('bounce-frames', renderBounceFrames);
 };
 registerLessonFigures();

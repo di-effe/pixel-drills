@@ -23,6 +23,7 @@ describe('friendly lesson renderers', () => {
     ['tile-repeat', {}], ['tile-repeat', { seam: true }],
     ['ui-frame', { mode: 'nine' }], ['ui-frame', { mode: 'stretch' }], ['ui-frame', { mode: 'tile' }],
     ['hills', { mode: 'depth' }], ['hills', { mode: 'flipped' }], ['hills', { mode: 'fog', sky: '#101830', near: '#233050' }], ['hills', { mode: 'single', near: '#169e43', hero: '#e04638', grey: true }],
+    ['bounce-frames', {}], ['bounce-frames', { spacing: 'constant', squash: false }],
     ['pixel-text', { text: '1234', outline: true }], ['pixel-text', { text: '90', on: 'busy' }],
   ];
   it.each(cases)('%s renders a non-empty image', (id, params) => {
