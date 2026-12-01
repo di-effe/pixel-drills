@@ -42,6 +42,31 @@ export function cleanRuns(length: number, steps: number): number[] {
   return runs;
 }
 
+/**
+ * Run lengths of a clean line of about `length` columns with typical run `ratio`.
+ * A WHOLE-NUMBER ratio (2, 3, 4...) gives equal interior runs and shorter partial runs at the two ends: a 3:1 line is 3, 3, 3...
+ * (spreading a fixed length evenly would slip a stray 2 or 4 into the middle, which a learner rightly reads as a jaggy).
+ * A ratio between whole numbers (1.5, 2.5) gets the even mix of the two nearest lengths.
+ */
+export function ratioRuns(length: number, ratio: number): number[] {
+  if (Number.isInteger(ratio) && ratio >= 1) {
+    const k = Math.floor(length / ratio), rem = length - k * ratio;
+    if (k < 1) return [length];
+    const ends = (n: number): number[] => (n > 0 ? [n] : []);
+    if (rem > 0) return [...ends(Math.ceil(rem / 2)), ...new Array<number>(k).fill(ratio), ...ends(Math.floor(rem / 2))];
+    if (ratio >= 2 && k >= 2) return [Math.ceil(ratio / 2), ...new Array<number>(k - 1).fill(ratio), ...ends(Math.floor(ratio / 2))]; // the line starts and stops part-way through a run
+    return new Array<number>(k).fill(ratio);
+  }
+  if (Number.isInteger(ratio * 2)) {
+    // A half ratio (1.5, 2.5, 3.5) is an exact repeating pair, such as 2, 3, 2, 3. The last run is cut to fit (a partial end run).
+    const pair = [Math.floor(ratio), Math.ceil(ratio)];
+    const runs: number[] = [];
+    for (let total = 0, i = 0; total < length; i++) { const take = Math.min(pair[i % 2]!, length - total); runs.push(take); total += take; }
+    return runs;
+  }
+  return cleanRuns(length, Math.max(2, Math.round((length - 1) / ratio)));
+}
+
 const median = (xs: number[]): number => [...xs].sort((a, b) => a - b)[Math.floor((xs.length - 1) / 2)]!;
 
 export function pixelsFromRuns(runs: number[]): Pixel[] {
@@ -76,8 +101,7 @@ export const randomLayout = (rng: Rng): Layout => ({ steep: rng.chance(0.5), fli
 export function buildLine(rng: Rng, opts: LineOptions): BuiltLine | undefined {
   const extra = opts.flaw === 'long' ? rng.int(2, 3) : opts.flaw === 'short' ? -2 : 0;
   const cleanLength = opts.exactLength ? opts.length - extra : opts.length;
-  const steps = Math.max(2, Math.round((cleanLength - 1) / opts.ratio));
-  const runs = cleanRuns(cleanLength, steps);
+  const runs = ratioRuns(cleanLength, opts.ratio);
   if (runs.length < 5) return undefined;
   const med = median(runs.slice(1, -1));
   let drawn = runs;

@@ -9,7 +9,8 @@ import { cleanRuns, pixelsFromRuns } from './lines';
  * `lines-figure`: a small reference picture for authored items (sized to its content, not the 32x32 drill canvas).
  * params, one of:
  *   { runs: [2,2,3…], markRun? }  a straight 1-px line with exactly these run lengths (`markRun`: index of a run to paint red)
- *   { ratio, length }             a clean line, typical run `ratio` (string or number), `length` columns
+ *   { ratio, length }             a clean line of about `length` columns: a whole-number `ratio` (string or number) gives EQUAL runs of that length;
+ *                                 a ratio between whole numbers (2.5) gives the even mix of the two nearest run lengths
  *   { arc: [rx, ry] }             a smooth quarter arc, flat at the top and vertical at the bottom
  *   { disc: d, exponent? }        a filled circle of diameter d (exponent > 2 = squarer, < 2 = pointier)
  *   { pixels: [[x,y]…] }          these pixels as given
@@ -30,7 +31,11 @@ export function renderLinesFigure(p: Record<string, unknown>): PixelBuffer {
     }
   } else if (p.ratio !== undefined) {
     const ratio = Number(p.ratio), length = Number(p.length ?? 16);
-    pixels = pixelsFromRuns(cleanRuns(length, Math.max(1, Math.round((length - 1) / ratio))));
+    // A whole-number ratio is a line of EQUAL runs (3:1 = runs of 3, 3, 3...). Spreading a fixed length evenly would mix 2s and 3s
+    // and contradict the caption, so only a ratio between whole numbers (2.5:1) gets the even spread of two run lengths.
+    pixels = Number.isInteger(ratio) && ratio >= 1
+      ? pixelsFromRuns(new Array<number>(Math.max(2, Math.round(length / ratio))).fill(ratio))
+      : pixelsFromRuns(cleanRuns(length, Math.max(1, Math.round((length - 1) / ratio))));
   } else if (Array.isArray(p.arc)) pixels = quarterArcPath(Number(p.arc[0]), Number(p.arc[1]));
   else if (p.disc !== undefined) pixels = maskPixels(discMask(Number(p.disc), Number(p.exponent ?? 2)));
   else if (Array.isArray(p.pixels)) pixels = (p.pixels as [number, number][]).map(([x, y]) => ({ x, y }));

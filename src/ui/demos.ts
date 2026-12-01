@@ -98,7 +98,10 @@ const linePlayground: Demo = (host, params) => {
     drawToCanvas(small, img, 1);
     preview.hidden = !zoom.large;
     const shown = line.runs.slice(0, 10).join(', ') + (line.runs.length > 10 ? ' …' : '');
-    runsText.textContent = `Run lengths: ${shown} (ratio ${ratioLabel(line.runs)}).` +
+    // For a mixed line show the working too: the ratio is the average run of the pattern (see 'How to work out the ratio of a mixed line').
+    const inner = line.runs.slice(1, -1), avg = inner.reduce((a, b) => a + b, 0) / Math.max(1, inner.length);
+    const mixed = flaw === 'none' && new Set(inner).size > 1;
+    runsText.textContent = `Run lengths: ${shown} (ratio ${ratioLabel(line.runs)}${mixed ? `, about ${Math.round(avg * 10) / 10}:1 on average` : ''}).` +
       (flaw === 'none' ? ' One steady rhythm.' : flaw === 'long' ? ' The red run breaks the rhythm.' : ' The red pixel is a double: an extra pixel that thickens the line.');
     ratioBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(RATIO_CHOICES[i] === ratio)));
     flawEls.forEach((b, i) => b.setAttribute('aria-pressed', String(flawBtns[i]![0] === flaw)));
