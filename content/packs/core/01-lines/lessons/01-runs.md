@@ -2,18 +2,32 @@
 id: runs
 title: Runs, ratios and clean lines
 ---
-A line in pixel art is not drawn; it is counted. The eye reads a line as straight when the pixels step along it with one steady rhythm. Learn to see that rhythm and you can spot a bad line at a glance.
+A line in pixel art is not drawn; it is counted. The eye reads a line as straight when its pixels follow one steady rhythm. Learn to see that rhythm and you can spot a bad line at a glance.
 
-## Runs {#runs}
-Take a shallow line. It travels along the x axis, and every so often it steps one pixel up or down. The stretch of pixels between two steps is a **run**. A run of 3 means three pixels side by side, then one step.
+## Runs and steps {#runs}
+Take a shallow line, one that slopes gently down to the right. Read it like a staircase. You walk along a flat piece, then take **one step** down, walk along another flat piece, take one step down, and so on.
 
 ```figure
-renderer: lines-figure
-params: { runs: [3, 3, 3, 3] }
-caption: Runs of 3: three pixels across, then one step down. Every run has the same length, so the line has one rhythm (a 3:1 line).
-scale: 10
+renderer: pixel-art
+params: { art: ["xxx.........", "...xxx......", "......xxx...", ".........xxx"], palette: { x: "#f2d16b", p: "#f2d16b", q: "#e08a4a", o: "#ff6e5a" } }
+caption: 1. A shallow line. It slopes gently down to the right, like a staircase with wide, low stairs.
+scale: 16
+---
+renderer: pixel-art
+params: { art: ["ppp.........", "...qqq......", "......ppp...", ".........qqq"], palette: { x: "#f2d16b", p: "#f2d16b", q: "#e08a4a", o: "#ff6e5a" } }
+caption: 2. The runs. Each colour is one run: three pixels side by side in one row. 4 runs.
+scale: 16
+---
+renderer: pixel-art
+params: { art: ["xxx.........", "...oxx......", "......oxx...", ".........oxx"], palette: { x: "#f2d16b", p: "#f2d16b", q: "#e08a4a", o: "#ff6e5a" } }
+caption: 3. The steps. The red pixels are where the line steps down one row. 3 steps, one between each two runs.
+scale: 16
 ```
 
+- A **run** is one flat piece: pixels sitting side by side **in the same row**. In the picture each colour is one run, and each run is 3 pixels long. This line has **4 runs**.
+- A **step** is the move of one pixel down (or up) from the end of one run to the next row, where the next run begins. In the picture the red pixels are where you land after each step. This line has **3 steps**: one between each two runs.
+
+So "a run of 3" means three pixels side by side, then one step. The length of the runs decides how steep the line looks: long runs make a flat line, short runs make a steeper one.
 
 A perfectly horizontal or vertical line is a single run. That is the easiest line to draw and it is always clean.
 
