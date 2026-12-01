@@ -14,6 +14,7 @@ const SPECS: Record<string, Record<string, unknown>> = {
   pillow: { maxScore: 0.4 },
   doubles: { max: 0 },
   'line-consistency': {},
+  'curve-monotonic': {},
   'tile-seams': {},
   'hue-shift': { minShift: 10 },
 };

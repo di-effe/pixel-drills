@@ -37,6 +37,9 @@ const fixtures: Record<string, Record<string, string[]>> = {
   'doubles/fail/l-corners': { f: ['a...', 'aa..', '.aa.', '..aa'] },
   'line-consistency/pass/ratio-2-1': { f: lineRows([2, 2, 2, 2, 2]) },
   'line-consistency/fail/uneven': { f: lineRows([2, 2, 2, 5, 2, 2]) },
+  // quarter-circle-like arc: flat, then steeper (stretches 4,3,2,1,1,...) vs the same with a stray long stretch
+  'curve-monotonic/pass/arc': { f: ['aaaa........', '....aaa.....', '.......aa...', '.........a..', '..........a.', '..........a.', '...........a'] },
+  'curve-monotonic/fail/bumpy': { f: ['aaaa........', '....a.......', '.....aaa....', '........a...', '.........aa.', '...........a'] },
   'tile-seams/pass/checker': { f: ['abab', 'baba', 'abab', 'baba'] },
   'tile-seams/fail/edge-column': { f: ['aaac', 'aaac', 'aaac', 'aaac'] },
 };

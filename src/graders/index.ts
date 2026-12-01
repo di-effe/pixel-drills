@@ -1,5 +1,6 @@
 import { graders } from '../core/registry';
 import { canvasSize } from './canvas-size';
+import { curveMonotonic } from './curve-monotonic';
 import { doubles } from './doubles';
 import { hueShiftGrader } from './hue-shift';
 import { lightDirection } from './light-direction';
@@ -21,3 +22,4 @@ graders.register('doubles', doubles);
 graders.register('line-consistency', lineConsistency);
 graders.register('tile-seams', tileSeamsGrader);
 graders.register('hue-shift', hueShiftGrader);
+graders.register('curve-monotonic', curveMonotonic);
