@@ -1,0 +1,289 @@
+# M06 authored items: ramps, hue shifting, saturation.
+- id: hsv-three-controls
+  type: mcq
+  skills: [colour.hsv]
+  difficulty: 1
+  prompt: "Which three properties describe a colour in HSV terms?"
+  options:
+    - { id: a, text: "Hue, saturation and value", correct: true }
+    - { id: b, text: "Red, green and blue amounts only" }
+    - { id: c, text: "Warmth, brightness and size" }
+    - { id: d, text: "Outline, fill and shadow" }
+  explain:
+    correct: "Hue is which colour, saturation is how vivid, value is how light. Moving them separately gives you control that raw RGB sliders do not."
+    perOption:
+      b: "That is RGB, how screens mix light. HSV separates which colour, how vivid and how light."
+      c: "Those are not the three colour controls."
+      d: "Those are parts of a drawing, not properties of a colour."
+
+- id: saturation-meaning
+  type: mcq
+  skills: [colour.hsv]
+  difficulty: 1
+  prompt: "What does lowering a colour's saturation do?"
+  options:
+    - { id: a, text: "Makes it darker" }
+    - { id: b, text: "Changes its hue toward blue" }
+    - { id: c, text: "Makes it more transparent" }
+    - { id: d, text: "Makes it greyer and less vivid", correct: true }
+  explain:
+    correct: "Saturation is the purity of the colour. At zero it is a pure grey."
+    perOption:
+      a: "That is value. Saturation can change without changing lightness."
+      b: "Hue stays where it is; only the purity changes."
+      c: "Transparency is a separate property that pixel art colours do not need."
+
+- id: ramp-definition
+  type: mcq
+  skills: [colour.ramps]
+  difficulty: 1
+  prompt: "What is a colour ramp?"
+  options:
+    - { id: a, text: "The list of every colour in the game" }
+    - { id: b, text: "A gradient with hundreds of steps" }
+    - { id: c, text: "A short row of colours from dark to light used to shade one material", correct: true }
+    - { id: d, text: "A tool that blends two colours smoothly" }
+  explain:
+    correct: "Ramps are the building blocks of a palette: one per material or colour family."
+    perOption:
+      a: "That is the palette. A ramp is one row inside it."
+      b: "Pixel art ramps are short, usually 3 to 7 colours."
+      d: "A ramp is a hand-picked set of separate colours, not a blend."
+
+- id: ramp-length
+  type: mcq
+  skills: [colour.ramps]
+  difficulty: 2
+  prompt: "How many colours does a ramp for one material usually need in a small sprite?"
+  options:
+    - { id: a, text: "About 3 to 6", correct: true }
+    - { id: b, text: "Exactly 2" }
+    - { id: c, text: "12 to 16" }
+    - { id: d, text: "As many as possible" }
+  explain:
+    correct: "Three to six steps cover shadow, mid and light with room for a highlight. More colours rarely add anything the eye can see at 1x."
+    perOption:
+      b: "Two colours can work for tiny icons, but it gives no mid-tone or highlight to describe a form."
+      c: "Too many steps look alike at game scale and waste your palette."
+      d: "More steps do not help: neighbours become indistinguishable."
+
+- id: flat-ramp-problem
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 2
+  prompt: "What is the main problem with a ramp that only changes value and keeps one hue?"
+  options:
+    - { id: a, text: "It tends to look dull, like the same colour with the lights dimmed", correct: true }
+    - { id: b, text: "It always breaks the palette limit" }
+    - { id: c, text: "It cannot be used on forms" }
+    - { id: d, text: "Its colours are not in value order" }
+  explain:
+    correct: "Real light and shade changes colour as well as lightness. A hue shift suggests that, and keeps shadows from looking grey."
+    perOption:
+      b: "The number of colours is the same either way."
+      c: "It can, but it lacks the life of a shifted ramp."
+      d: "Order is unaffected: the issue is hue, not value."
+
+- id: shift-direction
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 2
+  prompt: "By the usual convention, where do the shadows of a hue-shifted ramp lean?"
+  options:
+    - { id: a, text: "Toward green, always" }
+    - { id: b, text: "Toward blue and purple", correct: true }
+    - { id: c, text: "Toward yellow and orange" }
+    - { id: d, text: "Toward pure black" }
+  explain:
+    correct: "Shadows lean cool (blue or purple) and highlights lean warm (yellow). It suggests warm light and a cool sky filling the shadows."
+    perOption:
+      a: "Green is not a standard shadow direction."
+      c: "That is the convention for the highlights."
+      d: "Black is a value, not a hue. Shadows keep some colour."
+
+- id: shift-highlights
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 2
+  prompt: "By the usual convention, where do the highlights of a hue-shifted ramp lean?"
+  options:
+    - { id: a, text: "Toward yellow", correct: true }
+    - { id: b, text: "Toward blue" }
+    - { id: c, text: "Toward grey" }
+    - { id: d, text: "They keep exactly the base hue" }
+  explain:
+    correct: "Highlights lean warm toward yellow. The shift is gentle, so the ramp still reads as one colour."
+    perOption:
+      b: "That is the shadow direction."
+      c: "Highlights can be less saturated, but they do not become a hue of grey."
+      d: "That would be a flat ramp."
+
+- id: shift-amount
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 3
+  prompt: "How strong should a hue shift usually be at each end of a ramp?"
+  options:
+    - { id: a, text: "None: shifting is a mistake" }
+    - { id: b, text: "A full half turn of the wheel" }
+    - { id: c, text: "Exactly 90 degrees" }
+    - { id: d, text: "Gentle: roughly 15 to 30 degrees", correct: true }
+  explain:
+    correct: "A small shift is felt more than seen. A large one splits the ramp into unrelated colours."
+    perOption:
+      a: "Without a shift the ramp is flat. Shifting is a core technique."
+      b: "The ends would look like different colours, so the ramp stops reading as one material."
+      c: "That is far too large for one material."
+
+- id: shift-red
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 3
+  prompt: "A red ramp is hue-shifted the usual way. Which description fits it best?"
+  options:
+    - { id: a, text: "Green shadows, red mid, blue highlights" }
+    - { id: b, text: "Purple-red shadows, red mid, orange-yellow highlights", correct: true }
+    - { id: c, text: "Orange shadows, red mid, purple highlights" }
+    - { id: d, text: "Pure black shadows, red mid, white highlights" }
+  explain:
+    correct: "From red, shadows go toward purple (cooler) and highlights toward orange and yellow (warmer)."
+    perOption:
+      a: "Green and blue are far too large a jump from red."
+      c: "That is reversed: shadows warm, highlights cool."
+      d: "That changes value but not hue, a flat ramp with black and white ends."
+
+- id: shift-green
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 4
+  prompt: "A green ramp is hue-shifted the usual way. Which statement is right?"
+  options:
+    - { id: a, text: "Shadows lean toward yellow, highlights toward blue" }
+    - { id: b, text: "Shadows and highlights both lean toward red" }
+    - { id: c, text: "There is no usual direction for green" }
+    - { id: d, text: "Shadows lean toward blue-green, highlights toward yellow-green", correct: true }
+  explain:
+    correct: "The convention is about direction on the wheel: blue-ward in the dark, yellow-ward in the light, whatever the base colour."
+    perOption:
+      a: "That is reversed."
+      b: "Red is the opposite of green and would make mud."
+      c: "The same rule works: shadows toward blue, highlights toward yellow."
+
+- id: reversed-shift
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 4
+  prompt: "When is it fine to reverse the usual hue shift (warm shadows, cool highlights)?"
+  options:
+    - { id: a, text: "Always, for pixel art" }
+    - { id: b, text: "Only if the palette has fewer than 8 colours" }
+    - { id: c, text: "When the scene calls for it, such as a cold scene lit by a warm light, and you do it on purpose", correct: true }
+    - { id: d, text: "Never: it is always wrong" }
+  explain:
+    correct: "Rules in pixel art are defaults. Know the default, then break it when the lighting or mood needs it."
+    perOption:
+      a: "The usual direction is the safe default."
+      b: "Palette size has no bearing on the shift direction."
+      d: "It is a convention. Style and lighting can justify breaking it."
+
+- id: muddy-cause
+  type: mcq
+  skills: [colour.saturation]
+  difficulty: 3
+  prompt: "What most often makes a shadow colour look muddy?"
+  options:
+    - { id: a, text: "Darkening it by lowering saturation and adding grey or black, without shifting the hue", correct: true }
+    - { id: b, text: "Using a hue shift" }
+    - { id: c, text: "Using too few colours" }
+    - { id: d, text: "Placing it next to a highlight" }
+  explain:
+    correct: "Mud is dull, grey-brown colour. Keep shadows rich by moving the hue and keeping saturation up, instead of dulling."
+    perOption:
+      b: "A hue shift keeps shadows rich; it is the fix, not the cause."
+      c: "Palette size is not the cause of mud."
+      d: "Neighbours change how a colour looks, but they do not make it muddy."
+
+- id: oversaturated
+  type: mcq
+  skills: [colour.saturation]
+  difficulty: 2
+  prompt: "What goes wrong when every colour in a picture is at full saturation?"
+  options:
+    - { id: a, text: "The palette gets smaller" }
+    - { id: b, text: "It becomes easier to read" }
+    - { id: c, text: "Nothing stands out and it feels loud and tiring", correct: true }
+    - { id: d, text: "The picture becomes darker" }
+  explain:
+    correct: "Keep most colours moderate and save the strongest saturation for the focal point."
+    perOption:
+      a: "The number of colours is unchanged."
+      b: "The opposite: with no calm areas, the eye has nowhere to rest or to look first."
+      d: "Saturation is not value."
+
+- id: sat-highlights
+  type: mcq
+  skills: [colour.saturation]
+  difficulty: 4
+  prompt: "In a good ramp, how is saturation usually arranged from dark to light?"
+  options:
+    - { id: a, text: "Highest in the lightest step" }
+    - { id: b, text: "Highest around the mid colours, lower at the very lightest and darkest ends", correct: true }
+    - { id: c, text: "Equal in every step" }
+    - { id: d, text: "Highest in the darkest step" }
+  explain:
+    correct: "A highlight near white and a shadow near black hold less colour, so saturation peaks in the middle of the ramp."
+    perOption:
+      a: "The lightest highlight tends to fade toward white, so saturation drops."
+      c: "Equal saturation is acceptable but flat. Ends usually calm down."
+      d: "The darkest step is usually less saturated, not more."
+
+- id: hue-vs-value-ramp
+  type: mcq
+  skills: [colour.ramps]
+  difficulty: 3
+  prompt: "Two ramp colours have different hues but nearly the same lightness. What is the best fix?"
+  options:
+    - { id: a, text: "Make both more saturated" }
+    - { id: b, text: "Add a third colour between them" }
+    - { id: c, text: "Change one of them so the steps are clearly different in value", correct: true }
+    - { id: d, text: "Leave it: different hues are enough" }
+  explain:
+    correct: "Ramps are built on value first. Check the ramp in grey, and replace any step that lands on the same grey as its neighbour."
+    perOption:
+      a: "That does not change their value gap."
+      b: "The pair would still blur together."
+      d: "Hue alone does not separate shapes at small sizes; two steps of the same value look like one in grey."
+
+- id: ramp-grey-check
+  type: mcq
+  skills: [colour.ramps]
+  difficulty: 2
+  prompt: "Why check a ramp in grayscale?"
+  options:
+    - { id: a, text: "To make it smaller" }
+    - { id: b, text: "To see whether the value steps are clearly different from each other", correct: true }
+    - { id: c, text: "To see how many hues it has" }
+    - { id: d, text: "To make it print better" }
+  explain:
+    correct: "If two steps merge in grey, one of them does no work, and the form will look flatter than you intended."
+    perOption:
+      a: "Viewing in grey does not change the palette."
+      c: "Grey shows no hues. It shows value."
+      d: "This is about readability on screen, not printing."
+
+- id: ramp-shared
+  type: mcq
+  skills: [colour.palette-limits]
+  difficulty: 3
+  prompt: "Two objects in a scene are both made of warm wood and skin. What is a good palette decision?"
+  options:
+    - { id: a, text: "Give each its own unrelated ramp" }
+    - { id: b, text: "Use pure grey for one of them" }
+    - { id: c, text: "Use the full 16.7 million colours" }
+    - { id: d, text: "Let them share one warm ramp, adding a step or two only where needed", correct: true }
+  explain:
+    correct: "Shared ramps save colours and tie a picture together because things lit by the same light carry the same colours."
+    perOption:
+      a: "That spends colours and makes the picture look less unified."
+      b: "Grey would look out of place beside the warm colours."
+      c: "Pixel art relies on limiting the palette."

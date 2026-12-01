@@ -1,0 +1,17 @@
+id: ramp-flat-vs-shifted
+title: Flat ramp and shifted ramp, side by side
+skills: [colour.hue-shift, colour.ramps]
+canvas: { w: 40, h: 16 }
+palette: any, max 10 colours
+brief: |
+  Draw two rows of five 8 px colour blocks. The top row is a flat ramp (one hue, only value changes). The bottom row uses the same base colour with a gentle hue shift.
+  Compare them at 1x. Which looks more alive in the shadows? Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 10 }
+  - { grader: value-spread, minRange: 0.4, minGap: 0.04 }
+rubric:
+  - "The top row keeps one hue; the bottom row shifts it"
+  - "I can say what looks different in the dark steps"
+reviewPrompt: |
+  Compare the two ramps: is the top one really flat, is the bottom shift gentle, and what difference do you see in the shadows?

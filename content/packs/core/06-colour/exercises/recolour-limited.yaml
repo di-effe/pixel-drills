@@ -1,0 +1,18 @@
+id: recolour-limited
+title: Recolour a simple sprite with 8 colours
+skills: [colour.palette-limits, colour.ramps]
+canvas: { w: 16, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw a simple 16x16 object (a potion, a mushroom or a gem) using at most 8 colours: two ramps of three and two extra (outline and a highlight).
+  Then recolour it with a different set of 8 colours, keeping the same values. Export the second version as a PNG at 1x scale; the first version is for you to compare.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 0 }
+  - { grader: value-spread, minRange: 0.45, minGap: 0.04 }
+rubric:
+  - "The recoloured sprite is as readable as the original in grey"
+  - "The new palette still has a hue shift in its ramps"
+reviewPrompt: |
+  Does the recoloured sprite keep the value structure of the original? Are the new ramps hue-shifted and is the palette harmonious?

@@ -1,0 +1,391 @@
+# M06 authored items: temperature, harmony, palettes.
+- id: temp-warmest
+  type: mcq
+  skills: [colour.temperature]
+  difficulty: 1
+  prompt: "Which hue feels the warmest?"
+  options:
+    - { id: a, text: "Cyan" }
+    - { id: b, text: "Blue-green" }
+    - { id: c, text: "Orange", correct: true }
+    - { id: d, text: "Blue" }
+  explain:
+    correct: "Warmth peaks around orange and red-orange, and coolness around blue and cyan."
+    perOption:
+      a: "Cyan sits at the cool end."
+      b: "That is a cool colour too."
+      d: "Blue is among the coolest hues."
+
+- id: temp-coolest
+  type: mcq
+  skills: [colour.temperature]
+  difficulty: 1
+  prompt: "Which hue feels the coolest?"
+  options:
+    - { id: a, text: "Yellow" }
+    - { id: b, text: "Orange" }
+    - { id: c, text: "Blue or blue-cyan", correct: true }
+    - { id: d, text: "Red-orange" }
+  explain:
+    correct: "The cool side of the wheel is centred around blue and cyan."
+    perOption:
+      a: "Yellow is warm."
+      b: "Orange is the warmest."
+      d: "That is among the warmest hues."
+
+- id: temp-relative
+  type: mcq
+  skills: [colour.temperature]
+  difficulty: 3
+  prompt: "Why is colour temperature called relative?"
+  options:
+    - { id: a, text: "Because it changes with the sprite size" }
+    - { id: b, text: "A colour looks warmer or cooler depending on what sits next to it", correct: true }
+    - { id: c, text: "Because it depends on the monitor brightness only" }
+    - { id: d, text: "Because every hue has a fixed temperature in Kelvin" }
+  explain:
+    correct: "A purple looks cool beside orange and warm beside blue. Judge temperature by comparison."
+    perOption:
+      a: "Size has no bearing on temperature."
+      c: "The monitor matters little here: the effect is between neighbouring colours."
+      d: "That is a measure for light sources, not a rule for painted hues."
+
+- id: temp-light-shadow
+  type: mcq
+  skills: [colour.temperature]
+  difficulty: 2
+  prompt: "In a scene lit by a warm sun, what do shadows usually look like?"
+  options:
+    - { id: a, text: "Cooler than the lit areas", correct: true }
+    - { id: b, text: "The same temperature as the lit areas" }
+    - { id: c, text: "Warmer than the lit areas" }
+    - { id: d, text: "Colourless grey" }
+  explain:
+    correct: "Shadows receive light from the cool sky and from bounces, so they lean cool next to warm light. That is why hue shifts work."
+    perOption:
+      b: "That would be a flat look. Shadows pick up the cool sky."
+      c: "Warm shadows are possible, but the usual case is cool shadows under a warm light."
+      d: "Shadows keep a colour, usually a cool one."
+
+- id: temp-focal
+  type: mcq
+  skills: [colour.temperature]
+  difficulty: 3
+  prompt: "How can temperature help a focal point?"
+  options:
+    - { id: a, text: "Use only cool colours on the focal point" }
+    - { id: b, text: "Temperature never affects attention" }
+    - { id: c, text: "A small warm accent in a mostly cool scene draws the eye", correct: true }
+    - { id: d, text: "Make everything the same temperature" }
+  explain:
+    correct: "Contrast of any kind can steer the eye. A warm door in a cool hall is one example."
+    perOption:
+      a: "In a cool scene that makes it blend in."
+      b: "Temperature contrast, like value contrast, attracts the eye."
+      d: "With no contrast the eye has no reason to go anywhere."
+
+- id: temp-green
+  type: mcq
+  skills: [colour.temperature]
+  difficulty: 4
+  prompt: "Green is neither clearly warm nor clearly cool. What decides how it feels in a picture?"
+  options:
+    - { id: a, text: "Nothing: it is always neutral" }
+    - { id: b, text: "Whether it leans yellow (warmer) or blue (cooler), and what it sits next to", correct: true }
+    - { id: c, text: "Its size on the canvas" }
+    - { id: d, text: "Its name" }
+  explain:
+    correct: "Yellow-green reads warm, blue-green reads cool. The neighbours decide the rest."
+    perOption:
+      a: "Green can be pushed warm or cool by its yellow or blue lean."
+      c: "Size matters less than its hue lean."
+      d: "The label has no effect on how it looks."
+
+- id: harm-analogous
+  type: mcq
+  skills: [colour.harmony]
+  difficulty: 1
+  prompt: "What is an analogous colour harmony?"
+  options:
+    - { id: a, text: "Hues that sit next to each other on the colour wheel", correct: true }
+    - { id: b, text: "Two hues opposite each other" }
+    - { id: c, text: "Three hues evenly spaced" }
+    - { id: d, text: "One hue in many lightness steps" }
+  explain:
+    correct: "Neighbouring hues give a calm, unified look."
+    perOption:
+      b: "That is a complementary harmony."
+      c: "That is a triadic harmony."
+      d: "That is a monochrome scheme, not analogous."
+
+- id: harm-complementary
+  type: mcq
+  skills: [colour.harmony]
+  difficulty: 1
+  prompt: "What is a complementary colour harmony?"
+  options:
+    - { id: a, text: "Three hues 120 degrees apart" }
+    - { id: b, text: "Any two colours with different values" }
+    - { id: c, text: "Two hues opposite each other on the colour wheel", correct: true }
+    - { id: d, text: "Two neighbouring hues" }
+  explain:
+    correct: "Opposite hues contrast strongly: orange and blue, red and green, yellow and purple."
+    perOption:
+      a: "That is triadic."
+      b: "Complementary is about hue, not value."
+      d: "That is analogous."
+
+- id: harm-triadic
+  type: mcq
+  skills: [colour.harmony]
+  difficulty: 2
+  prompt: "How far apart are the hues in a triadic harmony?"
+  options:
+    - { id: a, text: "About 30 degrees" }
+    - { id: b, text: "About 180 degrees" }
+    - { id: c, text: "It does not matter" }
+    - { id: d, text: "About 120 degrees, evenly spaced", correct: true }
+  explain:
+    correct: "Three hues at equal spacing give lively contrast that is still balanced."
+    perOption:
+      a: "That is analogous territory."
+      b: "That is complementary."
+      c: "The even spacing is what defines a triad."
+
+- id: harm-split
+  type: mcq
+  skills: [colour.harmony]
+  difficulty: 3
+  prompt: "What is a split-complementary harmony?"
+  options:
+    - { id: a, text: "One hue plus the two hues on either side of it" }
+    - { id: b, text: "Two hues exactly opposite each other" }
+    - { id: c, text: "Four hues in two opposite pairs" }
+    - { id: d, text: "One hue plus the two hues on either side of its opposite", correct: true }
+  explain:
+    correct: "It has the punch of a complement with a little more variety, and is easier to balance."
+    perOption:
+      a: "That is analogous."
+      b: "That is plain complementary."
+      c: "That is a double (tetradic) scheme."
+
+- id: harm-accent
+  type: mcq
+  skills: [colour.harmony]
+  difficulty: 3
+  prompt: "In a complementary scheme, how should the two hues usually be used?"
+  options:
+    - { id: a, text: "Both at full saturation everywhere" }
+    - { id: b, text: "Mixed together to make grey" }
+    - { id: c, text: "One as the main colour, the other as a small accent", correct: true }
+    - { id: d, text: "Half and half across the picture" }
+  explain:
+    correct: "A dominant colour and a small opposite accent is a classic way to get focus and harmony together."
+    perOption:
+      a: "That makes a loud, tiring image."
+      b: "That removes the point of using a complement."
+      d: "Equal areas compete and can look harsh."
+
+- id: harm-value
+  type: mcq
+  skills: [colour.harmony]
+  difficulty: 4
+  prompt: "A palette follows a perfect harmony, but its colours all have the same value. What is the likely result?"
+  options:
+    - { id: a, text: "It is hard to read: shapes merge in grey", correct: true }
+    - { id: b, text: "It reads perfectly because the hues match" }
+    - { id: c, text: "It looks too dark" }
+    - { id: d, text: "It breaks the palette limit" }
+  explain:
+    correct: "Harmonies only organise hue. Readability still comes from value contrast."
+    perOption:
+      b: "Hue harmony does not supply value contrast."
+      c: "The problem is lack of value difference, not darkness."
+      d: "The count of colours is unaffected."
+
+- id: pal-limit-why
+  type: mcq
+  skills: [colour.palette-limits]
+  difficulty: 1
+  prompt: "Why do pixel artists work with a limited palette?"
+  options:
+    - { id: a, text: "It forces clear choices and makes everything in the game match", correct: true }
+    - { id: b, text: "Because screens cannot show more colours" }
+    - { id: c, text: "Because it is faster to export" }
+    - { id: d, text: "Because it makes the files larger" }
+  explain:
+    correct: "A tight palette unifies a game and makes you decide which colours matter."
+    perOption:
+      b: "Modern screens can. The limit is a style and workflow choice."
+      c: "Export speed is unaffected."
+      d: "A smaller palette does not enlarge the files."
+
+- id: pal-size
+  type: mcq
+  skills: [colour.palette-limits]
+  difficulty: 2
+  prompt: "Which palette size is a common choice for a whole small game?"
+  options:
+    - { id: a, text: "About 500 colours" }
+    - { id: b, text: "Exactly 1 colour per sprite" }
+    - { id: c, text: "Around 16 to 32 colours", correct: true }
+    - { id: d, text: "2 colours only" }
+  explain:
+    correct: "16 and 32 are popular: enough for several ramps, small enough to stay coherent."
+    perOption:
+      a: "That is hardly a limited palette."
+      b: "Sprites need several colours for form."
+      d: "Possible as a stylistic choice, but too few for most games."
+
+- id: pal-lospec
+  type: mcq
+  skills: [colour.palette-limits]
+  difficulty: 2
+  prompt: "You want a ready-made palette. What should you do when you use a free palette you found online?"
+  options:
+    - { id: a, text: "Rename it and hide the source" }
+    - { id: b, text: "Check its licence or terms and credit the author where asked", correct: true }
+    - { id: c, text: "Claim it as your own invention" }
+    - { id: d, text: "Never use outside palettes" }
+  explain:
+    correct: "Community palettes are a great resource. Keep the credit; it is part of using them well."
+    perOption:
+      a: "That is not honest and may break the terms."
+      c: "Palettes are authored work and should be credited when the author asks."
+      d: "Many palettes are free to use and are a good start."
+
+- id: pal-add-colour
+  type: mcq
+  skills: [colour.palette-limits]
+  difficulty: 3
+  prompt: "You need a new colour for one sprite and your palette is full. What is the best first step?"
+  options:
+    - { id: a, text: "Start a second palette" }
+    - { id: b, text: "Try to reuse an existing ramp or change the sprite to use a colour you already have", correct: true }
+    - { id: c, text: "Add the new colour at once" }
+    - { id: d, text: "Remove a random colour" }
+  explain:
+    correct: "Constraint is the point. Reuse a ramp first, and only grow the palette when nothing existing works."
+    perOption:
+      a: "A second palette splits the look of the game."
+      c: "Every extra colour weakens the palette. Try reuse first."
+      d: "That could break other sprites."
+
+- id: pal-recolour
+  type: mcq
+  skills: [colour.palette-limits]
+  difficulty: 4
+  prompt: "You swap a sprite's palette for a new one, keeping the same arrangement of colours. What should you check first?"
+  options:
+    - { id: a, text: "That the new palette has more colours" }
+    - { id: b, text: "That it uses full saturation" }
+    - { id: c, text: "That the value order of the ramp steps still holds, so the sprite reads the same in grey", correct: true }
+    - { id: d, text: "That all the hues are the same as before" }
+  explain:
+    correct: "A recolour should keep its value structure. A palette whose steps are out of value order breaks the form."
+    perOption:
+      a: "More colours are not needed."
+      b: "That could make it worse."
+      d: "Hue changes are the point of recolouring."
+
+- id: sat-neutral-bg
+  type: mcq
+  skills: [colour.saturation]
+  difficulty: 3
+  prompt: "Why do many games put saturated sprites on lower-saturation backgrounds?"
+  options:
+    - { id: a, text: "Because backgrounds cannot hold saturated colours" }
+    - { id: b, text: "Because it saves palette colours" }
+    - { id: c, text: "Because grey is a rule of pixel art" }
+    - { id: d, text: "So the sprites stand out against a calmer background", correct: true }
+  explain:
+    correct: "Saturation and value contrast steer attention. Calm backgrounds make the gameplay layer pop."
+    perOption:
+      a: "Backgrounds can, but they will compete with the sprites."
+      b: "The effect is about attention, not colour count."
+      c: "It is a common technique, not a law."
+
+- id: hue-shift-outline
+  type: mcq
+  skills: [colour.hue-shift]
+  difficulty: 4
+  prompt: "An outline colour for a green leaf: which is usually richer than plain black?"
+  options:
+    - { id: a, text: "A very dark, slightly blue-green", correct: true }
+    - { id: b, text: "Pure black always" }
+    - { id: c, text: "A bright yellow" }
+    - { id: d, text: "White" }
+  explain:
+    correct: "A dark tinted outline picks up the ramp's own hue and avoids a harsh hole of black."
+    perOption:
+      b: "Black works, but a dark coloured outline blends better and keeps the colour rich."
+      c: "That would not read as an outline."
+      d: "White would glow, not outline."
+
+- id: ramp-too-many-hues
+  type: mcq
+  skills: [colour.ramps]
+  difficulty: 3
+  prompt: "One ramp has its darkest step purple, its mid step orange and its lightest step green. What is wrong?"
+  options:
+    - { id: a, text: "Nothing: variety is always good" }
+    - { id: b, text: "It has too few colours" }
+    - { id: c, text: "The values are in the wrong order" }
+    - { id: d, text: "The hue changes too much, so the ramp no longer reads as one material", correct: true }
+  explain:
+    correct: "Keep hue changes inside a ramp small so the ramp stays one thing."
+    perOption:
+      a: "Within one ramp, steps should look like the same material in different light."
+      b: "The count is not the problem."
+      c: "The problem described is hue, not value order."
+
+- id: ramp-value-order
+  type: mcq
+  skills: [colour.ramps]
+  difficulty: 2
+  prompt: "Which ordering should the steps of a ramp follow?"
+  options:
+    - { id: a, text: "Random, to add variety" }
+    - { id: b, text: "By hue only" }
+    - { id: c, text: "Lightest in the middle" }
+    - { id: d, text: "Steadily from dark to light", correct: true }
+  explain:
+    correct: "A ramp is ordered by value so that shading steps can be placed along a surface in a smooth way."
+    perOption:
+      a: "A random order breaks the form."
+      b: "Value decides the order of shading."
+      c: "That would be a rim, not a ramp."
+
+- id: sat-skin
+  type: mcq
+  skills: [colour.saturation]
+  difficulty: 4
+  prompt: "For a warm skin tone, how can you keep the shadow steps from turning muddy?"
+  options:
+    - { id: a, text: "Use the same colour as the highlight, darker" }
+    - { id: b, text: "Make the shadow pure grey" }
+    - { id: c, text: "Shift the shadows toward red-purple and keep some saturation", correct: true }
+    - { id: d, text: "Mix in black until it is dark enough" }
+  explain:
+    correct: "Skin shadows are rich: they lean red and purple instead of grey."
+    perOption:
+      a: "That is a flat ramp."
+      b: "Grey on skin looks dead."
+      d: "Black dulls the colour and makes a grey-brown mud."
+
+- id: hsv-sat-vs-value
+  type: mcq
+  skills: [colour.hsv]
+  difficulty: 2
+  prompt: "You want a colour to look richer without making it lighter or darker. Which control do you change?"
+  options:
+    - { id: a, text: "Saturation", correct: true }
+    - { id: b, text: "Value" }
+    - { id: c, text: "Hue" }
+    - { id: d, text: "Palette size" }
+  explain:
+    correct: "Saturation controls how vivid a colour is, and (unlike value) it leaves the lightness alone, at least roughly."
+    perOption:
+      b: "Changing value makes it lighter or darker, which is not what you asked for."
+      c: "Changing hue gives a different colour altogether."
+      d: "Palette size does not alter any single colour."

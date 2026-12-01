@@ -1,0 +1,20 @@
+id: m06-colour
+title: Colour & palettes
+order: 6
+skills:
+  - { id: colour.hsv, title: Hue, saturation and value as separate controls, lesson: 'lessons/01-ramps-and-hue-shift.md#hsv' }
+  - { id: colour.ramps, title: Building ramps, lesson: 'lessons/01-ramps-and-hue-shift.md#ramps' }
+  - { id: colour.hue-shift, title: Hue shifting, lesson: 'lessons/01-ramps-and-hue-shift.md#hue-shift' }
+  - { id: colour.saturation, title: Saturation and muddy colours, lesson: 'lessons/01-ramps-and-hue-shift.md#saturation' }
+  - { id: colour.temperature, title: Warm and cool, lesson: 'lessons/02-palettes.md#temperature' }
+  - { id: colour.harmony, title: Colour harmonies, lesson: 'lessons/02-palettes.md#harmony' }
+  - { id: colour.palette-limits, title: Limited palettes and shared ramps, lesson: 'lessons/02-palettes.md#limits' }
+lessons: [lessons/01-ramps-and-hue-shift.md, lessons/02-palettes.md]
+generators:
+  - id: ramp-pick-best
+    skills: [colour.hue-shift, colour.ramps]
+  - id: harmony-identify
+    skills: [colour.harmony]
+  - id: temperature-sort
+    skills: [colour.temperature]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-three-ramps.yaml }

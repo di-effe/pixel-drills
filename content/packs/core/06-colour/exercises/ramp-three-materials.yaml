@@ -1,0 +1,18 @@
+id: ramp-three-materials
+title: Three ramps for three materials
+skills: [colour.ramps, colour.hue-shift, colour.palette-limits]
+canvas: { w: 32, h: 24 }
+palette: any, max 12 colours
+brief: |
+  Draw three rows of four 8 px colour blocks: a skin or wood ramp (warm), a stone or metal ramp (cool or grey-ish) and a leaf ramp (green). Four colours each, 12 in total.
+  Each ramp has its own gentle hue shift and clear value steps. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 12 }
+  - { grader: value-spread, minRange: 0.4, minGap: 0.03 }
+rubric:
+  - "Each row reads as its own material"
+  - "The three ramps still look as if they belong to one palette"
+  - "The shadows in every row lean cooler than the highlights"
+reviewPrompt: |
+  Critique these three material ramps: hue shifts, value steps, and whether they fit together as one palette.

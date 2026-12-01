@@ -1,0 +1,18 @@
+id: boss-three-ramps
+title: "Boss: a 12-colour palette sheet"
+skills: [colour.ramps, colour.hue-shift, colour.harmony, colour.palette-limits]
+canvas: { w: 48, h: 24 }
+palette: any, max 12 colours
+brief: |
+  Make a small palette sheet: three ramps of four colours (three rows of four 12 px blocks). Pick hues from one harmony of your choice (analogous, complementary or triadic) and name it in your notes.
+  Each ramp has clear value steps and a gentle hue shift. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 12 }
+  - { grader: value-spread, minRange: 0.45, minGap: 0.04 }
+rubric:
+  - "I can name the harmony and show the three hues on the wheel"
+  - "Each ramp is hue-shifted gently, with even value steps"
+  - "The sheet is still readable in grey"
+reviewPrompt: |
+  Final check of the Colour module: hue shifts, ramp quality, harmony, and the value structure in grey.

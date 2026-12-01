@@ -1,0 +1,19 @@
+id: ramp-five-shifted
+title: One hue-shifted ramp of five colours
+skills: [colour.ramps, colour.hue-shift]
+canvas: { w: 40, h: 8 }
+palette: any, max 5 colours
+brief: |
+  Draw one row of five flat colour blocks, 8 px wide each, dark on the left to light on the right. Build a ramp for a red, green or blue material.
+  Make the hue shift gently from one end to the other: shadows toward blue/purple, highlights toward yellow. The five colours must differ clearly in value. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 5, min: 5 }
+  - { grader: hue-shift, minShift: 12 }
+  - { grader: value-spread, minRange: 0.4, minGap: 0.05 }
+rubric:
+  - "The shadows lean toward blue or purple and the highlights toward yellow"
+  - "The hue change is gentle: it still reads as one material"
+  - "The value steps are even"
+reviewPrompt: |
+  Critique this five-colour ramp: is the hue shift gentle and in the usual direction, are the value steps even, and does it stay rich in the shadows?
