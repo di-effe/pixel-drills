@@ -68,7 +68,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return out;
   }
   if (id === 'shading-spot-error' || id === 'light-elevation') return renderImage((q.payload as SpotErrorPayload).image);
-  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
+  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;
     const imgs = p.options.map((o) => renderImage(o.image));
@@ -105,7 +105,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     });
     return row;
   }
-  if (id === 'slider-luminance') return renderImage((q.payload as { image: import('../src/render/image-ref').ImageRef }).image);
+  if (id === 'slider-luminance' || id === 'dither-percentage') return renderImage((q.payload as { image: import('../src/render/image-ref').ImageRef }).image);
   if (id === 'value-order' || id === 'temperature-sort') {
     // The items in the correct order, left to right.
     const p = q.payload as { items: { id: string; image: import('../src/render/image-ref').ImageRef }[] };
@@ -115,7 +115,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     imgs.forEach((im, i) => { for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) { const px = im.get(x, y); row.set(i * 34 + 1 + x, 1 + y, px.rgb, px.a); } });
     return row;
   }
-  if (id === 'outline-style-identify' || id === 'harmony-identify' || id === 'aa-overdone-spot') return renderImage((q.payload as SpotErrorPayload).image);
+  if (id === 'outline-style-identify' || id === 'harmony-identify' || id === 'dither-identify-pattern' || id === 'aa-overdone-spot') return renderImage((q.payload as SpotErrorPayload).image);
   if (id === 'silhouette-guess') return renderImage((q.payload as { figure: import('../src/render/image-ref').ImageRef }).figure);
   throw new Error(`preview-generator: no renderer for "${id}"`);
 }
