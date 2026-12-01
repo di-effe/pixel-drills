@@ -1,0 +1,681 @@
+# M08 authored items: dithering patterns, gradients, when to use it, texture.
+
+- id: dither-definition
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 1
+  prompt: "What is dithering?"
+  options:
+    - { id: a, text: "Mixing two palette colours in a pattern of single pixels so the eye blends them into an in-between colour", correct: true }
+    - { id: b, text: "Blurring the edges of a sprite" }
+    - { id: c, text: "Adding a new colour to the palette" }
+    - { id: d, text: "Smoothing a line by removing doubles" }
+  explain:
+    correct: "Dithering fakes a colour that is not in the palette. The eye averages the pixels at a distance."
+    perOption:
+      b: "That is over-done anti-aliasing. Dithering uses a regular pattern of hard pixels."
+      c: "Dithering exists so you do not need the extra colour."
+      d: "That is pixel-perfect line cleanup, a different topic."
+
+- id: dither-purpose
+  type: mcq
+  skills: [dither.when]
+  difficulty: 1
+  prompt: "What is the main reason to dither?"
+  options:
+    - { id: a, text: "To make a sprite look more detailed at any size" }
+    - { id: b, text: "To show a smooth transition or in-between tone with very few palette colours", correct: true }
+    - { id: c, text: "To remove banding from an animation" }
+    - { id: d, text: "To make outlines thicker" }
+  explain:
+    correct: "A tight palette cannot hold every step of a gradient. A pattern fakes the steps."
+    perOption:
+      a: "At small sizes a pattern often reads as noise, not detail."
+      c: "Dithering can add shimmer to moving areas."
+      d: "Outlines are unrelated to dithering."
+
+- id: dither-checker-cov
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 1
+  prompt: "What coverage does a perfect checkerboard have?"
+  options:
+    - { id: a, text: "25%" }
+    - { id: b, text: "75%" }
+    - { id: c, text: "50%", correct: true }
+    - { id: d, text: "100%" }
+  explain:
+    correct: "Half the pixels use each colour, so it looks like the average of the two."
+    perOption:
+      a: "25% has one dot in every four pixels, a sparser pattern."
+      b: "75% is the inverse of 25%: mostly the second colour."
+      d: "100% would be a flat fill of one colour."
+
+- id: dither-checker-def
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 1
+  prompt: "How is a checkerboard dither built?"
+  options:
+    - { id: a, text: "Every other row filled completely" }
+    - { id: b, text: "Random pixels until half are filled" }
+    - { id: c, text: "A solid block in one corner" }
+    - { id: d, text: "Every other pixel, shifted by one on each row", correct: true }
+  explain:
+    correct: "The offset on alternate rows keeps the dots from lining up in columns."
+    perOption:
+      a: "That makes horizontal lines, not a checkerboard."
+      b: "That is noise dither, which clumps."
+      c: "That is not a repeating pattern."
+
+- id: dither-bayer-def
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 2
+  prompt: "What is an ordered (Bayer) dither?"
+  options:
+    - { id: a, text: "A fixed threshold matrix that spreads dots evenly at each coverage level", correct: true }
+    - { id: b, text: "A pattern placed by random chance" }
+    - { id: c, text: "A dither that follows the outline of the shape" }
+    - { id: d, text: "Alternating whole rows of two colours" }
+  explain:
+    correct: "The same matrix is tiled over the area, so dots never clump and results repeat."
+    perOption:
+      b: "That is noise dither."
+      c: "Ordered dither follows a fixed grid, not the form."
+      d: "That is a line pattern."
+
+- id: dither-bayer2-levels
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 2
+  prompt: "How many coverage levels does a 2x2 Bayer matrix give (counting 0% and 100%)?"
+  options:
+    - { id: a, text: "2" }
+    - { id: b, text: "5", correct: true }
+    - { id: c, text: "4" }
+    - { id: d, text: "16" }
+  explain:
+    correct: "A 2x2 cell holds four pixels, so coverage can be 0, 1, 2, 3 or 4 of them: 0, 25, 50, 75, 100%."
+    perOption:
+      a: "Two would be only flat colours."
+      c: "Four cells means five states, since 0 filled is also a state."
+      d: "That is the number of cells in a 4x4 matrix."
+
+- id: dither-bayer4-levels
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 3
+  prompt: "How many coverage levels does a 4x4 Bayer matrix give (counting 0% and 100%)?"
+  options:
+    - { id: a, text: "16" }
+    - { id: b, text: "4" }
+    - { id: c, text: "17", correct: true }
+    - { id: d, text: "8" }
+  explain:
+    correct: "16 cells give 0 to 16 filled cells, which is 17 steps of 1/16 each."
+    perOption:
+      a: "There are 16 cells, but 0 filled cells is a level too."
+      b: "That is the 2x2 matrix size, not the 4x4 levels."
+      d: "A 4x4 matrix is finer than that."
+
+- id: dither-nesting
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 3
+  prompt: "Going from a 25% to a 50% Bayer pattern, what happens to the dots?"
+  options:
+    - { id: a, text: "All the dots move to new positions" }
+    - { id: b, text: "Half of the dots are removed" }
+    - { id: c, text: "The dots change colour" }
+    - { id: d, text: "The 25% dots stay and more are added", correct: true }
+  explain:
+    correct: "Ordered patterns nest: each denser level contains the sparser ones. That keeps gradient bands from flickering."
+    perOption:
+      a: "They stay put in a proper ordered scheme."
+      b: "Coverage grows, so dots are only added."
+      c: "The colours stay; only the dots' positions are added."
+
+- id: dither-noise-def
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 1
+  prompt: "What is noise dither?"
+  options:
+    - { id: a, text: "Dots placed at random positions", correct: true }
+    - { id: b, text: "Dots placed on a fixed grid" }
+    - { id: c, text: "Stripes of alternating rows" }
+    - { id: d, text: "A checkerboard" }
+  explain:
+    correct: "Random placement means clumps and gaps, which read as dirt in a gradient."
+    perOption:
+      b: "That is ordered dither."
+      c: "That is a line pattern."
+      d: "A checkerboard is perfectly regular, the opposite of noise."
+
+- id: dither-noise-bad
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 2
+  prompt: "Why does noise dither look worse than ordered dither in a gradient?"
+  options:
+    - { id: a, text: "It uses more colours" }
+    - { id: b, text: "Random clumps and gaps appear and read as dirt", correct: true }
+    - { id: c, text: "It is always darker" }
+    - { id: d, text: "It cannot reach 50% coverage" }
+  explain:
+    correct: "Our eye notices irregularities. A regular pattern fades into a tone, random dots do not."
+    perOption:
+      a: "Both patterns use the same two colours."
+      c: "Noise has the same average coverage."
+      d: "It can, but unevenly."
+
+- id: dither-lines
+  type: mcq
+  skills: [dither.texture]
+  difficulty: 2
+  prompt: "A pattern of alternating rows of two colours is best described as..."
+  options:
+    - { id: a, text: "A checkerboard" }
+    - { id: b, text: "Noise dither" }
+    - { id: c, text: "A line pattern, which suits cloth, scanlines or corrugated surfaces", correct: true }
+    - { id: d, text: "A Bayer 4x4 matrix" }
+  explain:
+    correct: "Stripes read as direction. That is useful for a material, less so for a smooth gradient."
+    perOption:
+      a: "A checkerboard alternates within each row too."
+      b: "Alternating rows is perfectly regular."
+      d: "Bayer patterns spread dots over both axes."
+
+- id: dither-coverage-def
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 1
+  prompt: "What does 'coverage' mean in dithering?"
+  options:
+    - { id: a, text: "The size of the canvas" }
+    - { id: b, text: "The number of colours used" }
+    - { id: c, text: "The width of one dither band" }
+    - { id: d, text: "The share of pixels that use the second colour", correct: true }
+  explain:
+    correct: "Coverage is the number that tells you how dark or light the blend looks."
+    perOption:
+      a: "Canvas size is not coverage."
+      b: "Dithering uses two colours per blend."
+      c: "Band width is separate from coverage."
+
+- id: dither-count
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 2
+  prompt: "A 4x4 repeat of a pattern has 4 dots of the second colour. What is the coverage?"
+  options:
+    - { id: a, text: "25%", correct: true }
+    - { id: b, text: "4%" }
+    - { id: c, text: "50%" }
+    - { id: d, text: "16%" }
+  explain:
+    correct: "4 dots out of 16 cells is 4/16 = 25%."
+    perOption:
+      b: "That divides by 100 instead of 16."
+      c: "50% would need 8 dots."
+      d: "That mixes up the dot count and the cell count."
+
+- id: dither-count-8
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 2
+  prompt: "A 4x4 repeat has 8 dots of the second colour, spread evenly. What is the coverage?"
+  options:
+    - { id: a, text: "25%" }
+    - { id: b, text: "50%", correct: true }
+    - { id: c, text: "8%" }
+    - { id: d, text: "75%" }
+  explain:
+    correct: "8 out of 16 is a half."
+    perOption:
+      a: "25% would be 4 dots."
+      c: "That ignores the 16 cells."
+      d: "75% would be 12 dots."
+
+- id: dither-close-values
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 2
+  prompt: "Two colours are close in value. How does a dither between them look?"
+  options:
+    - { id: a, text: "Harsh: the dots stand out" }
+    - { id: b, text: "Invisible, because the colours cancel" }
+    - { id: c, text: "Smooth: the pattern blends into one tone", correct: true }
+    - { id: d, text: "Always noisy" }
+  explain:
+    correct: "Small value differences make the dots hard to see, so the eye averages them."
+    perOption:
+      a: "That happens when the values are far apart."
+      b: "The result is a smooth in-between tone, not nothing."
+      d: "Noise comes from random placement, not from close colours."
+
+- id: dither-far-values
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 3
+  prompt: "Two colours far apart in value are dithered. What do you see?"
+  options:
+    - { id: a, text: "A perfectly smooth blend" }
+    - { id: b, text: "A third colour appears" }
+    - { id: c, text: "The pattern vanishes at 1x" }
+    - { id: d, text: "The pattern shows as a visible texture, even at 1x", correct: true }
+  explain:
+    correct: "Strong contrast makes every dot stand out, so the dither reads as a texture instead of a blend."
+    perOption:
+      a: "That needs close values."
+      b: "The eye averages them, but the dots stay visible."
+      c: "High contrast keeps it visible at 1x."
+
+- id: dither-gradient-order
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 2
+  prompt: "What is the right way to dither a gradient between two flat colours?"
+  options:
+    - { id: a, text: "Step through ordered patterns of increasing coverage, in bands of equal width", correct: true }
+    - { id: b, text: "Scatter random dots with rising density" }
+    - { id: c, text: "Use a hard split between the two colours" }
+    - { id: d, text: "Use a different pattern type in each band" }
+  explain:
+    correct: "Equal bands give an even ramp. Ordered patterns avoid clumps."
+    perOption:
+      b: "That gives dirty noise."
+      c: "That is no gradient at all."
+      d: "Mixed styles look accidental."
+
+- id: dither-band-width
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 2
+  prompt: "In a dithered gradient, the 25% band is 8 px wide and the 50% band is 3 px wide. What is the fault?"
+  options:
+    - { id: a, text: "Dithering cannot use 25% and 50% together" }
+    - { id: b, text: "The band widths are uneven, so the gradient speeds up and slows down", correct: true }
+    - { id: c, text: "The bands should all be 1 px wide" }
+    - { id: d, text: "Nothing: band widths do not matter" }
+  explain:
+    correct: "Even bands read as even steps. Uneven widths look like a mistake or a stray highlight."
+    perOption:
+      a: "It can, and usually does."
+      c: "Narrow bands become noise."
+      d: "They matter for smoothness."
+
+- id: dither-hard-split
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 2
+  prompt: "A 'gradient' goes straight from flat colour A to flat colour B with no dithering. What is it?"
+  options:
+    - { id: a, text: "A 100% dither" }
+    - { id: b, text: "An ordered dither" }
+    - { id: c, text: "A hard split: no transition at all", correct: true }
+    - { id: d, text: "Banding in a dither" }
+  explain:
+    correct: "The eye sees a sharp edge. Dithering is what makes the transition."
+    perOption:
+      a: "100% is a flat fill of one colour."
+      b: "There are no patterns at all."
+      d: "It is a hard edge, not banding."
+
+- id: dither-mixed-styles
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 3
+  prompt: "A gradient uses checker in one band, lines in another and noise in a third. What is wrong?"
+  options:
+    - { id: a, text: "The three bands should use random patterns" }
+    - { id: b, text: "Nothing: variety is good" }
+    - { id: c, text: "Only the noise band is wrong" }
+    - { id: d, text: "The mixed pattern styles make it look accidental", correct: true }
+  explain:
+    correct: "One gradient should use one pattern family, so the steps read as one ramp."
+    perOption:
+      a: "That makes it worse."
+      b: "Variety here reads as inconsistency."
+      c: "All three styles clash with each other."
+
+- id: dither-small-sprite
+  type: mcq
+  skills: [dither.when]
+  difficulty: 2
+  prompt: "Should you dither a 16x16 character?"
+  options:
+    - { id: a, text: "Usually no: the pattern is too big for the form and reads as noise", correct: true }
+    - { id: b, text: "Yes, always, for smooth shading" }
+    - { id: c, text: "Yes, but only with noise" }
+    - { id: d, text: "Only on the face" }
+  explain:
+    correct: "At small sizes each dot is a large part of the shape. Use flat shading and the ramp."
+    perOption:
+      b: "At 16x16 smoothness comes from clean clusters."
+      c: "Noise is the worst choice here."
+      d: "Even there the dots would be as large as the features."
+
+- id: dither-where-good
+  type: mcq
+  skills: [dither.when]
+  difficulty: 2
+  prompt: "Which area is the best fit for a dither?"
+  options:
+    - { id: a, text: "The eyes of a 16x16 character" }
+    - { id: b, text: "A large sky or wall with a smooth tonal change", correct: true }
+    - { id: c, text: "A 1 px outline" }
+    - { id: d, text: "A UI icon at 8x8" }
+  explain:
+    correct: "Large areas have room for a pattern, and a gradient there needs many colours otherwise."
+    perOption:
+      a: "Too small: it would turn the eye into noise."
+      c: "A line has no area to dither."
+      d: "Too small: dots would be as big as the details."
+
+- id: dither-animation
+  type: mcq
+  skills: [dither.when]
+  difficulty: 3
+  prompt: "Why do dithered areas often clash with animation?"
+  options:
+    - { id: a, text: "Dithering uses too many frames" }
+    - { id: b, text: "Dithered pixels cannot be exported to GIF" }
+    - { id: c, text: "The dots shimmer from frame to frame when the pattern does not stay aligned", correct: true }
+    - { id: d, text: "It makes animation slower to draw only" }
+  explain:
+    correct: "Moving the object moves the pattern relative to the grid. The dots then seem to flicker."
+    perOption:
+      a: "Frame count is unrelated."
+      b: "They export fine."
+      d: "The visible problem is the shimmer."
+
+- id: dither-animation-fix
+  type: mcq
+  skills: [dither.when]
+  difficulty: 4
+  prompt: "A dithered cloak moves in a walk cycle and shimmers. What is a safe fix?"
+  options:
+    - { id: a, text: "Add more dither colours" }
+    - { id: b, text: "Switch the dither to noise" }
+    - { id: c, text: "Increase the zoom" }
+    - { id: d, text: "Use flat shading on moving parts and keep dither for still areas", correct: true }
+  explain:
+    correct: "Without dots that jump, the motion stays clean."
+    perOption:
+      a: "That makes the shimmer busier."
+      b: "Noise would shimmer more."
+      c: "Zoom does not change the pattern's behaviour."
+
+- id: dither-sparingly
+  type: mcq
+  skills: [dither.when]
+  difficulty: 3
+  prompt: "Why do many pixel art games use dithering only sparingly?"
+  options:
+    - { id: a, text: "It adds visual noise, costs time to keep clean, and can clash with animation", correct: true }
+    - { id: b, text: "The game engine cannot render it" }
+    - { id: c, text: "Players dislike every pattern" }
+    - { id: d, text: "It always increases the colour count" }
+  explain:
+    correct: "Flat colour clusters are easier to read at game scale. Dither is saved for places that need it."
+    perOption:
+      b: "Engines render it like any other pixels."
+      c: "It is a craft decision, not a ban."
+      d: "It uses the colours you already have."
+
+- id: dither-texture-def
+  type: mcq
+  skills: [dither.texture]
+  difficulty: 1
+  prompt: "How can a dither pattern be used as a texture?"
+  options:
+    - { id: a, text: "By randomising every pixel" }
+    - { id: b, text: "As a regular pattern that suggests a material, like stripes for cloth", correct: true }
+    - { id: c, text: "By making the pattern blurry" }
+    - { id: d, text: "By applying a filter" }
+  explain:
+    correct: "The pattern becomes the surface itself, not a gradient."
+    perOption:
+      a: "That would look like noise."
+      c: "Dither stays crisp."
+      d: "Filters are not dither."
+
+- id: dither-texture-mesh
+  type: mcq
+  skills: [dither.texture]
+  difficulty: 2
+  prompt: "Which dither pattern suggests a metal mesh or a fine grid?"
+  options:
+    - { id: a, text: "Alternating whole rows" }
+    - { id: b, text: "Noise" }
+    - { id: c, text: "A checkerboard", correct: true }
+    - { id: d, text: "A single pixel in the corner" }
+  explain:
+    correct: "A checker has dots on both axes, like the holes of a mesh."
+    perOption:
+      a: "Rows look like stripes or corrugated metal."
+      b: "That reads as rough stone or dirt."
+      d: "Not a pattern."
+
+- id: dither-texture-regular
+  type: mcq
+  skills: [dither.texture]
+  difficulty: 2
+  prompt: "A cloth texture uses a dither pattern but has random clumps. What is the fix?"
+  options:
+    - { id: a, text: "Add more colours" }
+    - { id: b, text: "Make it darker" }
+    - { id: c, text: "Rotate the whole sprite" }
+    - { id: d, text: "Make the pattern regular, with no random clumps", correct: true }
+  explain:
+    correct: "A regular repeat looks like a woven or printed surface. Clumps look like dirt."
+    perOption:
+      a: "That adds more irregularity."
+      b: "Darkness does not fix clumps."
+      c: "The pattern would still clump."
+
+- id: dither-texture-edge
+  type: mcq
+  skills: [dither.texture]
+  difficulty: 3
+  prompt: "At the edge of a form, a texture pattern should..."
+  options:
+    - { id: a, text: "Stop or follow the form, not run across the outline", correct: true }
+    - { id: b, text: "Run straight across the outline" }
+    - { id: c, text: "Switch to noise" }
+    - { id: d, text: "Double in density" }
+  explain:
+    correct: "A pattern that ignores edges flattens the shape. Following the form keeps it solid."
+    perOption:
+      b: "That cuts through the form and flattens it."
+      c: "Noise at an edge looks like damage."
+      d: "Density has no link to the edge."
+
+- id: dither-vs-aa
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 3
+  prompt: "How is dithering different from anti-aliasing?"
+  options:
+    - { id: a, text: "They are the same thing" }
+    - { id: b, text: "Dithering fakes a tone across an area, AA smooths the stair-steps of an edge", correct: true }
+    - { id: c, text: "AA uses patterns and dither does not" }
+    - { id: d, text: "Dithering is only for outlines" }
+  explain:
+    correct: "Both add in-between looks with few colours, but the purpose and the placement differ."
+    perOption:
+      a: "They solve different problems."
+      c: "The reverse is closer to the truth: dither uses patterns."
+      d: "Outlines are not usually dithered."
+
+- id: dither-vs-blend
+  type: mcq
+  skills: [dither.when]
+  difficulty: 3
+  prompt: "Why dither instead of adding a mid-tone to the palette?"
+  options:
+    - { id: a, text: "A mid-tone is not allowed in pixel art" }
+    - { id: b, text: "Dither always looks better than a mid-tone" }
+    - { id: c, text: "To save a palette slot or to keep a very tight palette", correct: true }
+    - { id: d, text: "Dither makes the file smaller" }
+  explain:
+    correct: "Dithering trades a colour for a pattern. It is a choice, not a rule."
+    perOption:
+      a: "It is allowed, and often cleaner."
+      b: "Often a real mid-tone looks cleaner."
+      d: "Pixel art files are tiny either way."
+
+- id: dither-diagonal
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 3
+  prompt: "What shape do the dots take in a Bayer 50% pattern?"
+  options:
+    - { id: a, text: "Vertical stripes" }
+    - { id: b, text: "Random clusters" }
+    - { id: c, text: "Horizontal rows" }
+    - { id: d, text: "A checkerboard", correct: true }
+  explain:
+    correct: "At 50% an ordered pattern lands on the checkerboard layout."
+    perOption:
+      a: "That is a column pattern."
+      b: "Ordered means no clusters."
+      c: "That is a line pattern."
+
+- id: dither-25
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 2
+  prompt: "What does a 25% Bayer pattern look like on a 4x4 repeat?"
+  options:
+    - { id: a, text: "Four evenly spread dots, none touching", correct: true }
+    - { id: b, text: "Four dots in one corner" }
+    - { id: c, text: "Eight dots in a row" }
+    - { id: d, text: "A full checkerboard" }
+  explain:
+    correct: "Evenly spread dots give a smooth light tint."
+    perOption:
+      b: "Ordered patterns spread dots out."
+      c: "That is 50%, and not spread."
+      d: "That is 50%."
+
+- id: dither-75
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 2
+  prompt: "A pattern covers 75% of its cells with the second colour. Equivalent to..."
+  options:
+    - { id: a, text: "The 50% pattern" }
+    - { id: b, text: "The 25% pattern with the two colours swapped", correct: true }
+    - { id: c, text: "A hard split" }
+    - { id: d, text: "Noise" }
+  explain:
+    correct: "25% of colour A is the same as 75% of colour B."
+    perOption:
+      a: "50% is a half."
+      c: "That is no pattern."
+      d: "It is a regular pattern."
+
+- id: dither-viewing
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 3
+  prompt: "How does zooming in change how you judge a dither?"
+  options:
+    - { id: a, text: "Zoom has no effect" }
+    - { id: b, text: "You should always judge zoomed in" }
+    - { id: c, text: "A big zoom shows the dots, but the 1x view tells you whether it blends", correct: true }
+    - { id: d, text: "1x view hides all errors" }
+  explain:
+    correct: "Judge dithers at game scale, as the player sees them."
+    perOption:
+      a: "The dots show only when zoomed in."
+      b: "The player sees 1x."
+      d: "Many errors are visible at 1x too, like noise."
+
+- id: dither-sky
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 2
+  prompt: "A pixel art sky goes from deep blue to pale blue with 4 colours. Where does dithering belong?"
+  options:
+    - { id: a, text: "Across the whole sky as noise" }
+    - { id: b, text: "Only on the clouds" }
+    - { id: c, text: "Nowhere: sky must be flat" }
+    - { id: d, text: "In the transitions between the neighbouring colours", correct: true }
+  explain:
+    correct: "Flat colours for the bands, dither for the steps between them."
+    perOption:
+      a: "That looks dirty."
+      b: "Clouds are separate from the gradient."
+      c: "A gradient sky with 4 colours looks better dithered."
+
+- id: dither-banding
+  type: mcq
+  skills: [dither.gradients]
+  difficulty: 3
+  prompt: "A gradient is made of hard flat bands with no dither. What does it show?"
+  options:
+    - { id: a, text: "Banding: visible steps", correct: true }
+    - { id: b, text: "Perfect smoothness" }
+    - { id: c, text: "Pillow shading" }
+    - { id: d, text: "Over-done AA" }
+  explain:
+    correct: "The dither is what softens the steps. Without it each band is a clear line."
+    perOption:
+      b: "The steps are obvious."
+      c: "Pillow shading is about light direction."
+      d: "AA is about edges, not tone bands."
+
+- id: dither-pixel-perfect
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 3
+  prompt: "Why must a dither pattern be pixel-exact?"
+  options:
+    - { id: a, text: "Because the editor refuses irregular patterns" }
+    - { id: b, text: "One misplaced dot breaks the regular rhythm and stands out", correct: true }
+    - { id: c, text: "Because dots must be 2 px wide" }
+    - { id: d, text: "It does not need to be exact" }
+  explain:
+    correct: "A regular rhythm is what the eye fuses into a tone. Any dot out of place is seen as an error."
+    perOption:
+      a: "Editors allow any pixels."
+      c: "Dither dots are single pixels."
+      d: "It does, or it reads as noise."
+
+- id: dither-tool
+  type: mcq
+  skills: [dither.patterns]
+  difficulty: 3
+  prompt: "Your editor has a pattern fill with a Bayer matrix. What is the advantage over drawing the dither by hand?"
+  options:
+    - { id: a, text: "It chooses the colours for you" }
+    - { id: b, text: "It makes the sprite animate" }
+    - { id: c, text: "Exact, regular dots at every level, quickly", correct: true }
+    - { id: d, text: "It replaces the need for a palette" }
+  explain:
+    correct: "Tools guarantee the ordered pattern. You still choose where and how wide."
+    perOption:
+      a: "You pick the colours."
+      b: "It does not."
+      d: "The palette is still yours."
+
+- id: dither-no-need
+  type: mcq
+  skills: [dither.when]
+  difficulty: 4
+  prompt: "A gradient between two very close colours is 4 px tall. Should you dither it?"
+  options:
+    - { id: a, text: "Yes, with a 4x4 Bayer matrix" }
+    - { id: b, text: "Yes, with noise" }
+    - { id: c, text: "Yes, with five bands" }
+    - { id: d, text: "Probably not: a flat step or a single row is enough", correct: true }
+  explain:
+    correct: "At such small sizes and with such small differences, a pattern adds noise for no benefit."
+    perOption:
+      a: "The matrix is as tall as the gradient."
+      b: "Noise only makes it worse."
+      c: "There is no room for five bands."

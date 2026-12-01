@@ -1,0 +1,16 @@
+id: dither-sky
+title: A dithered sky
+skills: [dither.gradients, dither.when]
+canvas: { w: 48, h: 32 }
+palette: any, max 4 colours
+brief: |
+  Draw a sky that goes from a deep colour at the top to a pale colour at the horizon. Use up to four colours and ordered dithering in the transitions between them.
+  Keep the pattern the same in every transition. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+rubric:
+  - "Each transition uses one ordered pattern, not noise"
+  - "The neighbouring colours are close enough in value that the pattern does not shout"
+reviewPrompt: |
+  Critique this dithered sky: pattern consistency, transition widths and overall smoothness.

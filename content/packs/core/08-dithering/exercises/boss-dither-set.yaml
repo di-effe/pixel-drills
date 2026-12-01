@@ -1,0 +1,17 @@
+id: boss-dither-set
+title: "Boss: three dithering decisions"
+skills: [dither.patterns, dither.gradients, dither.when]
+canvas: { w: 48, h: 16 }
+palette: any, max 6 colours
+brief: |
+  Draw three 16x16 panels side by side: (1) a 50% checkerboard, (2) a 5-step ordered gradient, (3) a flat-colour version of panel 2 with no dithering.
+  Use at most six colours in total. Under each, note when you would use that style. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+rubric:
+  - "Panel 1 is a perfect checkerboard"
+  - "Panel 2 uses one ordered pattern with evenly wide bands"
+  - "I can say when flat colour beats dithering"
+reviewPrompt: |
+  Check the checkerboard, the gradient bands, and my reasoning about dithering versus flat colour.

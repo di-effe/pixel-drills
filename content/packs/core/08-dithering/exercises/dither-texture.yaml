@@ -1,0 +1,17 @@
+id: dither-texture
+title: A dithered texture
+skills: [dither.texture, dither.when]
+canvas: { w: 16, h: 16 }
+palette: any, max 3 colours
+brief: |
+  Make a 16x16 patch of cloth, stone or sand using a dither pattern as the texture (stripes, checker or sparse dots). Use at most three colours.
+  Keep the pattern regular. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 3 }
+  - { grader: orphans, max: 4 }
+rubric:
+  - "The pattern suggests the material you chose"
+  - "The pattern is regular, with no random clumps"
+reviewPrompt: |
+  Does the pattern read as the intended material? Is it regular?

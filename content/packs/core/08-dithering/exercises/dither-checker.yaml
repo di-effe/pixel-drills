@@ -1,0 +1,16 @@
+id: dither-checker
+title: Checkerboard blend
+skills: [dither.patterns]
+canvas: { w: 16, h: 16 }
+palette: any, max 2 colours
+brief: |
+  Fill a 16x16 canvas with a perfect 50% checkerboard of two colours. Then try two colours that are close in value and two that are far apart, and note which blends better at 1x.
+  Export the close-value version as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 2 }
+rubric:
+  - "The checkerboard alternates on every row and column, with no flaws"
+  - "I can say why close values blend and far ones show the pattern"
+reviewPrompt: |
+  Is the checkerboard perfect? Does it blend at 1x?

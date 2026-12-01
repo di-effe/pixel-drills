@@ -1,0 +1,16 @@
+id: dither-gradient
+title: A three-tone dithered gradient
+skills: [dither.gradients, dither.patterns]
+canvas: { w: 32, h: 16 }
+palette: any, max 3 colours
+brief: |
+  Fill the canvas with a left-to-right gradient from a dark colour to a light colour, with one mid colour. Use ordered dithering only: bands of 25, 50 and 75% coverage between the flat areas.
+  Keep every band the same width. Use at most three colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 3 }
+rubric:
+  - "Every band uses the same ordered pattern, with no random dots"
+  - "The bands are evenly wide and the steps look smooth at 1x"
+reviewPrompt: |
+  Critique this dithered gradient: pattern consistency, band widths, and how smooth it reads at 1x.

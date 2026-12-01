@@ -1,0 +1,17 @@
+id: m08-dithering
+title: Dithering
+order: 8
+skills:
+  - { id: dither.patterns, title: Dither patterns, lesson: 'lessons/01-patterns.md#patterns' }
+  - { id: dither.when, title: When to dither, lesson: 'lessons/02-when-to-dither.md#when' }
+  - { id: dither.gradients, title: Dithered gradients, lesson: 'lessons/02-when-to-dither.md#gradients' }
+  - { id: dither.texture, title: Dithering as texture, lesson: 'lessons/02-when-to-dither.md#texture' }
+lessons: [lessons/01-patterns.md, lessons/02-when-to-dither.md]
+generators:
+  - id: dither-identify-pattern
+    skills: [dither.patterns]
+  - id: dither-percentage
+    skills: [dither.patterns]
+  - id: dither-good-bad
+    skills: [dither.gradients, dither.when]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-dither-set.yaml }
