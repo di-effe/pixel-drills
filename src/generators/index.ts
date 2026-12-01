@@ -8,6 +8,7 @@ import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, renderBars, renderGreyBars, 
 import { grayscaleMatch, readabilityAb, valueExtreme, valueOrder, sliderLuminance } from './value';
 import { animOrderFrames, animWrongFrame } from './anim';
 import { ANIM_BALL, renderBallFrame } from '../render/anim';
+import { drawCircle, drawLineRatio } from './draw';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { fixLine } from './fix-line';
@@ -45,6 +46,8 @@ generators.register('value-order', valueOrder);
 generators.register('slider-luminance', sliderLuminance);
 generators.register('grayscale-match', grayscaleMatch);
 generators.register('readability-ab', readabilityAb);
+generators.register('draw-circle', drawCircle);
+generators.register('draw-line-ratio', drawLineRatio);
 generators.register('anim-wrong-frame', animWrongFrame);
 generators.register('anim-order-frames', animOrderFrames);
 

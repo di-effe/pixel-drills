@@ -82,6 +82,11 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     });
     return row;
   }
+  if (id === 'draw-circle' || id === 'draw-line-ratio') {
+    // The stored solution on its stage: what a passing drawing looks like.
+    const f = q.payload as import('../src/ui/mini-editor').EditorPayload;
+    return require_toDisplay({ ...f, cells: (q.answer as { solution: number[] }).solution }, f.bg);
+  }
   if (id === 'fix-line') {
     // The flawed drawing on its stage; the repaired line is not shown (the test proves it exists).
     const f = q.payload as import('../src/questions/fix-pixels').FixPixelsPayload;

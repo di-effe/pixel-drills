@@ -18,9 +18,9 @@ describe('question types', () => {
         // click-pixel answers are regions; a right answer is one click inside the region.
         // fix-pixels answers are check specs; the learner submits edited cells, so use the stored known repair.
         const right = q.type === 'click-pixel' ? [(q.answer as ClickPixelAnswer).regions[0]![0]!]
-          : q.type === 'fix-pixels' ? (q.answer as { solution: number[] }).solution : q.answer;
+          : q.type === 'fix-pixels' || q.type === 'draw-to-spec' ? (q.answer as { solution: number[] }).solution : q.answer;
         expect(def.check(q, right), `${id} #${s}`).toBe(true);
-        expect(def.check(q, q.type === 'click-pixel' || q.type === 'fix-pixels' ? [] : '__nope__'), `${id} #${s}`).toBe(false);
+        expect(def.check(q, q.type === 'click-pixel' || q.type === 'fix-pixels' || q.type === 'draw-to-spec' ? [] : '__nope__'), `${id} #${s}`).toBe(false);
         expect(q.hint, `${id} has a hint`).toBeTruthy();
       }
     }
