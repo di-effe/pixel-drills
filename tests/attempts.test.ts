@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attemptsFromJson, attemptsToJson, type Attempt } from '../src/exercises/attempts';
+import { attemptsFromJson, attemptsToJson, createAttemptStore, mergeAttempts, rubricLines, type Attempt } from '../src/exercises/attempts';
 import { describeCheck } from '../src/exercises/describe';
 import { loadContent } from '../src/core/content';
 
@@ -25,5 +25,40 @@ describe('describeCheck', () => {
       expect(t.length).toBeGreaterThan(10);
       expect(t).not.toMatch(/undefined|NaN|\[object/);
     }
+  });
+});
+
+const memory = () => {
+  const m = new Map<string, Attempt>();
+  return createAttemptStore({ put: async (x) => { m.set(x.id, x); }, getAll: async () => [...m.values()], delete: async (id) => { m.delete(id); } });
+};
+
+describe('attempt store', () => {
+  it('lists newest first, filters by exercise, limits latest', async () => {
+    const s = memory();
+    await s.put({ ...a, id: '1', at: '2026-01-01T00:00:00Z' });
+    await s.put({ ...a, id: '2', at: '2026-03-01T00:00:00Z', exerciseId: 'other' });
+    await s.put({ ...a, id: '3', at: '2026-02-01T00:00:00Z' });
+    expect((await s.all()).map((x) => x.id)).toEqual(['2', '3', '1']);
+    expect((await s.forExercise(a.exerciseId)).map((x) => x.id)).toEqual(['3', '1']);
+    expect((await s.latest(1)).map((x) => x.id)).toEqual(['2']);
+    await s.remove('2');
+    expect((await s.all()).length).toBe(2);
+  });
+  it('import adds new attempts and replaces same ids', async () => {
+    const s = memory();
+    await s.put(a);
+    const r = await s.importAll([{ ...a, feedback: 'edited' }, { ...a, id: 'new' }]);
+    expect(r).toEqual({ added: 1, replaced: 1 });
+    expect((await s.all()).find((x) => x.id === 'x')?.feedback).toBe('edited');
+  });
+  it('mergeAttempts is newest first', () => {
+    expect(mergeAttempts([{ ...a, id: 'o', at: '2025-01-01' }], [{ ...a, id: 'n', at: '2026-01-01' }]).map((x) => x.id)).toEqual(['n', 'o']);
+  });
+});
+
+describe('rubricLines', () => {
+  it('shows yes, no and unanswered', () => {
+    expect(rubricLines(['A', 'B', 'C'], [true, false])).toEqual(['✓ yes: A', '✗ no: B', '? not answered: C']);
   });
 });

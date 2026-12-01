@@ -1,6 +1,7 @@
 import { bundledModules } from '../core/content-bundle';
 import { exportProgress, importProgress, type Progress } from '../core/progress';
 import { resetModule } from './dashboard-model';
+import { attemptsFromJson, attemptsToJson, attemptStore } from '../exercises/attempts';
 import { el } from './dom';
 
 export interface SettingsDeps {
@@ -44,6 +45,33 @@ export function mountSettings(host: HTMLElement, deps: SettingsDeps): void {
     if (r.ok) { deps.save(r.progress); deps.refresh(); } else msg.textContent = `Import failed: ${r.error}`;
   };
 
+  const pmsg = el('p', { class: 'note', 'aria-live': 'polite' }, '');
+  const pExport = el('button', {
+    type: 'button',
+    onclick: async () => {
+      try {
+        const all = await attemptStore.all();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([attemptsToJson(all)], { type: 'application/json' }));
+        a.download = 'portfolio-pixel-drills.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        pmsg.textContent = `Exported ${all.length} attempt${all.length === 1 ? '' : 's'}.`;
+      } catch { pmsg.textContent = 'Portfolio export failed: browser storage is unavailable.'; }
+    },
+  }, 'Export portfolio (JSON)');
+  const pFile = el('input', { type: 'file', accept: 'application/json', id: 'set-import-portfolio', 'aria-label': 'Import portfolio file' });
+  pFile.onchange = async () => {
+    const f = pFile.files?.[0];
+    if (!f) return;
+    const r = attemptsFromJson(await f.text());
+    if (!r.ok) { pmsg.textContent = `Import failed: ${r.error}`; return; }
+    try {
+      const n = await attemptStore.importAll(r.attempts);
+      pmsg.textContent = `Imported ${n.added} new attempt${n.added === 1 ? '' : 's'}${n.replaced ? ` (${n.replaced} already there, replaced)` : ''}.`;
+    } catch { pmsg.textContent = 'Import failed: browser storage is unavailable.'; }
+  };
+
   const resets = bundledModules().map((m) => {
     const ids = m.def.skills.map((k) => k.id);
     const touched = ids.filter((k) => deps.progress.skills[k]).length;
@@ -69,6 +97,8 @@ export function mountSettings(host: HTMLElement, deps: SettingsDeps): void {
     el('h3', {}, 'Your data'),
     el('p', {}, 'Progress lives in this browser. Export a backup now and then; import restores it.'),
     el('p', {}, exportBtn, ' ', file), msg,
+    el('p', {}, 'Your exercise attempts (the PNGs, results and feedback) are stored separately and have their own backup.'),
+    el('p', {}, pExport, ' ', pFile), pmsg,
     el('h3', {}, 'Reset a module'),
     el('ul', {}, ...resets));
 }

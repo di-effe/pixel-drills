@@ -36,6 +36,43 @@ export function attemptsFromJson(json: string): { ok: true; attempts: Attempt[] 
   }
 }
 
+/** Newest first. Imported attempts replace stored ones with the same id; nothing else is touched. */
+export function mergeAttempts(existing: Attempt[], incoming: Attempt[]): Attempt[] {
+  const byId = new Map(existing.map((a) => [a.id, a]));
+  for (const a of incoming) byId.set(a.id, a);
+  return [...byId.values()].sort((a, b) => b.at.localeCompare(a.at));
+}
+
+/** One line per rubric question: yes / no / not answered. */
+export function rubricLines(questions: string[], answers: (boolean | undefined)[]): string[] {
+  return questions.map((q, i) => `${answers[i] === true ? '✓ yes' : answers[i] === false ? '✗ no' : '? not answered'}: ${q}`);
+}
+
+/** Where attempts are kept. IndexedDB in the browser, a Map in tests. */
+export interface AttemptBackend {
+  put(a: Attempt): Promise<void>;
+  getAll(): Promise<Attempt[]>;
+  delete(id: string): Promise<void>;
+}
+
+export function createAttemptStore(backend: AttemptBackend) {
+  const store = {
+    put: (a: Attempt): Promise<void> => backend.put(a),
+    all: async (): Promise<Attempt[]> => mergeAttempts(await backend.getAll(), []),
+    forExercise: async (id: string): Promise<Attempt[]> => (await store.all()).filter((a) => a.exerciseId === id),
+    latest: async (n: number): Promise<Attempt[]> => (await store.all()).slice(0, n),
+    remove: (id: string): Promise<void> => backend.delete(id),
+    /** Add imported attempts; returns how many were new (the rest replaced an attempt with the same id). */
+    importAll: async (incoming: Attempt[]): Promise<{ added: number; replaced: number }> => {
+      const have = new Set((await backend.getAll()).map((a) => a.id));
+      for (const a of incoming) await backend.put(a);
+      const replaced = incoming.filter((a) => have.has(a.id)).length;
+      return { added: incoming.length - replaced, replaced };
+    },
+  };
+  return store;
+}
+
 const DB = 'pixel-drills';
 const STORE = 'attempts';
 
@@ -56,9 +93,8 @@ async function tx<T>(mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRe
   });
 }
 
-export const attemptStore = {
-  put: (a: Attempt): Promise<unknown> => tx('readwrite', (s) => s.put(a)),
-  all: async (): Promise<Attempt[]> => ((await tx<Attempt[]>('readonly', (s) => s.getAll())).sort((a, b) => b.at.localeCompare(a.at))),
-  forExercise: async (id: string): Promise<Attempt[]> => (await attemptStore.all()).filter((a) => a.exerciseId === id),
-  remove: (id: string): Promise<unknown> => tx('readwrite', (s) => s.delete(id)),
-};
+export const attemptStore = createAttemptStore({
+  put: async (a) => { await tx('readwrite', (s) => s.put(a)); },
+  getAll: () => tx<Attempt[]>('readonly', (s) => s.getAll()),
+  delete: async (id) => { await tx('readwrite', (s) => s.delete(id)); },
+});

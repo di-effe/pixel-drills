@@ -1,6 +1,6 @@
 import { bundledExercises, bundledPalette } from '../core/content-bundle';
 import type { PixelImage, QuestionUi } from '../core/registry';
-import { attemptStore, newAttemptId, type Attempt } from '../exercises/attempts';
+import { attemptStore, newAttemptId, rubricLines, type Attempt } from '../exercises/attempts';
 import { describeCheck } from '../exercises/describe';
 import { reviewPacket } from '../exercises/review-packet';
 import { runChecks, summarise, type CheckOutcome } from '../exercises/run';
@@ -134,7 +134,9 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
     history.replaceChildren(el('div', { class: 'gallery' }, ...list.map((a) => {
       const img = el('img', { src: a.png, alt: `Attempt from ${a.at.slice(0, 10)}`, class: 'attempt-img' });
       return el('figure', {}, img,
-        el('figcaption', {}, `${a.at.slice(0, 10)} · ${a.passed}/${a.total} checks`, a.feedback ? el('details', {}, el('summary', {}, 'Feedback'), el('p', {}, a.feedback)) : null,
+        el('figcaption', {}, `${a.at.slice(0, 10)} · ${a.passed}/${a.total} checks`,
+          ex.rubric.length ? el('details', {}, el('summary', {}, 'Self-review'), el('ul', {}, ...rubricLines(ex.rubric, a.rubric).map((l) => el('li', {}, l)))) : null,
+          a.feedback ? el('details', {}, el('summary', {}, 'Feedback'), el('p', {}, a.feedback)) : null,
           el('button', { type: 'button', onclick: () => { void attemptStore.remove(a.id).then(renderHistory); } }, 'Delete')));
     })));
   }
