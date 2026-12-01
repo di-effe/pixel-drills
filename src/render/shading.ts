@@ -1,0 +1,128 @@
+import { PixelBuffer } from './buffer';
+import type { RGB } from './colour';
+import type { Ramp } from './ramp';
+
+/**
+ * Shading renderer: surface normals -> Lambert -> quantised bands.
+ * Ported from reference/shading-quiz.html. Forms plug in as `FormFn`s (sphere here;
+ * cube, cylinder, cone and torus follow in M1.3).
+ *
+ * Ramp roles (index 0 darkest): 0 outline, 1 core shadow, 2 reflected light / shadow,
+ * 3 midtone, 4 light, 5 highlight.
+ */
+
+export const SIZE = 32;
+
+/** The 8 lamp positions, as [x, y] on screen with y up (so "top" is [0, 1]). Index order is clockwise from top. */
+export const LIGHT_DIRS: readonly (readonly [number, number])[] = [
+  [0, 1], [0.7071, 0.7071], [1, 0], [0.7071, -0.7071],
+  [0, -1], [-0.7071, -0.7071], [-1, 0], [-0.7071, 0.7071],
+];
+export const LIGHT_NAMES = [
+  'top', 'top-right', 'right', 'bottom-right', 'bottom', 'bottom-left', 'left', 'top-left',
+] as const;
+
+/** Direction index of the mirror image (left-right flip) of a light. */
+export const mirrorDir = (d: number): number => (8 - d) % 8;
+
+export type Vec3 = readonly [number, number, number];
+const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const norm = (v: Vec3): Vec3 => {
+  const l = Math.hypot(v[0], v[1], v[2]);
+  return [v[0] / l, v[1] / l, v[2] / l];
+};
+
+/** What a form reports for one pixel; null means the pixel is outside the form. */
+export interface Surface {
+  n: Vec3;            // unit normal, z towards the viewer
+  curved?: boolean;   // curved surfaces get reflected light
+  flat?: boolean;     // flat faces never reach the highlight band
+  centre: readonly [number, number]; // used only by the pillow-shading error
+  radius: number;
+}
+export type FormFn = (x: number, y: number) => Surface | null;
+
+/** Floor position of a form's shadow (pixel row) used by the cast shadow. */
+export interface FormSpec {
+  surface: FormFn;
+  shadowY: number;
+}
+
+export function sphereForm(): FormSpec {
+  const cx = 16, cy = 14, r = 10.5;
+  return {
+    shadowY: 26,
+    surface(x, y) {
+      const nx = (x + 0.5 - cx) / r, ny = -(y + 0.5 - cy) / r, q = 1 - nx * nx - ny * ny;
+      if (q < 0) return null;
+      return { n: [nx, ny, Math.sqrt(q)], curved: true, centre: [cx, cy], radius: r };
+    },
+  };
+}
+
+export type ShadingError = 'pillow' | 'castWrong' | 'mixed';
+
+export interface ShadeOptions {
+  form: FormSpec;
+  ramp: Ramp;        // 6 colours
+  dir: number;       // 0..7 index into LIGHT_DIRS
+  error?: ShadingError;
+  stage?: RGB;
+  shadow?: RGB;
+}
+
+export const DEFAULT_STAGE: RGB = [0x46, 0x3a, 0x5c];
+export const DEFAULT_SHADOW: RGB = [0x2a, 0x21, 0x3a];
+
+/** Lambert value d (-1..1) -> ramp index. Flat faces are capped below the highlight. */
+export function bandOf(d: number, flat = false): number {
+  const b = d > 0.9 ? 5 : d > 0.7 ? 4 : d > 0.25 ? 3 : d > -0.1 ? 2 : 1;
+  return flat ? Math.min(b, 4) : b;
+}
+
+export function renderShaded(opts: ShadeOptions): PixelBuffer {
+  if (opts.ramp.length < 6) throw new Error('shading needs a 6-colour ramp');
+  const { form, ramp, error } = opts;
+  const [dx, dy] = LIGHT_DIRS[opts.dir]!;
+  const light = norm([dx * 0.8, dy * 0.8, 0.6]);
+  const mixedLight = norm([-dx * 0.8, dy * 0.8, 0.6]); // wrong-side lamp for the 'mixed' error
+  const out = new PixelBuffer(SIZE, SIZE);
+
+  // Stage and cast shadow. Light from below casts no floor shadow worth drawing.
+  const flip = error === 'castWrong' ? -1 : 1;
+  const scx = 16 - (dy >= 0 ? dx * 5 * flip : 0);
+  const srx = dy >= 0 ? 9 + Math.abs(dx) * 3 : 7;
+  const sry = dy >= 0 ? 2.6 : 1.6;
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      const inShadow = ((x + 0.5 - scx) / srx) ** 2 + ((y + 0.5 - form.shadowY) / sry) ** 2 <= 1;
+      out.set(x, y, inShadow ? (opts.shadow ?? DEFAULT_SHADOW) : (opts.stage ?? DEFAULT_STAGE));
+    }
+  }
+
+  const surf: (Surface | null)[] = [];
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) surf[y * SIZE + x] = form.surface(x, y);
+  const at = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < SIZE && y < SIZE && surf[y * SIZE + x] != null;
+
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      const s = surf[y * SIZE + x];
+      if (!s) continue;
+      // Outline: any form pixel touching the outside (4-neighbours) becomes ramp[0].
+      if (!at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1)) { out.set(x, y, ramp[0]!); continue; }
+      let b: number;
+      if (error === 'pillow') {
+        // Brightness from distance to the centre, ignoring the light entirely.
+        const dist = Math.hypot(x + 0.5 - s.centre[0], y + 0.5 - s.centre[1]) / s.radius;
+        b = bandOf(0.98 - 1.45 * dist);
+      } else {
+        const d = dot(s.n, light);
+        b = bandOf(d, s.flat);
+        if (s.curved && d < -0.45) b = 2; // reflected light on the shadow side
+        if (error === 'mixed' && dot(s.n, mixedLight) > 0.86) b = 5; // stray highlight
+      }
+      out.set(x, y, ramp[b]!);
+    }
+  }
+  return out;
+}

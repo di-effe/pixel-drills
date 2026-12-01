@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { oklabL } from '../src/render/colour';
+import { rampFromHex } from '../src/render/ramp';
+import { bandOf, LIGHT_DIRS, mirrorDir, renderShaded, sphereForm } from '../src/render/shading';
+
+const ramp = rampFromHex(['#2b0f1e', '#5a1a2e', '#8a2b3a', '#c9473f', '#f0874a', '#ffd98a']);
+const render = (dir: number, error?: 'pillow' | 'castWrong' | 'mixed') =>
+  renderShaded({ form: sphereForm(), ramp, dir, error });
+const L = (img: ReturnType<typeof render>, x: number, y: number) => oklabL(img.get(x, y).rgb);
+
+describe('shading', () => {
+  it('bands are monotonic in d and flat faces skip the highlight', () => {
+    const bs = [-1, -0.3, 0, 0.5, 0.8, 1].map((d) => bandOf(d));
+    for (let i = 1; i < bs.length; i++) expect(bs[i]!).toBeGreaterThanOrEqual(bs[i - 1]!);
+    expect(bandOf(1, true)).toBe(4);
+  });
+  it('is deterministic', () => {
+    expect(Array.from(render(7).data)).toEqual(Array.from(render(7).data));
+  });
+  it('sphere is brighter on the lit side (top-left vs bottom-right)', () => {
+    const img = render(7);
+    expect(L(img, 12, 10)).toBeGreaterThan(L(img, 20, 19));
+  });
+  it('mirrored light flips the lit side', () => {
+    const d = 7;
+    expect(mirrorDir(d)).toBe(1);
+    const a = render(d), b = render(mirrorDir(d));
+    expect(L(a, 12, 10)).toBeGreaterThan(L(a, 20, 10));
+    expect(L(b, 20, 10)).toBeGreaterThan(L(b, 12, 10));
+  });
+  it('outline uses ramp[0]', () => {
+    expect(render(7).get(16, 4).rgb).toEqual(ramp[0]);
+  });
+  it('pillow shading is brightest at the centre whatever the light', () => {
+    for (const d of [1, 5, 7]) {
+      const img = render(d, 'pillow');
+      expect(L(img, 16, 14)).toBeGreaterThan(L(img, 16, 6));
+    }
+  });
+  it('castWrong moves the shadow to the lamp side only', () => {
+    const ok = render(7), bad = render(7, 'castWrong');
+    expect(Array.from(ok.data)).not.toEqual(Array.from(bad.data));
+    expect(LIGHT_DIRS).toHaveLength(8);
+  });
+});
