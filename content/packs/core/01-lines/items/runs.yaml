@@ -3,6 +3,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 1
+  hint: "Look at the picture above and count how far the line travels before it steps up or down."
   figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 3] } }
   prompt: "In a pixel line, what is a *run*?"
   variants:
@@ -23,6 +24,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 1
+  hint: "Write it as run length : step. You are told both numbers for this line."
   figure: { renderer: lines-figure, params: { ratio: "{n}", length: 18 } }
   slots: { n: ["2", "3", "4"] }
   prompt: "A line has runs of {n} pixels, each followed by a step of 1 pixel. What ratio is it?"
@@ -44,6 +46,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 1
+  hint: "A flatter line has longer runs before each step. Which option has the longest?"
   prompt: "Which of these lines is closest to horizontal?"
   options:
     - { id: a, text: "A 4:1 line (runs of 4)", correct: true }
@@ -61,6 +64,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 1
+  hint: "A 45 degree line goes one pixel across for every one pixel up. What ratio is that?"
   prompt: "Which ratio is a perfect 45° diagonal?"
   options:
     - { id: a, text: "1:1", correct: true }
@@ -78,6 +82,7 @@
   type: mcq
   skills: [lines.ratios, lines.straight]
   difficulty: 3
+  hint: "List the run lengths and look for a pattern that repeats. Is anything out of rhythm?"
   figure: { renderer: lines-figure, params: { runs: [2, 3, 2, 3, 2, 3] } }
   prompt: "A line has runs 2, 3, 2, 3, 2, 3. Is it a clean line?"
   options:
@@ -96,6 +101,7 @@
   type: mcq
   skills: [lines.straight]
   difficulty: 1
+  hint: "Count the steps in the line, then count the stretches between them."
   figure: { renderer: lines-figure, params: { art: ["xxxxxxxxxxxx"] } }
   prompt: "A horizontal line is drawn as one unbroken row of pixels. How many runs does it have?"
   options:
@@ -114,6 +120,7 @@
   type: mcq
   skills: [lines.jaggies]
   difficulty: 1
+  hint: "The word describes a break in the rhythm. Which option talks about a run that does not match its neighbours?"
   figure: { renderer: lines-figure, params: { runs: [3, 3, 5, 3, 3], markRun: 2 } }
   prompt: "What is a *jaggy* in a pixel line?"
   variants:
@@ -134,6 +141,7 @@
   type: mcq
   skills: [lines.jaggies]
   difficulty: 2
+  hint: "Compare each number with the one next to it. Which one does not belong to the rhythm?"
   figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 5, 3, 3] } }
   prompt: "The runs of a line are 3, 3, 3, 5, 3, 3. Which run is the jaggy?"
   options:
@@ -152,6 +160,7 @@
   type: mcq
   skills: [lines.jaggies]
   difficulty: 3
+  hint: "Think about where a line starts and stops: does it have to begin exactly at the start of a run?"
   figure: { renderer: lines-figure, params: { runs: [1, 3, 3, 3, 2] } }
   prompt: "A 3:1 line has runs 1, 3, 3, 3, 2. The first and last runs are shorter. Are they jaggies?"
   options:
@@ -170,6 +179,7 @@
   type: mcq
   skills: [lines.jaggies]
   difficulty: 3
+  hint: "You want the same total length but an even rhythm. Which option spreads the pixels instead of piling them up?"
   figure: { renderer: lines-figure, params: { runs: [2, 2, 2, 2, 5] } }
   prompt: "A line should be about 2.5:1 but its runs read 2, 2, 2, 2, 5. What is the best fix?"
   options:
@@ -188,6 +198,7 @@
   type: mcq
   skills: [lines.jaggies, lines.straight]
   difficulty: 2
+  hint: "Which of the two has a rhythm the eye expects, so that a break gets noticed?"
   prompt: "Why is a jaggy easier to see in a line than in a noisy texture?"
   options:
     - { id: a, text: "Because the eye expects a regular rhythm in a line, so any break stands out", correct: true }
@@ -205,6 +216,7 @@
   type: mcq
   skills: [lines.doubles]
   difficulty: 1
+  hint: "Think of the corner of the letter L. Where does one extra pixel sit, and what does it do to the thickness?"
   figure: { renderer: lines-figure, params: { pixels: [[0,0],[1,0],[2,1],[3,1],[4,2],[5,2],[6,3],[7,3],[3,2]], mark: [[3,2]] } }
   prompt: "What is a *double* in a 1-px line?"
   variants:
@@ -225,6 +237,7 @@
   type: mcq
   skills: [lines.doubles]
   difficulty: 2
+  hint: "You need to keep the line connected. Which pixel of the L is not needed to join its two arms?"
   figure: { renderer: lines-figure, params: { pixels: [[0,0],[1,0],[1,1]] } }
   prompt: "Which pixel of an L-shaped corner in a 1-px line can you remove without breaking the line?"
   options:
@@ -243,6 +256,7 @@
   type: mcq
   skills: [lines.doubles]
   difficulty: 3
+  hint: "The problem is about 1-px lines. Where are corners expected because pixels belong to an area?"
   prompt: "When are L-corners normal and not a problem?"
   options:
     - { id: a, text: "In thick strokes and filled shapes, where the pixels belong to an area rather than a 1-px line", correct: true }
@@ -260,6 +274,7 @@
   type: mcq
   skills: [lines.doubles]
   difficulty: 2
+  hint: "The option name says what it perfects: look at what happens at the corners of a freehand stroke."
   prompt: "What does a 'pixel-perfect' pencil option do while you draw a freehand line?"
   options:
     - { id: a, text: "It removes the extra pixel of L-corners so the stroke stays one pixel thick", correct: true }
@@ -277,6 +292,7 @@
   type: mcq
   skills: [lines.straight, lines.jaggies, lines.doubles]
   difficulty: 2
+  hint: "Tick every property you could check on the pixels: the rhythm of the runs, the corners, and how it looks at game size."
   figure: { renderer: lines-figure, params: { runs: [2, 3, 2, 3, 2, 3] } }
   prompt: "Select every property of a clean 1-px straight line."
   options:
@@ -295,6 +311,7 @@
   type: mcq
   skills: [lines.straight]
   difficulty: 2
+  hint: "Zoomed-in views fool the eye. What should you count, and what view tells you how it looks in the game?"
   prompt: "You are drawing a line zoomed in at 800%. How should you judge whether it is straight?"
   options:
     - { id: a, text: "Check the run lengths, then look at the 1× preview", correct: true }
@@ -312,6 +329,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 2
+  hint: "More pixels per step means a flatter line. Where does a run of {n} fall between 45 degrees and horizontal?"
   slots: { n: ["2", "3", "4"] }
   figure: { renderer: lines-figure, params: { ratio: "{n}", length: 18 } }
   prompt: "A line has runs of {n} pixels and steps 1 pixel each time. About what angle is it from horizontal?"
@@ -333,6 +351,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 3
+  hint: "The runs alternate between two lengths. The ratio sits between the ratios of those two lengths."
   figure: { renderer: lines-figure, params: { runs: [3, 4, 3, 4, 3, 4] } }
   prompt: "A line has runs 3, 4, 3, 4, 3, 4. Where does its angle lie?"
   options:
@@ -351,6 +370,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 3
+  hint: "Divide the distance across by the number of steps up. That is the run length."
   prompt: "A line must go 12 pixels across and 4 pixels up. Which ratio do you aim for?"
   options:
     - { id: a, text: "3:1: runs of 3, because 12 ÷ 4 = 3", correct: true }
@@ -368,6 +388,7 @@
   type: mcq
   skills: [lines.ratios, lines.straight]
   difficulty: 3
+  hint: "Swap the roles of the two axes. Count the runs along the long direction of the line."
   figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 3], steep: true } }
   prompt: "This steep line is made of vertical runs of 3 pixels, each followed by a step sideways. How do you describe its ratio?"
   options:
@@ -386,6 +407,7 @@
   type: mcq
   skills: [lines.ratios, lines.straight]
   difficulty: 1
+  hint: "How many steps sideways does a perfectly vertical line need?"
   prompt: "What ratio does a perfectly vertical line have?"
   options:
     - { id: a, text: "1:0: one long run and no steps", correct: true }
@@ -403,6 +425,7 @@
   type: mcq
   skills: [lines.jaggies]
   difficulty: 2
+  hint: "Look at the one number that is far from its neighbours. Is it too long or too short?"
   figure: { renderer: lines-figure, params: { runs: [4, 4, 1, 4, 4] } }
   prompt: "The runs of this line are 4, 4, 1, 4, 4. What is wrong?"
   options:
@@ -421,6 +444,7 @@
   type: mcq
   skills: [lines.jaggies]
   difficulty: 2
+  hint: "Compare the odd run with the rest, and think about what a break in the rhythm is called."
   figure: { renderer: lines-figure, params: { runs: [2, 2, 5, 2, 2] } }
   prompt: "This line has runs 2, 2, 5, 2, 2. What do you call the run of 5?"
   options:
@@ -439,6 +463,7 @@
   type: mcq
   skills: [lines.doubles, lines.jaggies]
   difficulty: 3
+  hint: "This flaw is not about a run that is the wrong length. Look at where the extra pixel sits."
   figure: { renderer: lines-figure, params: { pixels: [[0,0],[1,0],[2,1],[3,1],[4,2],[5,2],[6,3],[7,3],[3,2]] } }
   prompt: "Most of this line has runs of 2, but one extra pixel hangs below the end of a run. What kind of flaw is it?"
   options:
@@ -457,6 +482,7 @@
   type: mcq
   skills: [lines.doubles, lines.ratios]
   difficulty: 2
+  hint: "On a 1:1 diagonal, how does each pixel touch the next: by a side or by a corner?"
   figure: { renderer: lines-figure, params: { runs: [1, 1, 1, 1, 1, 1, 1, 1] } }
   prompt: "Does a clean 1:1 diagonal line contain doubles?"
   options:
@@ -475,6 +501,7 @@
   type: mcq
   skills: [lines.straight, lines.jaggies]
   difficulty: 2
+  hint: "Computers are good at dividing evenly. Which tool does that for you?"
   prompt: "In an editor, how can you get the most even rhythm of runs for a long straight line between two points?"
   options:
     - { id: a, text: "Use the editor's line tool: it spreads the steps evenly between the end points", correct: true }
@@ -492,6 +519,7 @@
   type: mcq
   skills: [lines.curves]
   difficulty: 2
+  hint: "Where is the arc closest to flat and closest to vertical? What happens to run lengths there?"
   figure: { renderer: lines-figure, params: { arc: [22, 22] } }
   prompt: "Where are the longest straight stretches of this quarter arc?"
   options:
@@ -510,6 +538,7 @@
   type: mcq
   skills: [lines.curves]
   difficulty: 3
+  hint: "A smooth approach only shrinks, step by step, with no reversal. Pick the sequence that does that."
   prompt: "A curve heading toward its 45° point has stretches 4, 2, 3, 1. Which sequence is the smooth version?"
   options:
     - { id: a, text: "4, 3, 2, 1", correct: true }
@@ -527,6 +556,7 @@
   type: mcq
   skills: [lines.weight]
   difficulty: 2
+  hint: "Count how many pixels a thicker outline would take away from a 16-pixel shape."
   prompt: "You are drawing a 16×16 sprite. Which outline weight is the usual choice?"
   options:
     - { id: a, text: "1 px: a 2-px outline would eat a big share of such a small shape", correct: true }
@@ -544,6 +574,7 @@
   type: mcq
   skills: [lines.weight]
   difficulty: 3
+  hint: "A tapered stroke feels like something moving. Which option is about movement and where the eye goes?"
   prompt: "Why might an artist taper a line toward its end on purpose?"
   options:
     - { id: a, text: "To suggest movement or lightness, and to guide the eye away from the line end", correct: true }

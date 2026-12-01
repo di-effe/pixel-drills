@@ -3,6 +3,7 @@
   type: pair-match
   skills: [lines.ratios]
   difficulty: 2
+  hint: "Start with the easiest pairs: a line with no steps, and one that steps once per pixel. Work toward the middle."
   prompt: "Match each description of a line to its run pattern."
   pairs:
     - { id: flat, left: "A perfectly horizontal line", right: "One long run, no steps (1:0)" }
@@ -21,6 +22,7 @@
   type: pair-match
   skills: [lines.jaggies, lines.doubles]
   difficulty: 2
+  hint: "For each flaw ask: is it a run of the wrong length, or an extra pixel that thickens a corner?"
   prompt: "Match each line flaw to what it looks like."
   pairs:
     - { id: jaggy, left: "Jaggy", right: "One run is longer or shorter than the rest, so the line kinks" }

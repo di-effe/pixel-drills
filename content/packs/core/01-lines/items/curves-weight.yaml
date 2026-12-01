@@ -3,6 +3,7 @@
   type: mcq
   skills: [lines.curves]
   difficulty: 1
+  hint: "Think about a ball rolling round a bend: does the line suddenly jump to a new rhythm, or ease into it?"
   figure: { renderer: lines-figure, params: { arc: [20, 20] } }
   prompt: "How do the run lengths of a smooth curve behave?"
   options:
@@ -21,6 +22,7 @@
   type: mcq
   skills: [lines.curves]
   difficulty: 2
+  hint: "Read the numbers in order. A smooth curve only moves one way toward the turn. Where does the sequence change direction?"
   figure: { renderer: lines-figure, params: { art: ["xxxx...........", "....xx.........", "......xxx......", ".........x.....", "..........x....", "...........x...", "............x..", ".............x.", ".............x.", "..............x", "..............x", "..............x", "..............x"] } }
   prompt: "The straight stretches of this curve, from the flat start to the vertical end, are 4, 2, 3, 1, 1, 1, 1, 2, 4. What is wrong with it?"
   options:
@@ -39,6 +41,7 @@
   type: mcq
   skills: [lines.curves]
   difficulty: 2
+  hint: "Look for a sequence where the run length shrinks and then grows again before any turn. That reversal is the giveaway."
   prompt: "Which run sequence would a smooth curve segment never contain?"
   options:
     - { id: a, text: "1, 3, 1", correct: true }
@@ -56,6 +59,7 @@
   type: mcq
   skills: [lines.curves, lines.ratios]
   difficulty: 3
+  hint: "Picture the arc: flat at the start, vertical at the end. Where is the line neither flat nor steep?"
   figure: { renderer: lines-figure, params: { arc: [22, 22] } }
   prompt: "A quarter arc starts flat and ends vertical. Where on the arc are the runs shortest?"
   options:
@@ -74,6 +78,7 @@
   type: mcq
   skills: [lines.curves]
   difficulty: 3
+  hint: "Count the pixels you have to work with. How many different run lengths can fit in an 8-pixel arc?"
   prompt: "Why are small curves, such as an 8-pixel arc, hard to make look smooth?"
   options:
     - { id: a, text: "There are too few pixels to change the run length by single steps", correct: true }
@@ -91,6 +96,7 @@
   type: mcq
   skills: [lines.weight]
   difficulty: 1
+  hint: "It is about one measurement of the stroke. Which unit do pixel artists count in?"
   prompt: "What is *line weight*?"
   options:
     - { id: a, text: "How thick a line is, in pixels", correct: true }
@@ -108,6 +114,7 @@
   type: mcq
   skills: [lines.weight]
   difficulty: 2
+  hint: "Compare the two outlines. Would the same hand choose two thicknesses for no reason?"
   figure: { renderer: lines-figure, params: { art: [".xxxxxxxx.", ".xccccccx.", ".xccccccx.", ".xccccccx.", ".xxxxxxxx.", "..xxxxxx..", "..xxccxx..", "..xxccxx..", "..xxccxx..", "..xxxxxx..", "..xxxxxx.."] } }
   prompt: "A sprite has a 1-px outline on its head and a 2-px outline on its legs, with no reason for the change. What is the problem?"
   options:
@@ -126,6 +133,7 @@
   type: mcq
   skills: [lines.weight]
   difficulty: 3
+  hint: "A variation is fine if it follows a rule you could explain. Look for the option with a rule that is applied everywhere."
   prompt: "Which of these is a good reason to vary line weight inside one picture?"
   options:
     - { id: a, text: "A thicker outline on the shadow side of a form to suggest weight, used the same way everywhere", correct: true }
@@ -143,6 +151,7 @@
   type: mcq
   skills: [lines.weight, lines.straight]
   difficulty: 2
+  hint: "Imagine the picture shrunk to a thumbnail. Which line is still visible?"
   prompt: "You need a line that reads clearly on a large shape seen from far away. Which weight is the better default?"
   options:
     - { id: a, text: "2 px: bolder lines survive small display sizes better", correct: true }
