@@ -10,6 +10,8 @@ lessons: [lessons/01-value-basics.md, lessons/02-contrast-and-readability.md]
 generators:
   - id: value-extreme
     skills: [value.scale]
+  - id: value-order
+    skills: [value.scale]
   - id: grayscale-match
     skills: [value.grayscale-test]
   - id: readability-ab
