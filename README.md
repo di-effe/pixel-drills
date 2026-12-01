@@ -9,7 +9,11 @@ dithering, texture, tiles, characters and animation.
 > Content and progress formats may still change, so a saved progress file or portfolio may stop loading.
 > Feedback is welcome through the issue templates.
 
-![A Pixel Drills practice question: where is the light coming from?](docs/screenshot.png)
+![Home page: a welcome for new learners with a suggested start, today's session and the module map](docs/screenshot-home.png)
+
+![A practice question: where is the light coming from?](docs/screenshot-practice.png)
+
+![The built-in editor on an exercise, with the checks passing](docs/screenshot-editor.png)
 
 You draw in a real pixel art editor (Aseprite, LibreSprite, Pixelorama…). Pixel Drills
 trains your eye with generated quizzes, sets drawing assignments, and auto-checks your
