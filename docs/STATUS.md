@@ -10,7 +10,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 - [ ] M7 (mini editor): add the M01 `fix-line` drill (repair a jaggy line in the mini editor) when `fix-pixels` exists; it is the only M01 item from CLAUDE.md §6 still open
 - [ ] M6.3b M02 leftovers: 40 items reached; still optional: figures and variants for the silhouette items
 - [ ] M6.4c (optional) M03: figures/variants for the new items; `outline.inner` still has no generator
-- [ ] M6.5c M04: `slider-luminance` needs `slider-estimate`; `compare-ab` for a proper `readability-ab`
+- [ ] M6.5c M04: `compare-ab` type for a proper `readability-ab`
 - [ ] M7 (question types 6-12 + mini editor), then M8 modules M06-M10
 - [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions. Skip unless wanted
 - [ ] M5.2d (optional): `banding` is not in any exercise autoChecks: exercises with a cast shadow touching the form merge into one region and distort edge distances (same reason `light-consistency` stays out of `shade-three-forms`)
@@ -19,6 +19,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (nothing)
 
 ## Done
+- [x] M7.2 `slider-estimate` type (`questions/slider-estimate.ts`: range input, answer is a number, right within `payload.tolerance`, too-low/too-high explained via `choiceKeys`; focus on mount + own Enter handler because the runner ignores keys typed in inputs) + generator `slider-luminance` (saturated swatch, estimate its OKLab value 0-100%, tolerance 20..6 by difficulty). 265 tests. M7.1 and M7.2 checked in Chromium (keys, reveal, feedback fine; no console errors). Theory is mine, unreviewed
 - [x] M7.1 `order` question type (`questions/order.ts`: tap-to-sequence, no drag, keys 1-9/Backspace/Enter, wrong placements explained via `choiceKeys`, reveal shows the right order) + generator `value-order` (3-5 saturated swatches sorted by OKLab value, either direction; 1,000-seed uniqueness; contact sheet looked at). 263 tests. NOT yet looked at in a browser (run `tools/ui-smoke.mjs` style check); CSS `.order-row/.order-slot` added. Next M7 types: slider-estimate, pair-match, fix-pixels (mini editor), compare-ab, anim-scrub, draw-to-spec
 - [x] M6.5b M04 top-up: +22 mcq items in `items/value-more.yaml` (3 value families, squint, depth, rim light, HUD text, colour-vision, night scenes, gradients...). 40 items, distractors explained, `content:check --strict` clean, 260 tests. Theory is mine, not reviewed. No figures/variants yet. M6 content top-ups are all done
 - [x] M6.4b M03 top-up: +18 mcq items in `items/outlines-more.yaml` (canvas budget, inside/outside, backgrounds, hue-shifted colour, corners, gaps, inner lines, scale, animation, sel-out, glow). 40 items, all distractors explained, `content:check --strict` clean. Theory is mine, not reviewed (e.g. 'inner lines lighter than outer' is a style tendency, worded so). No figures or variants yet
