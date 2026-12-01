@@ -15,4 +15,5 @@ Format: one section per tagged release. Nothing is tagged yet.
 - Lessons page redesign: topic cards with reading time and teasers, read tracking with a Continue button, and next/previous links at the end of each lesson.
 - Exercises page redesign: topic cards, check summary, best result and passed status per exercise, a Continue button, and next/previous links on each exercise.
 - Practice page rebuilt: topic tiles, five named levels, a score summary, and the exact drill types under Advanced.
+- A hint for every authored question (694), shown with 'Show hint (H)'.
 - Licences: MIT for code, CC BY-SA 4.0 for `content/`.

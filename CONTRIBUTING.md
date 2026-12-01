@@ -15,6 +15,9 @@ There is no CLA. You must own what you submit.
 - Quality bar:
   - every item has `explain.correct` naming the principle;
   - every distractor is a real, common mistake and has a `perOption` entry;
+  - every item has a short `hint`: a nudge about *how to think or look* (one or two sentences), never the answer
+    or a restatement of the correct option. `tools/dump-items.py <module>` lists a module's items without hints and
+    `tools/add-hints.py <module> <hints.json>` inserts a batch;
   - original work only: no copyrighted sprites, no text, exercises or images from other
     courses, books or videos;
   - short sentences, consistent English spelling within a pack.
