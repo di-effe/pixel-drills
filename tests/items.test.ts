@@ -72,3 +72,34 @@ describe('bundled content', () => {
     }
   });
 });
+
+describe('item figures', () => {
+  const withFigure: Item = ItemSchema.parse({
+    ...base, prompt: 'Q?', options: base.options.map((o, i) => ({ ...o, correct: i === 0 })),
+    slots: { c: ['2', '3'] }, answers: { '2': 'a', '3': 'a' },
+    figure: { renderer: 'lines-figure', params: { ratio: '{c}', length: 12 } },
+  });
+  it('is carried into the mcq payload, with slot values substituted into string params', () => {
+    const seen = new Set<string>();
+    for (let s = 1; s <= 30; s++) {
+      const fig = (exp(withFigure, s).payload as { figure: { renderer: string; params: { ratio: string } } }).figure;
+      expect(fig.renderer).toBe('lines-figure');
+      seen.add(fig.params.ratio);
+    }
+    expect(seen).toEqual(new Set(['2', '3']));
+  });
+  it('every authored figure names a registered renderer and draws', async () => {
+    await import('../src/generators');
+    const { renderers } = await import('../src/core/registry');
+    const { renderImage } = await import('../src/render/image-ref');
+    let n = 0;
+    for (const m of bundledModules()) for (const { item } of m.items) {
+      if (!item.figure) continue;
+      n++;
+      expect(renderers.has(item.figure.renderer), item.id).toBe(true);
+      const params = Object.fromEntries(Object.entries(item.figure.params).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/\{\w+\}/g, '2') : v]));
+      expect(renderImage({ renderer: item.figure.renderer, params }).width, item.id).toBeGreaterThan(0);
+    }
+    expect(n).toBeGreaterThanOrEqual(9);
+  });
+});

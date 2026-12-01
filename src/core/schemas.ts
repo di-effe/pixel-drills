@@ -29,6 +29,8 @@ export const ItemSchema = z
     answers: z.record(z.string(), z.unknown()).optional(),
     explain: ExplainSchema,
     hint: z.string().optional(),
+    /** Optional reference image shown above the options: a `renderers` id plus params (string params may use {slot} values). */
+    figure: z.object({ renderer: z.string(), params: z.record(z.string(), z.unknown()).default({}) }).optional(),
     variants: z.array(z.object({ prompt: z.string() })).optional(),
     source: z.string().optional(),
     author: z.string().optional(),

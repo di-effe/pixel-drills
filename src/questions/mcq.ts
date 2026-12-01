@@ -1,12 +1,14 @@
 import type { QuestionTypeDef } from '../core/registry';
+import { renderImage, type ImageRef } from '../render/image-ref';
 import { el } from '../ui/dom';
+import { pixelFigure } from '../ui/figure';
 import { digitIndex, sameAnswer } from './shared';
 
 /**
  * `mcq`: pick one option, or several when the answer is an array ("select all that apply", then Submit).
- * Payload: `{ options: { id, text }[], multi }`. Keys 1-9 choose or toggle; Enter submits a multi-select.
+ * Payload: `{ options: { id, text }[], multi, figure? }`; `figure` is a reference image drawn above the options. Keys 1-9 choose or toggle; Enter submits a multi-select.
  */
-interface McqPayload { options: { id: string; text: string }[]; multi: boolean }
+interface McqPayload { options: { id: string; text: string }[]; multi: boolean; figure?: ImageRef }
 
 export const mcq: QuestionTypeDef = {
   id: 'mcq',
@@ -35,6 +37,10 @@ export const mcq: QuestionTypeDef = {
       });
     }
 
+    if (p.figure) {
+      const img = renderImage(p.figure);
+      host.append(el('div', { class: 'item-figure' }, pixelFigure(img, ui, Math.min(280, img.width * 24)))); // small figures are not blown up past 24x
+    }
     if (p.multi) host.append(el('p', { class: 'note' }, 'Select all that apply.'));
     host.append(el('div', { class: 'choice-list', role: p.multi ? 'group' : 'radiogroup', 'aria-label': 'Options' }, ...buttons));
     if (submitBtn) host.append(submitBtn);

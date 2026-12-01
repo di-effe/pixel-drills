@@ -38,8 +38,12 @@ const mcq: Expander = (item, subst, slotKey, rng) => {
     correct = options.filter((o) => o.correct).map((o) => o.id);
   }
   const multi = correct.length > 1;
+  const figure = item.figure && {
+    renderer: item.figure.renderer,
+    params: Object.fromEntries(Object.entries(item.figure.params).map(([k, v]) => [k, typeof v === 'string' ? subst(v) : v])),
+  };
   return {
-    payload: { options: rng.shuffle(options).map((o) => ({ id: o.id, text: subst(o.text ?? '') })), multi },
+    payload: { options: rng.shuffle(options).map((o) => ({ id: o.id, text: subst(o.text ?? '') })), multi, ...(figure ? { figure } : {}) },
     answer: multi ? [...correct].sort() : correct[0],
   };
 };

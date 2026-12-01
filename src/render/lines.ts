@@ -42,7 +42,7 @@ export function cleanRuns(length: number, steps: number): number[] {
 
 const median = (xs: number[]): number => [...xs].sort((a, b) => a - b)[Math.floor((xs.length - 1) / 2)]!;
 
-function pixelsFromRuns(runs: number[]): Pixel[] {
+export function pixelsFromRuns(runs: number[]): Pixel[] {
   const out: Pixel[] = [];
   let x = 0;
   runs.forEach((n, y) => { for (let k = 0; k < n; k++) out.push({ x: x + k, y }); x += n; });
