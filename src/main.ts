@@ -3,6 +3,7 @@ import './generators';
 import './graders';
 import './questions';
 import { loadProgress, saveProgress, type Progress } from './core/progress';
+import { mountBoss } from './ui/boss';
 import { mountHome } from './ui/dashboard';
 import './ui/demos';
 import { mountExercise, mountExerciseList } from './ui/exercise';
@@ -38,6 +39,7 @@ function route(): void {
   app.replaceChildren(nav, page);
   const sessionN = /^#\/session(?:\/(\d+))?$/.exec(location.hash);
   if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, { progress, save });
+  else if (location.hash.startsWith('#/boss/')) unmount = mountBoss(page, decodeURIComponent(location.hash.slice('#/boss/'.length)), route, { progress, save });
   else if (location.hash.startsWith('#/exercise/')) unmount = mountExercise(page, decodeURIComponent(location.hash.slice('#/exercise/'.length)));
   else if (location.hash === '#/exercises') mountExerciseList(page);
   else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);

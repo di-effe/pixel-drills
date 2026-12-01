@@ -10,6 +10,7 @@ export function mountHome(host: HTMLElement, progress: Progress): void {
   const contentSkills = new Set(allSources().flatMap((s) => s.skills));
   const rows = moduleMap(mods.map((m) => ({ id: m.def.id, title: m.def.title, order: m.def.order, skills: m.def.skills })), contentSkills, progress, new Date());
   const due = dueCount(rows);
+  const bossOf = new Map(mods.filter((m) => m.def.boss).map((m) => [m.def.id, m.def.boss!]));
   const streak = progress.streak.count;
 
   const portfolio = el('section', { 'aria-label': 'Latest portfolio pieces' });
@@ -31,12 +32,12 @@ export function mountHome(host: HTMLElement, progress: Progress): void {
         el('span', {}, due ? `${due} skill${due === 1 ? '' : 's'} due for review` : 'Nothing due, sessions will mix new and older skills'))),
     el('h2', {}, 'Module map'),
     el('p', { class: 'note' }, 'Each box is one skill; the number is your mastery (0 to 100). ★ mastered, ⏰ review due, – no drills yet.'),
-    ...rows.map(moduleCard),
+    ...rows.map((r) => moduleCard(r, bossOf.get(r.id), progress.bosses[r.id])),
     portfolio,
     el('p', {}, 'Or pick a topic yourself in ', el('a', { href: '#/practice' }, 'Practice'), '. ', el('a', { href: '#/settings' }, 'Settings'), ' has export and import.'));
 }
 
-function moduleCard(row: ModuleRow): HTMLElement {
+function moduleCard(row: ModuleRow, boss?: { minScore: number }, record?: { best: number; passedAt?: string }): HTMLElement {
   const pct = row.mastery === undefined ? 'no drills yet' : `${Math.round(row.mastery * 100)}% mastery`;
   return el('section', { class: 'module-card', 'aria-label': row.title },
     el('h3', {}, row.title, el('span', { class: 'mod-pct' }, ` ${pct}`)),
@@ -48,5 +49,8 @@ function moduleCard(row: ModuleRow): HTMLElement {
         title: `${s.title}: ${label}`,
         role: 'img', 'aria-label': `${s.title}: ${label}`,
       }, s.hasContent ? String(Math.round(s.mastery * 100)) : '–', s.mastered ? '★' : s.status === 'due' ? '⏰' : '');
-    })));
+    })),
+    boss ? el('p', { class: 'note' },
+      el('a', { href: `#/boss/${row.id}` }, 'Boss check'),
+      record ? ` · best ${Math.round(record.best * 100)}%${record.passedAt ? ' ✓ passed' : ` (need ${Math.round(boss.minScore * 100)}%)`}` : ` · need ${Math.round(boss.minScore * 100)}% to pass`) : null);
 }

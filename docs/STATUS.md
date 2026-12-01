@@ -7,7 +7,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] M10.4b polish leftovers: Playwright screenshots (optional), the boss quiz flow (data only so far), maintainer review of the unreviewed theory (every module note says 'theory is mine')
+- [ ] M10.4b polish leftovers: Playwright screenshots (optional), maintainer review of the unreviewed theory (every module note says 'theory is mine')
 - [ ] M7 leftovers (optional): `draw-to-spec` with several palette colours (a ramp), a `fix-pixels` drill for banding/orphans, PNG import into the mini editor
 - [ ] M6.3b M02 leftovers: 40 items reached; still optional: figures and variants for the silhouette items
 - [ ] M6.4c (optional) M03: figures/variants for the new items; `outline.inner` still has no generator
@@ -19,6 +19,7 @@ M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
 (nothing)
 
 ## Done
+- [x] M10.4c Boss quiz flow: `session/boss.ts` (`planBoss`: only the module's skills, round-robin so each is tested, authored items once, generators at difficulty 3; `bossVerdict`: unanswered count as wrong), `ui/boss.ts` (route `#/boss/<moduleId>`: intro, countdown from `timeLimitSec`, summary by skill, link to the boss exercise; feeds `recordSession`), `Progress.bosses` (`best`, `passedAt`; defaults to `{}` so old exports load), Home module cards link to the boss with best score / passed mark. Never locks anything. 368 tests, `content:check` clean; run in Chromium (timed run, result, saved, no console errors). Limits: timer is checked on a 500 ms tick, a question in progress when time is up is dropped; passing the quiz does not require the boss exercise
 - [x] M10.4a polish: README (status, what is in the box, smoke-test pointer), `docs/decisions.md` (item ids unique across modules, preview cells, generator order), full app run in Chromium at 360 and 900 px (Home with 18 modules fine, smoke session no console errors). 364 tests, `content:check --strict` clean
 - [x] M10.3 M17 capstone content: `content/packs/core/17-capstone/` (module `m17-capstone`: 1 lesson (plan / consistency checklist / review), 40 mixed-review mcq (ids prefixed `cap-`), 4 exercises: `game-mockup` (160x144, 24 colours), `mockup-blockin`, `mockup-greyscale` (uses `value-spread`), `boss-mockup`; module.yaml lists 4 existing generators for mixed practice). 364 tests, `content:check --strict` clean. All 18 modules (M00 placeholder + M01-M17) now have content. Theory is mine, unreviewed. Gotcha: an unquoted colon in a YAML `title:` breaks the module (quote it)
 - [x] M10.2 M16 UI, fonts & HUD: engine `render/ui.ts` (3x5 digit font `textGrid`, `outlineText`, `frameSource`, `nineSlice` / `stretchFrame` / `tileFrame`), generators `font-legibility-ab` (pick-correct: touching glyphs or low value gap vs clean), `nine-slice-spot` (pick-correct: 9-slice vs stretched vs tiled), `hud-contrast-ab` (pick-correct: outlined vs plain digits over the same noise); tests incl. 1,000-seed uniqueness; contact sheets looked at (preview cells are cropped when options differ in width: preview only). Content `content/packs/core/16-ui/`: module `m16-ui`, 2 lessons (text/HUD; frames/panels/icons), 40 mcq (ids prefixed `ui-`), 5 exercises incl. boss (canvas/palette/orphans only). 364 tests, `content:check --strict` clean. Theory is mine, unreviewed (3x5 and 5x7 sizes, 9-slice corner/edge rules, outline for HUD text). Limits: digits only (no letters), no UI icon generator (`ui.icons` has items only), frame is a flat square source
@@ -90,7 +91,6 @@ M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
 
 ## Open questions for the user
 - M4.3b (16 light directions): wanted? It needs a 16-position `dir-ring` UI. Skipped for now.
-- M01 boss quiz is data only (like M05); the timed boss flow is not built.
 - To make `light-consistency` usable with cast shadows, either split regions by the shadow's colour (the darkest ramp colour) or require a gap between forms and shadows. Preference?
 
 ## Notes for the next session

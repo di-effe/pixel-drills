@@ -13,6 +13,8 @@ export const ProgressSchema = z.object({
   })),
   seen: z.record(z.string(), z.string()), // question instance id → ISO time last shown (30-day anti-repeat)
   streak: z.object({ count: z.number().int(), lastDay: z.string().optional() }),
+  /** Module boss checks: best score (0..1) and when it was first passed. Absent in older exports. */
+  bosses: z.record(z.string(), z.object({ best: z.number().min(0).max(1), passedAt: z.string().optional() })).default({}),
   settings: z.object({
     defaultZoom: z.enum(['1x', 'large']),
     theme: z.enum(['auto', 'dark', 'light']),
@@ -26,6 +28,7 @@ export const emptyProgress = (): Progress => ({
   skills: {},
   seen: {},
   streak: { count: 0 },
+  bosses: {},
   settings: { defaultZoom: 'large', theme: 'auto', debug: false },
 });
 
