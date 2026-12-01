@@ -9,6 +9,28 @@ An outline is a line around the edge of a sprite. It separates the sprite from i
 - **Black (or near-black) outline.** One dark colour all the way round. It reads on any background and gives a bold, graphic look. On a bright, saturated sprite it can feel heavy, like a cut-out sticker.
 - **Coloured outline.** A dark colour taken from the sprite's own palette, usually the darkest end of its ramp, often hue-shifted. It is softer than black and keeps the sprite's colours together, at the cost of a little contrast.
 
+```figure
+renderer: outline-form
+params: { form: sphere, lamp: top-left, style: none, hue: 130 }
+caption: No outline: soft, but it needs contrast with the background.
+scale: 5
+---
+renderer: outline-form
+params: { form: sphere, lamp: top-left, style: black, hue: 130 }
+caption: Black: bold and readable anywhere, a little heavy.
+scale: 5
+---
+renderer: outline-form
+params: { form: sphere, lamp: top-left, style: coloured, hue: 130 }
+caption: Coloured: the darkest tone of its own ramp. Softer.
+scale: 5
+---
+renderer: outline-form
+params: { form: sphere, lamp: top-left, style: selout, hue: 130 }
+caption: Selective: lighter where the light hits the edge.
+scale: 5
+```
+
 Whatever you pick, use the same style on every sprite that shares a scene. Mixing black outlines and no outlines in one picture looks like two different games.
 
 An outer outline also costs space. A 16 px sprite with a 1 px outline has 14 px left inside. Plan the size with the outline included.
@@ -17,6 +39,18 @@ An outer outline also costs space. A 16 px sprite with a 1 px outline has 14 px 
 A **selective outline** (sel-out) changes colour along the edge. On the side facing the light the outline is lighter, close to the colour of the form there. On the shadow side it stays dark. The outline stops being a separate line and starts to look like part of the lit form.
 
 The rule: **the outline follows the light**. If the light is at the top-left, the top and left edges are lighter and the bottom and right edges are darkest. If the outline's light side disagrees with the shading, the sprite looks lit from two places at once.
+
+```figure
+renderer: outline-form
+params: { form: sphere, lamp: top-left, style: selout, hue: 200 }
+caption: Right: the outline is lightest on the top-left, where the lamp is.
+scale: 6
+---
+renderer: outline-form
+params: { form: sphere, lamp: top-left, style: selout, outlineLamp: bottom-right, hue: 200 }
+caption: Wrong: the shading says top-left, the outline says bottom-right. It looks lit from two places.
+scale: 6
+```
 
 The trade-off: on the lit side the outline is lighter, so against a bright background that edge loses contrast. Check your sel-out on the backgrounds the sprite will actually be seen on.
 
