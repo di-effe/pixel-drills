@@ -1,0 +1,18 @@
+id: hero-16
+title: A hero at 16x16
+skills: [chars.proportions, chars.small-scale, chars.palette]
+canvas: { w: 16, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw a front-facing hero at 16x16, about 3 or 4 heads tall. Start with the silhouette in one flat colour, then add skin, hair, a shirt and trousers. Two pixels are enough for the eyes.
+  Use at most eight colours, including the outline. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 3 }
+rubric:
+  - "The head is about a quarter to a third of the height"
+  - "The silhouette shows head, arms and legs"
+  - "Shirt and trousers differ in value, not only in hue"
+reviewPrompt: |
+  Critique this 16x16 hero as a pixel art teacher: proportions, silhouette, eyes and palette.

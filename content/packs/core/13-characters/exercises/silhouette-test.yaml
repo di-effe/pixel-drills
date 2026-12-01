@@ -1,0 +1,16 @@
+id: silhouette-test
+title: Three silhouettes, three characters
+skills: [chars.silhouette]
+canvas: { w: 48, h: 16 }
+palette: any, max 3 colours
+brief: |
+  Draw three characters in one flat colour each, as silhouettes, each 16 px tall: a knight with a big weapon, a wizard with a pointed hat and a slime. They should be easy to tell apart.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 3 }
+rubric:
+  - "I can tell all three apart from the outline alone"
+  - "Each one has a feature that sticks out from the body"
+reviewPrompt: |
+  Are these three silhouettes easy to tell apart? Which one is the weakest?

@@ -1,0 +1,16 @@
+id: four-views
+title: A front and a side view
+skills: [chars.views]
+canvas: { w: 32, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw your 16x16 hero twice: once from the front, once from the side. Keep the same colours, height and head size.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+rubric:
+  - "Both views have the same height and the same head size"
+  - "The side view is narrower and the eye sits near the front edge"
+reviewPrompt: |
+  Do the two views show the same character? Check height, head size and palette.

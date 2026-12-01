@@ -1,0 +1,17 @@
+id: hero-32
+title: The same hero at 32x32
+skills: [chars.proportions, chars.small-scale]
+canvas: { w: 32, h: 32 }
+palette: any, max 12 colours
+brief: |
+  Redraw your hero at 32x32. Keep the same colours and the same character, but use the extra pixels for a hand, a belt or a hairstyle. Do not scale up the 16x16 version: redraw it.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 12 }
+  - { grader: orphans, max: 4 }
+rubric:
+  - "It is clearly the same character as the 16x16 version"
+  - "The extra pixels add detail where it helps and not everywhere"
+reviewPrompt: |
+  Does this 32x32 hero match the 16x16 one? Comment on how the extra pixels are spent.

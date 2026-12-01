@@ -1,0 +1,18 @@
+id: m13-characters
+title: Characters
+order: 13
+skills:
+  - { id: chars.proportions, title: Proportions in heads, lesson: 'lessons/01-proportions.md#proportions' }
+  - { id: chars.silhouette, title: Silhouette first, lesson: 'lessons/01-proportions.md#silhouette' }
+  - { id: chars.views, title: Front, side and three-quarter views, lesson: 'lessons/01-proportions.md#views' }
+  - { id: chars.small-scale, title: Faces at tiny sizes, lesson: 'lessons/02-small-scale.md#small' }
+  - { id: chars.palette, title: A character palette budget, lesson: 'lessons/02-small-scale.md#palette' }
+lessons: [lessons/01-proportions.md, lessons/02-small-scale.md]
+generators:
+  - id: proportion-identify
+    skills: [chars.proportions]
+  - id: silhouette-readability-ab
+    skills: [chars.silhouette]
+  - id: view-consistency-spot
+    skills: [chars.views]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-turnaround.yaml }

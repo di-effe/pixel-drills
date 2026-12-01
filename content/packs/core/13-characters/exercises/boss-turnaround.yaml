@@ -1,0 +1,18 @@
+id: boss-turnaround
+title: "Boss: a four-direction turnaround"
+skills: [chars.proportions, chars.silhouette, chars.views, chars.small-scale, chars.palette]
+canvas: { w: 64, h: 16 }
+palette: any, max 10 colours
+brief: |
+  Draw one 16x16 character in four views in a row: front, side (right), back and side (left, a mirror of the right). Use one palette of at most ten colours.
+  Check the four silhouettes at 1x. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 10 }
+  - { grader: orphans, max: 6 }
+rubric:
+  - "All four views share the same height, head size and colours"
+  - "The back view shows hair and no face"
+  - "The silhouette of every view is readable"
+reviewPrompt: |
+  Critique this turnaround as a pixel art teacher: consistency of proportions, palette and views.

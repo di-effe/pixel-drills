@@ -1,0 +1,681 @@
+# M13 authored items: proportions, silhouette, views, small scale, palette.
+
+- id: head-unit
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 1
+  prompt: "How are character proportions usually measured?"
+  options:
+    - { id: a, text: "In heads: the total height divided by the head height", correct: true }
+    - { id: b, text: "In pixels of the whole sprite" }
+    - { id: c, text: "In colours used" }
+    - { id: d, text: "In frames of animation" }
+  explain:
+    correct: "Heads give a unit that works at any size."
+    perOption:
+      b: "Pixels change with the canvas, so they do not describe style."
+      c: "Colour count is not proportion."
+      d: "Frames are about motion."
+
+- id: chibi
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 1
+  prompt: "Which proportion is chibi?"
+  options:
+    - { id: a, text: "About 2 to 3 heads tall", correct: true }
+    - { id: b, text: "About 7 to 8 heads tall" }
+    - { id: c, text: "About 12 heads tall" }
+    - { id: d, text: "Exactly 1 head tall" }
+  explain:
+    correct: "A large head on a short body."
+    perOption:
+      b: "That is realistic."
+      c: "That is not a character proportion."
+      d: "That is only a head."
+
+- id: realistic
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 1
+  prompt: "How many heads tall is a realistic adult figure?"
+  options:
+    - { id: a, text: "About 7 to 8", correct: true }
+    - { id: b, text: "2" }
+    - { id: c, text: "4" }
+    - { id: d, text: "12" }
+  explain:
+    correct: "The head is small compared to the body."
+    perOption:
+      b: "That is chibi."
+      c: "That is cartoon."
+      d: "That is far too tall."
+
+- id: cartoon
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 2
+  prompt: "Why do many games choose 3 to 4 heads for a 16x16 character?"
+  options:
+    - { id: a, text: "The head is big enough for eyes, and the body is still readable", correct: true }
+    - { id: b, text: "Because it is the only size an editor allows" }
+    - { id: c, text: "Because it saves colours" }
+    - { id: d, text: "Because it makes the sprite scale to any size" }
+  explain:
+    correct: "Small sizes need big heads."
+    perOption:
+      b: "Editors allow any proportion."
+      c: "Proportion does not change colour count."
+      d: "Scaling does not depend on proportion."
+
+- id: head-pixels
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 2
+  prompt: "A character is 32 px tall and 8 heads tall. How tall is the head?"
+  options:
+    - { id: a, text: "4 px", correct: true }
+    - { id: b, text: "8 px" }
+    - { id: c, text: "32 px" }
+    - { id: d, text: "2 px" }
+  explain:
+    correct: "32 divided by 8."
+    perOption:
+      b: "That would be 4 heads."
+      c: "That is the whole height."
+      d: "That would be 16 heads."
+
+- id: head-too-small
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 2
+  prompt: "Why is a realistic 8-head proportion hard at 16 px?"
+  options:
+    - { id: a, text: "The head is only 2 px, with no room for a face", correct: true }
+    - { id: b, text: "The body has too many pixels" }
+    - { id: c, text: "The palette becomes too large" }
+    - { id: d, text: "The legs cannot be drawn" }
+  explain:
+    correct: "Pixels, not proportion style, set the limit."
+    perOption:
+      b: "The body has few."
+      c: "It does not."
+      d: "Legs are simple."
+
+- id: prop-style-pick
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 2
+  prompt: "Your canvas is 16x16 and you want a clear face. What is the best proportion?"
+  options:
+    - { id: a, text: "Chibi or cartoon, with a head of 4 to 6 px", correct: true }
+    - { id: b, text: "Realistic, 8 heads" }
+    - { id: c, text: "Any, the face can be added later" }
+    - { id: d, text: "Heroic, 6 heads" }
+  explain:
+    correct: "A bigger head gives room for the eyes."
+    perOption:
+      b: "The head would be 2 px."
+      c: "The head size sets the face size."
+      d: "The head would be about 3 px, hardly more than the eyes."
+
+- id: prop-consistent
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 2
+  prompt: "A game has a hero with 3 heads and enemies with 7 heads. What is the problem?"
+  options:
+    - { id: a, text: "The characters look like they come from different games", correct: true }
+    - { id: b, text: "Nothing, variety is good" }
+    - { id: c, text: "The palette is too big" }
+    - { id: d, text: "The enemies are too easy" }
+  explain:
+    correct: "Use one proportion style across the cast, with exceptions on purpose."
+    perOption:
+      b: "Size variety is good, but the style should match."
+      c: "The palette is not affected."
+      d: "That is a design question, not an art one."
+
+- id: prop-legs
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 3
+  prompt: "What usually happens to the legs when you go from realistic to chibi?"
+  options:
+    - { id: a, text: "They get much shorter in relation to the head", correct: true }
+    - { id: b, text: "They get longer" }
+    - { id: c, text: "They stay the same" }
+    - { id: d, text: "They disappear" }
+  explain:
+    correct: "The head grows relative to the body."
+    perOption:
+      b: "They get shorter."
+      c: "The ratio changes."
+      d: "Chibi characters still have legs."
+
+- id: prop-sizes
+  type: mcq
+  skills: [chars.proportions]
+  difficulty: 3
+  prompt: "What is the best way to draw the same hero at 32x32 after a 16x16 version?"
+  options:
+    - { id: a, text: "Redraw it, spending the extra pixels where they help", correct: true }
+    - { id: b, text: "Scale the 16x16 version by 2" }
+    - { id: c, text: "Add a blur to hide the pixels" }
+    - { id: d, text: "Stretch it to 32x32 by a non-integer factor" }
+  explain:
+    correct: "Scaling the 16x16 up gives you big pixels, not a better sprite."
+    perOption:
+      b: "Pixels would be doubled and the pixel scale would be mixed."
+      c: "Blur is not used in pixel art."
+      d: "That blurs or distorts the pixels."
+
+- id: sil-def
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 1
+  prompt: "What is a silhouette?"
+  options:
+    - { id: a, text: "The outline of a character filled with a single colour", correct: true }
+    - { id: b, text: "The shadow on the ground" }
+    - { id: c, text: "The darkest part of the palette" }
+    - { id: d, text: "The character in greyscale" }
+  explain:
+    correct: "It shows what the shape tells without detail."
+    perOption:
+      b: "A cast shadow is a different thing."
+      c: "Palette and outline are different things."
+      d: "Greyscale keeps the detail."
+
+- id: sil-test
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 1
+  prompt: "How do you test the silhouette of a design?"
+  options:
+    - { id: a, text: "Fill it with black and view it at 1x", correct: true }
+    - { id: b, text: "Add a bigger outline" }
+    - { id: c, text: "Make it brighter" }
+    - { id: d, text: "Add more detail" }
+  explain:
+    correct: "If it is still recognisable, the design works."
+    perOption:
+      b: "An outline hides the problem."
+      c: "Brightness is not the test."
+      d: "Detail does not change the outline."
+
+- id: sil-arms
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 2
+  prompt: "In a key pose the arms are pressed against the torso. What is the effect on the silhouette?"
+  options:
+    - { id: a, text: "The arms disappear in the outline", correct: true }
+    - { id: b, text: "The arms are easier to read" }
+    - { id: c, text: "The silhouette gets bigger" }
+    - { id: d, text: "Nothing changes" }
+  explain:
+    correct: "Limbs need to be separated from the body to show."
+    perOption:
+      b: "They merge into the body."
+      c: "It gets smaller."
+      d: "The outline loses the arms."
+
+- id: sil-legs
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 2
+  prompt: "What makes a walking pose easy to read in silhouette?"
+  options:
+    - { id: a, text: "A gap between the legs", correct: true }
+    - { id: b, text: "Legs of different colours" }
+    - { id: c, text: "Legs together in one block" }
+    - { id: d, text: "Thicker legs" }
+  explain:
+    correct: "The gap shows two legs and the direction of motion."
+    perOption:
+      b: "Colours do not exist in a silhouette."
+      c: "A single block hides the pose."
+      d: "Thickness does not show the pose."
+
+- id: sil-feature
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 2
+  prompt: "How do you make two characters easy to tell apart?"
+  options:
+    - { id: a, text: "Give each a different feature that sticks out of the body", correct: true }
+    - { id: b, text: "Use different colours only" }
+    - { id: c, text: "Make them the same size" }
+    - { id: d, text: "Add a face to each" }
+  explain:
+    correct: "A hat, a cape or a weapon changes the outline."
+    perOption:
+      b: "Colour does not show in a silhouette."
+      c: "Same size makes them similar."
+      d: "Faces are too small for the outline."
+
+- id: sil-prop
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 3
+  prompt: "A sword is held flat against the hero's body. How can the silhouette be improved?"
+  options:
+    - { id: a, text: "Hold it away from the body, so the blade shows in the outline", correct: true }
+    - { id: b, text: "Make the sword the same colour as the body" }
+    - { id: c, text: "Remove the sword" }
+    - { id: d, text: "Draw the sword smaller" }
+  explain:
+    correct: "A prop must stick out to be seen."
+    perOption:
+      b: "It would melt into the body."
+      c: "The prop tells what the character is."
+      d: "A smaller sword is harder to see."
+
+- id: sil-value
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 3
+  prompt: "Why test the silhouette before adding colour?"
+  options:
+    - { id: a, text: "Colour can hide a weak shape, and the shape is the first thing the player reads", correct: true }
+    - { id: b, text: "Colour is always wrong" }
+    - { id: c, text: "It is faster to draw" }
+    - { id: d, text: "The engine only reads shapes" }
+  explain:
+    correct: "Shape comes first, colour second."
+    perOption:
+      b: "Colour helps, but after the shape."
+      c: "Speed is not the reason."
+      d: "Engines read pixels."
+
+- id: sil-bg
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 3
+  prompt: "Where does the silhouette of a character matter the most?"
+  options:
+    - { id: a, text: "Against the background it appears on in the game", correct: true }
+    - { id: b, text: "Only in the menu" }
+    - { id: c, text: "Only when the character is idle" }
+    - { id: d, text: "Only for the hero" }
+  explain:
+    correct: "The outline is what separates the character from the scene."
+    perOption:
+      b: "The game scene matters most."
+      c: "It matters in all poses."
+      d: "Enemies need it too."
+
+- id: sil-chibi
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 3
+  prompt: "A chibi character has a huge head and tiny arms against the body. What is the risk?"
+  options:
+    - { id: a, text: "The arms get lost in the outline", correct: true }
+    - { id: b, text: "The head will be hard to see" }
+    - { id: c, text: "The legs will look too long" }
+    - { id: d, text: "The palette will be too large" }
+  explain:
+    correct: "Short limbs next to a big body need exaggerating."
+    perOption:
+      b: "A big head is easy to see."
+      c: "Chibi legs are short."
+      d: "Palette is not affected."
+
+- id: sil-readable-poses
+  type: mcq
+  skills: [chars.silhouette]
+  difficulty: 4
+  prompt: "Which pose is the best for a character-select screen?"
+  options:
+    - { id: a, text: "A pose with limbs and props away from the body", correct: true }
+    - { id: b, text: "Arms crossed in front" }
+    - { id: c, text: "A pose seen from behind" }
+    - { id: d, text: "Curled up in a ball" }
+  explain:
+    correct: "The outline tells the character at a glance."
+    perOption:
+      b: "The arms merge with the torso."
+      c: "Faces and features are hidden."
+      d: "Few parts show."
+
+- id: char-view-front
+  type: mcq
+  skills: [chars.views]
+  difficulty: 1
+  prompt: "What does a front view of a character show?"
+  options:
+    - { id: a, text: "A symmetrical body, with two eyes and two legs side by side", correct: true }
+    - { id: b, text: "A narrow body with one eye" }
+    - { id: c, text: "Only the hair" }
+    - { id: d, text: "Only the feet" }
+  explain:
+    correct: "Symmetry marks the front view."
+    perOption:
+      b: "That is a side view."
+      c: "That is the back view."
+      d: "A view shows the whole character."
+
+- id: char-view-side
+  type: mcq
+  skills: [chars.views]
+  difficulty: 1
+  prompt: "What are the signs of a side view?"
+  options:
+    - { id: a, text: "A narrower body, one eye and a foot pointing in the walking direction", correct: true }
+    - { id: b, text: "Two eyes and a wide body" }
+    - { id: c, text: "No face" }
+    - { id: d, text: "A taller body" }
+  explain:
+    correct: "The face and the feet turn to the direction."
+    perOption:
+      b: "That is the front view."
+      c: "That is the back view."
+      d: "Height does not change with the view."
+
+- id: char-view-mixed
+  type: mcq
+  skills: [chars.views]
+  difficulty: 2
+  prompt: "A game has a hero drawn from the side and enemies drawn from the front. What is the result?"
+  options:
+    - { id: a, text: "The scene looks inconsistent", correct: true }
+    - { id: b, text: "A more interesting scene" }
+    - { id: c, text: "A more readable scene" }
+    - { id: d, text: "Nothing, the engine fixes it" }
+  explain:
+    correct: "One view for all characters in a scene."
+    perOption:
+      b: "It looks like a mistake."
+      c: "Readability does not depend on mixed views."
+      d: "It does not."
+
+- id: char-view-mirror
+  type: mcq
+  skills: [chars.views]
+  difficulty: 2
+  prompt: "How do many side-view games draw characters facing left?"
+  options:
+    - { id: a, text: "They mirror the right-facing sprite", correct: true }
+    - { id: b, text: "They draw it again every time" }
+    - { id: c, text: "They rotate by 180 degrees" }
+    - { id: d, text: "They skip the left-facing view" }
+  explain:
+    correct: "It halves the work, if the design is not asymmetric."
+    perOption:
+      b: "That doubles the work."
+      c: "Rotation would turn the sprite upside down."
+      d: "The character must be able to turn."
+
+- id: char-view-asym
+  type: mcq
+  skills: [chars.views]
+  difficulty: 3
+  prompt: "When should you not mirror a sprite?"
+  options:
+    - { id: a, text: "When it has details that matter on one side, such as text, a scar or a held item", correct: true }
+    - { id: b, text: "When the sprite is small" }
+    - { id: c, text: "When it uses many colours" }
+    - { id: d, text: "Never, mirroring is always fine" }
+  explain:
+    correct: "A mirrored detail changes its meaning."
+    perOption:
+      b: "Small sprites mirror well."
+      c: "Colours do not matter."
+      d: "Asymmetric details are the exception."
+
+- id: char-view-topdown-4
+  type: mcq
+  skills: [chars.views]
+  difficulty: 3
+  prompt: "A top-down game needs the hero to walk in four directions. How many views do you draw at a minimum?"
+  options:
+    - { id: a, text: "Three: front, back and one side, with the side mirrored", correct: true }
+    - { id: b, text: "One" }
+    - { id: c, text: "Eight" }
+    - { id: d, text: "Two" }
+  explain:
+    correct: "Left is a mirror of right."
+    perOption:
+      b: "A single view cannot show four directions."
+      c: "That is for eight directions."
+      d: "Front and back leave no side."
+
+- id: char-view-three-quarter
+  type: mcq
+  skills: [chars.views]
+  difficulty: 3
+  prompt: "Why is the three-quarter view more work than the front or the side?"
+  options:
+    - { id: a, text: "Nothing is symmetrical and every part has its own foreshortening", correct: true }
+    - { id: b, text: "It needs more colours" }
+    - { id: c, text: "It needs a bigger canvas" }
+    - { id: d, text: "It cannot be mirrored" }
+  explain:
+    correct: "It is in between and more complex."
+    perOption:
+      b: "Colour count is the same."
+      c: "Canvas size is a separate choice."
+      d: "It can be mirrored."
+
+- id: char-view-consistent-size
+  type: mcq
+  skills: [chars.views]
+  difficulty: 3
+  prompt: "The side view of your hero is 2 px taller than the front view. What is wrong?"
+  options:
+    - { id: a, text: "The views do not match in height, so the character jumps when it turns", correct: true }
+    - { id: b, text: "Nothing, side views are taller" }
+    - { id: c, text: "The palette differs" }
+    - { id: d, text: "The side view is too narrow" }
+  explain:
+    correct: "Keep height, head size and feet at the same place in all views."
+    perOption:
+      b: "The height stays the same."
+      c: "Palette is not the cause."
+      d: "Width is allowed to differ."
+
+- id: small-eyes
+  type: mcq
+  skills: [chars.small-scale]
+  difficulty: 1
+  prompt: "How are eyes drawn on a 16x16 character?"
+  options:
+    - { id: a, text: "One or two pixels in a dark colour", correct: true }
+    - { id: b, text: "Many pixels with a highlight" }
+    - { id: c, text: "They are left out" }
+    - { id: d, text: "With a white of the eye and an iris" }
+  explain:
+    correct: "That is enough to read as a face."
+    perOption:
+      b: "There is not enough space."
+      c: "Eyes give the face life."
+      d: "That needs more pixels than the head has."
+
+- id: small-face
+  type: mcq
+  skills: [chars.small-scale]
+  difficulty: 2
+  prompt: "Should a 16x16 character have a nose and a mouth?"
+  options:
+    - { id: a, text: "No, they add noise at that size", correct: true }
+    - { id: b, text: "Yes, always" }
+    - { id: c, text: "Only a nose" }
+    - { id: d, text: "Only on the hero" }
+  explain:
+    correct: "Eyes are enough."
+    perOption:
+      b: "They crowd the face."
+      c: "A nose is usually not needed."
+      d: "The rule does not depend on the role."
+
+- id: small-eyes-pos
+  type: mcq
+  skills: [chars.small-scale]
+  difficulty: 2
+  prompt: "Where do the eyes sit on the head, about?"
+  options:
+    - { id: a, text: "A little below the middle of the head", correct: true }
+    - { id: b, text: "At the top edge" }
+    - { id: c, text: "At the bottom edge" }
+    - { id: d, text: "Anywhere, it has no effect" }
+  explain:
+    correct: "Placing them lower makes a younger or cuter face."
+    perOption:
+      b: "That looks odd."
+      c: "That looks like a mouth."
+      d: "Eye position changes the look."
+
+- id: small-exaggerate
+  type: mcq
+  skills: [chars.small-scale]
+  difficulty: 2
+  prompt: "What should you do with hands and feet at small sizes?"
+  options:
+    - { id: a, text: "Draw them a little bigger than real", correct: true }
+    - { id: b, text: "Draw them tiny" }
+    - { id: c, text: "Leave them out" }
+    - { id: d, text: "Draw them very detailed" }
+  explain:
+    correct: "Exaggeration helps readability."
+    perOption:
+      b: "They would vanish."
+      c: "The silhouette loses information."
+      d: "There is no room for detail."
+
+- id: small-outline
+  type: mcq
+  skills: [chars.small-scale]
+  difficulty: 3
+  prompt: "What does a one-pixel outline do for a character?"
+  options:
+    - { id: a, text: "It separates it from the ground and the background", correct: true }
+    - { id: b, text: "It removes the need for a palette" }
+    - { id: c, text: "It makes the sprite bigger" }
+    - { id: d, text: "It makes the character faster" }
+  explain:
+    correct: "Used consistently, it helps the character stand out."
+    perOption:
+      b: "The palette is still needed."
+      c: "It adds only a pixel on each side."
+      d: "Outlines do not change speed."
+
+- id: pal-budget
+  type: mcq
+  skills: [chars.palette]
+  difficulty: 1
+  prompt: "How many colours does a small game character often use?"
+  options:
+    - { id: a, text: "About 6 to 10", correct: true }
+    - { id: b, text: "About 100" }
+    - { id: c, text: "Exactly 2" }
+    - { id: d, text: "As many as the canvas has pixels" }
+  explain:
+    correct: "Skin, hair, clothes, outline and a shade of each."
+    perOption:
+      b: "It would be hard to keep a style."
+      c: "Too few for a character."
+      d: "That is not a budget."
+
+- id: pal-ramps
+  type: mcq
+  skills: [chars.palette]
+  difficulty: 2
+  prompt: "How is a character palette best organised?"
+  options:
+    - { id: a, text: "As short ramps: one per main part, with 2 to 3 steps", correct: true }
+    - { id: b, text: "One colour per pixel" }
+    - { id: c, text: "Random colours" }
+    - { id: d, text: "One single ramp for all parts" }
+  explain:
+    correct: "Ramps give shading and keep the count low."
+    perOption:
+      b: "The count would explode."
+      c: "No logic, no style."
+      d: "Parts would not separate."
+
+- id: pal-share
+  type: mcq
+  skills: [chars.palette]
+  difficulty: 2
+  prompt: "Why share a skin ramp between the hero and the NPCs?"
+  options:
+    - { id: a, text: "The palette stays small and the cast looks like one world", correct: true }
+    - { id: b, text: "It makes the sprites faster" }
+    - { id: c, text: "It makes the sprites bigger" }
+    - { id: d, text: "It is required by the engine" }
+  explain:
+    correct: "Shared ramps are efficient and consistent."
+    perOption:
+      b: "Speed is not affected."
+      c: "Size is not affected."
+      d: "No engine requires it."
+
+- id: pal-value
+  type: mcq
+  skills: [chars.palette]
+  difficulty: 3
+  prompt: "Shirt and trousers have the same value but different hues. What is the risk?"
+  options:
+    - { id: a, text: "In greyscale they merge into one block", correct: true }
+    - { id: b, text: "Nothing, hue is enough" }
+    - { id: c, text: "The sprite becomes too dark" }
+    - { id: d, text: "The palette becomes larger" }
+  explain:
+    correct: "Neighbouring parts need a value difference."
+    perOption:
+      b: "Hue differences are not enough for everyone."
+      c: "Value is the same."
+      d: "The count is unchanged."
+
+- id: pal-bg
+  type: mcq
+  skills: [chars.palette]
+  difficulty: 3
+  prompt: "A green hero stands in a green forest. What should you change?"
+  options:
+    - { id: a, text: "Give the hero a main colour that differs from the level, in value or hue", correct: true }
+    - { id: b, text: "Make the forest more detailed" }
+    - { id: c, text: "Remove the outline" }
+    - { id: d, text: "Make the hero smaller" }
+  explain:
+    correct: "The hero must stand out from the background."
+    perOption:
+      b: "More detail makes it worse."
+      c: "The outline helps."
+      d: "Size does not help separation."
+
+- id: pal-hair
+  type: mcq
+  skills: [chars.palette]
+  difficulty: 3
+  prompt: "Hair and skin have the same value. What is the issue?"
+  options:
+    - { id: a, text: "The head loses its shape in greyscale", correct: true }
+    - { id: b, text: "The hair looks too long" }
+    - { id: c, text: "The face has too many colours" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Give hair a different value from the skin."
+    perOption:
+      b: "Length is not the issue."
+      c: "The count is fine."
+      d: "The head shape suffers."
+
+- id: small-grey
+  type: mcq
+  skills: [chars.small-scale]
+  difficulty: 3
+  prompt: "How do you check that a tiny character reads well?"
+  options:
+    - { id: a, text: "View it at 1x and in greyscale, next to the level it appears in", correct: true }
+    - { id: b, text: "Zoom in to 1600%" }
+    - { id: c, text: "Check only the palette" }
+    - { id: d, text: "Count the pixels" }
+  explain:
+    correct: "Readability is judged at game size."
+    perOption:
+      b: "Zoomed in, you see detail the player never sees."
+      c: "The palette does not tell how it reads."
+      d: "Pixel count does not tell how it reads."
