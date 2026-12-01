@@ -8,6 +8,7 @@ export const ProgressSchema = z.object({
     sessions: z.array(z.string()), // ISO dates of sessions that touched this skill
     difficulty: z.number().int().min(1).max(5),
     box: z.number().int().min(0),
+    run: z.number().int().min(0).default(0), // consecutive clean-correct answers, for adaptive difficulty
     due: z.string().optional(),
   })),
   seen: z.record(z.string(), z.string()), // question instance id → ISO time last shown (30-day anti-repeat)
