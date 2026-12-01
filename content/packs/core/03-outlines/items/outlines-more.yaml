@@ -1,0 +1,306 @@
+# M03 more items: canvas budget, scene use, inner lines, colour choices, common mistakes.
+- id: outline-canvas-budget
+  type: mcq
+  skills: [outline.full]
+  difficulty: 2
+  prompt: "You need a 16×16 sprite with a 1 px outline. How much room does the form itself get if the outline sits outside it?"
+  options:
+    - { id: a, text: "14×14, because the outline takes one pixel on each side", correct: true }
+    - { id: b, text: "16×16, because the outline is free" }
+    - { id: c, text: "15×15, because the outline takes one pixel in total" }
+    - { id: d, text: "8×8, because the outline is doubled" }
+  explain:
+    correct: "A 1 px outline costs 2 px of width and 2 px of height (one per side). Plan the canvas budget before you draw the form."
+    perOption:
+      b: "The outline uses real pixels of the canvas. Nothing is free at this size."
+      c: "There is an outline on both sides, so it costs two pixels per axis."
+      d: "A 1 px outline does not double anything. It only takes the border pixels."
+
+- id: outline-inside-or-outside
+  type: mcq
+  skills: [outline.full]
+  difficulty: 3
+  prompt: "Where does the outline go when you want the silhouette to keep its planned size?"
+  options:
+    - { id: a, text: "Inside the planned silhouette, replacing the outer fill pixels", correct: true }
+    - { id: b, text: "Outside the silhouette, so the sprite grows by 2 px" }
+    - { id: c, text: "On every second pixel of the edge" }
+    - { id: d, text: "It doesn't matter, the size never changes" }
+  explain:
+    correct: "Decide first whether the outline is part of the size. Drawing it inside keeps the planned size. Drawing it outside makes the sprite bigger, which breaks a fixed grid."
+    perOption:
+      b: "That is a valid choice, but then the silhouette is no longer the size you planned. It matters for tiles and fixed sprite grids."
+      c: "A dotted edge is not an outline. It reads as noise."
+      d: "It does matter: an outline outside adds pixels to the sprite's size."
+
+- id: outline-scene-background
+  type: mcq
+  skills: [outline.colour, outline.full]
+  difficulty: 3
+  prompt: "A character will walk in front of both a dark cave and a bright meadow. Which outline helps the most?"
+  options:
+    - { id: a, text: "A dark outline that separates the sprite from the bright meadow, with a lighter rim or fill that still reads on the dark cave", correct: true }
+    - { id: b, text: "No outline, the shading is enough" }
+    - { id: c, text: "A bright outline, because it shows on dark backgrounds" }
+    - { id: d, text: "An outline the same colour as the meadow" }
+  explain:
+    correct: "The outline is the one part of the sprite that always touches the background. A dark outline separates it from light scenes. Check the fill value too for dark scenes."
+    perOption:
+      b: "Without an outline the sprite's edge depends on the fill against each background, which fails somewhere."
+      c: "A bright outline vanishes against the bright meadow."
+      d: "That makes the edge disappear in the meadow, the 'no outline' effect."
+
+- id: outline-same-colour-fill
+  type: mcq
+  skills: [outline.colour]
+  difficulty: 2
+  prompt: "Your outline colour is almost the same as the darkest fill colour next to it. What is the result?"
+  options:
+    - { id: a, text: "The outline merges with the shadow side, so the shape looks like it has no edge there", correct: true }
+    - { id: b, text: "The outline becomes thicker" }
+    - { id: c, text: "The sprite becomes more readable" }
+    - { id: d, text: "Nothing, colours only matter in the light" }
+  explain:
+    correct: "On the shadow side the fill is darkest, so the outline needs enough value difference from it or the two blend into one mass."
+    perOption:
+      b: "The pixel count stays the same. It only looks heavier on that side."
+      c: "Merging edges lose the separation the outline is for."
+      d: "Shadow sides are where this goes wrong, because both colours are dark."
+
+- id: outline-hue-shift
+  type: mcq
+  skills: [outline.colour]
+  difficulty: 3
+  prompt: "How do you make a coloured outline for a green plant look natural?"
+  options:
+    - { id: a, text: "Take a very dark green and shift its hue slightly toward blue", correct: true }
+    - { id: b, text: "Use pure black at 50% transparency" }
+    - { id: c, text: "Use the lightest green" }
+    - { id: d, text: "Use a saturated red for contrast" }
+  explain:
+    correct: "A dark, slightly hue-shifted version of the object's own colour keeps the palette together. Shifting toward blue also matches how shadows are often made cooler."
+    perOption:
+      b: "Transparency makes the colour depend on the background and breaks palette control."
+      c: "A light outline is lighter than the fill, which looks inside-out."
+      d: "A strong complementary outline pulls attention to the edge and clashes."
+
+- id: outline-corner-style
+  type: mcq
+  skills: [outline.full]
+  difficulty: 3
+  prompt: "Looking at a 1 px outline on a round shape, which corners are clean?"
+  options:
+    - { id: a, text: "Pixels connected diagonally, with no extra pixel in the inside corner", correct: true }
+    - { id: b, text: "Every step has an extra pixel that fills the corner" }
+    - { id: c, text: "Single pixels left floating next to the line" }
+    - { id: d, text: "Alternating thick and thin sections" }
+  explain:
+    correct: "A pixel-perfect outline touches the next pixel diagonally. Extra corner pixels are doubles and make the line look thicker in those spots."
+    perOption:
+      b: "Those extra pixels are doubles (L-corners)."
+      c: "Floating pixels are orphans. They break the outline."
+      d: "Uneven thickness reads as a wobble. A single weight looks deliberate."
+
+- id: outline-gaps
+  type: mcq
+  skills: [outline.full]
+  difficulty: 2
+  prompt: "There is a one-pixel gap in a black outline on a sprite with a transparent background. What happens in the game?"
+  options:
+    - { id: a, text: "The background shows through the gap and the shape looks cut or leaking", correct: true }
+    - { id: b, text: "Nothing, a gap is too small to see" }
+    - { id: c, text: "The sprite looks more detailed" }
+    - { id: d, text: "The engine fills the gap automatically" }
+  explain:
+    correct: "At 1× a single missing pixel is visible, especially on a dark outline. For a closed full outline, check that every edge pixel is covered."
+    perOption:
+      b: "Pixel art is judged pixel by pixel. A gap in a dark outline stands out."
+      c: "A random gap looks like damage, not detail."
+      d: "Engines draw exactly what the PNG contains."
+
+- id: outline-broken-on-purpose
+  type: mcq
+  skills: [outline.selective, outline.full]
+  difficulty: 4
+  prompt: "When can a gap in an outline be correct?"
+  options:
+    - { id: a, text: "Where a strong light hits the edge, as in selective outlining, or where the shape meets a similar neighbour", correct: true }
+    - { id: b, text: "Never, an outline has to be closed" }
+    - { id: c, text: "Wherever the drawing got difficult" }
+    - { id: d, text: "On the dark side of a form" }
+  explain:
+    correct: "Lightening or breaking the outline in the lit area makes the form feel lit. The gap must be intentional and follow the light."
+    perOption:
+      b: "Closed outlines are the default, but sel-out deliberately lightens or breaks the lit edge."
+      c: "A gap from avoidance isn't consistent with the light. It reads as a mistake."
+      d: "The shadow side is where the outline is darkest and works best closed."
+
+- id: inner-line-overlap
+  type: mcq
+  skills: [outline.inner]
+  difficulty: 2
+  prompt: "An arm crosses in front of a torso, and both have the same fill colour. How do you separate them?"
+  options:
+    - { id: a, text: "Draw an inner line along the edge of the arm", correct: true }
+    - { id: b, text: "Make the whole sprite one colour" }
+    - { id: c, text: "Delete the outer outline" }
+    - { id: d, text: "Add noise pixels to the torso" }
+  explain:
+    correct: "Where two parts of similar value overlap, an inner line shows which one is in front. It does the same job the outer outline does for the silhouette."
+    perOption:
+      b: "One colour merges the parts into a blob."
+      c: "The outer outline has no effect on overlapping interior parts."
+      d: "Noise adds clutter, not separation."
+
+- id: inner-line-lighter
+  type: mcq
+  skills: [outline.inner, outline.colour]
+  difficulty: 3
+  prompt: "Why are inner lines often lighter than the outer outline?"
+  options:
+    - { id: a, text: "They describe form inside the shape, so they should be quieter than the silhouette edge", correct: true }
+    - { id: b, text: "Because inner lines must be a different hue" }
+    - { id: c, text: "Because lighter lines are thinner" }
+    - { id: d, text: "They are not, inner lines must always be black" }
+  explain:
+    correct: "A strong silhouette outline and softer inner lines make a hierarchy: the eye reads the shape first, the details second."
+    perOption:
+      b: "Hue is not the point. Value controls how loud the line is."
+      c: "Line thickness is set by pixel count, not colour."
+      d: "Equally dark inner lines can make the sprite look busy and cartoon-heavy. It is a style choice, not a rule."
+
+- id: inner-line-too-many
+  type: mcq
+  skills: [outline.inner]
+  difficulty: 3
+  prompt: "A 16×16 sprite has inner lines on every fold, seam and muscle. What is the likely result?"
+  options:
+    - { id: a, text: "The lines crowd the small shapes and the form gets harder to read", correct: true }
+    - { id: b, text: "The sprite looks more realistic at 1×" }
+    - { id: c, text: "The sprite becomes easier to animate" }
+    - { id: d, text: "The outline disappears" }
+  explain:
+    correct: "At small sizes each line costs a big share of the pixels. Keep inner lines for the separations that matter and let shading carry the rest."
+    perOption:
+      b: "Extra lines at 1× read as clutter, not realism."
+      c: "More lines means more to redraw each frame."
+      d: "The outer outline is unaffected."
+
+- id: outline-thickness-scale
+  type: mcq
+  skills: [outline.full]
+  difficulty: 3
+  prompt: "A sprite is drawn at 16×16 with a 1 px outline. You draw a larger 32×32 version for the same game. Which outline fits?"
+  options:
+    - { id: a, text: "Also 1 px, so every object in the scene has the same pixel size and line weight", correct: true }
+    - { id: b, text: "2 px, because everything is twice as large" }
+    - { id: c, text: "0.5 px using anti-aliasing" }
+    - { id: d, text: "Whatever looks different" }
+  explain:
+    correct: "A game keeps one pixel density. A 1 px line is the same weight everywhere, so a bigger sprite means more detail, not thicker lines."
+    perOption:
+      b: "A 2 px line would be a different pixel size from the rest of the scene, mixing scales."
+      c: "A half pixel does not exist. A blurry line breaks the style."
+      d: "Mixing line weights reads as items from different games."
+
+- id: outline-animation-flicker
+  type: mcq
+  skills: [outline.full, outline.selective]
+  difficulty: 4
+  prompt: "In a walk cycle, the outline pixels shift by a pixel from frame to frame in odd places. What do you see?"
+  options:
+    - { id: a, text: "The edge shimmers, a problem sometimes called boiling", correct: true }
+    - { id: b, text: "The walk looks faster" }
+    - { id: c, text: "The sprite looks lit from a new side" }
+    - { id: d, text: "Nothing, edges are invisible in motion" }
+  explain:
+    correct: "Edges are the most visible part of a moving sprite. Unplanned one-pixel changes make it shimmer. Move the outline with the part it belongs to."
+    perOption:
+      b: "Speed comes from timing and spacing, not outline noise."
+      c: "That's what sel-out does if the lit edges are chosen differently per frame, not what random shifts cause."
+      d: "Motion makes edge changes more noticeable."
+
+- id: outline-selout-lamp-change
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 3
+  prompt: "The light moves from top-left to top-right. What changes in a sel-out sprite?"
+  options:
+    - { id: a, text: "The lightened outline moves to the top-right edges", correct: true }
+    - { id: b, text: "Nothing, the outline stays the same" }
+    - { id: c, text: "The whole outline becomes black" }
+    - { id: d, text: "The lightened outline stays top-left" }
+  explain:
+    correct: "Sel-out follows the light. The edge facing the lamp gets the lighter outline."
+    perOption:
+      b: "Then the outline would no longer match the lighting, which is the point of sel-out."
+      c: "A full black outline is a different style, not a change of light."
+      d: "A lightened edge on the wrong side contradicts the highlight."
+
+- id: outline-selout-shadow-edge
+  type: mcq
+  skills: [outline.selective]
+  difficulty: 2
+  prompt: "In a sel-out sprite, how does the outline look on the side away from the light?"
+  options:
+    - { id: a, text: "It is the darkest, as in a normal dark outline", correct: true }
+    - { id: b, text: "It is the lightest" }
+    - { id: c, text: "It is removed" }
+    - { id: d, text: "It is a different hue from the rest" }
+  explain:
+    correct: "Away from the light the edge keeps the dark outline colour, which anchors the form. The lighter pixels belong on the lit side."
+    perOption:
+      b: "A bright edge on the shadow side contradicts the light direction."
+      c: "Removing it merges the shadow side into the background."
+      d: "Hue can shift a little, but the key is that it stays dark."
+
+- id: outline-style-pick-small
+  type: mcq
+  skills: [outline.full, outline.selective]
+  difficulty: 4
+  prompt: "A 12×12 icon that will be shown on a busy HUD. Which outline is the safest?"
+  options:
+    - { id: a, text: "A full dark outline, because it reads the same on every background", correct: true }
+    - { id: b, text: "Sel-out, because it looks the most refined" }
+    - { id: c, text: "No outline" }
+    - { id: d, text: "A 3 px outline" }
+  explain:
+    correct: "Sel-out lightens the edges and needs room to show. At 12×12 on a changing background, a closed dark outline keeps the shape readable."
+    perOption:
+      b: "The lightened edges can vanish into a busy background at this size."
+      c: "Without an outline the icon relies on its fill against a background you do not control."
+      d: "Three pixels would eat most of a 12 px icon."
+
+- id: outline-test-1x
+  type: mcq
+  skills: [outline.full, outline.colour]
+  difficulty: 2
+  prompt: "How do you check whether your outline choice works for a game sprite?"
+  options:
+    - { id: a, text: "View it at 1× on the real background colours it will appear on", correct: true }
+    - { id: b, text: "Zoom to 800% and check the lines look neat" }
+    - { id: c, text: "Look at it only on the white canvas" }
+    - { id: d, text: "Convert it to a JPEG first" }
+  explain:
+    correct: "The player sees the sprite at game scale on the game's backgrounds. An outline that works on a plain canvas can fail there."
+    perOption:
+      b: "A large zoom hides readability problems and shows only pixel details."
+      c: "A white canvas is not the game scene. Try at least a dark and a bright background."
+      d: "JPEG compression smudges pixels and changes colours."
+
+- id: outline-glow-vs-outline
+  type: mcq
+  skills: [outline.colour]
+  difficulty: 4
+  prompt: "A fire sprite has a bright orange outer ring instead of a dark outline. What does this do?"
+  options:
+    - { id: a, text: "It reads as glow: the edge is light, so the object looks like it emits light", correct: true }
+    - { id: b, text: "It reads as shadow" }
+    - { id: c, text: "It makes the object look solid and heavy" }
+    - { id: d, text: "It is always an error" }
+  explain:
+    correct: "A bright outline makes the edge lighter than the fill. For fire, magic and lights that is the effect you want. For solid objects it looks inside-out."
+    perOption:
+      b: "A light edge reads as light, not shadow."
+      c: "Solid objects get dark outlines, which add weight."
+      d: "It is an error on a rock, but fine on something that glows."

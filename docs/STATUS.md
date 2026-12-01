@@ -9,7 +9,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 ## Next up (ordered; take the first unchecked item)
 - [ ] M7 (mini editor): add the M01 `fix-line` drill (repair a jaggy line in the mini editor) when `fix-pixels` exists; it is the only M01 item from CLAUDE.md §6 still open
 - [ ] M6.3b M02 leftovers: 40 items reached; still optional: figures and variants for the silhouette items
-- [ ] M6.4b M03 top-up: 22 items (target 40+); `outline.inner` has only drills via items (no generator)
+- [ ] M6.4c (optional) M03: figures/variants for the new items; `outline.inner` still has no generator
 - [ ] M6.5b M04 top-up: 18 items (target 40+); `value-order` (sort) and `slider-luminance` need the M7 `order`/`slider-estimate` types; `compare-ab` for a proper `readability-ab`
 - [ ] M7 (question types 6-12 + mini editor), then M8 modules M06-M10
 - [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions. Skip unless wanted
@@ -19,6 +19,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (nothing)
 
 ## Done
+- [x] M6.4b M03 top-up: +18 mcq items in `items/outlines-more.yaml` (canvas budget, inside/outside, backgrounds, hue-shifted colour, corners, gaps, inner lines, scale, animation, sel-out, glow). 40 items, all distractors explained, `content:check --strict` clean. Theory is mine, not reviewed (e.g. 'inner lines lighter than outer' is a style tendency, worded so). No figures or variants yet
 - [x] M6.3b M02 reached 40 items: +`circle-trim-corners` (5 px circle figure, slot + variant). Theory is mine, not reviewed. checks green (260 tests)
 - [x] M6.3b (partial) M02: +11 mcq items in `items/primitives-more.yaml` (mushroom, key, proportions first, equal sizes, triangle role, ellipse rules, non-integer stretch, odd-centre circles, size hierarchy, negative space, 8x8 choice). Theory is mine, not reviewed (triangle = direction/energy is a design rule of thumb). `content:check --strict` clean
 - [x] M6.5 M04 Value: `render/value.ts` (`greyOfL`, renderers `value-swatch`, `value-bars`, `value-grey-bars`), generators `value-extreme` (pick darkest/lightest of 4 saturated swatches built by target OKLab value with a gap that shrinks with difficulty), `grayscale-match` (bars scene + grey options with swapped bars; `pick-correct` gained an optional `reference` image), `readability-ab` (same silhouette, one pair differs in value, one only in hue; verified by OKLab); grader `value-spread` ({minRange, minGap, neutral}; fixtures). Content `content/packs/core/04-value/`: 2 lessons, 18 items, 5 exercises + boss. 260 tests; contact sheets looked at. Theory is mine, not reviewed (value scale 3-7 steps, yellow/blue). Limits: `value-spread` judges the whole palette, not neighbouring regions
