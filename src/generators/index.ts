@@ -116,3 +116,4 @@ renderers.register(ANIM_TRAIL, renderTrail);
 renderers.register(VALUE_SWATCH, renderSwatch);
 renderers.register(VALUE_BARS, renderBars);
 renderers.register(VALUE_GREY_BARS, renderGreyBars);
+import '../render/lesson-figures';
