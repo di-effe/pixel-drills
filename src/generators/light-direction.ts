@@ -6,7 +6,7 @@ import type { ImageRef } from '../render/image-ref';
 import { hsvToRgb, rgbToHex } from '../render/colour';
 import { FORMS, type FormId } from '../render/forms';
 import { buildRamp, rampFromHex } from '../render/ramp';
-import { LIGHT_NAMES, mirrorDir, renderShaded, type ShadingError } from '../render/shading';
+import { LIGHT_NAMES, mirrorDir, shade, type ShadedResult, type ShadingError } from '../render/shading';
 
 /**
  * Generator `light-direction`: a shaded form, the learner says where the lamp is.
@@ -47,8 +47,9 @@ const DEFAULT_SHAPES: Record<number, FormId[]> = {
 const hexToTuple = (h: string): [number, number, number] =>
   [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
 
-export function renderPayload(p: LightDirectionPayload): PixelBuffer {
-  const img = renderShaded({
+/** Render with per-pixel tone labels. Ignores `mirrored` (the tone map would need flipping too). */
+export function shadePayload(p: LightDirectionPayload): ShadedResult {
+  return shade({
     form: FORMS[p.form](),
     ramp: rampFromHex(p.ramp),
     dir: p.dir,
@@ -56,6 +57,10 @@ export function renderPayload(p: LightDirectionPayload): PixelBuffer {
     stage: hexToTuple(p.stage),
     shadow: hexToTuple(p.shadow),
   });
+}
+
+export function renderPayload(p: LightDirectionPayload): PixelBuffer {
+  const img = shadePayload(p).image;
   if (!p.mirrored) return img;
   const out = img.scaled(1);
   for (let y = 0; y < img.height; y++) {

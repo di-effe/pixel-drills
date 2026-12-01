@@ -27,16 +27,28 @@ await send('Emulation.setDeviceMetricsOverride', { width, height: 1100, deviceSc
 await send('Page.navigate', { url: 'http://localhost:4173/#/practice' }); await sleep(800);
 await send('Page.reload'); await sleep(800);
 const results = {};
-for (const gen of ['gen:light-direction', 'gen:light-pick-correct', 'gen:shading-spot-error', 'items:m05-shading']) {
+for (const gen of ['gen:light-direction', 'gen:light-pick-correct', 'gen:shading-spot-error', 'gen:tone-click', 'items:m05-shading']) {
   await ev(`(()=>{const s=document.getElementById('gen');s.value='${gen}';const d=document.getElementById('diff');d.value='3';[...document.querySelectorAll('button')].find(b=>b.textContent==='Start drill').click();})()`);
   await sleep(300);
   await shot(`${gen.replace(':', '-')}-1-question`);
   await key('h'); await sleep(100);
   await key('z'); await sleep(100); await shot(`${gen.replace(':', '-')}-2-1x-hint`); await key('z'); await sleep(100);
-  await key('2'); await sleep(200);   // answer with number key
+  if (gen === 'gen:tone-click') {
+    // keyboard path: the grid is focused on mount; move the cursor and pick with Space
+    await key('ArrowRight'); await key('ArrowDown'); await key('ArrowDown'); await sleep(100);
+    await shot('gen-tone-click-1b-cursor');
+    await key(' ');
+  } else await key('2'); // answer with number key
+  await sleep(200);
   await shot(`${gen.replace(':', '-')}-3-feedback`);
   results[gen] = await ev(`document.querySelector('.feedback')?.innerText?.slice(0,160)`);
   await key('Enter'); await sleep(200);
+  if (gen === 'gen:tone-click') { // mouse path on the next question
+    await ev(`(()=>{const c=document.querySelector('canvas.clickable');const r=c.getBoundingClientRect();c.dispatchEvent(new MouseEvent('click',{clientX:r.left+r.width*0.5,clientY:r.top+r.height*0.4,bubbles:true}));})()`);
+    await sleep(200); await shot('gen-tone-click-4-mouse');
+    results['tone-click mouse'] = await ev(`document.querySelector('.feedback')?.innerText?.slice(0,200)`);
+    await key('Enter'); await sleep(200);
+  }
   results[gen + ':next'] = await ev(`document.querySelector('.q-meta span')?.textContent`);
 }
 console.log(JSON.stringify(results, null, 1)); console.log('ERRORS:', errors);

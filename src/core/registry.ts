@@ -62,6 +62,11 @@ export interface QuestionView {
 export interface QuestionTypeDef {
   id: string;
   check(q: QuestionInstance, chosen: unknown): boolean;
+  /**
+   * Keys into `explain.perOption` that describe what the learner picked, so the feedback can say why each
+   * wrong pick is wrong. Default: the chosen id(s). click-pixel maps clicked pixels to tone names instead.
+   */
+  choiceKeys?(q: QuestionInstance, chosen: unknown): string[];
   mount(host: HTMLElement, q: QuestionInstance, ui: QuestionUi): QuestionView;
 }
 

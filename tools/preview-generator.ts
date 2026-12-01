@@ -49,6 +49,12 @@ export function encodePng(b: PixelBuffer): Buffer {
 
 function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
   if (id === 'light-direction') return renderImage((q.payload as DirRingPayload).image);
+  if (id === 'tone-click') {
+    // The target area is tinted bright green so the sheet shows what the answer is.
+    const img = renderImage((q.payload as import('../src/questions/click-pixel').ClickPixelPayload).image).scaled(1);
+    for (const px of (q.answer as import('../src/questions/click-pixel').ClickPixelAnswer).regions[0]!) img.set(px.x, px.y, [40, 255, 120]);
+    return img;
+  }
   if (id === 'shading-spot-error') return renderImage((q.payload as SpotErrorPayload).image);
   if (id === 'light-pick-correct') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.

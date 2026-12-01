@@ -3,6 +3,7 @@ import { createRng } from '../src/core/rng';
 import { generators, questionTypes } from '../src/core/registry';
 import '../src/generators';
 import '../src/questions';
+import type { ClickPixelAnswer } from '../src/questions/click-pixel';
 import { tokenizeInline } from '../src/ui/inline-md';
 
 describe('question types', () => {
@@ -14,8 +15,10 @@ describe('question types', () => {
       for (let s = 1; s <= 30; s++) {
         const q = generators.get(id)(createRng(s), { seed: s, difficulty: 1 + (s % 5) }, { source: 'test' });
         const def = questionTypes.get(q.type);
-        expect(def.check(q, q.answer), `${id} #${s}`).toBe(true);
-        expect(def.check(q, '__nope__'), `${id} #${s}`).toBe(false);
+        // click-pixel answers are regions; a right answer is one click inside the region.
+        const right = q.type === 'click-pixel' ? [(q.answer as ClickPixelAnswer).regions[0]![0]!] : q.answer;
+        expect(def.check(q, right), `${id} #${s}`).toBe(true);
+        expect(def.check(q, q.type === 'click-pixel' ? [] : '__nope__'), `${id} #${s}`).toBe(false);
         expect(q.hint, `${id} has a hint`).toBeTruthy();
       }
     }

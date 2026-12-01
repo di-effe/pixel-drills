@@ -92,13 +92,29 @@ export function bandOf(d: number, flat = false): number {
 /** Lambert value below which curved surfaces get reflected light. -0.45 (the prototype's value) is almost never reached by a non-outline pixel at 32 px. */
 const REFLECT_D = -0.3;
 
+/** What a pixel of a shaded image is, for click-the-tone drills. */
+export type Tone = 'outline' | 'highlight' | 'light' | 'halftone' | 'core' | 'reflected' | 'cast' | 'stage';
+const BAND_TONE: Tone[] = ['outline', 'core', 'halftone', 'light', 'light', 'highlight']; // by ramp index; 3 and 4 both read as "light"
+
+export interface ShadedResult {
+  image: PixelBuffer;
+  /** Row-major, SIZE*SIZE. */
+  tones: Tone[];
+}
+
 export function renderShaded(opts: ShadeOptions): PixelBuffer {
+  return shade(opts).image;
+}
+
+/** Same render, plus a per-pixel tone label (the renderer knows which rule produced each pixel). */
+export function shade(opts: ShadeOptions): ShadedResult {
   if (opts.ramp.length < 6) throw new Error('shading needs a 6-colour ramp');
   const { form, ramp, error } = opts;
   const [dx, dy] = LIGHT_DIRS[opts.dir]!;
   const light = norm([dx * 0.8, dy * 0.8, 0.6]);
   const mixedLight = norm([-dx * 0.8, dy * 0.8, 0.6]); // wrong-side lamp for the 'mixed' error
   const out = new PixelBuffer(SIZE, SIZE);
+  const tones: Tone[] = new Array<Tone>(SIZE * SIZE).fill('stage');
 
   // Stage and cast shadow. Light from below casts no floor shadow worth drawing.
   const flip = error === 'castWrong' ? -1 : 1;
@@ -109,6 +125,7 @@ export function renderShaded(opts: ShadeOptions): PixelBuffer {
     for (let x = 0; x < SIZE; x++) {
       const inShadow = ((x + 0.5 - scx) / srx) ** 2 + ((y + 0.5 - form.shadowY) / sry) ** 2 <= 1;
       out.set(x, y, inShadow ? (opts.shadow ?? DEFAULT_SHADOW) : (opts.stage ?? DEFAULT_STAGE));
+      if (inShadow) tones[y * SIZE + x] = 'cast';
     }
   }
 
@@ -136,8 +153,9 @@ export function renderShaded(opts: ShadeOptions): PixelBuffer {
       const s = surf[y * SIZE + x];
       if (!s) continue;
       // Outline: any form pixel touching the outside (4-neighbours) becomes ramp[0].
-      if (!at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1)) { out.set(x, y, ramp[0]!); continue; }
+      if (!at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1)) { out.set(x, y, ramp[0]!); tones[y * SIZE + x] = 'outline'; continue; }
       let b: number;
+      let reflected = false;
       if (error === 'pillow') {
         // Brightness from distance to the centre, ignoring the light entirely.
         const dist = Math.hypot(x + 0.5 - s.centre[0], y + 0.5 - s.centre[1]) / s.radius;
@@ -145,13 +163,14 @@ export function renderShaded(opts: ShadeOptions): PixelBuffer {
       } else {
         const d = dot(s.n, light);
         b = bandOf(d, s.flat);
-        if (s.curved && d < REFLECT_D) b = error === 'reflectedTooBright' ? 4 : 2; // reflected light on the shadow side
+        if (s.curved && d < REFLECT_D) { b = error === 'reflectedTooBright' ? 4 : 2; reflected = true; } // reflected light on the shadow side
         if (error === 'noCoreShadow') b = Math.max(b, 2);
         if (error === 'banding') b = Math.min(b, 1 + edge[y * SIZE + x]! ); // stripes parallel to the outline
         if (error === 'mixed' && dot(s.n, mixedLight) > 0.86) b = 5; // stray highlight
       }
       out.set(x, y, ramp[b]!);
+      tones[y * SIZE + x] = reflected && error !== 'reflectedTooBright' ? 'reflected' : BAND_TONE[b]!;
     }
   }
-  return out;
+  return { image: out, tones };
 }
