@@ -80,6 +80,15 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     });
     return row;
   }
+  if (id === 'value-order') {
+    // The items in the correct order, left to right.
+    const p = q.payload as { items: { id: string; image: import('../src/render/image-ref').ImageRef }[] };
+    const imgs = (q.answer as string[]).map((a) => renderImage(p.items.find((it) => it.id === a)!.image));
+    const row = new PixelBuffer(imgs.length * 34, 34);
+    row.fill([24, 24, 24]);
+    imgs.forEach((im, i) => { for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) { const px = im.get(x, y); row.set(i * 34 + 1 + x, 1 + y, px.rgb, px.a); } });
+    return row;
+  }
   if (id === 'outline-style-identify') return renderImage((q.payload as SpotErrorPayload).image);
   if (id === 'silhouette-guess') return renderImage((q.payload as { figure: import('../src/render/image-ref').ImageRef }).figure);
   throw new Error(`preview-generator: no renderer for "${id}"`);

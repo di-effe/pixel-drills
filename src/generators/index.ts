@@ -5,7 +5,7 @@ import { silhouetteGuess } from './silhouette-guess';
 import { OUTLINE_DOUBLES, outlineDoublesClick, outlineStyleIdentify, renderOutlineDoubles, seloutPickCorrect } from './outlines';
 import { OUTLINE_STYLED, renderOutlined } from '../render/outlines';
 import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, renderBars, renderGreyBars, renderSwatch } from '../render/value';
-import { grayscaleMatch, readabilityAb, valueExtreme } from './value';
+import { grayscaleMatch, readabilityAb, valueExtreme, valueOrder } from './value';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { linePickClean } from './line-pick-clean';
@@ -37,6 +37,7 @@ generators.register('outline-style-identify', outlineStyleIdentify);
 generators.register('selout-pick-correct', seloutPickCorrect);
 generators.register('outline-doubles-click', outlineDoublesClick);
 generators.register('value-extreme', valueExtreme);
+generators.register('value-order', valueOrder);
 generators.register('grayscale-match', grayscaleMatch);
 generators.register('readability-ab', readabilityAb);
 

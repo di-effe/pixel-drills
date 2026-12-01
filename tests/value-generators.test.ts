@@ -67,3 +67,34 @@ describe('readability-ab', () => {
     expect(seen.size).toBeGreaterThanOrEqual(1000);
   });
 });
+
+describe('value-order', () => {
+  type Items = { items: { id: string; image: ImageRef }[] };
+  it('the answer sorts the swatches by true OKLab value in the direction asked, with a gap, and explains every item', () => {
+    for (let s = 1; s <= 150; s++) {
+      const q = make('value-order', s, 1 + (s % 5));
+      const items = (q.payload as Items).items;
+      const vals = (q.answer as string[]).map((id) => valueOf(swatch(items.find((i) => i.id === id)!.image)));
+      const dark = q.prompt.includes('darkest to lightest');
+      for (let i = 1; i < vals.length; i++) expect(dark ? vals[i]! > vals[i - 1]! : vals[i]! < vals[i - 1]!, `seed ${s}`).toBe(true);
+      expect(items.length).toBe(vals.length);
+      for (const it of items) expect(q.explain.perOption![it.id]).toBeTruthy();
+    }
+  });
+  it('checks the order exactly, and the misplaced items are the ones explained', async () => {
+    const { questionTypes } = await import('../src/core/registry');
+    await import('../src/questions');
+    const { misplaced } = await import('../src/questions/order');
+    const q = make('value-order', 7);
+    const a = q.answer as string[], swapped = [a[1]!, a[0]!, ...a.slice(2)];
+    const def = questionTypes.get('order');
+    expect(def.check(q, a)).toBe(true);
+    expect(def.check(q, swapped)).toBe(false);
+    expect(misplaced(a, swapped)).toEqual([a[1], a[0]]);
+  });
+  it('gives at least 1,000 distinct questions over 1,000 seeds', () => {
+    const seen = new Set<string>();
+    for (let s = 1; s <= 1000; s++) { const q = make('value-order', s); seen.add(JSON.stringify(q.payload) + q.prompt); }
+    expect(seen.size).toBeGreaterThanOrEqual(1000);
+  });
+});

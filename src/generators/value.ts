@@ -140,3 +140,32 @@ export const readabilityAb: Generator = (rng: Rng, params, ctx): QuestionInstanc
     provenance: { generatorId: 'readability-ab', seed, params: { difficulty } },
   };
 };
+
+/** `value-order` (`order`): sort saturated swatches darkest to lightest (or the reverse). Hue is no clue; the gap shrinks with difficulty. */
+export const valueOrder: Generator = (rng: Rng, params, ctx): QuestionInstance => {
+  const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
+  const seed = (params.seed as number | undefined) ?? 0;
+  const n = difficulty <= 2 ? 3 : difficulty <= 4 ? 4 : 5;
+  const darkFirst = rng.chance(0.5);
+  const cols = spreadColours(rng, n, GAP[difficulty]!);
+  const items = cols.map((c, i) => ({ id: `s${i}`, c, v: valueOf(c) }));
+  const sorted = [...items].sort((a, b) => (darkFirst ? a.v - b.v : b.v - a.v));
+  const perOption: Record<string, string> = {};
+  items.forEach((it) => { perOption[it.id] = `This swatch has a value of about ${pct(it.v)}, so it belongs at position ${sorted.indexOf(it) + 1} (${darkFirst ? 'darkest first' : 'lightest first'}). Judge it by its grey, not by its hue.`; });
+  return {
+    id: `${ctx.source}:value-order:${seed}`,
+    skill: ['value.scale'],
+    type: 'order',
+    difficulty,
+    prompt: `Sort the swatches from **${darkFirst ? 'darkest to lightest' : 'lightest to darkest'}** in value.`,
+    payload: { items: items.map((it) => ({ id: it.id, image: swatchRef(it.c) })), first: darkFirst ? 'darkest' : 'lightest', last: darkFirst ? 'lightest' : 'darkest' },
+    answer: sorted.map((it) => it.id),
+    hint: 'Ignore the hue. Pick the extreme one first (the darkest or lightest), then the next, as if you turned the colour off.',
+    explain: {
+      correct: `The values are ${sorted.map((it) => pct(it.v)).join(', ')}. Value is how light a colour looks in grey, and it is separate from hue: yellows are light and blues and purples are dark, even when equally vivid.`,
+      perOption,
+      lessonRef: 'm04-value/lessons/01-value-basics.md#value',
+    },
+    provenance: { generatorId: 'value-order', seed, params: { difficulty, darkFirst } },
+  };
+};
