@@ -4,6 +4,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 1
+  hint: "Think of how a floor is covered: one small piece, used again and again. What is that piece?"
   prompt: "What is a tile in a 2D game?"
   options:
     - { id: a, text: "A small image the game repeats to fill an area", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 1
+  hint: "Game tiles are small and square. Which power-of-two sizes are common?"
   prompt: "Which sizes are typical for game tiles?"
   options:
     - { id: a, text: "16x16 or 32x32 pixels", correct: true }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 1
+  hint: "In a repeat, a tile touches its copies on all four sides. What must each edge do?"
   prompt: "What makes a tile seamless?"
   options:
     - { id: a, text: "Its right edge continues into its left edge and its bottom edge into its top edge", correct: true }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 1
+  hint: "One copy hides the problem. How many copies in how big a block show how edges meet?"
   prompt: "How do you best check a tile for seams?"
   options:
     - { id: a, text: "Look at a 3x3 repeat of the tile", correct: true }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 1
+  hint: "While you draw, the editor helps with edges. What does it do with what leaves one side?"
   prompt: "What does the tiled mode of a pixel editor do while you draw?"
   options:
     - { id: a, text: "Wraps what leaves one edge onto the opposite edge", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 2
+  hint: "A line that comes back every 16 pixels follows the tile. Where on the tile is the cause?"
   prompt: "A repeated tile shows a thin dark line every 16 pixels. What is the likely cause?"
   options:
     - { id: a, text: "The tile has a dark border on its edge pixels", correct: true }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 2
+  hint: "The blade ends at the right edge. What does the tile next to it have at the same row?"
   prompt: "A grass blade touches the right edge of the tile, but the left edge at that row is empty. What happens in a repeat?"
   options:
     - { id: a, text: "The blade is cut off at every tile border", correct: true }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 2
+  hint: "The edges do not agree. Which edges must continue which?"
   prompt: "The 3x3 repeat shows a colour jump at the tile borders. What is the best fix?"
   options:
     - { id: a, text: "Redraw the edge pixels so the right edge continues the left edge and the bottom continues the top", correct: true }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 3
+  hint: "Edges are hidden at the border. How can you bring them into the middle of the picture?"
   prompt: "Which trick shows the seams of a tile quickly?"
   options:
     - { id: a, text: "Offset the image by half its width and height, so the edges move to the centre", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 3
+  hint: "A stone that crosses the edge continues in the next tile. Where does the rest of it go?"
   prompt: "A stone sits across the tile's right edge. How do you draw it seamlessly?"
   options:
     - { id: a, text: "Draw the rest of the stone on the left edge, with the same colours at the same rows", correct: true }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 2
+  hint: "Outlines belong to objects. Does a tile as a whole need one?"
   prompt: "Should a tile have an outline around the whole tile?"
   options:
     - { id: a, text: "No, outline objects inside the tile, not the tile itself", correct: true }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 3
+  hint: "Imagine a tile with a light top and a dark bottom repeating down a floor. What do you see?"
   prompt: "A floor tile has a light top and a dark bottom (a vertical gradient). What happens in a repeat?"
   options:
     - { id: a, text: "Stripes: dark and light bands every tile", correct: true }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 3
+  hint: "Which pairs of edges touch when the tile repeats?"
   prompt: "Which edges must match in a seamless tile?"
   options:
     - { id: a, text: "Left with right, and top with bottom", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 2
+  hint: "A shape looks cut where four copies meet. What does that tell you about the edges of the tile?"
   prompt: "You see four copies of a tile in a 2x2 square. One shape looks cut at the middle. What does that tell you?"
   options:
     - { id: a, text: "That tile has a seam at its edges", correct: true }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 1
+  hint: "The eye catches things that come back. What kind of pattern is that?"
   prompt: "What is visible repetition?"
   options:
     - { id: a, text: "A pattern the eye notices because a mark comes back at regular distances", correct: true }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 1
+  hint: "One big mark returns at every tile. Which tile shows the repeat most?"
   prompt: "Which tile shows repetition most?"
   options:
     - { id: a, text: "A tile with one large flower in the centre", correct: true }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 2
+  hint: "A loud mark is easy to spot when it comes back. What does a quiet one do?"
   prompt: "How does contrast affect visible repetition?"
   options:
     - { id: a, text: "High-contrast marks make the repeat obvious; low-contrast marks hide it", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 2
+  hint: "If one tile repeats too visibly, what could you mix in?"
   prompt: "What is the purpose of tile variants?"
   options:
     - { id: a, text: "To mix several versions at random so the repeat is harder to see", correct: true }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 3
+  hint: "Variants are swapped at random. What must stay the same so they match?"
   prompt: "What must the variants of a tile share?"
   options:
     - { id: a, text: "The palette, the light and the edges (or at least the same seamless rules)", correct: true }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 2
+  hint: "Some marks are placed separately on top, not painted in the tile. What are they called?"
   prompt: "What is a decal in a tile map?"
   options:
     - { id: a, text: "A separate sprite placed on top at random spots, such as a crack or a flower", correct: true }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 2
+  hint: "One large mark repeats visibly. Which is easier to hide, one big or several small?"
   prompt: "You want a grass tile that hides its repeat. Which is better?"
   options:
     - { id: a, text: "Several small blades spread across the tile", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 3
+  hint: "Marks in an exact grid make a pattern of their own when repeated. What is the problem?"
   prompt: "A tile has marks at regular positions in a perfect grid. What is the problem?"
   options:
     - { id: a, text: "The marks create an obvious lattice when repeated", correct: true }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 3
+  hint: "Keep the base quiet. Where does the stronger detail go?"
   prompt: "Where should strong detail go on a ground tile?"
   options:
     - { id: a, text: "Into sparse decals, with a calm base tile", correct: true }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 3
+  hint: "Characters walk on the ground. What should the ground be like so they stand out?"
   prompt: "Why should ground tiles usually have low contrast?"
   options:
     - { id: a, text: "Characters and items must stand out against the ground", correct: true }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [tiles.repetition]
   difficulty: 4
+  hint: "A sequence of variants can repeat too. What does changing the order do?"
   prompt: "A designer places the same tile with a random offset of the variant index. What does this change?"
   options:
     - { id: a, text: "The sequence of variants no longer repeats in a visible rhythm", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [tiles.autotile]
   difficulty: 1
+  hint: "The game chooses the tile for you. What does it look at to choose?"
   prompt: "What is an autotile set?"
   options:
     - { id: a, text: "A group of tiles where the game picks the right one from the neighbours", correct: true }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [tiles.autotile]
   difficulty: 2
+  hint: "Four sides, each either same terrain or not. How many combinations?"
   prompt: "How many tiles are in the basic autotile set that looks at the four sides only?"
   options:
     - { id: a, text: "16", correct: true }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [tiles.autotile]
   difficulty: 3
+  hint: "The basic set looks at four sides. What extra neighbours does the larger set check?"
   prompt: "What extra information does the 47-tile (blob) set use?"
   options:
     - { id: a, text: "The four corner neighbours, so inner corners are drawn right", correct: true }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [tiles.autotile]
   difficulty: 2
+  hint: "Two pieces touch at a border. What should be true of the pixels on both sides?"
   prompt: "Two autotile pieces meet at an edge. What must be true?"
   options:
     - { id: a, text: "The pixels on both sides of the border must agree", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [tiles.autotile]
   difficulty: 3
+  hint: "A set has many pieces. Which piece do you draw first, and how do you get the others from it?"
   prompt: "What is a good way to draw an autotile set?"
   options:
     - { id: a, text: "Draw the fill tile first, then cut borders and corners from it", correct: true }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [tiles.autotile]
   difficulty: 2
+  hint: "No same-terrain neighbours at all. What is that tile like?"
   prompt: "Which autotile case has no same-terrain neighbours at all?"
   options:
     - { id: a, text: "The isolated single tile", correct: true }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [tiles.transitions]
   difficulty: 1
+  hint: "Where two terrains meet, a special tile joins them. What do we call it?"
   prompt: "What is a terrain transition tile?"
   options:
     - { id: a, text: "A tile that joins two terrains, such as grass to dirt", correct: true }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [tiles.transitions]
   difficulty: 2
+  hint: "In nature, the border between grass and dirt is not a straight line. What does it look like?"
   prompt: "Why should a grass-to-dirt border be ragged rather than straight?"
   options:
     - { id: a, text: "A straight edge looks artificial; irregular edges look natural", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [tiles.transitions]
   difficulty: 3
+  hint: "A border must feel part of both terrains. What can you borrow from each?"
   prompt: "How do you stop a transition from looking pasted on?"
   options:
     - { id: a, text: "Use one colour from each terrain in the border", correct: true }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [tiles.transitions]
   difficulty: 3
+  hint: "One side has fine detail and the other coarse detail. What is inconsistent?"
   prompt: "Grass blades on one side of a join are 1 px; the dirt grains on the other are 3 px. What is wrong?"
   options:
     - { id: a, text: "The detail scale differs between terrains", correct: true }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [tiles.perspective]
   difficulty: 1
+  hint: "In a top-down map you look from above. What can you see of a wall?"
   prompt: "In a top-down tile map, what does a wall tile usually show?"
   options:
     - { id: a, text: "The top of the wall, or its face on the tile below", correct: true }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [tiles.perspective]
   difficulty: 2
+  hint: "A side-view tree on a top-down floor. What are the two views doing?"
   prompt: "A side-view tree stands on a top-down floor. What is the problem?"
   options:
     - { id: a, text: "The views are mixed in one scene", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [tiles.perspective]
   difficulty: 2
+  hint: "In a side view, what does the vertical direction stand for?"
   prompt: "In a side-view tile set, what does the vertical direction mean?"
   options:
     - { id: a, text: "Up is up in the world: sky above, ground below", correct: true }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [tiles.perspective]
   difficulty: 3
+  hint: "Every tile of one map should be lit alike. What must they share?"
   prompt: "What must stay consistent across all the tiles of a map?"
   options:
     - { id: a, text: "The light direction", correct: true }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [tiles.seamless]
   difficulty: 3
+  hint: "A repeat covers the whole area. What would a transparent pixel let through?"
   prompt: "Why should a ground tile have no transparent pixels?"
   options:
     - { id: a, text: "A transparent pixel shows the background through the repeat, which breaks the seamless look", correct: true }
