@@ -128,5 +128,6 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       el('div', { class: 'tools' }, zoomBtn, hintBtn),
       hintBox, body, feedback));
     view = def.mount(body, q, ui);
+    zoomBtn.hidden = !body.querySelector('canvas'); // zoom only matters when the question shows pixels
   });
 }
