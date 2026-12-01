@@ -4,13 +4,13 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (under ~80 lines). Update it at the end of every task, before committing.
 
 ## Current milestone
-**M6 — Modules M01–M04** is built (lines, shapes, outlines, value); only top-ups remain (items to 40 per module). Next big step: M7 (CLAUDE.md §11). M0-M5 are done.
+**M6 — Modules M01–M04** is done (all four modules have 40 items). Next big step: M7 (CLAUDE.md §11). M0-M5 are done.
 
 ## Next up (ordered; take the first unchecked item)
 - [ ] M7 (mini editor): add the M01 `fix-line` drill (repair a jaggy line in the mini editor) when `fix-pixels` exists; it is the only M01 item from CLAUDE.md §6 still open
 - [ ] M6.3b M02 leftovers: 40 items reached; still optional: figures and variants for the silhouette items
 - [ ] M6.4c (optional) M03: figures/variants for the new items; `outline.inner` still has no generator
-- [ ] M6.5b M04 top-up: 18 items (target 40+); `value-order` (sort) and `slider-luminance` need the M7 `order`/`slider-estimate` types; `compare-ab` for a proper `readability-ab`
+- [ ] M6.5c (needs M7 types) M04: `value-order` (sort) and `slider-luminance` need `order`/`slider-estimate`; `compare-ab` for a proper `readability-ab`
 - [ ] M7 (question types 6-12 + mini editor), then M8 modules M06-M10
 - [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions. Skip unless wanted
 - [ ] M5.2d (optional): `banding` is not in any exercise autoChecks: exercises with a cast shadow touching the form merge into one region and distort edge distances (same reason `light-consistency` stays out of `shade-three-forms`)
@@ -19,6 +19,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (nothing)
 
 ## Done
+- [x] M6.5b M04 top-up: +22 mcq items in `items/value-more.yaml` (3 value families, squint, depth, rim light, HUD text, colour-vision, night scenes, gradients...). 40 items, distractors explained, `content:check --strict` clean, 260 tests. Theory is mine, not reviewed. No figures/variants yet. M6 content top-ups are all done
 - [x] M6.4b M03 top-up: +18 mcq items in `items/outlines-more.yaml` (canvas budget, inside/outside, backgrounds, hue-shifted colour, corners, gaps, inner lines, scale, animation, sel-out, glow). 40 items, all distractors explained, `content:check --strict` clean. Theory is mine, not reviewed (e.g. 'inner lines lighter than outer' is a style tendency, worded so). No figures or variants yet
 - [x] M6.3b M02 reached 40 items: +`circle-trim-corners` (5 px circle figure, slot + variant). Theory is mine, not reviewed. checks green (260 tests)
 - [x] M6.3b (partial) M02: +11 mcq items in `items/primitives-more.yaml` (mushroom, key, proportions first, equal sizes, triangle role, ellipse rules, non-integer stretch, odd-centre circles, size hierarchy, negative space, 8x8 choice). Theory is mine, not reviewed (triangle = direction/energy is a design rule of thumb). `content:check --strict` clean

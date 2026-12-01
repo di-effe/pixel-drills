@@ -1,0 +1,374 @@
+# M04 more items: value structure, squint test, depth, UI, palettes.
+- id: value-three-groups
+  type: mcq
+  skills: [value.scale]
+  difficulty: 2
+  prompt: "A simple way to plan a sprite's values is to group everything into three families. Which?"
+  options:
+    - { id: a, text: "Dark, mid and light", correct: true }
+    - { id: b, text: "Red, green and blue" }
+    - { id: c, text: "Warm, cool and neutral" }
+    - { id: d, text: "Outline, fill and background" }
+  explain:
+    correct: "Three value families (dark, mid, light) give a clear structure. Add steps inside a family only where the form needs them."
+    perOption:
+      b: "Those are hues. Value is about lightness, whatever the hue."
+      c: "Temperature is a colour concept, not a value one."
+      d: "Those are parts of the sprite, not value groups."
+
+- id: value-squint
+  type: mcq
+  skills: [value.grayscale-test, value.contrast]
+  difficulty: 1
+  prompt: "What does squinting at your sprite do for you?"
+  options:
+    - { id: a, text: "It blurs the details so you see the main light and dark shapes", correct: true }
+    - { id: b, text: "It makes the colours more saturated" }
+    - { id: c, text: "It shows the exact pixel colours" }
+    - { id: d, text: "It removes the background" }
+  explain:
+    correct: "Squinting hides small details. What remains is the large pattern of values, which is what the player reads at a glance."
+    perOption:
+      b: "Squinting reduces detail, not saturation."
+      c: "Exact colours are better checked with the picker tool."
+      d: "The background stays. It just blurs too."
+
+- id: value-too-many-steps
+  type: mcq
+  skills: [value.scale]
+  difficulty: 3
+  prompt: "A 16×16 sprite uses 12 different values in its shading. What is the likely result?"
+  options:
+    - { id: a, text: "Neighbouring values are too close to read, so the shading looks noisy rather than smooth", correct: true }
+    - { id: b, text: "The sprite looks more realistic at 1×" }
+    - { id: c, text: "The sprite has stronger contrast" }
+    - { id: d, text: "The sprite needs fewer pixels" }
+  explain:
+    correct: "On a small sprite each value needs a region big enough to see. Too many close values blend or speckle. 3 to 5 steps usually read best."
+    perOption:
+      b: "More steps are not more realism at 1×. They are more noise."
+      c: "Contrast is the distance between values, and adding steps in between doesn't raise it."
+      d: "The pixel count is fixed by the canvas."
+
+- id: value-dark-on-dark
+  type: mcq
+  skills: [value.contrast, value.space]
+  difficulty: 2
+  prompt: "A dark knight walks in a dark dungeon and gets lost. Which change helps most?"
+  options:
+    - { id: a, text: "Give the knight lighter edges or a lighter mid value than the background", correct: true }
+    - { id: b, text: "Make the background pure black" }
+    - { id: c, text: "Add more detail to the knight" }
+    - { id: d, text: "Make the knight more saturated" }
+  explain:
+    correct: "The player needs value separation between a character and its surroundings. Lighter edges (rim light) or a lighter body lift the sprite out of a dark scene."
+    perOption:
+      b: "A darker background would make the problem worse."
+      c: "Detail at the same value adds clutter without separation."
+      d: "Saturation does not fix a value problem, as the grayscale test shows."
+
+- id: value-accent-pop
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 3
+  prompt: "You want the player to notice a key item in a calm scene. Which approach is the most reliable?"
+  options:
+    - { id: a, text: "Give it the strongest value contrast in the scene, and keep the rest softer", correct: true }
+    - { id: b, text: "Make it a rare hue at the same value as the ground" }
+    - { id: c, text: "Make it bigger than the screen allows" }
+    - { id: d, text: "Add as many colours as possible" }
+  explain:
+    correct: "The eye is drawn to the greatest contrast. A calm scene with one high-contrast spot guides attention there."
+    perOption:
+      b: "A unique hue helps, but at the same value it can vanish for some players and in grayscale."
+      c: "Size is limited by the grid, and oversized items break the scale."
+      d: "More colours in one place add noise, not focus."
+
+- id: value-depth-far
+  type: mcq
+  skills: [value.contrast, value.space]
+  difficulty: 3
+  prompt: "In a landscape, far hills should usually have..."
+  options:
+    - { id: a, text: "Lower contrast, closer to the sky's value", correct: true }
+    - { id: b, text: "The darkest darks of the scene" }
+    - { id: c, text: "The same contrast as the foreground" }
+    - { id: d, text: "Black outlines" }
+  explain:
+    correct: "Distance haze lowers contrast. Far shapes move toward the sky's value, and near shapes keep full contrast. This is how value creates depth."
+    perOption:
+      b: "The strongest darks sit in front, where the viewer's attention is."
+      c: "Equal contrast flattens the picture and removes the sense of distance."
+      d: "Heavy outlines pull far shapes forward."
+
+- id: value-local-vs-light
+  type: mcq
+  skills: [value.scale]
+  difficulty: 4
+  prompt: "A white shirt in shadow and a black shirt in sunlight can end up with a similar value. What does this show?"
+  options:
+    - { id: a, text: "An object's value comes from its own colour and from the light on it", correct: true }
+    - { id: b, text: "Lighting has no effect on value" }
+    - { id: c, text: "White is always lighter than black, even in shadow, in every situation" }
+    - { id: d, text: "Hue decides the value" }
+  explain:
+    correct: "Local value (the object's own lightness) combines with lighting. Keep light and shadow steps within each object's range so surfaces keep their identity."
+    perOption:
+      b: "Lighting changes value strongly. It is the basis of shading."
+      c: "In the same picture the shaded white can be darker than a lit black surface."
+      d: "Hue does affect perceived brightness a bit, but lighting matters far more."
+
+- id: value-ramp-gaps
+  type: mcq
+  skills: [value.scale]
+  difficulty: 3
+  prompt: "In a 5-colour ramp, the darkest two colours are nearly the same, and there is a big jump to the third. What is the effect on the shading?"
+  options:
+    - { id: a, text: "The darks read as one band, and the jump looks like a hard step in the form", correct: true }
+    - { id: b, text: "The ramp looks perfectly smooth" }
+    - { id: c, text: "The shading looks dithered" }
+    - { id: d, text: "The sprite becomes brighter" }
+  explain:
+    correct: "Even spacing of value across the ramp gives even steps. Merging two steps and jumping over the next one makes the form look flat in one place and abrupt in another."
+    perOption:
+      b: "Uneven steps are the opposite of smooth."
+      c: "Dithering needs a pattern of pixels. This is a ramp spacing problem."
+      d: "The overall brightness is unchanged. Only the distribution is off."
+
+- id: value-crushed-shadow
+  type: mcq
+  skills: [value.scale, value.contrast]
+  difficulty: 3
+  prompt: "Your shadows are the same near-black as the outline. What is lost?"
+  options:
+    - { id: a, text: "The inner shapes in the shadow, because they merge with the outline", correct: true }
+    - { id: b, text: "The highlight" }
+    - { id: c, text: "The sprite's size" }
+    - { id: d, text: "Nothing, it is a style that always works" }
+  explain:
+    correct: "If the shadow reaches the outline's value, nothing separates them and the form loses its edge. Keep the deepest shadow a step above the outline."
+    perOption:
+      b: "The highlight is at the other end of the scale and is not affected."
+      c: "The size is set by the canvas, not by the values."
+      d: "It can work as a deliberate silhouette effect, but then you give up the form in the shadows."
+
+- id: value-text-contrast
+  type: mcq
+  skills: [value.contrast, value.grayscale-test]
+  difficulty: 2
+  prompt: "Which text and panel pair is the most readable on a HUD?"
+  options:
+    - { id: a, text: "Light text on a dark panel, with a clear value gap", correct: true }
+    - { id: b, text: "Medium-light text on a medium-light panel" }
+    - { id: c, text: "Red text on a green panel of the same value" }
+    - { id: d, text: "Mid-grey text on a mid-grey panel with a coloured outline" }
+  explain:
+    correct: "Text is made of thin strokes, so it needs a large value gap from its background. Light on dark (or the reverse) gives it."
+    perOption:
+      b: "Similar values blur the letters into the panel."
+      c: "Different hues at the same value look equal in grayscale, which is hard to read for many players."
+      d: "An outline does not make up for a missing value gap between the letters and the panel."
+
+- id: value-colour-blind
+  type: mcq
+  skills: [value.grayscale-test]
+  difficulty: 3
+  prompt: "Why does value contrast help players with colour-vision differences?"
+  options:
+    - { id: a, text: "Lightness differences stay visible even when some hues look alike", correct: true }
+    - { id: b, text: "It changes the hues for them" }
+    - { id: c, text: "Colour-vision differences do not matter in games" }
+    - { id: d, text: "It makes the sprite more saturated" }
+  explain:
+    correct: "Red and green can look the same to some players, but a light shape on a dark one is still clear. Making important differences also a value difference makes the game readable for everyone."
+    perOption:
+      b: "Value contrast does not alter anyone's colour perception."
+      c: "They matter for a significant share of players."
+      d: "Saturation is not what carries the information."
+
+- id: value-rim-light
+  type: mcq
+  skills: [value.contrast, value.space]
+  difficulty: 3
+  prompt: "What is a rim light on a sprite, and what does it do for value?"
+  options:
+    - { id: a, text: "A thin light edge on the side away from the viewer's light, which separates a dark sprite from a dark background", correct: true }
+    - { id: b, text: "A black ring around the sprite" }
+    - { id: c, text: "A glow that fills the sprite" }
+    - { id: d, text: "A drop shadow under the sprite" }
+  explain:
+    correct: "A rim light is a narrow lighter band along an edge. It adds value separation where the sprite would otherwise melt into a dark background."
+    perOption:
+      b: "A black ring is a full outline, which is dark, not light."
+      c: "A fill glow would remove the form's shading."
+      d: "A drop shadow darkens the area under the sprite and does not separate its edges."
+
+- id: value-highlight-size
+  type: mcq
+  skills: [value.scale, value.contrast]
+  difficulty: 3
+  prompt: "Your sprite has bright highlights on every surface. What happens to the focal point?"
+  options:
+    - { id: a, text: "The highlights compete and no area stands out", correct: true }
+    - { id: b, text: "The focal point gets stronger" }
+    - { id: c, text: "The sprite looks darker" }
+    - { id: d, text: "Nothing changes" }
+  explain:
+    correct: "The brightest value is a strong signal. Keep it for the area you want the player to see first, such as the face, the weapon or the item."
+    perOption:
+      b: "A signal repeated everywhere is no longer a signal."
+      c: "More bright pixels lighten the sprite, not darken it."
+      d: "Hierarchy comes from contrast. Spread it everywhere and it changes the reading."
+
+- id: value-hue-same-value
+  type: mcq
+  skills: [value.scale]
+  difficulty: 4
+  prompt: "You choose two hues that look equally bright to you, a green and a purple. How do you check that they really match in value?"
+  options:
+    - { id: a, text: "Put them side by side in grayscale or read their lightness (for example OKLab L)", correct: true }
+    - { id: b, text: "Compare their saturation numbers" }
+    - { id: c, text: "Compare their hue angles" }
+    - { id: d, text: "Trust your eyes in colour" }
+  explain:
+    correct: "Eyes are fooled by hue. A grayscale view or a lightness measure shows the real value relationship."
+    perOption:
+      b: "Saturation is a separate property from lightness."
+      c: "Hue angle says nothing about brightness."
+      d: "That is the reason the test exists: hue can mislead the eye about value."
+
+- id: value-same-sprite-bg
+  type: mcq
+  skills: [value.contrast, value.space]
+  difficulty: 2
+  prompt: "A bright sprite sits on a bright sky. Which fix keeps the sprite as it is?"
+  options:
+    - { id: a, text: "Darken the sky behind the action, or add a dark outline to the sprite", correct: true }
+    - { id: b, text: "Brighten the sprite more" }
+    - { id: c, text: "Add more highlights to the sprite" }
+    - { id: d, text: "Make the sprite smaller" }
+  explain:
+    correct: "Separation needs a value gap between sprite and background. You can create it on either side, with a darker background or a darker outline."
+    perOption:
+      b: "It is already as bright as the sky. Brighter makes the sprite look washed out."
+      c: "Highlights are small areas. They do not separate the whole shape."
+      d: "A smaller sprite is harder to read, not easier."
+
+- id: value-shadow-cast
+  type: mcq
+  skills: [value.scale, value.contrast]
+  difficulty: 3
+  prompt: "How dark should a cast shadow on the ground be?"
+  options:
+    - { id: a, text: "Darker than the ground it falls on, but lighter than the object's own outline", correct: true }
+    - { id: b, text: "Pure black" }
+    - { id: c, text: "Lighter than the ground" }
+    - { id: d, text: "The same as the ground" }
+  explain:
+    correct: "A cast shadow darkens the surface it lands on. Keeping it above the outline's value stops it from merging with the sprite."
+    perOption:
+      b: "Black is the outline's value, so the shadow and sprite fuse into one blob."
+      c: "A lighter shadow would read as a highlight."
+      d: "It would not show at all."
+
+- id: value-low-light-scene
+  type: mcq
+  skills: [value.scale, value.contrast]
+  difficulty: 4
+  prompt: "A night scene should still be readable. Which strategy fits best?"
+  options:
+    - { id: a, text: "Compress values into the dark half, but keep a clear gap between the objects that matter and their surroundings", correct: true }
+    - { id: b, text: "Use the full range from black to white" }
+    - { id: c, text: "Make everything the same dark value" }
+    - { id: d, text: "Use only bright, saturated colours" }
+  explain:
+    correct: "Night is dark overall, but readability still needs relative contrast. Shrink the range, and keep the gaps where the player must see."
+    perOption:
+      b: "That removes the night feeling, and the full range looks like day."
+      c: "Equal values give a flat, unreadable scene."
+      d: "Bright saturated colours break the mood and don't fix the value structure."
+
+- id: value-silhouette-test
+  type: mcq
+  skills: [value.space, value.grayscale-test]
+  difficulty: 2
+  prompt: "You fill your sprite with a single flat dark colour and the shape stays recognisable. What does this tell you?"
+  options:
+    - { id: a, text: "The silhouette is strong, so it will read at a glance", correct: true }
+    - { id: b, text: "The sprite has too much detail" }
+    - { id: c, text: "The palette is too small" }
+    - { id: d, text: "The shading is wrong" }
+  explain:
+    correct: "If the outer shape alone is recognisable, the value details inside will only make it better."
+    perOption:
+      b: "A flat fill removes detail. It says nothing about how much detail you have."
+      c: "Palette size is not tested by a flat silhouette."
+      d: "Shading is not part of this test."
+
+- id: value-gradient-banding
+  type: mcq
+  skills: [value.scale]
+  difficulty: 4
+  prompt: "A smooth sky gradient with 4 steps still looks banded at 1×. How can you ease it without adding colours?"
+  options:
+    - { id: a, text: "Break the band edges with a small dither or a staggered edge, so the steps blend", correct: true }
+    - { id: b, text: "Make every band exactly the same thickness" }
+    - { id: c, text: "Use pure black for the darkest band" }
+    - { id: d, text: "Blur the image" }
+  explain:
+    correct: "With few values, a gradient is made of visible steps. A dither or irregular band edges soften the change within the palette limit."
+    perOption:
+      b: "Equal thickness makes the bands look more mechanical."
+      c: "That makes the largest value jump bigger."
+      d: "Blurring creates many new colours and breaks the palette limit."
+
+- id: value-contrast-ratio
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 4
+  prompt: "Two colours have the same lightness (OKLab L) but different hues. In the game, what is the relationship at the edge between them?"
+  options:
+    - { id: a, text: "Low edge contrast: the border looks soft or vibrates, and it is hard to read at 1×", correct: true }
+    - { id: b, text: "High contrast, because the hues differ" }
+    - { id: c, text: "No visible edge at all, always" }
+    - { id: d, text: "The same as black on white" }
+  explain:
+    correct: "Hue differences alone give weak edge definition. Strong contrast needs a lightness gap too."
+    perOption:
+      b: "Hue contrast is real but weak for reading shapes."
+      c: "The edge is visible, just weakly. Saturated pairs can even vibrate."
+      d: "Black on white is the maximum value contrast. Equal lightness is the minimum."
+
+- id: value-fewer-better
+  type: mcq
+  skills: [value.scale, value.grayscale-test]
+  difficulty: 2
+  prompt: "Your grayscale check of a 16×16 icon shows 8 slightly different greys. What do you try first?"
+  options:
+    - { id: a, text: "Merge neighbouring greys until 3–5 clear steps remain", correct: true }
+    - { id: b, text: "Add more greys for smoothness" }
+    - { id: c, text: "Add an extra outline" }
+    - { id: d, text: "Leave it, since it looks fine in colour" }
+  explain:
+    correct: "Clear, separate steps read better than many close ones at small sizes. Check again in grayscale after merging."
+    perOption:
+      b: "More greys at this size makes them harder to tell apart."
+      c: "An outline does not fix muddy interior values."
+      d: "Colour can hide a weak value structure. The grayscale view is the honest one."
+
+- id: value-order-priority
+  type: mcq
+  skills: [value.contrast, value.space]
+  difficulty: 3
+  prompt: "When you design a scene, which comes first: value structure or colour choices?"
+  options:
+    - { id: a, text: "Value structure first, then colour on top of it", correct: true }
+    - { id: b, text: "Colour first, then fix value later" }
+    - { id: c, text: "They never need to be coordinated" }
+    - { id: d, text: "Outlines first, values later" }
+  explain:
+    correct: "A picture with a good value structure survives any palette. Planning values first, in grey, means the colours can change without breaking readability."
+    perOption:
+      b: "Fixing value afterwards often means re-doing the colours."
+      c: "Colours change how values look, so the two have to be checked together."
+      d: "Outlines help edges, but the large values carry the overall reading."
