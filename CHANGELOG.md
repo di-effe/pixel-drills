@@ -12,4 +12,5 @@ Format: one section per tagged release. Nothing is tagged yet.
 - Accessibility: text size setting (Normal, Large, Extra large) with A−/A+ buttons in the menu; all text is sized in rem.
 - GitHub Pages deploy workflow, favicon.
 - Home redesign: quiet hero, a numbered path (Lessons, Practice, Exercises, Session) and topic tiles with pixel icons; topic-scoped Practice and Exercises links.
+- Lessons page redesign: topic cards with reading time and teasers, read tracking with a Continue button, and next/previous links at the end of each lesson.
 - Licences: MIT for code, CC BY-SA 4.0 for `content/`.

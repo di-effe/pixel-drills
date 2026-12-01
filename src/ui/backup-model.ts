@@ -6,10 +6,12 @@ import type { Progress } from '../core/progress';
 export function describeProgress(p: Progress): string {
   const skills = Object.values(p.skills).filter((s) => s.answers > 0).length;
   const bosses = Object.keys(p.bosses).length;
+  const lessons = Object.keys(p.read).length;
   const parts = [
     `${skills} skill${skills === 1 ? '' : 's'} practised`,
     `${p.streak.count}-day streak`,
     `${bosses} boss record${bosses === 1 ? '' : 's'}`,
+    `${lessons} lesson${lessons === 1 ? '' : 's'} read`,
   ];
   return parts.join(', ');
 }

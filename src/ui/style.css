@@ -236,3 +236,28 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
   .ring-btn { min-height: 0; }
   .dot { width: 16px; height: 16px; }
 }
+
+/* Lessons page and lesson footer */
+.lessons-head { display: grid; gap: 10px; margin: 12px 0 20px; max-width: 560px; }
+.lessons-count { margin: 0; color: var(--muted); }
+.lessons-count strong { color: var(--text); }
+.lesson-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.lesson-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.lesson-card header { display: flex; align-items: center; gap: 10px; }
+.lesson-card h3 { margin: 0; font-size: 1.05rem; flex: 1; }
+.lesson-done { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.lesson-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lesson-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 8px; color: var(--text); text-decoration: none; border: 1px solid transparent; }
+.lesson-row:hover { border-color: var(--accent); background: var(--panel-2); }
+.lesson-mark { width: 1.2em; text-align: center; color: var(--muted); flex: 0 0 auto; }
+.lesson-row.read .lesson-mark { color: var(--good); }
+.lesson-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.lesson-teaser { color: var(--muted); font-size: 0.85rem; }
+.lesson-min { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+.lesson-after { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.read-badge { font-size: 0.8rem; font-weight: 600; color: var(--good); border: 1px solid var(--good); border-radius: 999px; padding: 1px 10px; vertical-align: middle; white-space: nowrap; }
+.lesson-end { height: 1px; }
+.lesson-foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+.lesson-step { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.lesson-next { margin-left: auto; font-weight: 600; text-align: right; }
+@media (pointer: coarse) { .lesson-step a { display: inline-block; padding: 10px 4px; } .lesson-after a { display: inline-block; padding: 10px 4px; } }

@@ -7,7 +7,8 @@ import { mountBoss } from './ui/boss';
 import { mountHome } from './ui/dashboard';
 import './ui/demos';
 import { mountExercise, mountExerciseList } from './ui/exercise';
-import { mountLesson, mountLessonList } from './ui/lesson';
+import { mountLesson } from './ui/lesson';
+import { mountLessonList } from './ui/lesson-list';
 import { debug } from './ui/debug';
 import { el } from './ui/dom';
 import { mountPractice } from './ui/practice';
@@ -73,8 +74,8 @@ function route(): void {
   else if (location.hash === '#/exercises' || location.hash.startsWith('#/exercises?')) mountExerciseList(page);
   else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
   else if (location.hash.startsWith('#/settings')) mountSettings(page, { progress, save, refresh: route });
-  else if (location.hash === '#/lessons') mountLessonList(page);
-  else if (location.hash.startsWith('#/lesson/')) unmount = mountLesson(page, location.hash.slice('#/lesson/'.length));
+  else if (location.hash === '#/lessons') mountLessonList(page, progress);
+  else if (location.hash.startsWith('#/lesson/')) unmount = mountLesson(page, location.hash.slice('#/lesson/'.length), { progress: () => progress, save });
   else mountHome(page, progress);
 }
 window.addEventListener('hashchange', route);

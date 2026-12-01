@@ -7,9 +7,9 @@ const NOW = new Date('2026-12-10T12:00:00Z');
 
 describe('describeProgress', () => {
   it('summarises an empty and a used progress, with singular and plural', () => {
-    expect(describeProgress(emptyProgress())).toBe('0 skills practised, 0-day streak, 0 boss records');
-    const p = { ...emptyProgress(), skills: { a: { ...newSkill(), answers: 3 }, b: { ...newSkill(), answers: 0 } }, streak: { count: 4 }, bosses: { m01: { best: 0.9 } } };
-    expect(describeProgress(p)).toBe('1 skill practised, 4-day streak, 1 boss record');
+    expect(describeProgress(emptyProgress())).toBe('0 skills practised, 0-day streak, 0 boss records, 0 lessons read');
+    const p = { ...emptyProgress(), skills: { a: { ...newSkill(), answers: 3 }, b: { ...newSkill(), answers: 0 } }, streak: { count: 4 }, bosses: { m01: { best: 0.9 } }, read: { 'm01-lines/lessons/01-runs.md': '2026-12-01T10:00:00Z' } };
+    expect(describeProgress(p)).toBe('1 skill practised, 4-day streak, 1 boss record, 1 lesson read');
   });
 });
 

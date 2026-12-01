@@ -5,6 +5,7 @@ import { dueCount, isNewLearner, moduleMap, type ModuleRow } from './dashboard-m
 import { attemptStore } from '../exercises/attempts';
 import { el } from './dom';
 import { heroForms, icon, moduleHue } from './home-art';
+import { topicLinks } from './topic-links';
 
 export function mountHome(host: HTMLElement, progress: Progress): void {
   const mods = bundledModules();
@@ -58,19 +59,6 @@ export function mountHome(host: HTMLElement, progress: Progress): void {
     el('div', { class: 'tiles' }, ...rows.map((r) => moduleTile(r, topicLinks(mods, r.id), bossOf.get(r.id), progress.bosses[r.id]))),
     portfolio,
     el('p', { class: 'note' }, 'Progress lives in this browser; ', el('a', { href: '#/settings' }, 'Settings'), ' has backup and restore.'));
-}
-
-/** Where each step of the path goes for one topic; a step is left out when the topic has nothing for it. */
-function topicLinks(mods: ReturnType<typeof bundledModules>, id: string): { lessons?: string; practice?: string; exercises?: string } {
-  const m = mods.find((x) => x.def.id === id);
-  const skills = new Set(m?.def.skills.map((k) => k.id));
-  const hasPractice = allSources().some((s) => s.skills.some((k) => skills.has(k)));
-  const hasExercises = bundledExercises().some((e) => e.moduleId === id);
-  return {
-    lessons: m?.def.lessons[0] ? `#/lesson/${id}/${m.def.lessons[0]}` : undefined,
-    practice: hasPractice ? `#/practice?topic=${id}` : undefined,
-    exercises: hasExercises ? `#/exercises?topic=${id}` : undefined,
-  };
 }
 
 /** The long explanation, kept out of the way until asked for. */

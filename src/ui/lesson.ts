@@ -6,6 +6,9 @@ import { allSources } from '../session/sources';
 import { demos } from './demos';
 import { el, inline } from './dom';
 import { runQuestion } from './question-runner';
+import { isRead, lessonIndex, neighbours, withRead } from './lessons-model';
+import { topicLinks } from './topic-links';
+import type { Progress } from '../core/progress';
 
 /** Split `m05-shading/lessons/01-one-light.md#reading` into module, in-module path and anchor. */
 export function parseLessonRef(ref: string): { moduleId: string; path: string; anchor?: string } | undefined {
@@ -15,24 +18,10 @@ export function parseLessonRef(ref: string): { moduleId: string; path: string; a
 
 const QUIZ_LENGTH = 5;
 
-/** `#/lessons`: every lesson, grouped by module in course order. */
-export function mountLessonList(host: HTMLElement): void {
-  const lessons = bundledLessons();
-  const groups = [...bundledModules()].sort((a, b) => a.def.order - b.def.order).map((m) => ({
-    title: m.def.title,
-    items: m.def.lessons.flatMap((path) => {
-      const found = lessons.find((l) => l.moduleId === m.def.id && l.path === path);
-      return found ? [{ title: parseLesson(found.raw).meta.title ?? path, href: `#/lesson/${m.def.id}/${path}` }] : [];
-    }),
-  })).filter((g) => g.items.length);
-  host.append(
-    el('h2', {}, 'Lessons'),
-    el('p', {}, 'Short theory pages with live demos, in course order. Start at the top; each page ends with a quiz on what it covers.'),
-    ...groups.flatMap((g) => [el('h3', {}, g.title), el('ul', {}, ...g.items.map((i) => el('li', {}, el('a', { href: i.href }, i.title))))]));
-}
-
 /** Lesson reader: Markdown, live demos, and "quiz me on this page". Route `#/lesson/<ref>`. */
-export function mountLesson(host: HTMLElement, ref: string): () => void {
+export interface LessonDeps { progress(): Progress; save(p: Progress): void }
+
+export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): () => void {
   const cleanups: (() => void)[] = [];
   const ctl = new AbortController();
   const parsed = parseLessonRef(ref);
@@ -53,10 +42,34 @@ export function mountLesson(host: HTMLElement, ref: string): () => void {
   const pool = skills.length ? allSources().filter((s) => s.skills.some((k) => skills.includes(k))) : [];
   const quizBtn = el('button', { type: 'button', class: 'next-btn', onclick: () => { quizBtn.hidden = true; void runQuiz(); } }, 'Quiz me on this page');
 
+  // Footer: the way on. Previous/next in course order, then the rest of the path for this topic.
+  const mods = bundledModules();
+  const index = lessonIndex(mods, bundledLessons());
+  const here = `${parsed.moduleId}/${parsed.path}`;
+  const { prev, next } = neighbours(index, here);
+  const links = topicLinks(mods, parsed.moduleId);
+  const badge = el('span', { class: 'read-badge' }, '✓ Read');
+  badge.hidden = !isRead(deps.progress(), here);
+  const end = el('div', { class: 'lesson-end' });
+  const footer = el('nav', { class: 'lesson-foot', 'aria-label': 'Where next' },
+    el('div', { class: 'lesson-step' },
+      prev ? el('a', { href: `#/lesson/${prev.ref}` }, `← ${prev.title}`) : el('span', {}),
+      next ? el('a', { href: `#/lesson/${next.ref}`, class: 'lesson-next' }, `${next.title} →`) : el('span', {})),
+    el('p', { class: 'lesson-after' }, `More on ${mod.def.title}: `,
+      links.practice ? el('a', { href: links.practice }, 'Practice') : '', links.practice && links.exercises ? ' · ' : '',
+      links.exercises ? el('a', { href: links.exercises }, 'Exercises') : ''));
+
   host.replaceChildren(
     el('p', { class: 'note' }, el('a', { href: '#/lessons' }, 'Lessons'), ` › ${mod.def.title}`),
-    el('h2', {}, lesson.meta.title ?? parsed.path), body,
-    ...(pool.length ? [el('p', {}, quizBtn)] : []), quiz);
+    el('h2', {}, lesson.meta.title ?? parsed.path, ' ', badge), body, end,
+    ...(pool.length ? [el('p', {}, quizBtn)] : []), quiz, footer);
+
+  // Reaching the end of the page counts as read (also true at once for a lesson short enough to fit on screen).
+  const markRead = (): void => { const p = deps.progress(); if (!isRead(p, here)) deps.save(withRead(p, here, new Date())); badge.hidden = false; };
+  if (typeof IntersectionObserver !== 'undefined') {
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { markRead(); io.disconnect(); } });
+    io.observe(end); cleanups.push(() => io.disconnect());
+  } else markRead();
 
   if (parsed.anchor) document.getElementById(`sec-${parsed.anchor}`)?.scrollIntoView();
 
