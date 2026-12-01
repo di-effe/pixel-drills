@@ -39,10 +39,10 @@ describe('scheduler', () => {
   });
   it('a new learner gets the first playable module (M00 is a placeholder with < 3 sources)', () => {
     const cur = currentModule(modules, sources, emptyProgress());
-    expect(cur?.id).toBe('m05-shading');
+    expect(cur?.id).toBe('m01-lines');
     const p = plan(emptyProgress());
     expect(p).toHaveLength(10);
-    for (const x of p) expect(x.skill.startsWith('shading.')).toBe(true);
+    for (const x of p) expect(x.skill.startsWith('lines.')).toBe(true);
   });
   it('splits roughly 60/30/10 when there are due skills and older skills', () => {
     const progress: Progress = {

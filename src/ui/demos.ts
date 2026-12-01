@@ -1,6 +1,9 @@
 import { Registry } from '../core/registry';
+import { createRng } from '../core/rng';
+import { ratioLabel } from '../graders/analysis/lines';
 import type { DemoParams } from '../core/markdown';
 import { drawToCanvas } from '../render/buffer';
+import { buildLine, LINE_SIZE, renderLinePixels, type Flaw } from '../render/lines';
 import { hsvToRgb } from '../render/colour';
 import { FORMS, type FormId } from '../render/forms';
 import { buildRamp } from '../render/ramp';
@@ -65,3 +68,47 @@ const lightStage: Demo = (host, params) => {
   return off;
 };
 demos.register('light-stage', lightStage);
+
+/**
+ * `line-playground`: pick a run ratio and see the line, its run lengths and its label (2:1, 3:1…).
+ * "Plant a jaggy" / "Plant a double" add one flaw so the learner sees how the run list breaks.
+ * params: ratio (start ratio, default 2).
+ */
+const RATIO_CHOICES = [1, 1.5, 2, 3, 4];
+const linePlayground: Demo = (host, params) => {
+  let ratio = typeof params.ratio === 'number' && RATIO_CHOICES.includes(params.ratio) ? params.ratio : 2;
+  let flaw: Flaw = 'none';
+  const canvas = el('canvas', { class: 'px-main demo-canvas', role: 'img', 'aria-label': 'A pixel line' });
+  const small = el('canvas', { class: 'px-preview', role: 'img', 'aria-label': '1x preview' });
+  const preview = el('div', { class: 'px-preview-wrap' }, small, el('span', {}, '1×'));
+  const runsText = el('p', { class: 'note', 'aria-live': 'polite' });
+  const ratioBtns = RATIO_CHOICES.map((r) => el('button', { type: 'button', onclick: () => { ratio = r; draw(); } }, r === 1 ? '1:1' : `${r}:1`));
+  const flawBtns: [Flaw, string][] = [['none', 'Clean line'], ['long', 'Plant a jaggy'], ['double', 'Plant a double']];
+  const flawEls = flawBtns.map(([f, text]) => el('button', { type: 'button', onclick: () => { flaw = f; draw(); } }, text));
+
+  const draw = (): void => {
+    // The same seed each time, so only the chosen ratio and flaw change what you see.
+    const rng = createRng(7);
+    let line = undefined as ReturnType<typeof buildLine>;
+    for (let i = 0; i < 40 && !line; i++) line = buildLine(rng, { length: 26, ratio, flaw, layout: { steep: false, flipX: false, flipY: false } });
+    if (!line) return;
+    const img = renderLinePixels({ bg: '#2a2f45', fg: '#f2d16b', pixels: line.pixels.map((p) => [p.x, p.y]) });
+    for (const p of line.flawPixels) img.set(p.x, p.y, [255, 110, 90]);
+    drawToCanvas(canvas, img, zoom.large ? Math.floor(256 / LINE_SIZE) : 1);
+    drawToCanvas(small, img, 1);
+    preview.hidden = !zoom.large;
+    const shown = line.runs.slice(0, 10).join(', ') + (line.runs.length > 10 ? ' …' : '');
+    runsText.textContent = `Run lengths: ${shown} (ratio ${ratioLabel(line.runs)}).` +
+      (flaw === 'none' ? ' One steady rhythm.' : flaw === 'long' ? ' The red run breaks the rhythm.' : ' The red pixel is a double: an extra pixel that thickens the line.');
+    ratioBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(RATIO_CHOICES[i] === ratio)));
+    flawEls.forEach((b, i) => b.setAttribute('aria-pressed', String(flawBtns[i]![0] === flaw)));
+  };
+  host.append(el('div', { class: 'demo line-playground' },
+    el('div', { class: 'px-figure' }, canvas, preview),
+    el('div', { class: 'controls', role: 'group', 'aria-label': 'Run ratio' }, ...ratioBtns),
+    el('div', { class: 'controls', role: 'group', 'aria-label': 'Flaw' }, ...flawEls),
+    runsText));
+  draw();
+  return zoom.subscribe(draw);
+};
+demos.register('line-playground', linePlayground);
