@@ -188,3 +188,25 @@
       b: "Shrinking everything leaves details too small to read."
       c: "The small shapes are usually the least important ones."
       d: "Single-pixel details turn into noise at this size."
+
+- id: circle-trim-corners
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 1
+  prompt: "This {size} px circle started as a square. What was done to the square?"
+  slots: { size: ["5"] }
+  figure: { renderer: lines-figure, params: { art: [".xxx.", "xxxxx", "xxxxx", "xxxxx", ".xxx."] } }
+  options:
+    - { id: a, text: "The four corner pixels were removed", correct: true }
+    - { id: b, text: "Extra pixels were added outside each side" }
+    - { id: c, text: "The centre pixel was removed" }
+    - { id: d, text: "The edges were blurred with grey pixels" }
+  answers: { "5": a }
+  variants:
+    - prompt: "Look at this {size} px circle. Which step turns a square into it?"
+  explain:
+    correct: "At small sizes a circle is a square with its corners trimmed. The straight runs stay on each side and the corners step in, which keeps the shape symmetric."
+    perOption:
+      b: "Adding pixels outside makes the shape bigger and bumpy, not rounder."
+      c: "A hole in the centre makes a ring, not a rounder filled shape."
+      d: "Grey pixels are anti-aliasing, a later technique. The round outline here comes from the pixel positions alone."
