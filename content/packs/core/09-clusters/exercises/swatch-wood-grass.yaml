@@ -1,0 +1,18 @@
+id: swatch-wood-grass
+title: Wood and grass swatches
+skills: [texture.materials, clusters.clean]
+canvas: { w: 32, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw two 16x16 swatches side by side: wood on the left, grass on the right. Each uses its own ramp of three or four colours.
+  Wood needs long grain lines in one direction. Grass needs short upright blades with lighter tips. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 6 }
+rubric:
+  - "The wood grain runs one way, in lines of uneven length"
+  - "The grass blades are upright and not scattered randomly"
+  - "Neither swatch is louder than it needs to be"
+reviewPrompt: |
+  Critique these two material swatches: do they read as wood and grass at 1x, and are the clusters clean?

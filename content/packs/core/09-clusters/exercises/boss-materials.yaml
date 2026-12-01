@@ -1,0 +1,17 @@
+id: boss-materials
+title: "Boss: four material swatches"
+skills: [texture.materials, clusters.clean, clusters.orphans]
+canvas: { w: 64, h: 16 }
+palette: any, max 14 colours
+brief: |
+  Draw four 16x16 swatches in a row: wood, metal, stone and grass. Each uses at most three or four colours and a clearly different mark structure.
+  Use at most fourteen colours in total, and no orphan pixels except on purpose. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 14 }
+  - { grader: orphans, max: 4 }
+rubric:
+  - "Each material reads from its structure first, then its colour"
+  - "The four swatches share one texture scale"
+reviewPrompt: |
+  Check whether the four materials are distinguishable at 1x, and judge cluster cleanliness.

@@ -1,0 +1,17 @@
+id: water-ripples
+title: Water ripples
+skills: [texture.materials, texture.noise-control]
+canvas: { w: 24, h: 16 }
+palette: any, max 4 colours
+brief: |
+  Draw a 24x16 patch of water: a mid-blue base with short, light horizontal ripples, staggered row to row. Keep the contrast low so the water stays quiet.
+  Use at most four colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+  - { grader: orphans, max: 2 }
+rubric:
+  - "Ripples are short, horizontal and staggered, not aligned in columns"
+  - "The ripple colour is close to the base, not a harsh white"
+reviewPrompt: |
+  Do the ripples read as water at 1x, and is the contrast low enough to stay in the background?

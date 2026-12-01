@@ -1,0 +1,17 @@
+id: swatch-metal-stone
+title: Metal and stone swatches
+skills: [texture.materials, clusters.clean]
+canvas: { w: 32, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw two 16x16 swatches: metal on the left, stone blocks on the right. Metal is mostly smooth, with high contrast and a sharp highlight. Stone is a block grid with half-block offsets between rows.
+  Use at most eight colours. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: orphans, max: 6 }
+rubric:
+  - "The metal has a sharp highlight and large smooth areas"
+  - "The stone rows are offset by half a block"
+reviewPrompt: |
+  Do these read as metal and stone at 1x? Comment on highlight, grid and cluster cleanliness.

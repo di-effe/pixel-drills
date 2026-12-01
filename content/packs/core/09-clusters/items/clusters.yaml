@@ -1,0 +1,681 @@
+# M09 authored items: clusters, orphans, noise control, materials.
+
+- id: cluster-definition
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 1
+  prompt: "What is a cluster in pixel art?"
+  options:
+    - { id: a, text: "A group of same-coloured pixels that touch by their sides", correct: true }
+    - { id: b, text: "Any two pixels of the same colour anywhere in the image" }
+    - { id: c, text: "A group of pixels drawn with one tool stroke" }
+    - { id: d, text: "All pixels that use one palette colour" }
+  explain:
+    correct: "Clusters are the building blocks of pixel art. Their shape is what the eye reads."
+    perOption:
+      b: "Touching matters: scattered same-colour pixels are not a cluster."
+      c: "The tool is irrelevant. Contact between pixels defines a cluster."
+      d: "That would be the whole colour layer, not a cluster."
+
+- id: cluster-diagonal
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 2
+  prompt: "Two pixels of the same colour touch only at their corners. How many clusters are they?"
+  options:
+    - { id: a, text: "One, because they touch" }
+    - { id: b, text: "Two, because a cluster needs contact by a side", correct: true }
+    - { id: c, text: "Zero, because they are too small" }
+    - { id: d, text: "It depends on the colour" }
+  explain:
+    correct: "By 4-connectivity, corner contact does not join pixels. Each stays a weak one-pixel cluster."
+    perOption:
+      a: "Corner contact does not count."
+      c: "Each is a cluster of one pixel, but a poor one."
+      d: "Colour is already the same; side contact is what is missing."
+
+- id: orphan-definition
+  type: mcq
+  skills: [clusters.orphans]
+  difficulty: 1
+  prompt: "What is an orphan pixel?"
+  options:
+    - { id: a, text: "A pixel at the edge of the canvas" }
+    - { id: b, text: "The last pixel placed in a drawing" }
+    - { id: c, text: "A pixel whose colour differs from all eight neighbours", correct: true }
+    - { id: d, text: "A pixel with a different alpha value" }
+  explain:
+    correct: "It joins no cluster, so it reads as noise."
+    perOption:
+      a: "Position is irrelevant."
+      b: "Order of drawing does not matter."
+      d: "Orphans are about colour neighbours, not alpha."
+
+- id: orphan-corner
+  type: mcq
+  skills: [clusters.orphans]
+  difficulty: 2
+  prompt: "A pixel has a same-coloured neighbour only at a corner. Is it an orphan?"
+  options:
+    - { id: a, text: "Yes, always" }
+    - { id: b, text: "Yes, because corners do not touch" }
+    - { id: c, text: "Only on a transparent background" }
+    - { id: d, text: "No: by the eight-neighbour rule it is not, but it is still a weak cluster", correct: true }
+  explain:
+    correct: "The orphan rule checks all eight neighbours, so a corner contact saves it from that label. It still tends to look loose."
+    perOption:
+      a: "The eight-neighbour rule counts corners."
+      b: "Corners are counted for orphans."
+      c: "Background does not change the rule."
+
+- id: orphan-fix
+  type: mcq
+  skills: [clusters.orphans]
+  difficulty: 1
+  prompt: "You find an orphan pixel you did not intend. What do you do?"
+  options:
+    - { id: a, text: "Remove it, or grow it into a cluster of at least three pixels", correct: true }
+    - { id: b, text: "Make it brighter" }
+    - { id: c, text: "Add a second orphan next to it, diagonally" }
+    - { id: d, text: "Leave it, since one pixel never matters" }
+  explain:
+    correct: "Both fixes give the pixel a place in a cluster."
+    perOption:
+      b: "That makes the noise louder."
+      c: "Two diagonal pixels are still two weak clusters."
+      d: "Single stray pixels are among the most visible mistakes at 1x."
+
+- id: orphan-intended
+  type: mcq
+  skills: [clusters.orphans]
+  difficulty: 2
+  prompt: "When is a lone pixel acceptable?"
+  options:
+    - { id: a, text: "Never" }
+    - { id: b, text: "When it is deliberate, like a star, a spark or an eye highlight", correct: true }
+    - { id: c, text: "Whenever it is a dark colour" }
+    - { id: d, text: "When it is at the canvas edge" }
+  explain:
+    correct: "A single pixel can be a design choice. The difference is intent and consistency."
+    perOption:
+      a: "Stars and highlights prove otherwise."
+      c: "Colour does not decide it."
+      d: "Edge position is not a reason."
+
+- id: orphan-vs-noise
+  type: mcq
+  skills: [clusters.orphans]
+  difficulty: 2
+  prompt: "What does a scattering of orphan pixels over a surface do to it?"
+  options:
+    - { id: a, text: "It looks like a smooth gradient" }
+    - { id: b, text: "It makes the surface look sharper" }
+    - { id: c, text: "It looks like static or dirt", correct: true }
+    - { id: d, text: "It makes the colour count lower" }
+  explain:
+    correct: "Orphans are noise by definition. In bulk, they cover the form with speckle."
+    perOption:
+      a: "That needs a dither, not random orphans."
+      b: "It makes it look dirty."
+      d: "It does not change the colour count."
+
+- id: cluster-size
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 2
+  prompt: "Why should most clusters be at least three pixels big?"
+  options:
+    - { id: a, text: "Because the palette needs three colours" }
+    - { id: b, text: "Because editors cannot draw smaller ones" }
+    - { id: c, text: "Because three-pixel clusters are brighter" }
+    - { id: d, text: "Smaller ones barely read as a shape at 1x and look like noise", correct: true }
+  explain:
+    correct: "Three pixels joined by sides make a visible mark. One or two pixels are specks."
+    perOption:
+      a: "Cluster size and palette are different."
+      b: "They can."
+      c: "Size does not change brightness."
+
+- id: cluster-ragged
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 3
+  prompt: "A highlight blob has small single-pixel bumps on its edge. What does that cause?"
+  options:
+    - { id: a, text: "The edge looks ragged and dirty", correct: true }
+    - { id: b, text: "It looks more detailed and polished" }
+    - { id: c, text: "Nothing, bumps are always hidden" }
+    - { id: d, text: "It reduces the colour count" }
+  explain:
+    correct: "Bumps break the cluster's clean outline. Smooth, compact shapes read better."
+    perOption:
+      b: "At 1x it looks messy."
+      c: "They show up at 1x."
+      d: "The colour count is the same."
+
+- id: cluster-hole
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 3
+  prompt: "A one-pixel hole sits inside a shadow cluster. What is the usual fix?"
+  options:
+    - { id: a, text: "Add three more holes for balance" }
+    - { id: b, text: "Fill it, unless the hole is meant as a detail", correct: true }
+    - { id: c, text: "Change the whole cluster to another colour" }
+    - { id: d, text: "Leave it, since holes add texture" }
+  explain:
+    correct: "A stray hole is noise inside a shape. Filling it makes the cluster solid."
+    perOption:
+      a: "That adds noise."
+      c: "The hole is the issue, not the colour."
+      d: "Accidental holes read as errors."
+
+- id: cluster-bridge
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 3
+  prompt: "Two clusters of the same colour are joined by a thin one-pixel bridge. What does it do?"
+  options:
+    - { id: a, text: "It makes both clusters sharper" }
+    - { id: b, text: "It is the correct way to connect shapes" }
+    - { id: c, text: "It merges them into one odd shape and blurs their outlines", correct: true }
+    - { id: d, text: "It reduces orphan pixels" }
+  explain:
+    correct: "A thin bridge makes two clear shapes read as a blob with a tail."
+    perOption:
+      a: "It does the opposite."
+      b: "Usually a gap is cleaner."
+      d: "It changes how the clusters join, not orphans."
+
+- id: cluster-decision
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 2
+  prompt: "Before placing a pixel in a texture, what should you ask?"
+  options:
+    - { id: a, text: "Which colour is closest on the palette?" }
+    - { id: b, text: "Can anyone see it at 4x zoom?" }
+    - { id: c, text: "Is it random enough?" }
+    - { id: d, text: "Which cluster does it belong to?", correct: true }
+  explain:
+    correct: "Thinking in clusters avoids stray pixels and gives the texture shapes."
+    perOption:
+      a: "That helps colour, not structure."
+      b: "Judge at 1x, and by shape."
+      c: "Randomness is what makes noise."
+
+- id: noise-definition
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 1
+  prompt: "In pixel art, noise is..."
+  options:
+    - { id: a, text: "Pixels placed with no pattern: clumps, gaps and orphans", correct: true }
+    - { id: b, text: "Any texture at all" }
+    - { id: c, text: "Audio from the game" }
+    - { id: d, text: "A smooth gradient" }
+  explain:
+    correct: "It contains no readable shapes, so it looks dirty."
+    perOption:
+      b: "Controlled texture is not noise."
+      c: "Not relevant to the image."
+      d: "That is the opposite of noise."
+
+- id: noise-bad
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 2
+  prompt: "Why is random speckle a weak way to texture a surface?"
+  options:
+    - { id: a, text: "Because random dots use too many colours" }
+    - { id: b, text: "It has no shapes to read, so it looks like static", correct: true }
+    - { id: c, text: "Because the dots are too big" }
+    - { id: d, text: "Because it cannot be animated" }
+  explain:
+    correct: "Texture needs repeated cluster shapes, not random dots."
+    perOption:
+      a: "The colours can be the same two."
+      c: "Size is not the main issue."
+      d: "The problem is how it looks, not animation."
+
+- id: noise-control
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 2
+  prompt: "What makes a texture controlled and not noisy?"
+  options:
+    - { id: a, text: "As many different pixels as possible" }
+    - { id: b, text: "A single flat colour" }
+    - { id: c, text: "A few repeated cluster shapes with varied size and spacing", correct: true }
+    - { id: d, text: "Pure randomness at every pixel" }
+  explain:
+    correct: "Repetition gives the eye a pattern. Variation keeps it natural."
+    perOption:
+      a: "That is closer to noise."
+      b: "That has no texture."
+      d: "That is noise by definition."
+
+- id: noise-contrast
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 3
+  prompt: "A rock texture is louder than the rock's own shape. What is the fix?"
+  options:
+    - { id: a, text: "Raise the contrast of the texture" }
+    - { id: b, text: "Add more random speckle" }
+    - { id: c, text: "Remove the outline" }
+    - { id: d, text: "Lower the texture contrast or density", correct: true }
+  explain:
+    correct: "Texture should be quieter than the form it sits on."
+    perOption:
+      a: "That makes it louder."
+      b: "That makes it noisier."
+      c: "The outline is not the problem."
+
+- id: noise-density
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 3
+  prompt: "What happens when you add more and more texture marks to a surface?"
+  options:
+    - { id: a, text: "At some point it turns into noise and flattens the form", correct: true }
+    - { id: b, text: "It always looks richer" }
+    - { id: c, text: "The form gets clearer" }
+    - { id: d, text: "The colour count falls" }
+  explain:
+    correct: "More is not better. Enough marks to suggest the material, then stop."
+    perOption:
+      b: "It reaches a limit."
+      c: "The texture hides it."
+      d: "Colour count is not affected."
+
+- id: noise-scale
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 3
+  prompt: "Why keep the same texture scale across one scene?"
+  options:
+    - { id: a, text: "Because the editor requires it" }
+    - { id: b, text: "Mixed scales look inconsistent, like different pixel sizes", correct: true }
+    - { id: c, text: "Because it saves memory" }
+    - { id: d, text: "It is not important" }
+  explain:
+    correct: "The eye reads texture size as distance and as pixel density."
+    perOption:
+      a: "Editors do not."
+      c: "Memory is not the reason."
+      d: "Mixed texture scale breaks the style."
+
+- id: noise-at-1x
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 2
+  prompt: "How do you judge whether a texture is too noisy?"
+  options:
+    - { id: a, text: "Zoom in to 800% and look closely" }
+    - { id: b, text: "Count the colours" }
+    - { id: c, text: "View it at 1x, as a player would see it", correct: true }
+    - { id: d, text: "Ask whether it is random enough" }
+  explain:
+    correct: "Zoomed in, noise can look rich. At 1x it becomes obvious static."
+    perOption:
+      a: "Zoomed views hide the problem."
+      b: "Colour count does not tell you."
+      d: "Random is the problem."
+
+- id: material-wood
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 1
+  prompt: "Which marks suggest wood?"
+  options:
+    - { id: a, text: "A grid of offset blocks" }
+    - { id: b, text: "Short upright blades" }
+    - { id: c, text: "Short staggered horizontal dashes" }
+    - { id: d, text: "Long thin grain lines running one way, with uneven lengths", correct: true }
+  explain:
+    correct: "Grain is the structure that carries wood."
+    perOption:
+      a: "That is brick or stone."
+      b: "That is grass."
+      c: "That is closer to water ripples."
+
+- id: material-brick
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 1
+  prompt: "What is the key structure of brick or stone blocks?"
+  options:
+    - { id: a, text: "A grid of mortar lines with each row offset by half a block", correct: true }
+    - { id: b, text: "Long grain lines in one direction" }
+    - { id: c, text: "Random dots in clumps" }
+    - { id: d, text: "Rows of blocks stacked exactly above each other" }
+  explain:
+    correct: "The offset is what makes it read as laid blocks."
+    perOption:
+      b: "That is wood."
+      c: "That is noise or rough stone."
+      d: "Aligned rows look like a tile grid, not laid brick."
+
+- id: material-grass
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 1
+  prompt: "Which marks suggest grass?"
+  options:
+    - { id: a, text: "Long horizontal lines" }
+    - { id: b, text: "Short upright blades with lighter tips on a darker base", correct: true }
+    - { id: c, text: "A grid of lines" }
+    - { id: d, text: "Smooth flat colour" }
+  explain:
+    correct: "Blades give grass its direction and a lighter tip suggests light catching them."
+    perOption:
+      a: "That is wood."
+      c: "That is brick."
+      d: "That is closer to metal or plastic."
+
+- id: material-water
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 2
+  prompt: "Which marks suggest water?"
+  options:
+    - { id: a, text: "Vertical blades" }
+    - { id: b, text: "A regular block grid" }
+    - { id: c, text: "Short, staggered, light horizontal ripples on a darker base", correct: true }
+    - { id: d, text: "One long straight line" }
+  explain:
+    correct: "Ripples are broken horizontal lines, shifted from row to row."
+    perOption:
+      a: "That is grass."
+      b: "That is brick."
+      d: "That is closer to a wood grain or a horizon."
+
+- id: material-metal
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 2
+  prompt: "What most clearly marks a metal surface?"
+  options:
+    - { id: a, text: "Soft, low-contrast speckle" }
+    - { id: b, text: "Long uneven grain" }
+    - { id: c, text: "Short blades" }
+    - { id: d, text: "High contrast: a sharp highlight and smooth areas with little texture", correct: true }
+  explain:
+    correct: "Metal reflects light, so it shows crisp highlights and little surface noise."
+    perOption:
+      a: "That reads more like stone or cloth."
+      b: "That is wood."
+      c: "That is grass."
+
+- id: material-colour
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 2
+  prompt: "A swatch has the right grain for wood but is blue. What does it read as?"
+  options:
+    - { id: a, text: "Still wood, because structure carries the material", correct: true }
+    - { id: b, text: "Water, because it is blue" }
+    - { id: c, text: "Metal" }
+    - { id: d, text: "It reads as nothing" }
+  explain:
+    correct: "Colour helps, but the shapes of the marks decide the material."
+    perOption:
+      b: "Colour alone does not make water."
+      c: "Metal needs a highlight and smooth areas."
+      d: "Structure still reads."
+
+- id: material-structure
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 2
+  prompt: "Which carries a material more strongly, mark structure or colour?"
+  options:
+    - { id: a, text: "Colour, always" }
+    - { id: b, text: "Mark structure", correct: true }
+    - { id: c, text: "They are exactly equal" }
+    - { id: d, text: "Neither: it is the outline" }
+  explain:
+    correct: "A correct structure survives a colour change. A wrong structure does not survive a right colour."
+    perOption:
+      a: "A colour change does not break wood grain."
+      c: "Structure is the stronger cue."
+      d: "The outline is separate from the material."
+
+- id: material-glass
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "How can you suggest glass in a few pixels?"
+  options:
+    - { id: a, text: "A heavy texture of dots" }
+    - { id: b, text: "A thick black grid" }
+    - { id: c, text: "A small bright highlight and a lighter, lower-contrast body", correct: true }
+    - { id: d, text: "Long grain lines" }
+  explain:
+    correct: "Glass is read from highlights and a see-through feel."
+    perOption:
+      a: "That reads as rough stone."
+      b: "That reads as a window frame or a grate."
+      d: "That is wood."
+
+- id: material-cloth
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "What can a regular line pattern from dithering suggest?"
+  options:
+    - { id: a, text: "Water" }
+    - { id: b, text: "Grass" }
+    - { id: c, text: "Polished metal" }
+    - { id: d, text: "Woven cloth or scanlines", correct: true }
+  explain:
+    correct: "Stripes give a woven look. Use them on purpose and keep them regular."
+    perOption:
+      a: "Water needs staggered dashes."
+      b: "Grass needs upright blades."
+      c: "Metal is mostly smooth."
+
+- id: material-brick-wrong
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "A brick wall has its block joints lined up in columns. What is wrong?"
+  options:
+    - { id: a, text: "The rows are not offset, so it reads as a tile grid, not laid brick", correct: true }
+    - { id: b, text: "Nothing: that is how bricks are laid" }
+    - { id: c, text: "The mortar is too dark" }
+    - { id: d, text: "There are too many colours" }
+  explain:
+    correct: "Offsetting rows is what makes it brick."
+    perOption:
+      b: "Real brick is staggered."
+      c: "Joint alignment is the issue."
+      d: "Colour count is not the problem."
+
+- id: material-grass-sparse
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "Grass blades are scattered at random angles and positions with no direction. What is the effect?"
+  options:
+    - { id: a, text: "It looks more natural" }
+    - { id: b, text: "It looks like noise instead of grass", correct: true }
+    - { id: c, text: "It looks like water" }
+    - { id: d, text: "It looks like brick" }
+  explain:
+    correct: "Blades need a shared direction and rough spacing."
+    perOption:
+      a: "It looks messy."
+      c: "Water has horizontal ripples."
+      d: "Brick is a grid."
+
+- id: material-scale
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "A wood grain has lines 1 px apart on a 16x16 swatch. What problem might this cause?"
+  options:
+    - { id: a, text: "It looks perfect at every size" }
+    - { id: b, text: "It makes the swatch seamless" }
+    - { id: c, text: "It becomes busy and reads as noise or stripes", correct: true }
+    - { id: d, text: "It lowers the colour count" }
+  explain:
+    correct: "At small sizes, very tight lines blur into noise. Space them out."
+    perOption:
+      a: "The tight spacing makes it busy."
+      b: "Seamlessness depends on the edges."
+      d: "The colours are the same."
+
+- id: material-highlight
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "Why does metal have fewer texture marks than stone?"
+  options:
+    - { id: a, text: "Metal needs fewer colours" }
+    - { id: b, text: "Stone must always have more colours" }
+    - { id: c, text: "It makes drawing quicker only" }
+    - { id: d, text: "Metal's smooth surface shows large flat areas and sharp highlights, not rough detail", correct: true }
+  explain:
+    correct: "Texture level is a material clue. Smooth things look smooth."
+    perOption:
+      a: "The colour count is not the reason."
+      b: "Colour count is not the point."
+      c: "The reason is how the material looks."
+
+- id: material-shared-scale
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "You draw wood, brick and grass swatches for one scene. Why match their mark sizes?"
+  options:
+    - { id: a, text: "So the materials look like part of the same world", correct: true }
+    - { id: b, text: "So they use the same colours" }
+    - { id: c, text: "Because the engine requires it" }
+    - { id: d, text: "It makes them seamless" }
+  explain:
+    correct: "Different mark sizes look like different pixel densities."
+    perOption:
+      b: "Colours can differ."
+      c: "It does not."
+      d: "Seamlessness is about edges."
+
+- id: material-start
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 2
+  prompt: "You are texturing a new material. What do you decide first?"
+  options:
+    - { id: a, text: "The exact colours" }
+    - { id: b, text: "The structure of its marks, then the colours", correct: true }
+    - { id: c, text: "The number of orphan pixels" }
+    - { id: d, text: "The file format" }
+  explain:
+    correct: "The structure decides how it reads. Colour comes second."
+    perOption:
+      a: "Colour is secondary."
+      c: "You want few."
+      d: "It does not affect the design."
+
+- id: noise-vs-texture
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 3
+  prompt: "What is the difference between noise and texture?"
+  options:
+    - { id: a, text: "Texture uses more colours" }
+    - { id: b, text: "Noise is always darker" }
+    - { id: c, text: "Texture has repeated, readable cluster shapes. Noise has none.", correct: true }
+    - { id: d, text: "There is no difference" }
+  explain:
+    correct: "The line is shape and pattern, not the amount of detail."
+    perOption:
+      a: "Both can use the same."
+      b: "Brightness does not decide it."
+      d: "There is, and the eye sees it."
+
+- id: cluster-edge
+  type: mcq
+  skills: [clusters.clean]
+  difficulty: 2
+  prompt: "A shadow cluster has a clean, smooth outline. What does that tell the viewer?"
+  options:
+    - { id: a, text: "The colour is too dark" }
+    - { id: b, text: "The sprite has too few colours" }
+    - { id: c, text: "The sprite is blurry" }
+    - { id: d, text: "The shape is deliberate and the form is readable", correct: true }
+  explain:
+    correct: "Smooth, compact outlines read as intended shapes."
+    perOption:
+      a: "Outline smoothness is not about darkness."
+      b: "The colour count is unrelated."
+      c: "Clean outlines are crisp, the opposite of blur."
+
+- id: orphan-check
+  type: mcq
+  skills: [clusters.orphans]
+  difficulty: 2
+  prompt: "How do you check a pixel for being an orphan?"
+  options:
+    - { id: a, text: "Look at all eight neighbours: none shares its colour", correct: true }
+    - { id: b, text: "Look only at the pixel above" }
+    - { id: c, text: "Check only the left and right pixels" }
+    - { id: d, text: "Compare it to the palette" }
+  explain:
+    correct: "The check includes corners. Any same-coloured neighbour means it is part of a cluster."
+    perOption:
+      b: "One neighbour is not enough."
+      c: "Four-side and corner neighbours all count."
+      d: "Orphans depend on neighbours, not the palette."
+
+- id: noise-dither-link
+  type: mcq
+  skills: [texture.noise-control]
+  difficulty: 3
+  prompt: "Dither, when done well, differs from noise because..."
+  options:
+    - { id: a, text: "Dither uses more colours" }
+    - { id: b, text: "It follows a regular pattern, so the eye reads a tone", correct: true }
+    - { id: c, text: "Noise is regular and dither is random" }
+    - { id: d, text: "They are exactly the same" }
+  explain:
+    correct: "Both use single pixels, but dither has a repeating structure."
+    perOption:
+      a: "Both use two colours here."
+      c: "It is the other way round."
+      d: "They look quite different."
+
+- id: material-sand
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 3
+  prompt: "Which marks suggest sand?"
+  options:
+    - { id: a, text: "Bold high-contrast stripes" }
+    - { id: b, text: "A grid of blocks" }
+    - { id: c, text: "Sparse, soft-contrast dots with a few small clusters, on a light base", correct: true }
+    - { id: d, text: "Long grain lines" }
+  explain:
+    correct: "Sand is a quiet, fine texture. It reads from low contrast and sparse specks."
+    perOption:
+      a: "That reads as cloth or a pattern."
+      b: "That is brick."
+      d: "That is wood."
+
+- id: material-fur
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 4
+  prompt: "How do you suggest fur in a few pixels?"
+  options:
+    - { id: a, text: "A regular block grid" }
+    - { id: b, text: "Random dots with no direction" }
+    - { id: c, text: "Large flat colour" }
+    - { id: d, text: "Short strokes in one direction, with a lighter tip, following the form", correct: true }
+  explain:
+    correct: "Direction and tips give the fur its flow."
+    perOption:
+      a: "That is brick."
+      b: "That is noise."
+      c: "That is a flat surface."

@@ -1,0 +1,17 @@
+id: orphan-cleanup
+title: Clean up a noisy texture
+skills: [clusters.orphans, texture.noise-control]
+canvas: { w: 16, h: 16 }
+palette: any, max 3 colours
+brief: |
+  Fill a 16x16 canvas with a rough two-tone texture (rock, sand or bark) using random-looking dots. Then clean it: remove every orphan pixel or grow it into a cluster of at least three pixels.
+  Use at most three colours. Export the cleaned version as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 3 }
+  - { grader: orphans, max: 0 }
+rubric:
+  - "The texture still reads as the material you chose"
+  - "Every light mark is a cluster of at least three pixels"
+reviewPrompt: |
+  Is the texture clean of orphan pixels while still reading as a material?
