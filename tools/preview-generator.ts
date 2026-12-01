@@ -51,7 +51,7 @@ import { toDisplay as require_toDisplay } from '../src/ui/mini-editor-model';
 
 function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
   if (id === 'light-direction') return renderImage((q.payload as DirRingPayload).image);
-  if (id === 'tone-click' || id === 'line-ratio-jaggies' || id === 'doubles-click' || id === 'curve-click-bump' || id === 'circle-click-bump' || id === 'outline-doubles-click' || id === 'aa-click-missing' || id === 'orphans-click') {
+  if (id === 'tone-click' || id === 'line-ratio-jaggies' || id === 'doubles-click' || id === 'curve-click-bump' || id === 'circle-click-bump' || id === 'outline-doubles-click' || id === 'aa-click-missing' || id === 'orphans-click' || id === 'seam-spot') {
     // The target area is tinted bright green so the sheet shows what the answer is.
     const img = renderImage((q.payload as import('../src/questions/click-pixel').ClickPixelPayload).image).scaled(1);
     for (const px of (q.answer as import('../src/questions/click-pixel').ClickPixelAnswer).regions[0]!) img.set(px.x, px.y, [40, 255, 120]);
@@ -68,7 +68,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return out;
   }
   if (id === 'shading-spot-error' || id === 'light-elevation') return renderImage((q.payload as SpotErrorPayload).image);
-  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
+  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;
     const imgs = p.options.map((o) => renderImage(o.image));
