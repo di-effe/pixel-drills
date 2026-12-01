@@ -21,3 +21,9 @@ generators:
     skills: [shading.light-direction, shading.pillow]
   - id: shading-spot-error
     skills: [shading.pillow, shading.banding, shading.core-shadow, shading.reflected, shading.cast-shadow]
+  - id: tone-click
+    skills: [shading.forms, shading.core-shadow, shading.reflected, shading.cast-shadow]
+  - id: multi-object-consistency
+    skills: [shading.multiple-lights, shading.light-direction]
+  - id: light-elevation
+    skills: [shading.light-direction, shading.cast-shadow]
