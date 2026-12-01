@@ -17,6 +17,7 @@ import { ditherGoodBad, ditherIdentifyPattern, ditherPercentage } from './dither
 import { DITHER_ART, renderDither } from '../render/dither';
 import { materialIdentify, noiseAb, orphansClick } from './clusters';
 import { CLUSTER_ART, renderClusters } from '../render/clusters';
+import { iconReadabilityAb, itemSetInconsistent, itemSetPickFit } from './items';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { fixLine } from './fix-line';
@@ -66,6 +67,9 @@ generators.register('dither-good-bad', ditherGoodBad);
 generators.register('orphans-click', orphansClick);
 generators.register('noise-ab', noiseAb);
 generators.register('material-identify', materialIdentify);
+generators.register('item-set-inconsistent', itemSetInconsistent);
+generators.register('item-set-pick-fit', itemSetPickFit);
+generators.register('icon-readability-ab', iconReadabilityAb);
 generators.register('draw-circle', drawCircle);
 generators.register('draw-line-ratio', drawLineRatio);
 generators.register('anim-wrong-frame', animWrongFrame);
