@@ -293,18 +293,18 @@
   skills: [lines.straight, lines.jaggies, lines.doubles]
   difficulty: 2
   hint: "Tick every property you could check on the pixels: the rhythm of the runs, the corners, and how it looks at game size."
-  figure: { renderer: lines-figure, params: { runs: [2, 3, 2, 3, 2, 3] } }
+  figure: { renderer: lines-figure, params: { runs: [2, 3, 3, 3, 3, 2] } }
   prompt: "Select every property of a clean 1-px straight line."
   options:
     - { id: a, text: "One rhythm of runs from end to end (end runs excepted)", correct: true }
     - { id: b, text: "No extra pixels at L-corners", correct: true }
     - { id: c, text: "It reads as straight at 1× zoom", correct: true }
-    - { id: d, text: "Every run has a different length" }
+    - { id: d, text: "The run lengths change at random from one run to the next" }
     - { id: e, text: "It uses several shades so the steps blend" }
   explain:
     correct: "A clean line has a steady rhythm, no doubles and reads as straight at game size. Those three checks cover most line problems."
     perOption:
-      d: "Different lengths along the line means there is no rhythm: that reads as wobbly."
+      d: "Random lengths along the line mean there is no rhythm: that reads as wobbly. A regular pattern such as 2, 3, 2, 3 would still be a rhythm."
       e: "Blending steps with extra shades is anti-aliasing. It is a later technique and not part of a clean 1-px line."
 
 - id: straight-zoom
