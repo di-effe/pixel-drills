@@ -3,6 +3,7 @@
   type: mcq
   skills: [colour.temperature]
   difficulty: 1
+  hint: "Think of fire and sunsets. Which hue do you reach for to suggest heat?"
   prompt: "Which hue feels the warmest?"
   options:
     - { id: a, text: "Cyan" }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [colour.temperature]
   difficulty: 1
+  hint: "Think of ice and deep water. Which end of the colour wheel feels the opposite of fire?"
   prompt: "Which hue feels the coolest?"
   options:
     - { id: a, text: "Yellow" }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [colour.temperature]
   difficulty: 3
+  hint: "A grey can look warm or cool. What does that depend on, besides the colour itself?"
   prompt: "Why is colour temperature called relative?"
   options:
     - { id: a, text: "Because it changes with the sprite size" }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [colour.temperature]
   difficulty: 2
+  hint: "Shadows are lit by the sky, not by the sun. What temperature is the sky compared with direct sunlight?"
   prompt: "In a scene lit by a warm sun, what do shadows usually look like?"
   options:
     - { id: a, text: "Cooler than the lit areas", correct: true }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [colour.temperature]
   difficulty: 3
+  hint: "The eye likes contrast. How can a small amount of one temperature stand out in a mostly opposite scene?"
   prompt: "How can temperature help a focal point?"
   options:
     - { id: a, text: "Use only cool colours on the focal point" }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [colour.temperature]
   difficulty: 4
+  hint: "Green sits in the middle. Which of its neighbours does a particular green lean towards, and what is around it?"
   prompt: "Green is neither clearly warm nor clearly cool. What decides how it feels in a picture?"
   options:
     - { id: a, text: "Nothing: it is always neutral" }
@@ -105,6 +111,7 @@
   type: mcq
   skills: [colour.harmony]
   difficulty: 1
+  hint: "The name comes from 'similar'. Where on the colour wheel are similar hues?"
   prompt: "What is an analogous colour harmony?"
   options:
     - { id: a, text: "Hues that sit next to each other on the colour wheel", correct: true }
@@ -122,6 +129,7 @@
   type: mcq
   skills: [colour.harmony]
   difficulty: 1
+  hint: "Complementary means completing each other. Where on the wheel do you find the partner of a hue?"
   prompt: "What is a complementary colour harmony?"
   options:
     - { id: a, text: "Three hues 120 degrees apart" }
@@ -139,6 +147,7 @@
   type: mcq
   skills: [colour.harmony]
   difficulty: 2
+  hint: "Three hues, evenly spaced round a wheel. What angle is that between neighbours?"
   prompt: "How far apart are the hues in a triadic harmony?"
   options:
     - { id: a, text: "About 30 degrees" }
@@ -156,6 +165,7 @@
   type: mcq
   skills: [colour.harmony]
   difficulty: 3
+  hint: "It splits the complement in two. Which hues are used?"
   prompt: "What is a split-complementary harmony?"
   options:
     - { id: a, text: "One hue plus the two hues on either side of it" }
@@ -173,6 +183,7 @@
   type: mcq
   skills: [colour.harmony]
   difficulty: 3
+  hint: "Two strong opposites fight if they get equal space. How do you share the picture between them?"
   prompt: "In a complementary scheme, how should the two hues usually be used?"
   options:
     - { id: a, text: "Both at full saturation everywhere" }
@@ -190,6 +201,7 @@
   type: mcq
   skills: [colour.harmony]
   difficulty: 4
+  hint: "A perfect harmony of hues can still fail on another property. Which one, if all colours share it?"
   prompt: "A palette follows a perfect harmony, but its colours all have the same value. What is the likely result?"
   options:
     - { id: a, text: "It is hard to read: shapes merge in grey", correct: true }
@@ -207,6 +219,7 @@
   type: mcq
   skills: [colour.palette-limits]
   difficulty: 1
+  hint: "Fewer colours means fewer choices. What does that do to how well a game's art matches?"
   prompt: "Why do pixel artists work with a limited palette?"
   options:
     - { id: a, text: "It forces clear choices and makes everything in the game match", correct: true }
@@ -224,6 +237,7 @@
   type: mcq
   skills: [colour.palette-limits]
   difficulty: 2
+  hint: "Think of well-known retro palettes. Roughly how many colours did a small game use?"
   prompt: "Which palette size is a common choice for a whole small game?"
   options:
     - { id: a, text: "About 500 colours" }
@@ -241,6 +255,7 @@
   type: mcq
   skills: [colour.palette-limits]
   difficulty: 2
+  hint: "A ready-made palette belongs to someone. What does the author usually ask of you?"
   prompt: "You want a ready-made palette. What should you do when you use a free palette you found online?"
   options:
     - { id: a, text: "Rename it and hide the source" }
@@ -258,6 +273,7 @@
   type: mcq
   skills: [colour.palette-limits]
   difficulty: 3
+  hint: "Before adding a colour to a full palette, what could you try first with the ones you have?"
   prompt: "You need a new colour for one sprite and your palette is full. What is the best first step?"
   options:
     - { id: a, text: "Start a second palette" }
@@ -275,6 +291,7 @@
   type: mcq
   skills: [colour.palette-limits]
   difficulty: 4
+  hint: "Swapping colours is easy, but the look depends on lightness. Which property must still be in the right order?"
   prompt: "You swap a sprite's palette for a new one, keeping the same arrangement of colours. What should you check first?"
   options:
     - { id: a, text: "That the new palette has more colours" }
@@ -292,6 +309,7 @@
   type: mcq
   skills: [colour.saturation]
   difficulty: 3
+  hint: "Where does the eye go, to something vivid or to something calm? What helps the sprites most?"
   prompt: "Why do many games put saturated sprites on lower-saturation backgrounds?"
   options:
     - { id: a, text: "Because backgrounds cannot hold saturated colours" }
@@ -309,6 +327,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 4
+  hint: "A plain black outline looks flat on a coloured plant. What dark colour belongs to green?"
   prompt: "An outline colour for a green leaf: which is usually richer than plain black?"
   options:
     - { id: a, text: "A very dark, slightly blue-green", correct: true }
@@ -326,6 +345,7 @@
   type: mcq
   skills: [colour.ramps]
   difficulty: 3
+  hint: "A ramp should look like one material. What has happened to the hue between its steps?"
   prompt: "One ramp has its darkest step purple, its mid step orange and its lightest step green. What is wrong?"
   options:
     - { id: a, text: "Nothing: variety is always good" }
@@ -343,6 +363,7 @@
   type: mcq
   skills: [colour.ramps]
   difficulty: 2
+  hint: "A ramp is a row of steps. What order should their lightness have?"
   prompt: "Which ordering should the steps of a ramp follow?"
   options:
     - { id: a, text: "Random, to add variety" }
@@ -360,6 +381,7 @@
   type: mcq
   skills: [colour.saturation]
   difficulty: 4
+  hint: "Plain grey shadows turn skin muddy. Which direction do you shift the hue, and what do you keep?"
   prompt: "For a warm skin tone, how can you keep the shadow steps from turning muddy?"
   options:
     - { id: a, text: "Use the same colour as the highlight, darker" }
@@ -377,6 +399,7 @@
   type: mcq
   skills: [colour.hsv]
   difficulty: 2
+  hint: "Richer means more vivid, not lighter or darker. Which control sets how vivid?"
   prompt: "You want a colour to look richer without making it lighter or darker. Which control do you change?"
   options:
     - { id: a, text: "Saturation", correct: true }

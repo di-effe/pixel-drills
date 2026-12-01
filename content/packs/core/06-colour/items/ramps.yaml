@@ -3,6 +3,7 @@
   type: mcq
   skills: [colour.hsv]
   difficulty: 1
+  hint: "Name the three parts of a colour: which colour, how vivid, how light."
   prompt: "Which three properties describe a colour in HSV terms?"
   options:
     - { id: a, text: "Hue, saturation and value", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [colour.hsv]
   difficulty: 1
+  hint: "Take saturation away completely and you reach grey. What does lowering it do on the way?"
   prompt: "What does lowering a colour's saturation do?"
   options:
     - { id: a, text: "Makes it darker" }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [colour.ramps]
   difficulty: 1
+  hint: "It is a row of related colours. What is it used to shade, and in what order?"
   prompt: "What is a colour ramp?"
   options:
     - { id: a, text: "The list of every colour in the game" }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [colour.ramps]
   difficulty: 2
+  hint: "Fewer than three can't shade a form; too many blur together. Where does a small sprite sit?"
   prompt: "How many colours does a ramp for one material usually need in a small sprite?"
   options:
     - { id: a, text: "About 3 to 6", correct: true }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 2
+  hint: "If only the lightness changes, what does the ramp lack that gives it life?"
   prompt: "What is the main problem with a ramp that only changes value and keeps one hue?"
   options:
     - { id: a, text: "It tends to look dull, like the same colour with the lights dimmed", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 2
+  hint: "Shadows take on the colour of the sky and of the cool end of the wheel. Which direction does that lean?"
   prompt: "By the usual convention, where do the shadows of a hue-shifted ramp lean?"
   options:
     - { id: a, text: "Toward green, always" }
@@ -105,6 +111,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 2
+  hint: "Highlights borrow the warm colour of the light. Which direction do they lean?"
   prompt: "By the usual convention, where do the highlights of a hue-shifted ramp lean?"
   options:
     - { id: a, text: "Toward yellow", correct: true }
@@ -122,6 +129,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 3
+  hint: "A shift should be felt, not seen. Is it a little or a lot of hue, in degrees?"
   prompt: "How strong should a hue shift usually be at each end of a ramp?"
   options:
     - { id: a, text: "None: shifting is a mistake" }
@@ -139,6 +147,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 3
+  hint: "Apply the usual rule to a red ramp: shadows one way, highlights the other. Which hues are those next to red?"
   prompt: "A red ramp is hue-shifted the usual way. Which description fits it best?"
   options:
     - { id: a, text: "Green shadows, red mid, blue highlights" }
@@ -156,6 +165,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 4
+  hint: "Apply the usual rule to green: shadows towards the cool side, highlights towards the warm side."
   prompt: "A green ramp is hue-shifted the usual way. Which statement is right?"
   options:
     - { id: a, text: "Shadows lean toward yellow, highlights toward blue" }
@@ -173,6 +183,7 @@
   type: mcq
   skills: [colour.hue-shift]
   difficulty: 4
+  hint: "Rules can be broken with a reason. When would warm shadows and cool highlights be correct?"
   prompt: "When is it fine to reverse the usual hue shift (warm shadows, cool highlights)?"
   options:
     - { id: a, text: "Always, for pixel art" }
@@ -190,6 +201,7 @@
   type: mcq
   skills: [colour.saturation]
   difficulty: 3
+  hint: "Muddy shadows come from a simple habit. What do you add to make a colour darker, and what do you forget to do?"
   prompt: "What most often makes a shadow colour look muddy?"
   options:
     - { id: a, text: "Darkening it by lowering saturation and adding grey or black, without shifting the hue", correct: true }
@@ -207,6 +219,7 @@
   type: mcq
   skills: [colour.saturation]
   difficulty: 2
+  hint: "If everything is at full strength, what is left to make one thing stand out?"
   prompt: "What goes wrong when every colour in a picture is at full saturation?"
   options:
     - { id: a, text: "The palette gets smaller" }
@@ -224,6 +237,7 @@
   type: mcq
   skills: [colour.saturation]
   difficulty: 4
+  hint: "Pure white and near-black carry little colour. Where in a ramp is saturation highest?"
   prompt: "In a good ramp, how is saturation usually arranged from dark to light?"
   options:
     - { id: a, text: "Highest in the lightest step" }
@@ -241,6 +255,7 @@
   type: mcq
   skills: [colour.ramps]
   difficulty: 3
+  hint: "Two steps of equal lightness do not shade a form. What must be different between steps?"
   prompt: "Two ramp colours have different hues but nearly the same lightness. What is the best fix?"
   options:
     - { id: a, text: "Make both more saturated" }
@@ -258,6 +273,7 @@
   type: mcq
   skills: [colour.ramps]
   difficulty: 2
+  hint: "In grey you see only lightness. What does the check tell you about the steps?"
   prompt: "Why check a ramp in grayscale?"
   options:
     - { id: a, text: "To make it smaller" }
@@ -275,6 +291,7 @@
   type: mcq
   skills: [colour.palette-limits]
   difficulty: 3
+  hint: "A palette stays small if objects share colours. How can the wood and the skin use the same ramp?"
   prompt: "Two objects in a scene are both made of warm wood and skin. What is a good palette decision?"
   options:
     - { id: a, text: "Give each its own unrelated ramp" }
