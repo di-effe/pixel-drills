@@ -14,7 +14,11 @@ export type Block =
   | { kind: 'list'; ordered: boolean; items: string[] }
   | { kind: 'quote'; text: string }
   | { kind: 'code'; lang: string; text: string }
-  | { kind: 'demo'; widget: string; params: DemoParams };
+  | { kind: 'demo'; widget: string; params: DemoParams }
+  | { kind: 'figure'; items: FigureItem[] };
+
+/** One picture in a ```figure block: a `renderers` registry id plus its params, with an optional caption and integer scale. */
+export interface FigureItem { renderer: string; params: Record<string, unknown>; caption?: string; scale?: number }
 
 export interface Lesson {
   meta: Record<string, string>;
@@ -73,6 +77,65 @@ export function parseFlowMap(src: string): DemoParams {
   return out;
 }
 
+/**
+ * Loose JSON for figure params: `{ runs: [3, 3, 5], art: ["xx.", "x.."], pixels: [[0,0],[1,1]], steep: true, name: sphere }`.
+ * Keys and words need no quotes; numbers, booleans, quoted strings, nested lists and maps are supported. Throws on bad input.
+ */
+export function parseLooseValue(src: string): unknown {
+  let i = 0;
+  const ws = (): void => { while (i < src.length && /\s/.test(src[i]!)) i++; };
+  const value = (): unknown => {
+    ws();
+    const c = src[i];
+    if (c === '[') {
+      i++; const out: unknown[] = [];
+      for (ws(); src[i] !== ']'; ws()) { if (i >= src.length) throw new Error(`unterminated [ in ${src}`); out.push(value()); ws(); if (src[i] === ',') i++; }
+      i++; return out;
+    }
+    if (c === '{') {
+      i++; const out: Record<string, unknown> = {};
+      for (ws(); src[i] !== '}'; ws()) {
+        if (i >= src.length) throw new Error(`unterminated { in ${src}`);
+        const k = /^[\w-]+/.exec(src.slice(i))?.[0];
+        if (!k) throw new Error(`bad key at "${src.slice(i, i + 12)}" in ${src}`);
+        i += k.length; ws();
+        if (src[i] !== ':') throw new Error(`expected ":" after ${k} in ${src}`);
+        i++; out[k] = value(); ws(); if (src[i] === ',') i++;
+      }
+      i++; return out;
+    }
+    if (c === '"' || c === "'") {
+      const end = src.indexOf(c, i + 1);
+      if (end < 0) throw new Error(`unterminated string in ${src}`);
+      const str = src.slice(i + 1, end); i = end + 1; return str;
+    }
+    const m = /^[^,\]\}\s]+/.exec(src.slice(i));
+    if (!m) throw new Error(`unexpected "${src.slice(i, i + 8)}" in ${src}`);
+    i += m[0].length;
+    return scalar(m[0]);
+  };
+  const v = value(); ws();
+  if (i < src.length) throw new Error(`trailing text "${src.slice(i, i + 12)}" in ${src}`);
+  return v;
+}
+
+/** A ```figure block: `renderer:`, `params:`, optional `caption:` and `scale:`; several pictures are separated by a `---` line. */
+function parseFigure(lines: string[]): Block {
+  const groups: string[][] = [[]];
+  for (const l of lines) { if (/^---\s*$/.test(l)) groups.push([]); else groups[groups.length - 1]!.push(l); }
+  const items = groups.filter((g) => g.some((l) => l.trim())).map((g): FigureItem => {
+    const get = (key: string): string | undefined => g.map((l) => new RegExp(`^${key}:\\s*(.*)$`).exec(l)?.[1]).find((x) => x !== undefined)?.trim();
+    const renderer = get('renderer');
+    if (!renderer) throw new Error('figure without "renderer:"');
+    const params = parseLooseValue(get('params') ?? '{}');
+    if (typeof params !== 'object' || params === null || Array.isArray(params)) throw new Error(`figure params must be { ... }: ${get('params')}`);
+    const caption = get('caption'), scale = get('scale');
+    return { renderer, params: params as Record<string, unknown>, ...(caption ? { caption } : {}), ...(scale ? { scale: Number(scale) } : {}) };
+  });
+  if (!items.length) throw new Error('empty figure block');
+  return { kind: 'figure', items };
+}
+
 function parseDemo(lines: string[]): Block {
   let widget = '';
   let params: DemoParams = {};
@@ -100,7 +163,7 @@ export function parseLesson(text: string): Lesson {
       const body: string[] = [];
       for (i++; i < lines.length && !/^```\s*$/.test(lines[i]!); i++) body.push(lines[i]!);
       i++; // closing fence
-      blocks.push(fence[1] === 'demo' ? parseDemo(body) : { kind: 'code', lang: fence[1]!, text: body.join('\n') });
+      blocks.push(fence[1] === 'demo' ? parseDemo(body) : fence[1] === 'figure' ? parseFigure(body) : { kind: 'code', lang: fence[1]!, text: body.join('\n') });
       continue;
     }
     const h = /^(#{1,4})\s+(.*?)\s*(?:\{#([\w-]+)\})?\s*$/.exec(line);

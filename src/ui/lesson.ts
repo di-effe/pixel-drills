@@ -1,11 +1,13 @@
 import { bundledLessons, bundledModules } from '../core/content-bundle';
-import { parseLesson, type Block } from '../core/markdown';
+import { parseLesson, type Block, type FigureItem } from '../core/markdown';
 import { createRng } from '../core/rng';
 import type { Difficulty } from '../core/types';
 import { allSources } from '../session/sources';
 import { demos } from './demos';
 import { el, inline } from './dom';
 import { runQuestion } from './question-runner';
+import { drawToCanvas } from '../render/buffer';
+import { renderImage } from '../render/image-ref';
 import { isRead, lessonIndex, neighbours, withRead } from './lessons-model';
 import { topicLinks } from './topic-links';
 import type { Progress } from '../core/progress';
@@ -95,6 +97,7 @@ export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): (
       case 'list': return el(b.ordered ? 'ol' : 'ul', {}, ...b.items.map((t) => el('li', {}, ...inline(t))));
       case 'quote': return el('blockquote', {}, ...inline(b.text));
       case 'code': return el('pre', {}, el('code', {}, b.text));
+      case 'figure': return renderFigure(b.items);
       case 'demo': {
         const slot = el('figure', { class: 'demo-slot' });
         if (demos.has(b.widget)) cleanups.push(demos.get(b.widget)(slot, b.params));
@@ -104,4 +107,21 @@ export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): (
     }
   }
   return () => { ctl.abort(); cleanups.forEach((c) => c()); };
+}
+
+/** Pictures in a row, each with its caption. Drawn at an integer scale; a bad figure shows a note instead of breaking the page. */
+function renderFigure(items: FigureItem[]): HTMLElement {
+  return el('figure', { class: 'lesson-figure' }, ...items.map((it) => {
+    try {
+      const buf = renderImage({ renderer: it.renderer, params: it.params });
+      const scale = it.scale ?? Math.max(2, Math.min(14, Math.floor(240 / buf.width)));
+      const canvas = document.createElement('canvas');
+      drawToCanvas(canvas, buf, scale);
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', it.caption ?? 'Pixel art figure');
+      return el('div', { class: 'fig-item' }, canvas, it.caption ? el('figcaption', {}, ...inline(it.caption)) : null);
+    } catch (e) {
+      return el('div', { class: 'fig-item' }, el('p', { class: 'note' }, `(Figure unavailable: ${(e as Error).message})`));
+    }
+  }));
 }

@@ -516,6 +516,24 @@ widget: light-stage
 params: { shape: sphere, interactive: true }   # drag the lamp, watch the bands move
 ```
 ````
+Pictures use a **figure** block: one or more pixel images from the `renderers` registry, drawn at an integer scale
+with a caption each (several pictures separated by `---` sit side by side, e.g. good against bad):
+````md
+```figure
+renderer: lines-figure
+params: { runs: [3, 3, 3, 5, 3, 3], markRun: 3 }
+caption: A jaggy. The red run is 5 in a line of 3s.
+scale: 8            # optional integer; default fits about 240 px
+---
+renderer: lines-figure
+params: { arc: [15, 13] }
+caption: A smooth quarter arc.
+```
+````
+`params` accepts nested lists and maps without quotes on keys (`pixels: [[0,0],[1,1]]`, `art: ["xx.", "x.."]`). Every
+figure needs a caption (a test enforces it) and must render. `lines-figure` alone covers straight lines (`runs`, `ratio`),
+arcs, circles (`disc`) and hand-drawn art (`art`: `x` line, `c` fill, `o` red mark).
+
 Demo widgets live in a `demos` registry (e.g. `light-stage`, `ramp-builder`,
 `line-ratio-playground`, `dither-playground`, `tile-repeat-viewer`,
 `grayscale-toggle`, `onion-skin-player`).
@@ -697,3 +715,4 @@ The project is developed in public on GitHub.
 - 2026-12-01 — Authored `mcq` items can carry a reference `figure` (renderer id + params); used by M01 where a beginner needs to see the line or arc.
 - 2026-12-01 — Exercises can be drawn in a built-in editor (up to 64×64, §4.5); the PNG flow with an external editor stays the main path.
 - 2026-12-01 — GitHub Pages deploy added (`.github/workflows/pages.yml`): `dist/` is published from `main` after tests and `content:check`.
+- 2026-12-01 — Lessons can embed pictures: a `figure` block (renderer id + params + caption, §7.4) drawn by the same renderers as the quiz questions.
