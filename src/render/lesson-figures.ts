@@ -128,14 +128,14 @@ export function renderClusterFigure(p: Record<string, unknown>): PixelBuffer {
   if (kind === 'speckle') speckle(rng, g, num(p.strays, 4));
   return fromGrid(g.map((r) => r.map((v) => (v === 1 ? 2 : 1))), GREENS, 1);
 }
-/** { id: wood|brick|grass|water, seed? } a 16x16 material swatch in three tones. */
+/** { id: wood|brick|grass|water, seed?, colours?: [base, light, dark] } a 16x16 material swatch in three tones. */
 const MAT: Record<string, string[]> = {
   wood: ['#8a5a36', '#b98a58', '#5a3a22'], brick: ['#a34a3a', '#c9715a', '#4a3a3a'], grass: ['#3f7a3f', '#8fd05a', '#265a32'], water: ['#2f5f9f', '#9fd0ff', '#1d3f78'],
 };
 export function renderMaterial(p: Record<string, unknown>): PixelBuffer {
   const id = str(p.id, 'wood') as MaterialId;
   const g = materialPatch(createRng(num(p.seed, 2)), id, num(p.n, 16));
-  return fromGrid(g.map((r) => r.map((v) => v + 1)), ['', ...MAT[id]!], 0, '#000000');
+  return fromGrid(g.map((r) => r.map((v) => v + 1)), ['', ...((p.colours as string[] | undefined) ?? MAT[id]!)], 0, '#000000');
 }
 /** { seed?, n?: 12, seam?: true, repeat?: [3, 3] } a seamless tile (or one with a visible seam) repeated. */
 export function renderTileRepeat(p: Record<string, unknown>): PixelBuffer {
