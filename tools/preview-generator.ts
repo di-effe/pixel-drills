@@ -69,7 +69,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return out;
   }
   if (id === 'shading-spot-error' || id === 'light-elevation') return renderImage((q.payload as SpotErrorPayload).image);
-  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'iso-line-pick' || id === 'anim-arc-check' || id === 'silhouette-readability-ab' || id === 'depth-pick-correct' || id === 'contrast-separation-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
+  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'font-legibility-ab' || id === 'nine-slice-spot' || id === 'hud-contrast-ab' || id === 'iso-line-pick' || id === 'anim-arc-check' || id === 'silhouette-readability-ab' || id === 'depth-pick-correct' || id === 'contrast-separation-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;
     const imgs = p.options.map((o) => renderImage(o.image));
