@@ -103,3 +103,35 @@ describe('fix-line', () => {
   });
 });
 
+
+describe('fix-orphans', () => {
+  const mk = (seed: number, difficulty = 3) => generators.get('fix-orphans')(createRng(seed), { seed, difficulty }, { source: 'test' });
+  it('is deterministic for a fixed seed', () => expect(mk(5)).toEqual(mk(5)));
+  it('unchanged / erased fail, the known repair passes, removing all accent fails', () => {
+    for (let s = 1; s <= 200; s++) {
+      const q = mk(s, 1 + (s % 5)), p = q.payload as FixPixelsPayload, a = q.answer as FixPixelsAnswer;
+      expect(def.check(q, p.cells), `unchanged ${s}`).toBe(false);
+      expect(def.check(q, a.solution), `solution ${s}`).toBe(true);
+      expect(gradeEdit(q, new Array(p.cells.length).fill(0)).kinds).toContain('empty');
+      expect(def.check(q, new Array(p.cells.length).fill(1)), `flat ${s}`).toBe(false);
+    }
+  });
+  it('joining every orphan to a neighbour also clears the orphan check', () => {
+    const q = mk(3, 1), p = q.payload as FixPixelsPayload, sol = (q.answer as FixPixelsAnswer).solution!;
+    const joined = p.cells.slice();
+    p.cells.forEach((c, i) => { if (c === 2 && sol[i] === 1) joined[i + 1] = 2; }); // give every stray a right-hand neighbour
+    expect(gradeEdit(q, joined).kinds.includes('orphan')).toBe(false);
+    const one = p.cells.slice(); one[p.cells.findIndex((c, i) => c === 2 && sol[i] === 1) + 1] = 2;
+    expect(gradeEdit(q, one).kinds).toContain('orphan'); // the other stray is still there
+  });
+  it('explains every outcome and has a hint', () => {
+    const q = mk(2);
+    expect(Object.keys(q.explain.perOption!).sort()).toEqual(['empty', 'orphan', 'other', 'unchanged']);
+    expect(q.hint).toBeTruthy();
+  });
+  it('produces >= 1,000 distinct drawings over 1,000 seeds', () => {
+    const seen = new Set<string>();
+    for (let s = 1; s <= 1000; s++) { const p = mk(s, 1 + (s % 5)).payload as FixPixelsPayload; seen.add(JSON.stringify(p.cells) + p.palette[0]); }
+    expect(seen.size).toBeGreaterThanOrEqual(1000);
+  });
+});

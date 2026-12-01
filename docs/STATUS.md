@@ -8,10 +8,9 @@ M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
 
 ## Next up (ordered; take the first unchecked item)
 - [ ] M10.4b polish leftovers: Playwright screenshots (optional), maintainer review of the unreviewed theory (every module note says 'theory is mine')
-- [ ] M7 leftovers (optional): `draw-to-spec` with several palette colours (a ramp), a `fix-pixels` drill for banding/orphans, PNG import into the mini editor
+- [ ] M7 leftovers (optional): `draw-to-spec` with several palette colours (a ramp), a `fix-pixels` drill for banding, PNG import into the mini editor
 - [ ] M6.3b M02 leftovers: 40 items reached; still optional: figures and variants for the silhouette items
 - [ ] M6.4c (optional) M03: figures/variants for the new items; `outline.inner` still has no generator
-- [ ] M8 modules M07-M10 after M06
 - [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions. Skip unless wanted
 - [ ] M5.2d (optional): `banding` is not in any exercise autoChecks: exercises with a cast shadow touching the form merge into one region and distort edge distances (same reason `light-consistency` stays out of `shade-three-forms`)
 
@@ -19,6 +18,7 @@ M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
 (nothing)
 
 ## Done
+- [x] M10.5 `fix-orphans` generator (`fix-pixels`, `generators/fix-orphans.ts`): 2-colour cluster patch 12-20 px with 2-6 planted orphans; checks `orphans` max 0 + `palette-count` min 2 + `minPixels` = all cells (erasing is not repairing); both 'repaint as base' and 'join to a cluster' pass. Listed in M09 module.yaml; preview tool handles it; tests incl. 1,000-seed uniqueness; contact sheet looked at. 373 tests, `content:check` clean. Limit: one accent colour; not run by hand in the browser
 - [x] M10.4c Boss quiz flow: `session/boss.ts` (`planBoss`: only the module's skills, round-robin so each is tested, authored items once, generators at difficulty 3; `bossVerdict`: unanswered count as wrong), `ui/boss.ts` (route `#/boss/<moduleId>`: intro, countdown from `timeLimitSec`, summary by skill, link to the boss exercise; feeds `recordSession`), `Progress.bosses` (`best`, `passedAt`; defaults to `{}` so old exports load), Home module cards link to the boss with best score / passed mark. Never locks anything. 368 tests, `content:check` clean; run in Chromium (timed run, result, saved, no console errors). Limits: timer is checked on a 500 ms tick, a question in progress when time is up is dropped; passing the quiz does not require the boss exercise
 - [x] M10.4a polish: README (status, what is in the box, smoke-test pointer), `docs/decisions.md` (item ids unique across modules, preview cells, generator order), full app run in Chromium at 360 and 900 px (Home with 18 modules fine, smoke session no console errors). 364 tests, `content:check --strict` clean
 - [x] M10.3 M17 capstone content: `content/packs/core/17-capstone/` (module `m17-capstone`: 1 lesson (plan / consistency checklist / review), 40 mixed-review mcq (ids prefixed `cap-`), 4 exercises: `game-mockup` (160x144, 24 colours), `mockup-blockin`, `mockup-greyscale` (uses `value-spread`), `boss-mockup`; module.yaml lists 4 existing generators for mixed practice). 364 tests, `content:check --strict` clean. All 18 modules (M00 placeholder + M01-M17) now have content. Theory is mine, unreviewed. Gotcha: an unquoted colon in a YAML `title:` breaks the module (quote it)

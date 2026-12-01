@@ -88,7 +88,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     const f = q.payload as import('../src/ui/mini-editor').EditorPayload;
     return require_toDisplay({ ...f, cells: (q.answer as { solution: number[] }).solution }, f.bg);
   }
-  if (id === 'fix-line') {
+  if (id === 'fix-line' || id === 'fix-orphans') {
     // The flawed drawing on its stage; the repaired line is not shown (the test proves it exists).
     const f = q.payload as import('../src/questions/fix-pixels').FixPixelsPayload;
     return require_toDisplay(f, f.bg);
