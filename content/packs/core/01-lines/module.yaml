@@ -16,4 +16,8 @@ generators:
     skills: [lines.jaggies, lines.doubles, lines.straight]
   - id: doubles-click
     skills: [lines.doubles]
+  - id: curve-monotonic
+    skills: [lines.curves]
+  - id: curve-click-bump
+    skills: [lines.curves]
 boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-clean-long-line.yaml }
