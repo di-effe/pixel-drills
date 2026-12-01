@@ -1,0 +1,36 @@
+# STATUS — session handoff (read this first, after CLAUDE.md)
+
+Purpose: let any session start cold after `/clear` and lose nothing. Keep this file short
+(under ~80 lines). Update it at the end of every task, before committing.
+
+## Current milestone
+**M1 — Renderers + prototype port** (see CLAUDE.md §11)
+
+## Next up (ordered; take the first unchecked item)
+- [ ] M1.1 Pixel buffer + palette ramp helpers (`src/render/`), with tests
+- [ ] M1.2 Port `reference/shading-quiz.html` renderer: normals → Lambert → bands (sphere first)
+- [ ] M1.3 Add cube, cylinder, cone, torus renderers
+- [ ] M1.4 `light-direction` generator + uniqueness test (1,000 seeds) + preview tool (`npm run preview -- <id>`)
+- [ ] M1.5 Generators `light-pick-correct`, `shading-spot-error` (can slip to M4 if big)
+
+## In progress
+(nothing)
+
+## Done
+- [x] M0 Skeleton: Vite+TS, RNG, registries, Zod schemas, content loader, `content:check`,
+      progress store (export/import), licences, README/CONTRIBUTING/CI/templates
+
+## Open questions for the user
+(none)
+
+## Notes for the next session
+- Tests: `npm test`; all checks: `npm run typecheck && npm test && npm run content:check && npm run build`
+- Commits: engine and content separate; conventional prefixes; no push unless asked.
+- Technical decisions go in `docs/decisions.md`, not here.
+
+## Session protocol
+1. Read CLAUDE.md, this file, then only the files the next task touches (don't scan the repo).
+2. Do ONE task from "Next up" (two if tiny). Move it to "In progress" while working.
+3. Run the checks, update this file (Done / Next up / Notes), commit.
+4. End with a 3-line summary and say "safe to /clear". Don't start another task in a session
+   that has already done a milestone's worth of work.
