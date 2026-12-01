@@ -466,7 +466,7 @@ Reference image: an `mcq` item may carry a `figure` drawn above the options, so 
 what the question describes. It names a `renderers` id plus params; string params may use `{slot}`
 values. Show the setup, never the answer (no marks that give it away).
 ```yaml
-  figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 5, 3, 3] } }   # also: ratio+length, arc: [rx, ry], pixels, mark
+  figure: { renderer: lines-figure, params: { runs: [3, 3, 3, 5, 3, 3] } }   # also: ratio+length, arc: [rx, ry], pixels, art (ASCII), mark, markRun, steep, flipX/flipY
 ```
 
 ### 7.3 Exercises (`exercises/*.yaml`)
