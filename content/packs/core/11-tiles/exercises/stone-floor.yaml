@@ -1,0 +1,17 @@
+id: stone-floor
+title: A seamless stone floor
+skills: [tiles.seamless, tiles.repetition]
+canvas: { w: 16, h: 16 }
+palette: any, max 5 colours
+brief: |
+  Draw a 16x16 stone floor from several small stones with thin gaps between them. Keep the contrast low so the pattern does not shout.
+  Stones that touch an edge must continue on the opposite side. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 5 }
+  - { grader: tile-seams, maxBreaks: 0 }
+rubric:
+  - "No single stone or mark stands out when the tile repeats"
+  - "Gaps line up across the tile edges"
+reviewPrompt: |
+  Critique this stone floor tile: seams, repetition and value contrast.

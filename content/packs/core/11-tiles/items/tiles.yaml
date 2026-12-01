@@ -1,0 +1,681 @@
+# M11 authored items: seamless tiles, repetition, autotiles, transitions, views.
+
+- id: tile-def
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 1
+  prompt: "What is a tile in a 2D game?"
+  options:
+    - { id: a, text: "A small image the game repeats to fill an area", correct: true }
+    - { id: b, text: "A whole level drawn as one picture" }
+    - { id: c, text: "A single character frame" }
+    - { id: d, text: "A palette of colours" }
+  explain:
+    correct: "A tile is drawn once and placed many times, so it must repeat well."
+    perOption:
+      b: "That is a background, not a tile."
+      c: "That is a sprite frame."
+      d: "A palette is the colour set, not an image to repeat."
+
+- id: tile-sizes
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 1
+  prompt: "Which sizes are typical for game tiles?"
+  options:
+    - { id: a, text: "16x16 or 32x32 pixels", correct: true }
+    - { id: b, text: "500x500 pixels" }
+    - { id: c, text: "3x7 pixels" }
+    - { id: d, text: "Any size, mixed in one map" }
+  explain:
+    correct: "Square, power-of-two sizes fit grids and engines."
+    perOption:
+      b: "Too big to repeat many times in a pixel art scene."
+      c: "Odd sizes do not fit a grid."
+      d: "Mixed sizes break the grid and the pixel scale."
+
+- id: seamless-def
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 1
+  prompt: "What makes a tile seamless?"
+  options:
+    - { id: a, text: "Its right edge continues into its left edge and its bottom edge into its top edge", correct: true }
+    - { id: b, text: "It has a dark outline around all four sides" }
+    - { id: c, text: "It uses only one colour" }
+    - { id: d, text: "It is exactly 16x16" }
+  explain:
+    correct: "The tile meets itself when repeated, so opposite edges must join."
+    perOption:
+      b: "An outline around the tile becomes a grid of lines when repeated."
+      c: "A one-colour tile is seamless but is not what the term means."
+      d: "Size does not make a tile seamless."
+
+- id: seam-check
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 1
+  prompt: "How do you best check a tile for seams?"
+  options:
+    - { id: a, text: "Look at a 3x3 repeat of the tile", correct: true }
+    - { id: b, text: "Zoom in on the centre of the tile" }
+    - { id: c, text: "Count the colours" }
+    - { id: d, text: "Look at it in greyscale" }
+  explain:
+    correct: "One tile hides its own seams. Nine tiles show the joins."
+    perOption:
+      b: "The centre has no seam. The problem is at the edges."
+      c: "Colour count says nothing about the edges."
+      d: "Greyscale helps value checks, not seam checks."
+
+- id: tiled-mode
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 1
+  prompt: "What does the tiled mode of a pixel editor do while you draw?"
+  options:
+    - { id: a, text: "Wraps what leaves one edge onto the opposite edge", correct: true }
+    - { id: b, text: "Makes the canvas larger" }
+    - { id: c, text: "Snaps colours to the palette" }
+    - { id: d, text: "Smooths the lines" }
+  explain:
+    correct: "You see the join as you work, so you can fix it at once."
+    perOption:
+      b: "The canvas size stays the same."
+      c: "That is a palette setting."
+      d: "Pixel art tools do not smooth."
+
+- id: seam-visible-line
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 2
+  prompt: "A repeated tile shows a thin dark line every 16 pixels. What is the likely cause?"
+  options:
+    - { id: a, text: "The tile has a dark border on its edge pixels", correct: true }
+    - { id: b, text: "The palette has too many colours" }
+    - { id: c, text: "The tile is too large" }
+    - { id: d, text: "The tile is lit from the wrong side" }
+  explain:
+    correct: "Edge pixels that differ from the interior repeat as a grid."
+    perOption:
+      b: "Colour count does not make lines."
+      c: "Size does not draw lines."
+      d: "Light direction does not make a grid."
+
+- id: seam-cutoff
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 2
+  prompt: "A grass blade touches the right edge of the tile, but the left edge at that row is empty. What happens in a repeat?"
+  options:
+    - { id: a, text: "The blade is cut off at every tile border", correct: true }
+    - { id: b, text: "The blade looks twice as tall" }
+    - { id: c, text: "Nothing, the engine blends it" }
+    - { id: d, text: "The tile becomes darker" }
+  explain:
+    correct: "A shape crossing an edge must continue on the opposite edge."
+    perOption:
+      b: "The repeat shows a cut, not a taller blade."
+      c: "Engines do not blend tile edges."
+      d: "Colour does not change, the shape does."
+
+- id: seam-fix
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 2
+  prompt: "The 3x3 repeat shows a colour jump at the tile borders. What is the best fix?"
+  options:
+    - { id: a, text: "Redraw the edge pixels so the right edge continues the left edge and the bottom continues the top", correct: true }
+    - { id: b, text: "Add an outline around the tile" }
+    - { id: c, text: "Blur the tile" }
+    - { id: d, text: "Delete the edge row and column" }
+  explain:
+    correct: "Fix the opposite edges as a pair. They meet in the repeat."
+    perOption:
+      b: "That adds a visible grid."
+      c: "Blur adds colours and does not fix a mismatch."
+      d: "The tile becomes smaller and the size breaks the grid."
+
+- id: seam-offset
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 3
+  prompt: "Which trick shows the seams of a tile quickly?"
+  options:
+    - { id: a, text: "Offset the image by half its width and height, so the edges move to the centre", correct: true }
+    - { id: b, text: "Flip the tile horizontally" }
+    - { id: c, text: "Rotate it by 45 degrees" }
+    - { id: d, text: "Reduce the palette" }
+  explain:
+    correct: "The seams come to the middle where you can see and fix them."
+    perOption:
+      b: "A flip moves nothing to the middle."
+      c: "Rotation changes the pixels."
+      d: "A smaller palette does not show the edge."
+
+- id: seam-shape-cross
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 3
+  prompt: "A stone sits across the tile's right edge. How do you draw it seamlessly?"
+  options:
+    - { id: a, text: "Draw the rest of the stone on the left edge, with the same colours at the same rows", correct: true }
+    - { id: b, text: "Move the stone away from the edge" }
+    - { id: c, text: "Cut the stone flat at the edge" }
+    - { id: d, text: "Draw the stone darker on the left" }
+  explain:
+    correct: "Both halves meet in the repeat and look like one stone."
+    perOption:
+      b: "That is allowed but dodges the problem. The question is how to cross an edge."
+      c: "The cut shows in the repeat."
+      d: "A colour change shows a seam."
+
+- id: seam-outline
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 2
+  prompt: "Should a tile have an outline around the whole tile?"
+  options:
+    - { id: a, text: "No, outline objects inside the tile, not the tile itself", correct: true }
+    - { id: b, text: "Yes, so the tiles are easy to tell apart" }
+    - { id: c, text: "Yes, but only on the top" }
+    - { id: d, text: "Only on 32x32 tiles" }
+  explain:
+    correct: "A tile border becomes a grid when repeated."
+    perOption:
+      b: "The player should not see tile borders on ground."
+      c: "Any border line repeats."
+      d: "Size does not change the rule."
+
+- id: seam-gradient
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 3
+  prompt: "A floor tile has a light top and a dark bottom (a vertical gradient). What happens in a repeat?"
+  options:
+    - { id: a, text: "Stripes: dark and light bands every tile", correct: true }
+    - { id: b, text: "A smooth gradient across the screen" }
+    - { id: c, text: "Nothing, gradients repeat well" }
+    - { id: d, text: "The tile looks 3D" }
+  explain:
+    correct: "The bottom edge (dark) meets the top edge (light), so there is a jump."
+    perOption:
+      b: "The tile restarts light after each dark bottom."
+      c: "A one-way gradient does not wrap."
+      d: "It looks striped."
+
+- id: seam-edge-colors
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 3
+  prompt: "Which edges must match in a seamless tile?"
+  options:
+    - { id: a, text: "Left with right, and top with bottom", correct: true }
+    - { id: b, text: "Left with top, and right with bottom" }
+    - { id: c, text: "Only the top with the bottom" }
+    - { id: d, text: "None, the engine matches them" }
+  explain:
+    correct: "Those pairs touch each other in the repeat."
+    perOption:
+      b: "Those edges never touch."
+      c: "Left and right also touch."
+      d: "The engine places tiles as they are."
+
+- id: seam-wrap-pick
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 2
+  prompt: "You see four copies of a tile in a 2x2 square. One shape looks cut at the middle. What does that tell you?"
+  options:
+    - { id: a, text: "That tile has a seam at its edges", correct: true }
+    - { id: b, text: "The tile is well made" }
+    - { id: c, text: "The palette is too small" }
+    - { id: d, text: "The tile is the wrong size" }
+  explain:
+    correct: "A cut at the join shows the opposite edges do not match."
+    perOption:
+      b: "A cut shape is a flaw."
+      c: "The palette is not the cause."
+      d: "Size does not cut a shape."
+
+- id: rep-def
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 1
+  prompt: "What is visible repetition?"
+  options:
+    - { id: a, text: "A pattern the eye notices because a mark comes back at regular distances", correct: true }
+    - { id: b, text: "A tile that has a seam" }
+    - { id: c, text: "A tile with too many colours" }
+    - { id: d, text: "A tile drawn twice by mistake" }
+  explain:
+    correct: "The eye finds repeated marks fast."
+    perOption:
+      b: "That is a seam, not repetition."
+      c: "Colour count is separate."
+      d: "Repetition is about marks in the repeat."
+
+- id: rep-big-mark
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 1
+  prompt: "Which tile shows repetition most?"
+  options:
+    - { id: a, text: "A tile with one large flower in the centre", correct: true }
+    - { id: b, text: "A tile with many small scattered dots" }
+    - { id: c, text: "A flat single-colour tile" }
+    - { id: d, text: "A tile with a soft low-contrast noise" }
+  explain:
+    correct: "One big mark repeats like a stamp."
+    perOption:
+      b: "Small marks hide the grid."
+      c: "No marks, no visible repetition."
+      d: "Low contrast hides the pattern."
+
+- id: rep-contrast
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 2
+  prompt: "How does contrast affect visible repetition?"
+  options:
+    - { id: a, text: "High-contrast marks make the repeat obvious; low-contrast marks hide it", correct: true }
+    - { id: b, text: "Higher contrast hides repetition" }
+    - { id: c, text: "Contrast does not matter" }
+    - { id: d, text: "Only hue matters" }
+  explain:
+    correct: "The eye is drawn to strong accents."
+    perOption:
+      b: "The opposite is true."
+      c: "Strong accents are the easiest to spot."
+      d: "Value contrast is the stronger factor."
+
+- id: rep-variants
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 2
+  prompt: "What is the purpose of tile variants?"
+  options:
+    - { id: a, text: "To mix several versions at random so the repeat is harder to see", correct: true }
+    - { id: b, text: "To save memory" }
+    - { id: c, text: "To change the tile size" }
+    - { id: d, text: "To make the tile seamless" }
+  explain:
+    correct: "Variants break the regular grid of marks."
+    perOption:
+      b: "Variants cost memory."
+      c: "Size stays the same."
+      d: "Seams are a separate issue; each variant must be seamless itself."
+
+- id: rep-variant-rule
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 3
+  prompt: "What must the variants of a tile share?"
+  options:
+    - { id: a, text: "The palette, the light and the edges (or at least the same seamless rules)", correct: true }
+    - { id: b, text: "Nothing, they should look very different" }
+    - { id: c, text: "Only the file name" }
+    - { id: d, text: "The exact pixels" }
+  explain:
+    correct: "Variants must look like the same material and fit next to each other."
+    perOption:
+      b: "Then they will not read as one terrain."
+      c: "Looks matter, not names."
+      d: "Then they are not variants."
+
+- id: rep-decals
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 2
+  prompt: "What is a decal in a tile map?"
+  options:
+    - { id: a, text: "A separate sprite placed on top at random spots, such as a crack or a flower", correct: true }
+    - { id: b, text: "A very large tile" }
+    - { id: c, text: "The outline of a tile" }
+    - { id: d, text: "A colour filter" }
+  explain:
+    correct: "Decals break repetition without a new tile."
+    perOption:
+      b: "A decal is not about size."
+      c: "A decal is a sprite on top."
+      d: "A filter does not add marks."
+
+- id: rep-many-small
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 2
+  prompt: "You want a grass tile that hides its repeat. Which is better?"
+  options:
+    - { id: a, text: "Several small blades spread across the tile", correct: true }
+    - { id: b, text: "One big tuft in the centre" }
+    - { id: c, text: "A bright flower at every corner" }
+    - { id: d, text: "A hard diagonal line" }
+  explain:
+    correct: "Small scattered marks have no obvious period."
+    perOption:
+      b: "One mark repeats like a stamp."
+      c: "Strong marks at regular places create a grid."
+      d: "A line repeats as a pattern."
+
+- id: rep-checker
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 3
+  prompt: "A tile has marks at regular positions in a perfect grid. What is the problem?"
+  options:
+    - { id: a, text: "The marks create an obvious lattice when repeated", correct: true }
+    - { id: b, text: "The tile is too big" }
+    - { id: c, text: "The palette is too dark" }
+    - { id: d, text: "It is not a problem" }
+  explain:
+    correct: "Regular spacing makes the repeat easy to read."
+    perOption:
+      b: "Size is not the cause."
+      c: "Colour is not the cause."
+      d: "The lattice is the problem."
+
+- id: rep-base-calm
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 3
+  prompt: "Where should strong detail go on a ground tile?"
+  options:
+    - { id: a, text: "Into sparse decals, with a calm base tile", correct: true }
+    - { id: b, text: "Everywhere in the base tile" }
+    - { id: c, text: "On the tile edges" }
+    - { id: d, text: "Nowhere, ground is flat" }
+  explain:
+    correct: "A calm base hides the repeat and decals add interest."
+    perOption:
+      b: "Busy bases look repeated and compete with characters."
+      c: "Edge detail makes seams."
+      d: "A calm base can still have a few marks."
+
+- id: rep-readability
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 3
+  prompt: "Why should ground tiles usually have low contrast?"
+  options:
+    - { id: a, text: "Characters and items must stand out against the ground", correct: true }
+    - { id: b, text: "It uses less memory" }
+    - { id: c, text: "It makes tiles seamless" }
+    - { id: d, text: "Dark tiles are faster to draw" }
+  explain:
+    correct: "The player reads the foreground first."
+    perOption:
+      b: "Contrast does not change memory."
+      c: "Seams are a separate issue."
+      d: "Speed is not the reason."
+
+- id: rep-noise-offset
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 4
+  prompt: "A designer places the same tile with a random offset of the variant index. What does this change?"
+  options:
+    - { id: a, text: "The sequence of variants no longer repeats in a visible rhythm", correct: true }
+    - { id: b, text: "It makes the tile seamless" }
+    - { id: c, text: "It saves colours" }
+    - { id: d, text: "It changes the tile size" }
+  explain:
+    correct: "Random choice avoids a period."
+    perOption:
+      b: "Seams are an edge issue."
+      c: "The palette is unchanged."
+      d: "Size stays the same."
+
+- id: auto-def
+  type: mcq
+  skills: [tiles.autotile]
+  difficulty: 1
+  prompt: "What is an autotile set?"
+  options:
+    - { id: a, text: "A group of tiles where the game picks the right one from the neighbours", correct: true }
+    - { id: b, text: "A tile that draws itself" }
+    - { id: c, text: "A tool that makes pixel art" }
+    - { id: d, text: "A palette generator" }
+  explain:
+    correct: "It handles edges and corners of terrain automatically."
+    perOption:
+      b: "Tiles are drawn by the artist."
+      c: "It is a tile layout, not a drawing tool."
+      d: "It has nothing to do with colours."
+
+- id: auto-16
+  type: mcq
+  skills: [tiles.autotile]
+  difficulty: 2
+  prompt: "How many tiles are in the basic autotile set that looks at the four sides only?"
+  options:
+    - { id: a, text: "16", correct: true }
+    - { id: b, text: "4" }
+    - { id: c, text: "8" }
+    - { id: d, text: "47" }
+  explain:
+    correct: "Each of 4 sides is on or off: 2x2x2x2 = 16."
+    perOption:
+      b: "Four sides give 16 combinations, not 4."
+      c: "Eight is the number of neighbours including corners."
+      d: "That is the larger set that also checks corners."
+
+- id: auto-47
+  type: mcq
+  skills: [tiles.autotile]
+  difficulty: 3
+  prompt: "What extra information does the 47-tile (blob) set use?"
+  options:
+    - { id: a, text: "The four corner neighbours, so inner corners are drawn right", correct: true }
+    - { id: b, text: "The colour of the tile" }
+    - { id: c, text: "The player position" }
+    - { id: d, text: "The light direction" }
+  explain:
+    correct: "Corners tell the game when a diagonal cell is empty."
+    perOption:
+      b: "Colour is not part of the layout."
+      c: "Layout depends on the map only."
+      d: "Light is a drawing choice."
+
+- id: auto-edge-match
+  type: mcq
+  skills: [tiles.autotile]
+  difficulty: 2
+  prompt: "Two autotile pieces meet at an edge. What must be true?"
+  options:
+    - { id: a, text: "The pixels on both sides of the border must agree", correct: true }
+    - { id: b, text: "Each tile must use different colours" }
+    - { id: c, text: "The tiles must be darker at the border" }
+    - { id: d, text: "Nothing, the game blends them" }
+  explain:
+    correct: "A mismatch shows as a seam in the map."
+    perOption:
+      b: "Different colours show the border."
+      c: "Darker borders show a grid."
+      d: "Engines do not blend."
+
+- id: auto-fill-first
+  type: mcq
+  skills: [tiles.autotile]
+  difficulty: 3
+  prompt: "What is a good way to draw an autotile set?"
+  options:
+    - { id: a, text: "Draw the fill tile first, then cut borders and corners from it", correct: true }
+    - { id: b, text: "Draw each of the tiles with its own palette" }
+    - { id: c, text: "Draw only the corner tiles" }
+    - { id: d, text: "Draw the border tiles only" }
+  explain:
+    correct: "All tiles share the same colours and texture."
+    perOption:
+      b: "Tiles will not match."
+      c: "You need all the cases."
+      d: "The fill tile is the base."
+
+- id: auto-isolated
+  type: mcq
+  skills: [tiles.autotile]
+  difficulty: 2
+  prompt: "Which autotile case has no same-terrain neighbours at all?"
+  options:
+    - { id: a, text: "The isolated single tile", correct: true }
+    - { id: b, text: "The fill tile" }
+    - { id: c, text: "The straight edge" }
+    - { id: d, text: "The T-junction" }
+  explain:
+    correct: "It needs borders on all four sides."
+    perOption:
+      b: "The fill tile has all neighbours."
+      c: "A straight edge has some neighbours."
+      d: "A T-junction has three neighbours."
+
+- id: trans-def
+  type: mcq
+  skills: [tiles.transitions]
+  difficulty: 1
+  prompt: "What is a terrain transition tile?"
+  options:
+    - { id: a, text: "A tile that joins two terrains, such as grass to dirt", correct: true }
+    - { id: b, text: "A tile that changes colour with time" }
+    - { id: c, text: "A tile with no pattern" }
+    - { id: d, text: "A tile with a hard outline" }
+  explain:
+    correct: "It draws the border between two kinds of ground."
+    perOption:
+      b: "That is animation."
+      c: "Transitions have the border pattern."
+      d: "Hard outlines look pasted."
+
+- id: trans-ragged
+  type: mcq
+  skills: [tiles.transitions]
+  difficulty: 2
+  prompt: "Why should a grass-to-dirt border be ragged rather than straight?"
+  options:
+    - { id: a, text: "A straight edge looks artificial; irregular edges look natural", correct: true }
+    - { id: b, text: "Ragged edges use fewer colours" }
+    - { id: c, text: "Straight edges are not allowed in engines" }
+    - { id: d, text: "Ragged edges are seamless" }
+  explain:
+    correct: "Real terrain mixes at its borders."
+    perOption:
+      b: "They do not."
+      c: "They are allowed but look stiff."
+      d: "Seams are a separate topic."
+
+- id: trans-colors
+  type: mcq
+  skills: [tiles.transitions]
+  difficulty: 3
+  prompt: "How do you stop a transition from looking pasted on?"
+  options:
+    - { id: a, text: "Use one colour from each terrain in the border", correct: true }
+    - { id: b, text: "Use a black outline" }
+    - { id: c, text: "Use a completely new colour" }
+    - { id: d, text: "Use white for the border" }
+  explain:
+    correct: "Shared colours tie the two terrains together."
+    perOption:
+      b: "An outline separates and looks pasted."
+      c: "A new colour stands out."
+      d: "White stands out."
+
+- id: trans-scale
+  type: mcq
+  skills: [tiles.transitions]
+  difficulty: 3
+  prompt: "Grass blades on one side of a join are 1 px; the dirt grains on the other are 3 px. What is wrong?"
+  options:
+    - { id: a, text: "The detail scale differs between terrains", correct: true }
+    - { id: b, text: "Nothing, variety is good" }
+    - { id: c, text: "The blades are too dark" }
+    - { id: d, text: "The dirt has too few colours" }
+  explain:
+    correct: "Detail should have the same scale across a join."
+    perOption:
+      b: "Mixed scales break the pixel density."
+      c: "The problem is size, not value."
+      d: "The problem is detail size."
+
+- id: view-top
+  type: mcq
+  skills: [tiles.perspective]
+  difficulty: 1
+  prompt: "In a top-down tile map, what does a wall tile usually show?"
+  options:
+    - { id: a, text: "The top of the wall, or its face on the tile below", correct: true }
+    - { id: b, text: "Only its far side" }
+    - { id: c, text: "Its back and front at once" }
+    - { id: d, text: "Nothing, walls are invisible" }
+  explain:
+    correct: "The view looks down on the map."
+    perOption:
+      b: "The far side is hidden."
+      c: "A single view shows one."
+      d: "Walls are drawn."
+
+- id: view-mix
+  type: mcq
+  skills: [tiles.perspective]
+  difficulty: 2
+  prompt: "A side-view tree stands on a top-down floor. What is the problem?"
+  options:
+    - { id: a, text: "The views are mixed in one scene", correct: true }
+    - { id: b, text: "The tree is too tall" }
+    - { id: c, text: "The floor has too many colours" }
+    - { id: d, text: "Nothing, games do this often" }
+  explain:
+    correct: "Pick one view for the whole map."
+    perOption:
+      b: "Height is not the problem."
+      c: "Colour is not the problem."
+      d: "It reads as inconsistent unless done on purpose."
+
+- id: view-side
+  type: mcq
+  skills: [tiles.perspective]
+  difficulty: 2
+  prompt: "In a side-view tile set, what does the vertical direction mean?"
+  options:
+    - { id: a, text: "Up is up in the world: sky above, ground below", correct: true }
+    - { id: b, text: "Up is farther away" }
+    - { id: c, text: "Up and down are the same" }
+    - { id: d, text: "It has no meaning" }
+  explain:
+    correct: "Gravity gives the image a top and a bottom."
+    perOption:
+      b: "That is top-down."
+      c: "They differ in side view."
+      d: "It does."
+
+- id: view-light
+  type: mcq
+  skills: [tiles.perspective]
+  difficulty: 3
+  prompt: "What must stay consistent across all the tiles of a map?"
+  options:
+    - { id: a, text: "The light direction", correct: true }
+    - { id: b, text: "The tile file names" }
+    - { id: c, text: "The number of colours per tile" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Highlights and shadows come from one source."
+    perOption:
+      b: "Names do not affect the look."
+      c: "They may vary."
+      d: "Light must stay consistent."
+
+- id: seam-transparent
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 3
+  prompt: "Why should a ground tile have no transparent pixels?"
+  options:
+    - { id: a, text: "A transparent pixel shows the background through the repeat, which breaks the seamless look", correct: true }
+    - { id: b, text: "Transparent pixels use more memory" }
+    - { id: c, text: "Editors cannot export them" }
+    - { id: d, text: "They change the palette size" }
+  explain:
+    correct: "Ground tiles must fill their whole square."
+    perOption:
+      b: "The cost is not the issue."
+      c: "They can."
+      d: "The point is the visible holes."

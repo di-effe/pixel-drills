@@ -1,0 +1,17 @@
+id: autotile-16
+title: A 16-tile autotile set
+skills: [tiles.autotile, tiles.transitions]
+canvas: { w: 64, h: 64 }
+palette: any, max 6 colours
+brief: |
+  Draw a 4x4 sheet of 16x16 tiles: the sixteen cases of a wall or a patch of water, from the single tile with no neighbours to the fully surrounded fill tile.
+  Draw the fill tile first and cut the borders from it so every tile shares the same colours. Edges that meet must match. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+rubric:
+  - "All sixteen cases are present and none repeats"
+  - "Where two tiles meet, the pixels on both sides of the border agree"
+  - "The fill tile repeats without a seam"
+reviewPrompt: |
+  Check this 16-tile autotile sheet: are all cases present, do borders match and do the tiles share one palette?

@@ -1,0 +1,17 @@
+id: grass-tile
+title: One seamless grass tile
+skills: [tiles.seamless]
+canvas: { w: 16, h: 16 }
+palette: any, max 4 colours
+brief: |
+  Draw a 16x16 grass tile with three greens and a few small blades. Turn on tiled mode in your editor so shapes wrap around the edges.
+  Check a 3x3 repeat. No visible lines, no cut-off blades. Do not outline the tile. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+  - { grader: tile-seams, maxBreaks: 0 }
+rubric:
+  - "In a 3x3 repeat I cannot see where one tile ends"
+  - "Blades that touch an edge continue on the other side"
+reviewPrompt: |
+  Critique this grass tile as a pixel art teacher: seams at the edges and how visible the repetition is in a 3x3 repeat.

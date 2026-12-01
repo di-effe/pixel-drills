@@ -1,0 +1,17 @@
+id: boss-tileset
+title: "Boss: a small tileset"
+skills: [tiles.seamless, tiles.repetition, tiles.autotile, tiles.transitions]
+canvas: { w: 64, h: 32 }
+palette: any, max 8 colours
+brief: |
+  Draw a 4x2 sheet of 16x16 tiles: two grass tiles (a plain tile and a variant), a dirt tile, and five transition tiles from grass to dirt (four edges and one corner).
+  All tiles share one palette of at most eight colours and one light. The grass and dirt tiles must be seamless. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+rubric:
+  - "The plain tiles are seamless in a 3x3 repeat"
+  - "The transitions share a colour from each terrain and have a ragged border"
+  - "All tiles are lit and scaled the same way"
+reviewPrompt: |
+  Critique this small tileset as a pixel art teacher: seamlessness, repetition, transitions and consistency of palette and light.

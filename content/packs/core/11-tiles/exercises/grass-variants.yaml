@@ -1,0 +1,17 @@
+id: grass-variants
+title: Grass with two variants
+skills: [tiles.seamless, tiles.repetition]
+canvas: { w: 48, h: 16 }
+palette: any, max 4 colours
+brief: |
+  Draw three 16x16 grass tiles in a row: the plain tile and two variants with the blades moved or one small flower added. Share the same three greens.
+  Each tile must be seamless on its own. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 5 }
+rubric:
+  - "Each tile repeats without a visible seam"
+  - "The variants share the colours of the plain tile"
+  - "Mixing the three at random hides the pattern better than one tile alone"
+reviewPrompt: |
+  Do these three grass tiles mix well? Comment on seams, shared colours and how well the variants break repetition.

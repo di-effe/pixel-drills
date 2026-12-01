@@ -1,0 +1,18 @@
+id: m11-tiles
+title: Tiles & tilesets
+order: 11
+skills:
+  - { id: tiles.seamless, title: Seamless tiles, lesson: 'lessons/01-seamless.md#seams' }
+  - { id: tiles.repetition, title: Breaking repetition, lesson: 'lessons/01-seamless.md#repetition' }
+  - { id: tiles.autotile, title: Autotile sets, lesson: 'lessons/02-autotile.md#autotile' }
+  - { id: tiles.transitions, title: Terrain transitions, lesson: 'lessons/02-autotile.md#transitions' }
+  - { id: tiles.perspective, title: Top-down versus side view, lesson: 'lessons/02-autotile.md#views' }
+lessons: [lessons/01-seamless.md, lessons/02-autotile.md]
+generators:
+  - id: seam-spot
+    skills: [tiles.seamless]
+  - id: tile-wrap-pick
+    skills: [tiles.seamless]
+  - id: repetition-ab
+    skills: [tiles.repetition]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-tileset.yaml }
