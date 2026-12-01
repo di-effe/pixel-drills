@@ -23,6 +23,13 @@ There is no CLA. You must own what you submit.
   - short sentences, consistent English spelling within a pack.
 - Palettes record `name`, `colours`, `source`, `author` and `licence`. If the licence is unknown, don't submit it.
 
+## Define a word where it first appears
+
+A beginner reads a lesson top to bottom and may start at any module. The first time a lesson uses a technical word (run,
+step, ramp, outline, noise, HUD...), say what it means right there, in a few words, and show it if it is visual. Do not use a
+word from a later module without a short gloss. `python3 tools/term-pass.py` walks all lessons in course order and lists key
+terms that are used before they are defined or glossed; add new key terms to its list.
+
 ## Lessons need pictures
 
 A lesson that describes something visual must show it. Use `figure` blocks (`CLAUDE.md` section 7.4): show the right
