@@ -1,0 +1,17 @@
+id: slash-smear
+title: A slash with a smear
+skills: [anim.attack, anim.smears]
+canvas: { w: 80, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw a five-frame sword slash: anticipation, two strike frames (one with a smear), a follow-through and a recovery. Use 16x16 frames side by side.
+  Export the sheet as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+rubric:
+  - "The anticipation moves the blade away from the target first"
+  - "The smear frame stretches the blade along its path in the colours of the blade"
+  - "The strike takes fewer frames than the recovery"
+reviewPrompt: |
+  Critique this slash: anticipation, smear, timing and recovery.

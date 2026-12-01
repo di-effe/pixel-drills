@@ -1,0 +1,17 @@
+id: walk-cycle
+title: A six-frame walk
+skills: [anim.walk-run, anim.cycles]
+canvas: { w: 96, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw a side-view walk cycle of your hero in six 16x16 frames: contact, down, passing, contact (other leg), down, passing. The head bobs by one pixel.
+  Export the sheet as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+rubric:
+  - "The legs cross at the passing frames and spread at the contact frames"
+  - "The body is lowest on the down frames"
+  - "The loop repeats without a jump"
+reviewPrompt: |
+  Critique this walk cycle: key poses, body bob, arcs of the feet and the loop.

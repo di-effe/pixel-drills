@@ -1,0 +1,22 @@
+id: m14-animation
+title: Animation
+order: 14
+skills:
+  - { id: anim.principles, title: Principles in pixels, lesson: 'lessons/01-timing.md#timing' }
+  - { id: anim.timing, title: Timing and spacing, lesson: 'lessons/01-timing.md#spacing' }
+  - { id: anim.cycles, title: Loops and cycles, lesson: 'lessons/01-timing.md#cycles' }
+  - { id: anim.idle, title: Idle animations, lesson: 'lessons/01-timing.md#cycles' }
+  - { id: anim.walk-run, title: Walk and run cycles, lesson: 'lessons/01-timing.md#cycles' }
+  - { id: anim.attack, title: Attacks, lesson: 'lessons/02-action.md#attacks' }
+  - { id: anim.smears, title: Smears, lesson: 'lessons/02-action.md#smears' }
+  - { id: anim.subpixel, title: Sub-pixel animation, lesson: 'lessons/02-action.md#subpixel' }
+  - { id: anim.fx, title: Effects, lesson: 'lessons/02-action.md#fx' }
+lessons: [lessons/01-timing.md, lessons/02-action.md]
+generators:
+  - id: anim-wrong-frame
+    skills: [anim.timing, anim.principles]
+  - id: anim-order-frames
+    skills: [anim.timing, anim.cycles]
+  - id: anim-arc-check
+    skills: [anim.timing, anim.principles]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-walk-slash.yaml }

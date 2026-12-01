@@ -1,0 +1,17 @@
+id: bouncing-ball
+title: A bouncing ball
+skills: [anim.timing, anim.principles]
+canvas: { w: 80, h: 24 }
+palette: any, max 4 colours
+brief: |
+  Draw eight frames of a ball hopping, side by side in a row of 10x24 cells (a sprite sheet). The spacing is wide at the ground and tight at the top, and the ball squashes by a pixel at the contact.
+  Use at most four colours. Export the sheet as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+rubric:
+  - "The vertical spacing is wide near the ground and tight at the top"
+  - "The ball squashes at the contact and stays round in the air"
+  - "The first frame leads into the last without a repeated pose"
+reviewPrompt: |
+  Critique this bouncing ball sheet as an animation teacher: spacing, arc, squash and the loop.

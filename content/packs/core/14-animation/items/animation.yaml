@@ -1,0 +1,698 @@
+# M14 authored items: timing, spacing, cycles, attacks, smears, sub-pixel, effects.
+
+- id: ani-fps
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 1
+  prompt: "What frame rate is typical for pixel art game animations?"
+  options:
+    - { id: a, text: "About 8 to 12 frames per second", correct: true }
+    - { id: b, text: "120 frames per second" }
+    - { id: c, text: "1 frame per second" }
+    - { id: d, text: "As high as the engine allows" }
+  explain:
+    correct: "Few frames, each one held for 80 to 120 ms, give the pixel art look."
+    perOption:
+      b: "That is a display rate, not an animation rate."
+      c: "It would look like a slideshow."
+      d: "Hand-drawn pixel animation is not drawn at a high frame rate."
+
+- id: ani-fewer
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 1
+  prompt: "A walk cycle already reads well at 6 frames. What should you do?"
+  options:
+    - { id: a, text: "Leave it, more frames are not needed", correct: true }
+    - { id: b, text: "Add 6 more frames for smoothness" }
+    - { id: c, text: "Delete the key poses" }
+    - { id: d, text: "Scale it up" }
+  explain:
+    correct: "Add frames only when the motion needs them."
+    perOption:
+      b: "More frames mean more work and more chances to boil."
+      c: "Key poses carry the motion."
+      d: "Scale does not change the motion."
+
+- id: ani-hold
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 1
+  prompt: "How do you emphasise a pose in a short animation?"
+  options:
+    - { id: a, text: "Hold the frame a little longer", correct: true }
+    - { id: b, text: "Add random pixels" }
+    - { id: c, text: "Make it bigger" }
+    - { id: d, text: "Make it flash" }
+  explain:
+    correct: "Duration is a free tool."
+    perOption:
+      b: "Random pixels cause boiling."
+      c: "Size changes would break the character."
+      d: "Flash is for hits and effects."
+
+- id: ani-weight
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 2
+  prompt: "How do you make something look heavy?"
+  options:
+    - { id: a, text: "Slow starts and stops, with fewer frames in the fast part of the move", correct: true }
+    - { id: b, text: "Make it move very fast at all times" }
+    - { id: c, text: "Make it brighter" }
+    - { id: d, text: "Use more colours" }
+  explain:
+    correct: "Timing sets the weight."
+    perOption:
+      b: "Fast and constant looks light or mechanical."
+      c: "Colour does not set weight."
+      d: "Colour count does not set weight."
+
+- id: ani-light
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 2
+  prompt: "How should a light feather move compared with a heavy rock?"
+  options:
+    - { id: a, text: "Slower falling, with gentle easing and a drifting path", correct: true }
+    - { id: b, text: "Straight down at high speed" }
+    - { id: c, text: "With a hard bounce" }
+    - { id: d, text: "Not at all" }
+  explain:
+    correct: "Light things float and react to the air."
+    perOption:
+      b: "That is how a rock falls."
+      c: "A feather does not bounce."
+      d: "Light things move easily."
+
+- id: ani-spacing-def
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 1
+  prompt: "What is spacing in animation?"
+  options:
+    - { id: a, text: "The distance an object moves between two frames", correct: true }
+    - { id: b, text: "The empty space around the sprite" }
+    - { id: c, text: "The gap between two sheets" }
+    - { id: d, text: "The number of colours" }
+  explain:
+    correct: "Spacing with the same timing sets the speed."
+    perOption:
+      b: "That is padding."
+      c: "That is not a term in animation."
+      d: "That is the palette."
+
+- id: ani-ease
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 2
+  prompt: "A ball is thrown up. Where in the path are the frames closest together?"
+  options:
+    - { id: a, text: "Near the top, where the ball is slowest", correct: true }
+    - { id: b, text: "Near the ground" }
+    - { id: c, text: "Evenly everywhere" }
+    - { id: d, text: "In the middle" }
+  explain:
+    correct: "Ease in and ease out."
+    perOption:
+      b: "The ball is fastest there, so the gap is widest."
+      c: "Even spacing is constant speed."
+      d: "The middle is where the speed is highest in the rising part."
+
+- id: ani-ground
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 2
+  prompt: "Where are the frames furthest apart in a bounce?"
+  options:
+    - { id: a, text: "Near the ground, where the ball is fastest", correct: true }
+    - { id: b, text: "At the top" }
+    - { id: c, text: "Equal everywhere" }
+    - { id: d, text: "Only at the last frame" }
+  explain:
+    correct: "Speed is highest near the contact."
+    perOption:
+      b: "That is where it slows down."
+      c: "That is a linear motion."
+      d: "It depends on speed, not position in the list."
+
+- id: ani-constant
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 2
+  prompt: "An object moves exactly the same distance every frame. How does it look?"
+  options:
+    - { id: a, text: "Mechanical, like a lift or a machine", correct: true }
+    - { id: b, text: "Natural" }
+    - { id: c, text: "Heavy" }
+    - { id: d, text: "Smooth and alive" }
+  explain:
+    correct: "Natural motion changes speed."
+    perOption:
+      b: "Constant speed is not natural."
+      c: "Weight comes from timing changes."
+      d: "It is smooth, but not alive."
+
+- id: ani-arc
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 2
+  prompt: "What path does a thrown ball follow across frames?"
+  options:
+    - { id: a, text: "A smooth curve (an arc)", correct: true }
+    - { id: b, text: "A straight line" }
+    - { id: c, text: "A zigzag" }
+    - { id: d, text: "A square" }
+  explain:
+    correct: "Thrown objects move on curves."
+    perOption:
+      b: "Only without gravity."
+      c: "Zigzag is not a physical path."
+      d: "Not a physical path."
+
+- id: ani-arc-hand
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 3
+  prompt: "A character swings an arm. What should the hand's path through the frames look like?"
+  options:
+    - { id: a, text: "A smooth arc", correct: true }
+    - { id: b, text: "A straight line" }
+    - { id: c, text: "A random path" }
+    - { id: d, text: "A sharp V" }
+  explain:
+    correct: "Limbs pivot, so their ends move on arcs."
+    perOption:
+      b: "Joints rotate, they do not slide."
+      c: "Random paths cause jitter."
+      d: "Sharp turns look broken."
+
+- id: ani-onion
+  type: mcq
+  skills: [anim.timing]
+  difficulty: 2
+  prompt: "What does the onion skin tool show?"
+  options:
+    - { id: a, text: "The previous and next frames as faint copies", correct: true }
+    - { id: b, text: "The palette" }
+    - { id: c, text: "The layers" }
+    - { id: d, text: "The final export" }
+  explain:
+    correct: "It helps you see spacing and arcs."
+    perOption:
+      b: "It is not a palette tool."
+      c: "Layers are a separate panel."
+      d: "It is a drawing aid, not an export."
+
+- id: ani-squash
+  type: mcq
+  skills: [anim.principles]
+  difficulty: 2
+  prompt: "What does squash and stretch do to a bouncing ball?"
+  options:
+    - { id: a, text: "It flattens at the contact and stretches in the air, to show weight and speed", correct: true }
+    - { id: b, text: "It makes the ball bigger" }
+    - { id: c, text: "It changes its colour" }
+    - { id: d, text: "It only affects the shadow" }
+  explain:
+    correct: "Shape change shows force."
+    perOption:
+      b: "The volume stays about the same."
+      c: "Colour is not part of the principle."
+      d: "The ball itself deforms."
+
+- id: ani-squash-small
+  type: mcq
+  skills: [anim.principles]
+  difficulty: 3
+  prompt: "At 8x8 how much squash do you use?"
+  options:
+    - { id: a, text: "A single pixel is enough", correct: true }
+    - { id: b, text: "Half the sprite" }
+    - { id: c, text: "None, it is not possible" }
+    - { id: d, text: "Four pixels" }
+  explain:
+    correct: "More would break the shape at such a small size."
+    perOption:
+      b: "That is far too much."
+      c: "One pixel is possible."
+      d: "That is too much for 8x8."
+
+- id: ani-anticipation
+  type: mcq
+  skills: [anim.principles]
+  difficulty: 1
+  prompt: "What is anticipation?"
+  options:
+    - { id: a, text: "A small move in the opposite direction before the main action", correct: true }
+    - { id: b, text: "The final pose" }
+    - { id: c, text: "A delay of the whole animation" }
+    - { id: d, text: "The first frame of a loop" }
+  explain:
+    correct: "The wind-up tells the viewer what comes next."
+    perOption:
+      b: "That is the recovery."
+      c: "Anticipation is a move, not a delay."
+      d: "It is part of an action, not of a loop."
+
+- id: ani-followthrough
+  type: mcq
+  skills: [anim.principles]
+  difficulty: 2
+  prompt: "What is follow-through?"
+  options:
+    - { id: a, text: "Parts of the body, or loose items, that keep moving after the main action stops", correct: true }
+    - { id: b, text: "The first pose of the action" }
+    - { id: c, text: "Repeating the last frame" }
+    - { id: d, text: "An extra outline" }
+  explain:
+    correct: "Hair, cloth and tails lag behind."
+    perOption:
+      b: "That is anticipation."
+      c: "That is a hold."
+      d: "It has nothing to do with outlines."
+
+- id: ani-cycle-end
+  type: mcq
+  skills: [anim.cycles]
+  difficulty: 2
+  prompt: "What must the last frame of a looping cycle do?"
+  options:
+    - { id: a, text: "Lead into the first frame without repeating it", correct: true }
+    - { id: b, text: "Be identical to the first frame" }
+    - { id: c, text: "Be blank" }
+    - { id: d, text: "Be a different character" }
+  explain:
+    correct: "A repeated pose makes the loop stutter."
+    perOption:
+      b: "The pose would be held twice as long."
+      c: "A blank frame would flicker."
+      d: "A loop needs to keep the same character."
+
+- id: ani-cycle-repeat
+  type: mcq
+  skills: [anim.cycles]
+  difficulty: 2
+  prompt: "Why does repeating the first frame at the end of a cycle look wrong?"
+  options:
+    - { id: a, text: "The pose is held twice as long, which shows as a pause", correct: true }
+    - { id: b, text: "It uses more colours" }
+    - { id: c, text: "It makes the file bigger" }
+    - { id: d, text: "It changes the frame rate" }
+  explain:
+    correct: "The loop restarts with the first frame again."
+    perOption:
+      b: "Colours do not change."
+      c: "Size is not the issue."
+      d: "The rate stays the same."
+
+- id: ani-cycle-check
+  type: mcq
+  skills: [anim.cycles]
+  difficulty: 3
+  prompt: "How do you check a loop?"
+  options:
+    - { id: a, text: "Play it on repeat at 1x and watch the join", correct: true }
+    - { id: b, text: "Look at the first frame only" }
+    - { id: c, text: "Zoom in on one frame" }
+    - { id: d, text: "Count the pixels" }
+  explain:
+    correct: "Problems show when the end meets the start."
+    perOption:
+      b: "The join is between the last and the first."
+      c: "A single frame hides the problem."
+      d: "Pixel counts say nothing about motion."
+
+- id: ani-idle-frames
+  type: mcq
+  skills: [anim.idle]
+  difficulty: 1
+  prompt: "How many frames does a simple idle animation often have?"
+  options:
+    - { id: a, text: "2 to 4", correct: true }
+    - { id: b, text: "30 or more" }
+    - { id: c, text: "1" }
+    - { id: d, text: "100" }
+  explain:
+    correct: "A gentle loop does not need more."
+    perOption:
+      b: "Too much work for a small motion."
+      c: "One frame is a pose, not an animation."
+      d: "That is a cutscene."
+
+- id: ani-idle-move
+  type: mcq
+  skills: [anim.idle]
+  difficulty: 2
+  prompt: "How far should the body move in an idle at 16x16?"
+  options:
+    - { id: a, text: "One or two pixels", correct: true }
+    - { id: b, text: "Eight pixels" }
+    - { id: c, text: "Zero pixels" }
+    - { id: d, text: "The whole body" }
+  explain:
+    correct: "More looks restless."
+    perOption:
+      b: "That is a jump."
+      c: "Then it is a still image."
+      d: "An idle is a small motion."
+
+- id: ani-idle-breath
+  type: mcq
+  skills: [anim.idle]
+  difficulty: 2
+  prompt: "Which parts move first in a breathing idle?"
+  options:
+    - { id: a, text: "The chest and the shoulders, then the head slightly later", correct: true }
+    - { id: b, text: "Only the feet" }
+    - { id: c, text: "Only the hair" }
+    - { id: d, text: "The whole sprite as one block" }
+  explain:
+    correct: "Breathing starts in the body."
+    perOption:
+      b: "Feet stay planted."
+      c: "Hair follows the body."
+      d: "That is a bob, not a breath."
+
+- id: ani-walk-poses
+  type: mcq
+  skills: [anim.walk-run]
+  difficulty: 2
+  prompt: "Which key poses does a basic walk cycle have?"
+  options:
+    - { id: a, text: "Contact, down, passing and up", correct: true }
+    - { id: b, text: "Jump, land, roll, stand" }
+    - { id: c, text: "Front, side, back, top" }
+    - { id: d, text: "Idle, run, fly, swim" }
+  explain:
+    correct: "These four make one step."
+    perOption:
+      b: "That is another action."
+      c: "Those are views."
+      d: "Those are different animations."
+
+- id: ani-walk-contact
+  type: mcq
+  skills: [anim.walk-run]
+  difficulty: 2
+  prompt: "What happens at the contact pose?"
+  options:
+    - { id: a, text: "The front heel touches the ground and the legs are spread wide", correct: true }
+    - { id: b, text: "The legs cross each other" }
+    - { id: c, text: "The body is highest" }
+    - { id: d, text: "The character stands on one foot" }
+  explain:
+    correct: "It is the pose where the stride is widest."
+    perOption:
+      b: "That is the passing pose."
+      c: "The body is lowest at the down pose and highest at the up pose."
+      d: "That is the passing pose."
+
+- id: ani-walk-passing
+  type: mcq
+  skills: [anim.walk-run]
+  difficulty: 3
+  prompt: "What happens at the passing pose?"
+  options:
+    - { id: a, text: "The legs cross under the body, the body is a little higher than at the down pose", correct: true }
+    - { id: b, text: "The legs are spread wide" }
+    - { id: c, text: "The body is lowest" }
+    - { id: d, text: "The foot leaves the screen" }
+  explain:
+    correct: "The swinging leg passes the standing leg."
+    perOption:
+      b: "That is contact."
+      c: "That is the down pose."
+      d: "Nonsense."
+
+- id: ani-walk-bob
+  type: mcq
+  skills: [anim.walk-run]
+  difficulty: 3
+  prompt: "What does the head do during a walk?"
+  options:
+    - { id: a, text: "It bobs up and down by about one pixel", correct: true }
+    - { id: b, text: "It stays perfectly still" }
+    - { id: c, text: "It moves by half the sprite" }
+    - { id: d, text: "It rotates fully" }
+  explain:
+    correct: "The body follows the steps."
+    perOption:
+      b: "Then the walk looks stiff."
+      c: "Far too much."
+      d: "Not in a walk."
+
+- id: ani-run
+  type: mcq
+  skills: [anim.walk-run]
+  difficulty: 3
+  prompt: "What is the main difference between a run and a walk?"
+  options:
+    - { id: a, text: "There are moments when both feet are in the air", correct: true }
+    - { id: b, text: "The character is smaller" }
+    - { id: c, text: "The arms stay still" }
+    - { id: d, text: "The legs do not move" }
+  explain:
+    correct: "A run has a flight phase."
+    perOption:
+      b: "Size is not the difference."
+      c: "The arms swing more."
+      d: "Legs move more."
+
+- id: ani-attack-parts
+  type: mcq
+  skills: [anim.attack]
+  difficulty: 1
+  prompt: "What are the three parts of an attack animation?"
+  options:
+    - { id: a, text: "Anticipation, strike and recovery", correct: true }
+    - { id: b, text: "Intro, middle, end" }
+    - { id: c, text: "Draw, paint, export" }
+    - { id: d, text: "Run, jump, land" }
+  explain:
+    correct: "Wind-up, hit, return."
+    perOption:
+      b: "These are not animation terms."
+      c: "These are steps in the work."
+      d: "That is a movement set."
+
+- id: ani-attack-strike
+  type: mcq
+  skills: [anim.attack]
+  difficulty: 2
+  prompt: "How long should the strike be?"
+  options:
+    - { id: a, text: "Very short: one or two frames", correct: true }
+    - { id: b, text: "As long as the wind-up" }
+    - { id: c, text: "The longest part" }
+    - { id: d, text: "Ten frames" }
+  explain:
+    correct: "A fast strike feels strong."
+    perOption:
+      b: "Then it would look slow."
+      c: "The strike is fast."
+      d: "Too slow to feel like a hit."
+
+- id: ani-attack-recover
+  type: mcq
+  skills: [anim.attack]
+  difficulty: 2
+  prompt: "Why is the recovery usually slower than the strike?"
+  options:
+    - { id: a, text: "It lets the player see the end of the attack and react", correct: true }
+    - { id: b, text: "Because it has more colours" }
+    - { id: c, text: "It is easy to draw" }
+    - { id: d, text: "The engine needs it" }
+  explain:
+    correct: "It also gives the move weight."
+    perOption:
+      b: "Not related."
+      c: "Not the reason."
+      d: "Not the reason."
+
+- id: ani-smear-def
+  type: mcq
+  skills: [anim.smears]
+  difficulty: 1
+  prompt: "What is a smear frame?"
+  options:
+    - { id: a, text: "A frame that stretches a fast-moving part across its path", correct: true }
+    - { id: b, text: "A frame with a blur filter" }
+    - { id: c, text: "A frame with a mistake" }
+    - { id: d, text: "A frame that is left blank" }
+  explain:
+    correct: "It shows speed in a single frame."
+    perOption:
+      b: "Pixel art does not use filters."
+      c: "A smear is deliberate."
+      d: "It is drawn."
+
+- id: ani-smear-count
+  type: mcq
+  skills: [anim.smears]
+  difficulty: 2
+  prompt: "How many smear frames does a slash usually need?"
+  options:
+    - { id: a, text: "One or two", correct: true }
+    - { id: b, text: "All of them" }
+    - { id: c, text: "Ten" }
+    - { id: d, text: "None, they are not needed" }
+  explain:
+    correct: "More dilutes the effect."
+    perOption:
+      b: "Then there is no hit."
+      c: "Too many."
+      d: "They add speed."
+
+- id: ani-smear-colour
+  type: mcq
+  skills: [anim.smears]
+  difficulty: 3
+  prompt: "What colour should a smear have?"
+  options:
+    - { id: a, text: "The colours of the object, with the highlights stretched", correct: true }
+    - { id: b, text: "A flat white" }
+    - { id: c, text: "Black" }
+    - { id: d, text: "Random colours" }
+  explain:
+    correct: "A flat grey blur would look like another object."
+    perOption:
+      b: "White is for hit flashes."
+      c: "Black would read as a shadow."
+      d: "Random colours look like noise."
+
+- id: ani-sub-def
+  type: mcq
+  skills: [anim.subpixel]
+  difficulty: 2
+  prompt: "What is sub-pixel animation?"
+  options:
+    - { id: a, text: "Moving a shape by less than a pixel by changing the colour of its edge pixels", correct: true }
+    - { id: b, text: "Using a smaller canvas" }
+    - { id: c, text: "Drawing at half the scale" }
+    - { id: d, text: "Moving a layer by 0.5 px in the engine" }
+  explain:
+    correct: "It is a way to suggest very small motion."
+    perOption:
+      b: "The canvas does not change."
+      c: "The scale does not change."
+      d: "That makes blurry or uneven pixels."
+
+- id: ani-sub-use
+  type: mcq
+  skills: [anim.subpixel]
+  difficulty: 3
+  prompt: "When does sub-pixel animation work best?"
+  options:
+    - { id: a, text: "For slow, small motions on shapes with a soft shading ramp", correct: true }
+    - { id: b, text: "For fast attacks" }
+    - { id: c, text: "For one-colour shapes" }
+    - { id: d, text: "For effects such as explosions" }
+  explain:
+    correct: "The ramp steps carry the motion."
+    perOption:
+      b: "Fast motion needs big changes."
+      c: "There is nothing to step through."
+      d: "Explosions need big shapes."
+
+- id: ani-boil-def
+  type: mcq
+  skills: [anim.principles]
+  difficulty: 2
+  prompt: "What is boiling in pixel animation?"
+  options:
+    - { id: a, text: "Unwanted flicker in shapes that should be still", correct: true }
+    - { id: b, text: "A fire effect" }
+    - { id: c, text: "Fast motion" }
+    - { id: d, text: "A palette swap" }
+  explain:
+    correct: "Pixels change from frame to frame without a reason."
+    perOption:
+      b: "Boiling is a fault, not an effect."
+      c: "Boiling is not a speed."
+      d: "It is not related to palette."
+
+- id: ani-boil-fix
+  type: mcq
+  skills: [anim.principles]
+  difficulty: 3
+  prompt: "How do you avoid boiling?"
+  options:
+    - { id: a, text: "Copy the parts that do not move and change only the pixels that belong to the motion", correct: true }
+    - { id: b, text: "Redraw every frame from scratch" }
+    - { id: c, text: "Use more colours" }
+    - { id: d, text: "Play the animation faster" }
+  explain:
+    correct: "Shared parts stay identical."
+    perOption:
+      b: "That causes boiling."
+      c: "More colours add more differences."
+      d: "Speed hides nothing."
+
+- id: ani-fx-length
+  type: mcq
+  skills: [anim.fx]
+  difficulty: 1
+  prompt: "How long is a small effect such as a hit spark?"
+  options:
+    - { id: a, text: "Three to six frames", correct: true }
+    - { id: b, text: "Sixty frames" }
+    - { id: c, text: "One second per frame" }
+    - { id: d, text: "As long as the level" }
+  explain:
+    correct: "Effects are brief."
+    perOption:
+      b: "Too long for a hit."
+      c: "Far too slow."
+      d: "An effect is short."
+
+- id: ani-fx-flash
+  type: mcq
+  skills: [anim.fx]
+  difficulty: 2
+  prompt: "How does a hit flash usually look?"
+  options:
+    - { id: a, text: "The lightest colour for one frame, then it fades through the ramp", correct: true }
+    - { id: b, text: "It starts dark and gets brighter" }
+    - { id: c, text: "It is the same colour throughout" }
+    - { id: d, text: "It is black" }
+  explain:
+    correct: "It starts bright and ends dark."
+    perOption:
+      b: "It would not read as a flash."
+      c: "There is no fade."
+      d: "Black does not flash."
+
+- id: ani-fx-clear
+  type: mcq
+  skills: [anim.fx]
+  difficulty: 3
+  prompt: "What must an effect not do?"
+  options:
+    - { id: a, text: "Hide the character or the enemy the player has to watch", correct: true }
+    - { id: b, text: "Use more than one colour" }
+    - { id: c, text: "Move" }
+    - { id: d, text: "Be bright" }
+  explain:
+    correct: "Gameplay information has priority."
+    perOption:
+      b: "Effects can use a ramp."
+      c: "Effects move."
+      d: "Brightness is good for a hit."
+
+- id: ani-fx-dust
+  type: mcq
+  skills: [anim.fx]
+  difficulty: 3
+  prompt: "A dust puff when a character lands: how does it change over its frames?"
+  options:
+    - { id: a, text: "It grows, gets lighter and smaller in contrast, then disappears", correct: true }
+    - { id: b, text: "It shrinks to a dot" }
+    - { id: c, text: "It gets darker and denser" }
+    - { id: d, text: "It stays the same" }
+  explain:
+    correct: "Dust spreads and fades."
+    perOption:
+      b: "Dust expands."
+      c: "It thins out."
+      d: "An effect must change."

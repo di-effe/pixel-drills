@@ -1,0 +1,17 @@
+id: idle-breathing
+title: A breathing idle
+skills: [anim.idle, anim.cycles, anim.subpixel]
+canvas: { w: 64, h: 16 }
+palette: any, max 8 colours
+brief: |
+  Draw a four-frame idle of your 16x16 hero as a sheet of four 16x16 frames. Move only a pixel or two: the chest and the head. Do not repeat the first frame at the end.
+  Export the sheet as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+rubric:
+  - "Only a pixel or two moves, and nothing else changes between frames"
+  - "The loop is smooth: the fourth frame leads back into the first"
+  - "No boiling: the still parts are identical in every frame"
+reviewPrompt: |
+  Check this idle sheet for boiling, restlessness and loop smoothness.

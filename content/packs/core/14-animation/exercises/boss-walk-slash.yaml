@@ -1,0 +1,18 @@
+id: boss-walk-slash
+title: "Boss: a walk and a slash"
+skills: [anim.principles, anim.timing, anim.cycles, anim.walk-run, anim.attack, anim.smears]
+canvas: { w: 176, h: 16 }
+palette: any, max 10 colours
+brief: |
+  Draw a 16x16 hero as a sheet of eleven frames: a six-frame walk cycle followed by a five-frame slash with a smear. Use one palette of at most ten colours.
+  Play the loop at 1x in your editor and check that nothing boils. Export the sheet as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 10 }
+  - { grader: orphans, max: 8 }
+rubric:
+  - "The walk loops without a jump"
+  - "The slash has a clear anticipation, a short strike with a smear and a slower recovery"
+  - "The hero keeps the same proportions and colours in all frames"
+reviewPrompt: |
+  Critique this animation sheet as a teacher: walk loop, slash timing, smear and consistency.
