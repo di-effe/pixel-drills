@@ -1,0 +1,17 @@
+id: boss-mockup
+title: "Boss: the final mockup review"
+skills: [capstone.consistency, capstone.planning, capstone.review]
+canvas: { w: 160, h: 144 }
+palette: any, max 24 colours
+brief: |
+  Finish your one-screen mockup and review it against the checklist: view, light, palette, scale, outline and value. Fix the weakest point, then export a PNG at 1x scale and copy the review packet.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 24 }
+  - { grader: orphans, max: 12 }
+rubric:
+  - "I checked every point of the consistency checklist"
+  - "I fixed at least one problem I found in the greyscale or 1x review"
+  - "I could place these assets in my own game without redrawing them"
+reviewPrompt: |
+  Do a final critique of this game mockup: list the three strongest points and the three weakest, with a fix for each.

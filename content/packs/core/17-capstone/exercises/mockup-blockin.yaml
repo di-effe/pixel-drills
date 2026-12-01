@@ -1,0 +1,16 @@
+id: mockup-blockin
+title: Block in the mockup
+skills: [capstone.planning]
+canvas: { w: 160, h: 144 }
+palette: any, max 8 colours
+brief: |
+  Before any detail: block in your mockup with flat shapes. Use at most eight colours: ground, hero, two enemies, items and HUD panels as plain silhouettes. Check that you can find the hero and the enemies in two seconds.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+rubric:
+  - "The hero and the enemies are clearly separate from the ground by value"
+  - "The sizes of the objects fit together"
+reviewPrompt: |
+  Is this block-in a good base for a mockup? Check layout, sizes and readability.

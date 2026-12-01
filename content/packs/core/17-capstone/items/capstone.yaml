@@ -1,0 +1,681 @@
+# M17 authored items: mixed review across all modules.
+
+- id: cap-first
+  type: mcq
+  skills: [capstone.planning]
+  difficulty: 1
+  prompt: "What should you decide before drawing a game mockup?"
+  options:
+    - { id: a, text: "The view, the pixel size, the palette and the light direction", correct: true }
+    - { id: b, text: "Which colour the hero's hair is" }
+    - { id: c, text: "How many frames the walk has" }
+    - { id: d, text: "The file name" }
+  explain:
+    correct: "These rules keep every asset consistent."
+    perOption:
+      b: "Details come later."
+      c: "Animation is not part of a still mockup."
+      d: "Names do not affect the look."
+
+- id: cap-blockin
+  type: mcq
+  skills: [capstone.planning]
+  difficulty: 1
+  prompt: "What is the first drawing step of a mockup?"
+  options:
+    - { id: a, text: "Block in flat-colour shapes for the layout", correct: true }
+    - { id: b, text: "Shade the hero fully" }
+    - { id: c, text: "Draw the HUD text" }
+    - { id: d, text: "Add dithering to the sky" }
+  explain:
+    correct: "A readable layout comes before detail."
+    perOption:
+      b: "Details on a bad layout are wasted."
+      c: "Text comes late."
+      d: "Texture comes late."
+
+- id: cap-order
+  type: mcq
+  skills: [capstone.planning]
+  difficulty: 2
+  prompt: "In what order do you refine a mockup?"
+  options:
+    - { id: a, text: "From the background to the foreground, one layer at a time", correct: true }
+    - { id: b, text: "From the foreground to the background" }
+    - { id: c, text: "Randomly" }
+    - { id: d, text: "All at once" }
+  explain:
+    correct: "Foreground objects must sit on a finished base."
+    perOption:
+      b: "The background would be forced to fit."
+      c: "A plan avoids rework."
+      d: "You cannot judge consistency that way."
+
+- id: cap-view
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 1
+  prompt: "A mockup has a side-view hero on a top-down floor. What is wrong?"
+  options:
+    - { id: a, text: "The view is mixed", correct: true }
+    - { id: b, text: "The hero is too small" }
+    - { id: c, text: "The floor is too dark" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "One camera view per scene."
+    perOption:
+      b: "Size is not the problem."
+      c: "Value is not the problem."
+      d: "The mix breaks the scene."
+
+- id: cap-light
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 1
+  prompt: "The hero is lit from the top left and the crate beside them from the right. What is wrong?"
+  options:
+    - { id: a, text: "The light direction is inconsistent", correct: true }
+    - { id: b, text: "The crate is too bright" }
+    - { id: c, text: "The hero needs an outline" }
+    - { id: d, text: "Nothing, objects can have different light" }
+  explain:
+    correct: "All objects share one light."
+    perOption:
+      b: "Brightness is not the point."
+      c: "Outlines are separate."
+      d: "They should share one."
+
+- id: cap-palette
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "Each sprite in the mockup has its own colours, 60 in total. What is the issue?"
+  options:
+    - { id: a, text: "The palette is too large and the assets do not share ramps", correct: true }
+    - { id: b, text: "The sprites are too detailed" }
+    - { id: c, text: "The sprites are too small" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Shared ramps keep the look unified."
+    perOption:
+      b: "Detail is not the issue."
+      c: "Size is not the issue."
+      d: "A unified palette is a mark of quality."
+
+- id: cap-scale
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "The coin is bigger than the hero. What is wrong?"
+  options:
+    - { id: a, text: "The scale of the objects does not fit together", correct: true }
+    - { id: b, text: "The coin is too bright" }
+    - { id: c, text: "The hero needs more colours" }
+    - { id: d, text: "Nothing, coins are important" }
+  explain:
+    correct: "Sizes must make sense in the world."
+    perOption:
+      b: "Brightness is not the point."
+      c: "Colour is not the point."
+      d: "Importance does not change scale."
+
+- id: cap-pixel
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "A house sprite is drawn at 2x the pixel size of the hero. What is wrong?"
+  options:
+    - { id: a, text: "Mixed pixel sizes in one scene", correct: true }
+    - { id: b, text: "The house is too tall" }
+    - { id: c, text: "The house needs outlines" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "One pixel size per scene."
+    perOption:
+      b: "Height is not the issue."
+      c: "Outlines are separate."
+      d: "Mixed scales look like a mistake."
+
+- id: cap-outline
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "The hero has a black outline, the enemies have coloured outlines and the items have none. What is the issue?"
+  options:
+    - { id: a, text: "The outline styles differ, so they do not look like one set", correct: true }
+    - { id: b, text: "The enemies are too dark" }
+    - { id: c, text: "The items are too small" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Use one outline style or a clear rule."
+    perOption:
+      b: "Not the issue."
+      c: "Not the issue."
+      d: "Mixed styles look unfinished."
+
+- id: cap-value
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 1
+  prompt: "How do you check whether the gameplay objects stand out?"
+  options:
+    - { id: a, text: "View the mockup in greyscale", correct: true }
+    - { id: b, text: "Zoom in to 800%" }
+    - { id: c, text: "Count the colours" }
+    - { id: d, text: "Look at it at night" }
+  explain:
+    correct: "Value contrast shows in grey."
+    perOption:
+      b: "The player sees it at 1x."
+      c: "Not a test."
+      d: "Not a test."
+
+- id: cap-vanish
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "The hero vanishes against the ground in greyscale. What do you change first?"
+  options:
+    - { id: a, text: "The value of the ground or the hero", correct: true }
+    - { id: b, text: "The hue of the hero only" }
+    - { id: c, text: "The size of the canvas" }
+    - { id: d, text: "The font" }
+  explain:
+    correct: "Value, not hue, creates the separation."
+    perOption:
+      b: "Hue does not help in grey."
+      c: "Not related."
+      d: "Not related."
+
+- id: cap-1x
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 1
+  prompt: "At which scale should you judge a mockup?"
+  options:
+    - { id: a, text: "1x, the scale of the game", correct: true }
+    - { id: b, text: "As large as possible" }
+    - { id: c, text: "Always at 16x" }
+    - { id: d, text: "Never, trust the zoom" }
+  explain:
+    correct: "The player sees the game at its native scale."
+    perOption:
+      b: "You would see details nobody sees."
+      c: "Too large to judge."
+      d: "Zoom hides problems."
+
+- id: cap-review
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "What is the best use of a review packet?"
+  options:
+    - { id: a, text: "Paste it into a chat to ask for a critique of what you cannot judge yourself", correct: true }
+    - { id: b, text: "Replace all your own checking" }
+    - { id: c, text: "Share it as the final art" }
+    - { id: d, text: "Delete it after export" }
+  explain:
+    correct: "A second pair of eyes finds blind spots."
+    perOption:
+      b: "Your own checks come first."
+      c: "It is a review tool."
+      d: "It is for feedback."
+
+- id: cap-seam
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "You see a thin line every 16 pixels across the ground. What is it?"
+  options:
+    - { id: a, text: "A tile seam, because the tile edges do not match", correct: true }
+    - { id: b, text: "A hero shadow" }
+    - { id: c, text: "A HUD bar" }
+    - { id: d, text: "The palette" }
+  explain:
+    correct: "Seamless tiles must wrap."
+    perOption:
+      b: "Shadows do not repeat on a grid."
+      c: "The HUD is at the edge."
+      d: "Not related."
+
+- id: cap-repeat
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "One big flower appears in a regular grid on the ground. What do you do?"
+  options:
+    - { id: a, text: "Use smaller marks, variants or decals", correct: true }
+    - { id: b, text: "Make the flower brighter" }
+    - { id: c, text: "Remove the ground" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "A big mark repeats like a stamp."
+    perOption:
+      b: "That makes it worse."
+      c: "Not a fix."
+      d: "It will look repeated."
+
+- id: cap-bg
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "The background is busier and brighter than the hero. What do you do?"
+  options:
+    - { id: a, text: "Calm the background and move its value away from the hero", correct: true }
+    - { id: b, text: "Make the hero smaller" }
+    - { id: c, text: "Add more detail to the background" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "The gameplay layer has priority."
+    perOption:
+      b: "It becomes harder to see."
+      c: "It makes it worse."
+      d: "The hero is lost."
+
+- id: cap-depth
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "In a layered background, which layer is closest to the sky colour?"
+  options:
+    - { id: a, text: "The farthest layer", correct: true }
+    - { id: b, text: "The nearest layer" }
+    - { id: c, text: "The middle layer only" }
+    - { id: d, text: "All layers equally" }
+  explain:
+    correct: "Atmospheric perspective."
+    perOption:
+      b: "The nearest has the most contrast."
+      c: "Contrast grows steadily."
+      d: "That is flat."
+
+- id: cap-hud
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "HUD digits disappear over bright grass. What is the best fix?"
+  options:
+    - { id: a, text: "Add a dark outline or a panel behind the digits", correct: true }
+    - { id: b, text: "Make the digits green" }
+    - { id: c, text: "Make the digits thinner" }
+    - { id: d, text: "Move the grass" }
+  explain:
+    correct: "It restores the contrast."
+    perOption:
+      b: "It would match the grass."
+      c: "Thin strokes vanish."
+      d: "The HUD must work over any backdrop."
+
+- id: cap-font
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "HUD digits touch each other. What is wrong?"
+  options:
+    - { id: a, text: "There is no gap, so glyphs merge", correct: true }
+    - { id: b, text: "They are too bright" }
+    - { id: c, text: "They are too large" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "One empty column between glyphs."
+    perOption:
+      b: "Not the issue."
+      c: "Not the issue."
+      d: "They merge."
+
+- id: cap-iconset
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "Four items in the mockup are drawn with four different lights. What is the problem?"
+  options:
+    - { id: a, text: "The set is inconsistent and looks pasted together", correct: true }
+    - { id: b, text: "The items are too small" }
+    - { id: c, text: "The items have too few colours" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "An item set shares one light."
+    perOption:
+      b: "Not the issue."
+      c: "Not the issue."
+      d: "They look unrelated."
+
+- id: cap-proportions
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "The hero is 3 heads tall and the enemies are 7 heads tall. What does it do to the look?"
+  options:
+    - { id: a, text: "They look like they belong to different games", correct: true }
+    - { id: b, text: "The enemies look cuter" }
+    - { id: c, text: "It makes the hero stronger" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "One proportion style across the cast."
+    perOption:
+      b: "They look more realistic, not cuter."
+      c: "Not necessarily."
+      d: "The styles clash."
+
+- id: cap-silhouette
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "Two enemies have almost the same silhouette. What is the risk?"
+  options:
+    - { id: a, text: "The player cannot tell them apart at a glance", correct: true }
+    - { id: b, text: "They use too many colours" }
+    - { id: c, text: "They are too big" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Different threats need distinct shapes."
+    perOption:
+      b: "Not the issue."
+      c: "Not the issue."
+      d: "The player may misjudge."
+
+- id: cap-shading
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "Every sprite is shaded with a lighter centre and darker edges, ignoring the light. What is it called?"
+  options:
+    - { id: a, text: "Pillow shading", correct: true }
+    - { id: b, text: "Dithering" }
+    - { id: c, text: "Banding" }
+    - { id: d, text: "Anti-aliasing" }
+  explain:
+    correct: "It ignores the light source."
+    perOption:
+      b: "It is a different technique."
+      c: "It is a different problem."
+      d: "It is a different technique."
+
+- id: cap-aa
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 3
+  prompt: "Some sprites have anti-aliased edges and the rest do not. What is the issue?"
+  options:
+    - { id: a, text: "Inconsistent edge treatment", correct: true }
+    - { id: b, text: "AA is always wrong" }
+    - { id: c, text: "AA is always right" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Choose one approach for all sprites."
+    perOption:
+      b: "It can be right."
+      c: "Not on varied backgrounds."
+      d: "Mixed treatment looks unfinished."
+
+- id: cap-dither
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 3
+  prompt: "One sky is dithered with a noisy pattern and everything else is clean. What is the problem?"
+  options:
+    - { id: a, text: "The noise does not fit the clean style of the rest", correct: true }
+    - { id: b, text: "Dithering is not allowed" }
+    - { id: c, text: "The sky is too large" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Dithering must be consistent and used sparingly."
+    perOption:
+      b: "It can be used."
+      c: "Not the issue."
+      d: "It clashes."
+
+- id: cap-hue
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 3
+  prompt: "Every shadow in the mockup is just a darker version of the same hue. What can improve it?"
+  options:
+    - { id: a, text: "Shift hue in the ramps: cooler in shadows, warmer in highlights", correct: true }
+    - { id: b, text: "Make shadows black" }
+    - { id: c, text: "Remove shadows" }
+    - { id: d, text: "Make highlights grey" }
+  explain:
+    correct: "Hue shifting avoids dull colour."
+    perOption:
+      b: "Black is flat."
+      c: "Shadows give form."
+      d: "Grey is dull."
+
+- id: cap-palette-limit
+  type: mcq
+  skills: [capstone.planning]
+  difficulty: 2
+  prompt: "Why choose a limited palette before drawing?"
+  options:
+    - { id: a, text: "It keeps the look consistent and forces clear value decisions", correct: true }
+    - { id: b, text: "It is required by the engine" }
+    - { id: c, text: "It makes the file smaller" }
+    - { id: d, text: "It is faster to export" }
+  explain:
+    correct: "A palette is a style decision."
+    perOption:
+      b: "No engine requires it."
+      c: "The effect is tiny."
+      d: "Not the reason."
+
+- id: cap-tile-size
+  type: mcq
+  skills: [capstone.planning]
+  difficulty: 2
+  prompt: "Which size is a typical tile and character size for a small game?"
+  options:
+    - { id: a, text: "16x16", correct: true }
+    - { id: b, text: "300x300" }
+    - { id: c, text: "3x3" }
+    - { id: d, text: "Mixed sizes" }
+  explain:
+    correct: "A common, workable size."
+    perOption:
+      b: "Not pixel art scale."
+      c: "Too small."
+      d: "Must be consistent."
+
+- id: cap-anim
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 3
+  prompt: "The hero has a 4-frame idle and the enemies have a 40-frame idle. What is the issue?"
+  options:
+    - { id: a, text: "The animation density differs, which breaks consistency", correct: true }
+    - { id: b, text: "The enemies are better" }
+    - { id: c, text: "The hero needs more frames" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Keep frame counts in the same range."
+    perOption:
+      b: "Not necessarily."
+      c: "Not necessarily."
+      d: "Mixed density is noticeable."
+
+- id: cap-greyscale-pass
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "What is a greyscale pass?"
+  options:
+    - { id: a, text: "Converting a copy to grey to check value contrast", correct: true }
+    - { id: b, text: "Removing colours from the game" }
+    - { id: c, text: "Making the sprite grey for the player" }
+    - { id: d, text: "Painting in grey only" }
+  explain:
+    correct: "It reveals objects that depend on hue only."
+    perOption:
+      b: "Not a final change."
+      c: "Not related."
+      d: "Not related."
+
+- id: cap-two-seconds
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "What is a quick readability test for a game screen?"
+  options:
+    - { id: a, text: "Find the hero, the enemies and the items in two seconds", correct: true }
+    - { id: b, text: "Count the pixels" }
+    - { id: c, text: "Check the file size" }
+    - { id: d, text: "Read the code" }
+  explain:
+    correct: "If you cannot, the screen is too busy."
+    perOption:
+      b: "Not a test."
+      c: "Not a test."
+      d: "Not a test."
+
+- id: cap-cast-shadow
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 3
+  prompt: "The hero's shadow falls to the right but the crate's shadow falls to the left. What is wrong?"
+  options:
+    - { id: a, text: "Cast shadows disagree with each other and with the light", correct: true }
+    - { id: b, text: "Shadows are too dark" }
+    - { id: c, text: "Shadows are too small" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "They must fall away from the one light."
+    perOption:
+      b: "Not the issue."
+      c: "Not the issue."
+      d: "They disagree."
+
+- id: cap-mirror
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 3
+  prompt: "Mirroring a hero sprite for the left direction breaks the light. What is the issue?"
+  options:
+    - { id: a, text: "The light direction flips with the mirror", correct: true }
+    - { id: b, text: "Mirroring changes the palette" }
+    - { id: c, text: "Mirroring changes the size" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "Check shading when you mirror."
+    perOption:
+      b: "It does not."
+      c: "It does not."
+      d: "It can flip the light."
+
+- id: cap-ui-style
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 2
+  prompt: "The HUD is drawn in a smooth vector style and the rest in pixel art. What is the issue?"
+  options:
+    - { id: a, text: "Mixed styles", correct: true }
+    - { id: b, text: "The HUD is too small" }
+    - { id: c, text: "The HUD is too bright" }
+    - { id: d, text: "Nothing" }
+  explain:
+    correct: "The UI should match the art style."
+    perOption:
+      b: "Not the issue."
+      c: "Not the issue."
+      d: "It looks like another game."
+
+- id: cap-contrast-focus
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 3
+  prompt: "How do you draw attention to an important item?"
+  options:
+    - { id: a, text: "Give it the strongest local contrast or a unique colour", correct: true }
+    - { id: b, text: "Make it the same as the ground" }
+    - { id: c, text: "Make everything bright" }
+    - { id: d, text: "Hide it" }
+  explain:
+    correct: "Focal points use contrast."
+    perOption:
+      b: "It would be lost."
+      c: "Nothing would stand out."
+      d: "It must be seen."
+
+- id: cap-export
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 1
+  prompt: "At what scale do you export a PNG for the Pixel Drills checks?"
+  options:
+    - { id: a, text: "1x", correct: true }
+    - { id: b, text: "8x" }
+    - { id: c, text: "Any, they scale it back" }
+    - { id: d, text: "As a JPEG" }
+  explain:
+    correct: "The graders analyse real pixels."
+    perOption:
+      b: "They would see scaled pixels."
+      c: "Scaled images break the size check."
+      d: "JPEG adds artefacts."
+
+- id: cap-fix-one
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 2
+  prompt: "After a review you find ten problems. What is a good approach?"
+  options:
+    - { id: a, text: "Fix the one that affects readability most, then repeat", correct: true }
+    - { id: b, text: "Fix the easiest ones only" }
+    - { id: c, text: "Start again" }
+    - { id: d, text: "Ignore them" }
+  explain:
+    correct: "Readability issues first."
+    perOption:
+      b: "The worst stays."
+      c: "Rarely needed."
+      d: "The review would be wasted."
+
+- id: cap-reuse
+  type: mcq
+  skills: [capstone.planning]
+  difficulty: 3
+  prompt: "Why does a mockup also test your game's art pipeline?"
+  options:
+    - { id: a, text: "It shows whether the assets look right together before the engine does", correct: true }
+    - { id: b, text: "It is used as the final build" }
+    - { id: c, text: "It replaces the design document" }
+    - { id: d, text: "It is not useful for that" }
+  explain:
+    correct: "A mockup finds problems early."
+    perOption:
+      b: "It is a test."
+      c: "Not related."
+      d: "It is."
+
+- id: cap-done
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 3
+  prompt: "When is a mockup finished?"
+  options:
+    - { id: a, text: "When it passes the checklist and the hero, enemies and items read at 1x in greyscale", correct: true }
+    - { id: b, text: "When you are tired" }
+    - { id: c, text: "When all pixels are used" }
+    - { id: d, text: "Never" }
+  explain:
+    correct: "Clear criteria beat a feeling."
+    perOption:
+      b: "Not a criterion."
+      c: "Not a criterion."
+      d: "There is a point to stop."
+
+- id: cap-backup
+  type: mcq
+  skills: [capstone.planning]
+  difficulty: 1
+  prompt: "Why save your mockup in layers, not only as a flattened PNG?"
+  options:
+    - { id: a, text: "You can fix one object or layer without redrawing the rest", correct: true }
+    - { id: b, text: "Flattened files are not allowed" }
+    - { id: c, text: "Layers make the file look better" }
+    - { id: d, text: "Layers are required by the graders" }
+  explain:
+    correct: "Layers make a review fix cheap."
+    perOption:
+      b: "They are allowed for export."
+      c: "The final image is the same."
+      d: "The graders read the exported PNG."

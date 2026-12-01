@@ -1,0 +1,18 @@
+id: m17-capstone
+title: "Capstone: a game mockup"
+order: 17
+skills:
+  - { id: capstone.consistency, title: A consistent look across assets, lesson: 'lessons/01-mockup.md#checklist' }
+  - { id: capstone.planning, title: Planning a scene, lesson: 'lessons/01-mockup.md#plan' }
+  - { id: capstone.review, title: Reviewing your own work, lesson: 'lessons/01-mockup.md#review' }
+lessons: [lessons/01-mockup.md]
+generators:
+  - id: multi-object-consistency
+    skills: [capstone.consistency]
+  - id: item-set-inconsistent
+    skills: [capstone.consistency]
+  - id: view-mix-spot
+    skills: [capstone.consistency]
+  - id: contrast-separation-ab
+    skills: [capstone.review]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/game-mockup.yaml }

@@ -1,0 +1,16 @@
+id: mockup-greyscale
+title: The greyscale pass
+skills: [capstone.review, capstone.consistency]
+canvas: { w: 160, h: 144 }
+palette: any, max 24 colours
+brief: |
+  Take your finished mockup, convert a copy to greyscale and find the objects that vanish. Fix them in the colour version by changing their value, then export the fixed colour version as a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 24 }
+  - { grader: value-spread, minRange: 0.5 }
+rubric:
+  - "Every gameplay object is visible in greyscale"
+  - "I changed the value, not only the hue, of the objects that vanished"
+reviewPrompt: |
+  Check this mockup in greyscale: which objects are weakest, and what would you change?

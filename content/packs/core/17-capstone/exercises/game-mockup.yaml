@@ -1,0 +1,20 @@
+id: game-mockup
+title: A one-screen game mockup
+skills: [capstone.consistency, capstone.planning, capstone.review]
+canvas: { w: 160, h: 144 }
+palette: any, max 24 colours
+brief: |
+  Draw one complete game screen at 160x144: a tiled ground (seamless tiles, with at least one variant), a hero, two enemies, three items and a HUD with a health bar and a counter.
+  Use one view, one light from the top left, one pixel size and a palette of at most 24 colours. Check it at 1x and in greyscale, then export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 24 }
+  - { grader: orphans, max: 12 }
+rubric:
+  - "Every object uses the same camera view and pixel size"
+  - "Light and cast shadows agree everywhere"
+  - "The hero, the enemies and the items are easy to find in greyscale"
+  - "The ground tiles repeat without visible seams or a strong pattern"
+  - "The HUD text is legible with a clear gap between glyphs"
+reviewPrompt: |
+  Critique this one-screen game mockup as a pixel art teacher: consistency of view, light, palette and scale; readability of the gameplay layer; tile repetition; and the HUD.
