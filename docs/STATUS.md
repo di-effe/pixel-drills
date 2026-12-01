@@ -34,7 +34,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 
 ## Session protocol
 1. Read CLAUDE.md, this file, then only the files the next task touches (don't scan the repo).
-2. Do ONE task from "Next up" (two if tiny). Move it to "In progress" while working.
-3. Run the checks, update this file (Done / Next up / Notes), commit.
-4. End with a 3-line summary and say "safe to /clear". Don't start another task in a session
-   that has already done a milestone's worth of work.
+2. Take tasks from "Next up" in order. Move the current one to "In progress" while working.
+3. After each task: run the checks, update this file (Done / Next up / Notes), commit. Then start the next task.
+4. Keep going until the session reaches about 200k tokens (user's decision, 2026-12-01), then end with a
+   short summary and say "safe to /clear".

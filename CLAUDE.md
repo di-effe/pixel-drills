@@ -4,7 +4,7 @@
 
 This file is the standing brief for every Claude session working on this repository.
 Read it fully before doing anything, then read `docs/STATUS.md` (current task, to-do list,
-handoff notes). Sessions are short by design: one task, update STATUS, commit, `/clear`. When a decision here conflicts with a direct
+handoff notes). Sessions run long: chain tasks from STATUS (commit after each) until the session reaches about 200k tokens, then update STATUS and say it is safe to `/clear`. When a decision here conflicts with a direct
 request from the user in the session, the user wins. Afterwards, update this file
 so the decision sticks (see "Keeping this file alive").
 
@@ -680,3 +680,4 @@ The project is developed in public on GitHub.
 - 2026-12-01 — Public open-source project: dual licence (MIT code, CC BY-SA 4.0 content), generic audience, no references to third-party courses, working name Pixel Kata.
 - 2026-12-01 — Final name: Pixel Drills (`pixel-drills`).
 - 2026-12-01 — Added `docs/STATUS.md` session-handoff protocol; sessions are short and end with a commit.
+- 2026-12-01 — Sessions are no longer one-task: work through STATUS tasks until about 200k tokens of context, committing after each task.
