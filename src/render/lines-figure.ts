@@ -7,29 +7,48 @@ import { cleanRuns, pixelsFromRuns } from './lines';
 /**
  * `lines-figure`: a small reference picture for authored items (sized to its content, not the 32x32 drill canvas).
  * params, one of:
- *   { runs: [2,2,3…] }            a straight 1-px line with exactly these run lengths
+ *   { runs: [2,2,3…], markRun? }  a straight 1-px line with exactly these run lengths (`markRun`: index of a run to paint red)
  *   { ratio, length }             a clean line, typical run `ratio` (string or number), `length` columns
  *   { arc: [rx, ry] }             a smooth quarter arc, flat at the top and vertical at the bottom
  *   { pixels: [[x,y]…] }          these pixels as given
- * plus optional `mark: [[x,y]…]` (drawn in red) and `colours: [bg, fg]`.
+ *   { art: ["..xx", …] }          hand-drawn: x = line colour, c = fill colour, o = red mark, . = background
+ * plus optional `mark: [[x,y]…]` (red), `steep`/`flipX`/`flipY` (transpose, mirror), `colours: [bg, fg]`.
  */
 export const LINES_FIGURE = 'lines-figure';
+const FILL = '#6b78a8', RED: [number, number, number] = [255, 110, 90];
 export function renderLinesFigure(p: Record<string, unknown>): PixelBuffer {
-  let pixels: Pixel[];
-  if (Array.isArray(p.runs)) pixels = pixelsFromRuns((p.runs as unknown[]).map(Number));
-  else if (p.ratio !== undefined) {
+  let pixels: Pixel[] = [], marks: Pixel[] = [], fills: Pixel[] = [];
+  if (Array.isArray(p.runs)) {
+    const runs = (p.runs as unknown[]).map(Number);
+    pixels = pixelsFromRuns(runs);
+    if (p.markRun !== undefined) {
+      const i = Number(p.markRun), from = runs.slice(0, i).reduce((a, b) => a + b, 0);
+      marks = pixels.slice(from, from + runs[i]!);
+      pixels = pixels.filter((q) => !marks.includes(q));
+    }
+  } else if (p.ratio !== undefined) {
     const ratio = Number(p.ratio), length = Number(p.length ?? 16);
     pixels = pixelsFromRuns(cleanRuns(length, Math.max(1, Math.round((length - 1) / ratio))));
   } else if (Array.isArray(p.arc)) pixels = quarterArcPath(Number(p.arc[0]), Number(p.arc[1]));
   else if (Array.isArray(p.pixels)) pixels = (p.pixels as [number, number][]).map(([x, y]) => ({ x, y }));
-  else throw new Error('lines-figure: needs runs, ratio, arc or pixels');
-  const marks = ((p.mark as [number, number][] | undefined) ?? []).map(([x, y]) => ({ x, y }));
-  const all = [...pixels, ...marks], pad = 2;
-  const w = Math.max(...all.map((q) => q.x)) + 1 + 2 * pad, h = Math.max(...all.map((q) => q.y)) + 1 + 2 * pad;
+  else if (Array.isArray(p.art)) {
+    (p.art as string[]).forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch === 'x') pixels.push({ x, y }); else if (ch === 'c') fills.push({ x, y }); else if (ch === 'o') marks.push({ x, y });
+    }));
+  } else throw new Error('lines-figure: needs runs, ratio, arc, pixels or art');
+  marks = [...marks, ...((p.mark as [number, number][] | undefined) ?? []).map(([x, y]) => ({ x, y }))];
+
+  // Orientation, then crop to the content plus a margin.
+  const all0 = [...pixels, ...marks, ...fills];
+  const t = (q: Pixel): Pixel => (p.steep ? { x: q.y, y: q.x } : q);
+  const maxX = Math.max(...all0.map((q) => t(q).x)), maxY = Math.max(...all0.map((q) => t(q).y));
+  const place = (q: Pixel): Pixel => { const r = t(q); return { x: p.flipX ? maxX - r.x : r.x, y: p.flipY ? maxY - r.y : r.y }; };
+  const pad = 2, w = maxX + 1 + 2 * pad, h = maxY + 1 + 2 * pad;
   const [bg, fg] = (p.colours as [string, string] | undefined) ?? ['#2a2f45', '#f2d16b'];
   const buf = new PixelBuffer(w, h);
   buf.fill(hexToRgb(bg));
-  for (const q of pixels) buf.set(q.x + pad, q.y + pad, hexToRgb(fg));
-  for (const q of marks) buf.set(q.x + pad, q.y + pad, [255, 110, 90]);
+  for (const q of fills) { const r = place(q); buf.set(r.x + pad, r.y + pad, hexToRgb(FILL)); }
+  for (const q of pixels) { const r = place(q); buf.set(r.x + pad, r.y + pad, hexToRgb(fg)); }
+  for (const q of marks) { const r = place(q); buf.set(r.x + pad, r.y + pad, RED); }
   return buf;
 }
