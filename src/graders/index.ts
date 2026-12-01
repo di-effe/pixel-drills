@@ -1,6 +1,7 @@
 import { graders } from '../core/registry';
 import { canvasSize } from './canvas-size';
 import { doubles } from './doubles';
+import { hueShiftGrader } from './hue-shift';
 import { lightDirection } from './light-direction';
 import { lineConsistency } from './line-consistency';
 import { orphans } from './orphans';
@@ -19,3 +20,4 @@ graders.register('pillow', pillow);
 graders.register('doubles', doubles);
 graders.register('line-consistency', lineConsistency);
 graders.register('tile-seams', tileSeamsGrader);
+graders.register('hue-shift', hueShiftGrader);

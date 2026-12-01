@@ -15,6 +15,7 @@ const SPECS: Record<string, Record<string, unknown>> = {
   doubles: { max: 0 },
   'line-consistency': {},
   'tile-seams': {},
+  'hue-shift': { minShift: 10 },
 };
 
 describe('png helper', () => {

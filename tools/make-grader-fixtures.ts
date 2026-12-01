@@ -4,7 +4,7 @@ import { encodePng } from '../tests/helpers/png';
 import { rampFromHex } from '../src/render/ramp';
 import { shade, sphereForm, type ShadingError } from '../src/render/shading';
 
-const COL: Record<string, string> = { a: '#2b0f1e', b: '#c9473f', c: '#ffd98a', x: '#12ab34' };
+const COL: Record<string, string> = { a: '#2b0f1e', b: '#c9473f', c: '#ffd98a', x: '#12ab34', p: '#3b1f5e', q: '#a13c6e', r: '#e8774a', s: '#f5d36a', u: '#331a0d', v: '#663319', w: '#994c26', k: '#cc6633', y: '#a3c93a' };
 function draw(rows: string[]) {
   const h = rows.length, w = rows[0]!.length, data = new Uint8ClampedArray(w * h * 4);
   rows.forEach((r, y) => [...r].forEach((ch, x) => {
@@ -29,6 +29,10 @@ const fixtures: Record<string, Record<string, string[]>> = {
   'palette-count/fail/four': { f: ['aabb', 'bbcc', 'ccxx', '....'] },
   'orphans/pass/clean': { f: ['aaaa', 'abba', 'abba', 'aaaa'] },
   'orphans/fail/two-orphans': { f: ['aaaa', 'aaca', 'aaaa', 'aaab'] },
+  // dark to light: purple -> magenta -> orange -> yellow (hue turns one way); the fail ramp only changes brightness
+  'hue-shift/pass/purple-to-yellow': { f: ['pqrs'] },
+  'hue-shift/fail/brightness-only': { f: ['uvwk'] },
+  'hue-shift/fail/zigzag': { f: ['prxs'] },
   'doubles/pass/ratio-2-1': { f: lineRows([2, 2, 2, 2, 2]) },
   'doubles/fail/l-corners': { f: ['a...', 'aa..', '.aa.', '..aa'] },
   'line-consistency/pass/ratio-2-1': { f: lineRows([2, 2, 2, 2, 2]) },
