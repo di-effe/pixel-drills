@@ -4,6 +4,7 @@
   type: mcq
   skills: [bg.depth]
   difficulty: 1
+  hint: "A background supports the game. What should it add, and what should it not do?"
   prompt: "What is the main job of a game background?"
   options:
     - { id: a, text: "To add depth and mood without distracting from the gameplay", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [bg.depth]
   difficulty: 1
+  hint: "Why not one flat picture? Think about what layers can do that one picture cannot."
   prompt: "Why are backgrounds drawn in layers?"
   options:
     - { id: a, text: "Layers give depth and can move at different speeds", correct: true }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 1
+  hint: "Think about mountains on a hazy day. What happens to far things?"
   prompt: "What is atmospheric perspective?"
   options:
     - { id: a, text: "Distant things lose contrast and move toward the sky colour", correct: true }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 1
+  hint: "On a bright day the far hills almost melt into something. What?"
   prompt: "In a bright day scene, how should the farthest hills look?"
   options:
     - { id: a, text: "Pale and close to the sky colour", correct: true }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 1
+  hint: "Near things are the clearest. Which layer should stand out most from the sky?"
   prompt: "Which layer should have the strongest contrast with the sky?"
   options:
     - { id: a, text: "The nearest layer", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 2
+  hint: "At night the far layers also fade into the sky. How different is their colour from the sky?"
   prompt: "In a night scene, how should the farthest hills look?"
   options:
     - { id: a, text: "Close to the dark sky colour, only a little different from it", correct: true }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 2
+  hint: "Distance pulls colours towards one other colour. Which one?"
   prompt: "What is the general rule behind atmospheric perspective?"
   options:
     - { id: a, text: "The farther a layer is, the closer its colour is to the sky colour", correct: true }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 2
+  hint: "Far things are hazier. What does haze do to how vivid a colour is?"
   prompt: "What usually happens to saturation with distance?"
   options:
     - { id: a, text: "It drops, so far layers are less vivid", correct: true }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 2
+  hint: "If a far layer is stronger than a near one, what do the viewer's eyes decide?"
   prompt: "A far layer is stronger than a near layer. What does the viewer see?"
   options:
     - { id: a, text: "The depth looks flipped and confusing", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [bg.depth]
   difficulty: 2
+  hint: "Too few layers is flat and too many is cluttered. How many read well?"
   prompt: "How many layers read well in a small game scene?"
   options:
     - { id: a, text: "Three to five with clear steps between them", correct: true }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 3
+  hint: "Air scatters one end of the spectrum most. Which way do far things lean because of that?"
   prompt: "Why do far layers often lean slightly cooler (bluer)?"
   options:
     - { id: a, text: "Haze scatters blue, so distant objects pick up the colour of the sky", correct: true }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 3
+  hint: "The sky is orange. What colour should the haze, and so the far hills, take?"
   prompt: "At sunset the sky is orange. How should the far hills look?"
   options:
     - { id: a, text: "Tinted toward the orange of the sky, with low contrast", correct: true }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 3
+  hint: "Fog hides distance. How does it move the colours of every layer?"
   prompt: "You want a sense of thick fog. What do you change?"
   options:
     - { id: a, text: "Move every layer closer to the sky colour, the far ones the most", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 3
+  hint: "An outline adds contrast. Is that what a far layer needs?"
   prompt: "Should far hills have a dark outline?"
   options:
     - { id: a, text: "No, an outline adds contrast that far layers should not have", correct: true }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 2
+  hint: "Far things are small and hazy. How much detail do they show?"
   prompt: "How much detail should a far layer have?"
   options:
     - { id: a, text: "Little: big simple shapes", correct: true }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [bg.depth]
   difficulty: 2
+  hint: "Three layers in one colour. Where do their edges go?"
   prompt: "Three hill layers have exactly the same colour. What happens?"
   options:
     - { id: a, text: "They merge into one shape and there is no depth", correct: true }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [bg.atmospheric]
   difficulty: 3
+  hint: "At the horizon the far hills meet the sky. How should the sky be there?"
   prompt: "How can a sky help the depth of a scene?"
   options:
     - { id: a, text: "Make it lightest at the horizon, where the far hills fade into it", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [bg.depth]
   difficulty: 3
+  hint: "A small palette. How can one ramp supply the colour of each layer?"
   prompt: "Your palette is small. How do you still get three clear layers?"
   options:
     - { id: a, text: "Use one ramp and take a colour from it for each layer", correct: true }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 1
+  hint: "Look out of a train window. Which things move past fastest?"
   prompt: "What is parallax in a scrolling game?"
   options:
     - { id: a, text: "Far layers move slower than near layers", correct: true }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 1
+  hint: "Parallax is faster for near layers. Which layer is nearest?"
   prompt: "Which layer moves the fastest on screen?"
   options:
     - { id: a, text: "The nearest layer", correct: true }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 2
+  hint: "The sky is the farthest layer of all. How fast does it move?"
   prompt: "How fast does the sky usually scroll?"
   options:
     - { id: a, text: "Not at all, or very slowly", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 2
+  hint: "A layer must look like how fast it moves. What clashes here?"
   prompt: "A layer scrolls slowly but is very high in contrast. What is the problem?"
   options:
     - { id: a, text: "Its look says near but its speed says far", correct: true }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 2
+  hint: "A layer has to repeat to scroll forever. What must its ends do?"
   prompt: "How can a layer scroll forever?"
   options:
     - { id: a, text: "Draw it as a strip whose right edge continues into its left edge", correct: true }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 3
+  hint: "You cannot move by a fraction of a pixel. How do you get a slow speed?"
   prompt: "A far layer scrolls 0.3 px per frame. How do you move it on a pixel grid?"
   options:
     - { id: a, text: "One whole pixel every few frames", correct: true }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 3
+  hint: "If all layers repeat at the same length, the picture repeats too. What do you do about it?"
   prompt: "Why give layers strips of different widths?"
   options:
     - { id: a, text: "The whole picture does not repeat at the same place", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 3
+  hint: "Speeds should grow from far to near, all slower than the hero. Which set does that?"
   prompt: "A hero moves at speed 1. Which set of layer speeds is the most sensible, from far to near?"
   options:
     - { id: a, text: "0.1, 0.25, 0.5", correct: true }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 3
+  hint: "More layers cost time and screen space. What is a reason to stop?"
   prompt: "What is a good reason to limit the number of parallax layers?"
   options:
     - { id: a, text: "Each layer costs drawing time and can clutter the screen", correct: true }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [bg.parallax]
   difficulty: 4
+  hint: "Parallax comes from sideways views. Does it work from above in the same way?"
   prompt: "Does parallax work in a top-down game?"
   options:
     - { id: a, text: "Not in the same way: it is mostly a side-view effect", correct: true }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 1
+  hint: "This layer is where the player acts. Which things are on it?"
   prompt: "What is the gameplay layer?"
   options:
     - { id: a, text: "The player, the enemies and the items the player acts on", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 1
+  hint: "What property separates a figure from a background even in grey?"
   prompt: "What should separate a character from the background?"
   options:
     - { id: a, text: "A clear difference in value", correct: true }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 1
+  hint: "Colours can fool you. How do you check only the lightness?"
   prompt: "How do you test whether a figure stands out?"
   options:
     - { id: a, text: "View the scene in greyscale", correct: true }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 2
+  hint: "The player must see the gameplay first. How does the background compare?"
   prompt: "How should a background compare with the gameplay layer?"
   options:
     - { id: a, text: "Calmer: lower contrast and lower saturation", correct: true }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 2
+  hint: "Red and green of the same value. What does a grey view, or a colour-blind player, see?"
   prompt: "A red hero stands on a green hill of the same value. What is the risk?"
   options:
     - { id: a, text: "In greyscale, or for colour-blind players, the hero disappears", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 2
+  hint: "The hero is mid-grey. What ground makes them stand out?"
   prompt: "The hero is mid-grey in value. Which ground is best behind them?"
   options:
     - { id: a, text: "Clearly lighter or clearly darker", correct: true }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 3
+  hint: "Busy detail takes the eye. Where should it go so it does not fight the action?"
   prompt: "Where should busy detail go in a background?"
   options:
     - { id: a, text: "In the far layers or at the edges of the screen, away from the action", correct: true }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 3
+  hint: "A foreground layer is in front of the action. How can it frame the scene without blocking it?"
   prompt: "How should a foreground layer (grass, branches) be treated?"
   options:
     - { id: a, text: "Keep it at the edges, dark and simple", correct: true }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 3
+  hint: "The hero is lost. Which side do you change first, the hero or what is behind?"
   prompt: "The hero is lost in the scene. What is the best first fix?"
   options:
     - { id: a, text: "Change the background value behind the hero", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 3
+  hint: "An outline is a thin separator. What does it do between the hero and a busy background?"
   prompt: "How can an outline help a hero on a busy background?"
   options:
     - { id: a, text: "A dark or light outline separates the shape from the colours behind it", correct: true }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [bg.foreground-separation]
   difficulty: 4
+  hint: "On a dark background, what should the dangers be like so the player sees them?"
   prompt: "Enemies and hazards on a dark background should be\u2026"
   options:
     - { id: a, text: "Clearly lighter or more saturated than the background", correct: true }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [bg.depth]
   difficulty: 2
+  hint: "All things in a scene should have the same pixel size. What does a double-size layer break?"
   prompt: "A background hill layer is drawn at double the pixel size of the sprites. What is wrong?"
   options:
     - { id: a, text: "The pixel scale is mixed, which breaks the look of the scene", correct: true }
