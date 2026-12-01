@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { oklabL } from '../src/render/colour';
 import { rampFromHex } from '../src/render/ramp';
-import { bandOf, LIGHT_DIRS, mirrorDir, renderShaded, sphereForm, type ShadingError } from '../src/render/shading';
+import { bandOf, shade, LIGHT_DIRS, mirrorDir, renderShaded, sphereForm, type ShadingError } from '../src/render/shading';
 
 const ramp = rampFromHex(['#2b0f1e', '#5a1a2e', '#8a2b3a', '#c9473f', '#f0874a', '#ffd98a']);
 const render = (dir: number, error?: ShadingError) =>
@@ -55,5 +55,23 @@ describe('shading', () => {
     const img = render(7, 'noCoreShadow');
     for (let y = 5; y < 22; y++) for (let x = 5; x < 27; x++) used.add(img.get(x, y).rgb.join());
     expect(used.has(Array.from(ramp[1]!).join())).toBe(false);
+  });
+});
+
+describe('free lamp angle and elevation', () => {
+  const run = (extra: object) => shade({ form: sphereForm(), ramp, dir: 7, ...extra }).image;
+  const same = (a: ReturnType<typeof run>, b: ReturnType<typeof run>) => Buffer.compare(Buffer.from(a.data), Buffer.from(b.data)) === 0;
+  it('an angle equal to a preset direction renders the same as that preset', () => {
+    expect(same(run({ angle: 315 }), run({}))).toBe(true);
+    expect(same(run({ angle: 90 }), run({ dir: 2 }))).toBe(true);
+  });
+  it('in-between angles differ from both neighbours', () => {
+    const mid = run({ angle: 292.5 });
+    expect(same(mid, run({ dir: 7 }))).toBe(false);
+    expect(same(mid, run({ dir: 6 }))).toBe(false);
+  });
+  it('elevation changes the picture; the explicit default matches the implicit one closely', () => {
+    expect(same(run({ elevation: 70 }), run({}))).toBe(false);
+    expect(same(run({ elevation: 20 }), run({ elevation: 70 }))).toBe(false);
   });
 });

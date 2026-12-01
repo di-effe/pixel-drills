@@ -23,6 +23,8 @@ export const LIGHT_NAMES = [
 ] as const;
 
 /** Direction index of the mirror image (left-right flip) of a light. */
+const rad = (deg: number): number => (deg * Math.PI) / 180;
+
 export const mirrorDir = (d: number): number => (8 - d) % 8;
 
 export type Vec3 = readonly [number, number, number];
@@ -75,6 +77,10 @@ export interface ShadeOptions {
   form: FormSpec;
   ramp: Ramp;        // 6 colours
   dir: number;       // 0..7 index into LIGHT_DIRS
+  /** Lamp direction in degrees clockwise from the top (0 = top, 90 = right). Overrides `dir`; lets drills use 16 positions or more. */
+  angle?: number;
+  /** Lamp height in degrees above the floor (default 37, the original fixed lamp). Higher = more overhead: lighter faces, shorter cast shadow. */
+  elevation?: number;
   error?: ShadingError;
   stage?: RGB;
   shadow?: RGB;
@@ -110,16 +116,20 @@ export function renderShaded(opts: ShadeOptions): PixelBuffer {
 export function shade(opts: ShadeOptions): ShadedResult {
   if (opts.ramp.length < 6) throw new Error('shading needs a 6-colour ramp');
   const { form, ramp, error } = opts;
-  const [dx, dy] = LIGHT_DIRS[opts.dir]!;
-  const light = norm([dx * 0.8, dy * 0.8, 0.6]);
-  const mixedLight = norm([-dx * 0.8, dy * 0.8, 0.6]); // wrong-side lamp for the 'mixed' error
+  const [dx, dy] = opts.angle === undefined ? LIGHT_DIRS[opts.dir]! : [Math.sin(rad(opts.angle)), Math.cos(rad(opts.angle))] as const;
+  // Default lamp: horizontal part 0.8, vertical 0.6 (about 37 degrees up). Only an explicit elevation changes that.
+  const [kh, kv] = opts.elevation === undefined ? [0.8, 0.6] : [Math.cos(rad(opts.elevation)), Math.sin(rad(opts.elevation))];
+  const light = norm([dx * kh, dy * kh, kv]);
+  const mixedLight = norm([-dx * kh, dy * kh, kv]); // wrong-side lamp for the 'mixed' error
+  // A higher lamp throws a shorter shadow (length ~ 1/tan(elevation)); 1 at the default lamp.
+  const reach = opts.elevation === undefined ? 1 : Math.min(1.8, Math.max(0.25, (kh / kv) / (0.8 / 0.6)));
   const out = new PixelBuffer(SIZE, SIZE);
   const tones: Tone[] = new Array<Tone>(SIZE * SIZE).fill('stage');
 
   // Stage and cast shadow. Light from below casts no floor shadow worth drawing.
   const flip = error === 'castWrong' ? -1 : 1;
-  const scx = 16 - (dy >= 0 ? dx * 5 * flip : 0);
-  const srx = dy >= 0 ? 9 + Math.abs(dx) * 3 : 7;
+  const scx = 16 - (dy >= 0 ? dx * 5 * flip * reach : 0);
+  const srx = dy >= 0 ? 9 + Math.abs(dx) * 3 * reach : 7;
   const sry = dy >= 0 ? 2.6 : 1.6;
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
