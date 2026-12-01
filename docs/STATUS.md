@@ -4,9 +4,19 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (under ~80 lines). Update it at the end of every task, before committing.
 
 ## Current milestone
-M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
+All modules have content and the app is live on GitHub Pages. Now: end-user feedback and learner-facing features (CLAUDE.md §11 polish).
 
 ## Next up (ordered; take the first unchecked item)
+- [ ] N1 End-user notes from the maintainer's test (after the evening of 2026-12-01): turn each into a task here, fix the quick ones first
+- [ ] N2 'Mistakes' review page: list recent misses (question id = source:generator:seed, so each can be replayed exactly) with 'try again'; no effect on scheduling unless re-answered in a session
+- [ ] N3 Editor helpers (exercise editor): grayscale toggle (value check), live 3x3 tile preview (seamless tiles, M11), mirror/symmetry mode, 'build a hue-shifted ramp' helper from one base colour (M06)
+- [ ] N4 Lesson demo widgets: `ramp-builder`, `dither-playground`, `tile-repeat-viewer`, `onion-skin-player` (+ `parallax-viewer`)
+- [ ] N5 Accessibility: colour-vision simulation toggle on images, high-contrast theme
+- [ ] N6 Progress view: mastery trend per skill and an activity calendar (data already stored)
+- [ ] N7 Graders for anti-aliasing, dithering and animation so those exercises check more than size/palette/orphans
+- [ ] N8 Home: link each module card to its lessons; show read/unread on the Lessons page
+- [ ] N9 Maintainer reviews the unreviewed theory (a skim by a pixel artist is worth more than any feature)
+- [ ] N10 Release: bump to 0.1.0 and tag `v0.1.0` after the maintainer's testing (CHANGELOG 'Unreleased' becomes 0.1.0); set a GitHub Release
 - [ ] M10.4b polish leftovers: Playwright screenshots (optional), maintainer review of the unreviewed theory (every module note says 'theory is mine')
 - [ ] M7 leftovers (optional): `draw-to-spec` with several palette colours (a ramp), a `fix-pixels` drill for banding, PNG import into the mini editor
 - [ ] M6.3b M02 leftovers: 40 items reached; still optional: figures and variants for the silhouette items
