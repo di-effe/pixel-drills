@@ -21,6 +21,7 @@ import { iconReadabilityAb, itemSetInconsistent, itemSetPickFit } from './items'
 import { contrastSeparationAb, depthOrder, depthPickCorrect } from './depth';
 import { SCENE_LAYERS, renderScene as renderLayers } from '../render/scene';
 import { proportionIdentify, silhouetteReadabilityAb, viewConsistencySpot } from './characters';
+import { isoLinePick, viewIdentify, viewMixSpot } from './views';
 import { repetitionAb, seamSpot, tileWrapPick } from './tiles';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
@@ -83,6 +84,9 @@ generators.register('contrast-separation-ab', contrastSeparationAb);
 generators.register('proportion-identify', proportionIdentify);
 generators.register('silhouette-readability-ab', silhouetteReadabilityAb);
 generators.register('view-consistency-spot', viewConsistencySpot);
+generators.register('view-identify', viewIdentify);
+generators.register('iso-line-pick', isoLinePick);
+generators.register('view-mix-spot', viewMixSpot);
 generators.register('draw-circle', drawCircle);
 generators.register('draw-line-ratio', drawLineRatio);
 generators.register('anim-wrong-frame', animWrongFrame);
