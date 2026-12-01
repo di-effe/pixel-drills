@@ -62,6 +62,31 @@ caption: Runs 2, 3, 2, 3, 2, 3: a ratio of 2.5:1. The pattern repeats, so it sti
 scale: 10
 ```
 
+### How to work out the ratio of a mixed line {#mixed-ratio}
+When the runs are not all equal, find the **smallest group of runs that repeats**, then:
+1. Add up the pixels across in that group.
+2. Count how many runs are in the group.
+3. Divide: pixels across ÷ number of runs. The answer is the ratio, as "that many : 1".
+
+Worked example. The runs go 2, 3, 2, 3, 2, 3, so the group that repeats is "2, 3".
+- Pixels across: 2 + 3 = 5.
+- Runs in the group: 2.
+- 5 ÷ 2 = 2.5, so this is a **2.5:1** line.
+
+```figure
+renderer: pixel-art
+params: { art: ["oo.............", "..ooo..........", ".....xx........", ".......xxx.....", "..........xx...", "............xxx"], palette: { x: "#f2d16b", o: "#ff6e5a" } }
+caption: The red part is one repeat of the pattern: a run of 2 and a run of 3. That is 2 + 3 = 5 pixels across in 2 runs, and 5 ÷ 2 = 2.5.
+scale: 12
+```
+
+More examples:
+- Runs 3, 4, 3, 4: (3 + 4) ÷ 2 = 3.5, so a 3.5:1 line.
+- Runs 2, 2, 3 repeating: (2 + 2 + 3) ÷ 3 = 7 ÷ 3, about 2.3:1.
+- Equal runs are the same rule with a group of one: the group "3" gives 3 ÷ 1 = 3, so a 3:1 line.
+
+Leave out the first and last run when you look for the pattern. They can be shorter, because the line starts or stops part-way through a run.
+
 The first and last run of a line can be shorter than the rest: the line simply starts or stops part-way through a run.
 
 ## What a clean line looks like {#clean}

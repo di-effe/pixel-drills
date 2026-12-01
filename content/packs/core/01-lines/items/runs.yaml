@@ -91,7 +91,7 @@
     - { id: c, text: "No: it has two jaggies per step" }
     - { id: d, text: "Only if it starts with a run of 3" }
   explain:
-    correct: "A repeating pattern such as 2, 3, 2, 3 is a rhythm: the ratio is 2.5:1. It reads as straight. Lines at angles between the simple ratios have to alternate like this."
+    correct: "A repeating pattern such as 2, 3, 2, 3 is a rhythm. One repeat is 2 + 3 = 5 pixels across in 2 runs, and 5 ÷ 2 = 2.5, so the ratio is 2.5:1. It reads as straight. Lines at angles between the simple ratios have to alternate like this."
     perOption:
       b: "Only the simple ratios have identical runs. An angle between two ratios needs alternating runs; a repeating pattern still reads as straight."
       c: "A jaggy is a run that breaks the pattern. In 2, 3, 2, 3 every run belongs to the pattern."
@@ -351,7 +351,7 @@
   type: mcq
   skills: [lines.ratios]
   difficulty: 3
-  hint: "The runs alternate between two lengths. The ratio sits between the ratios of those two lengths."
+  hint: "Take one repeat of the pattern: add its runs, then divide by how many runs it has."
   figure: { renderer: lines-figure, params: { runs: [3, 4, 3, 4, 3, 4] } }
   prompt: "A line has runs 3, 4, 3, 4, 3, 4. Where does its angle lie?"
   options:
@@ -360,7 +360,7 @@
     - { id: c, text: "It is a 3:1 line" }
     - { id: d, text: "It has no angle, because the runs are not equal" }
   explain:
-    correct: "Alternating 3 and 4 averages 3.5 pixels per step, so the angle sits between the 3:1 and 4:1 lines, and the repeating pattern keeps it clean."
+    correct: "One repeat of the pattern is 3 + 4 = 7 pixels across in 2 runs, and 7 ÷ 2 = 3.5, so the angle sits between the 3:1 and 4:1 lines. The repeating pattern keeps it clean."
     perOption:
       b: "Only every second run is 4. The average is lower."
       c: "Only every second run is 3. The average is higher."
