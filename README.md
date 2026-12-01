@@ -8,7 +8,18 @@ You draw in a real pixel art editor (Aseprite, LibreSprite, Pixelorama…). Pixe
 trains your eye with generated quizzes, sets drawing assignments, and auto-checks your
 exported PNGs wherever a rule can be measured.
 
-> Status: early. Milestone 0 (skeleton) is in place; the course itself is under construction.
+> Status: all 17 modules (M01 lines to M17 capstone) have lessons, authored items, generators and
+> exercises. Theory is written by the project and not yet reviewed by a pixel art teacher: corrections welcome
+> (use the *content error* issue template).
+
+## What is in the box
+
+- 12 question types (`mcq`, `dir-ring`, `pick-correct`, `spot-error`, `click-pixel`, `order`, `pair-match`,
+  `slider-estimate`, `fix-pixels`, `draw-to-spec`, `compare-ab`, `anim-scrub`), all keyboard operable.
+- Procedural generators (seeded, reproducible) plus authored items with variants and slots.
+- Graders for exercise PNGs: canvas size, palette, orphans, doubles, line consistency, curves, circles,
+  outlines, value spread, hue shift, light direction, pillow, banding, tile seams.
+- Spaced repetition per skill, a dashboard, practice mode, a portfolio of attempts, review packets for a chat critique.
 
 ## Run it
 
@@ -20,6 +31,7 @@ npm test             # unit tests
 npm run content:check   # validate all content against the schemas (warns on unexplained distractors; add -- --strict to fail)
 npm run content:status  # regenerate docs/content-status.md
 npm run preview -- <generatorId> [count] [difficulty]   # contact sheet PNG in tools/out/
+# UI smoke test in headless Chromium: see the header of tools/ui-smoke.mjs
 ```
 
 Runs fully offline; no CDNs, telemetry or accounts. Progress is stored in localStorage;

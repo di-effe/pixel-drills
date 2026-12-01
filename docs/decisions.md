@@ -27,3 +27,14 @@ this parser extended, or a build-time step like the one for items.
 
 ## Banding grader: variance explained by edge distance (2026-12-01)
 Banding = colour rings parallel to the outline. `bandingScore` is the between-ring share of brightness variance when pixels are grouped by BFS distance from the outline (outline ring excluded). Correct shading crosses the rings, so it scores about 0; banding is far higher; pillow is higher still and is separated by the `pillow` score. Default limit 0.3 is tuned on the renderer's sphere/torus/cylinder; cones and cubes are unreliable (documented in `analysis/banding.ts`).
+
+## Item ids are unique across all modules (2026-12-01)
+Authored item ids share one namespace; `content:check` rejects a clash (a `view-side` id in M11 collided
+with M13). Each module uses a prefix (`ani-`, `char-`, `vw-`, `ui-`, `cap-`…) to avoid this.
+
+## Preview cells are sized from the image (2026-12-01)
+`tools/preview-generator.ts` sizes each contact-sheet cell from the rendered image. Options with different
+widths are cropped in the sheet: it is a preview only, the app shows them whole.
+
+## Generator order in module.yaml is not a difficulty order (2026-12-01)
+Generators are listed per module for mixed practice; the scheduler picks by skill mastery, not by list position.
