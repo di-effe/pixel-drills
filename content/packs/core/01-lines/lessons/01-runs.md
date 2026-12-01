@@ -32,29 +32,35 @@ So "a run of 3" means three pixels side by side, then one step. The length of th
 A perfectly horizontal or vertical line is a single run. That is the easiest line to draw and it is always clean.
 
 ## Ratios {#ratios}
-When every run has the same length, the line has a **ratio**: run length to step. Runs of 2 give a 2:1 line, runs of 3 give 3:1, and runs of 1 give 1:1, the 45° diagonal.
+When every run has the same length, the line has a **ratio**. A ratio compares the two things you just learned: the run and the step. It is written *pixels across : pixels down* (or up). A step always moves exactly **1 pixel**, so the second number is always 1, and only the first number, the run length, changes.
+
+- Runs of 2 give a **2:1** line: 2 pixels across for every 1 down.
+- Runs of 3 give **3:1**: 3 across for every 1 down.
+- Runs of 1 give **1:1**: 1 across for every 1 down, the 45° diagonal.
+
+A steep line is the same idea turned on its side: its runs go downward, and 3:1 there means 3 pixels down for every 1 sideways.
 
 The longer the run, the flatter the line. Roughly: 1:1 is 45°, 2:1 is about 27°, 3:1 about 18°, 4:1 about 14°. Here are four of them, each drawn with its own run length.
 
 ```figure
 renderer: lines-figure
 params: { ratio: 1, length: 12 }
-caption: 1:1, runs of 1. A 45° diagonal.
+caption: 1:1, runs of 1: 1 across for every 1 down. A 45° diagonal.
 scale: 8
 ---
 renderer: lines-figure
 params: { ratio: 2, length: 12 }
-caption: 2:1, runs of 2. About 27°.
+caption: 2:1, runs of 2: 2 across for every 1 down. About 27°.
 scale: 8
 ---
 renderer: lines-figure
 params: { ratio: 3, length: 12 }
-caption: 3:1, runs of 3. About 18°.
+caption: 3:1, runs of 3: 3 across for every 1 down. About 18°.
 scale: 8
 ---
 renderer: lines-figure
 params: { ratio: 4, length: 12 }
-caption: 4:1, runs of 4. About 14°.
+caption: 4:1, runs of 4: 4 across for every 1 down. About 14°.
 scale: 8
 ```
 
