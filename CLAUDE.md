@@ -722,3 +722,4 @@ The project is developed in public on GitHub.
 - 2026-12-01 — Exercises can be drawn in a built-in editor (up to 64×64, §4.5); the PNG flow with an external editor stays the main path.
 - 2026-12-01 — GitHub Pages deploy added (`.github/workflows/pages.yml`): `dist/` is published from `main` after tests and `content:check`.
 - 2026-12-01 — Lessons can embed pictures: a `figure` block (renderer id + params + caption, §7.4) drawn by the same renderers as the quiz questions.
+- 2026-12-01 — Lesson rules from the maintainer's beginner testing: define each term where it first appears (`tools/term-pass.py`), introduce an interactive widget by name next to the text that uses it, say what each number of a ratio measures, and check every picture against the numbers in its caption with an independent calculation.
