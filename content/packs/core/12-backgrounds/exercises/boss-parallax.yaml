@@ -1,0 +1,18 @@
+id: boss-parallax
+title: "Boss: a three-layer parallax background"
+skills: [bg.depth, bg.atmospheric, bg.parallax, bg.foreground-separation]
+canvas: { w: 96, h: 64 }
+palette: any, max 10 colours
+brief: |
+  Draw a sky and three hill layers with atmospheric perspective. Then add a 16 px hero in front. Each layer should be a wrapping strip so it could scroll.
+  Check it in greyscale: the hero must still be easy to find. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 10 }
+  - { grader: orphans, max: 4 }
+rubric:
+  - "Far layers are close to the sky colour and contrast grows toward the front"
+  - "The hero stands out by value from the layer behind them"
+  - "Each layer would wrap without a seam"
+reviewPrompt: |
+  Critique this parallax background as a pixel art teacher: depth steps, hero readability and whether the layers could scroll.

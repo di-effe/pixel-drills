@@ -1,0 +1,17 @@
+id: hero-on-background
+title: A hero that stays readable
+skills: [bg.foreground-separation]
+canvas: { w: 64, h: 48 }
+palette: any, max 8 colours
+brief: |
+  Draw a simple 16 px hero in front of a two-layer background. Choose the background so the hero stands out by value. Check it in greyscale.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 8 }
+  - { grader: value-spread, minRange: 0.4 }
+rubric:
+  - "The hero is clearly lighter or darker than the ground behind them"
+  - "The hero is still easy to find in greyscale"
+reviewPrompt: |
+  Is the hero readable against this background? Check value separation and background detail.

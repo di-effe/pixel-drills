@@ -1,0 +1,17 @@
+id: three-layer-hills
+title: Three hill layers with depth
+skills: [bg.depth, bg.atmospheric]
+canvas: { w: 96, h: 64 }
+palette: any, max 6 colours
+brief: |
+  Draw a sky and three layers of hills. Use one flat colour per layer, five or six colours in total. The far layer must be close to the sky colour, and each layer nearer must have more contrast.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: orphans, max: 2 }
+rubric:
+  - "The farthest layer is the closest to the sky colour"
+  - "Contrast grows from the back to the front in clear steps"
+reviewPrompt: |
+  Critique this layered landscape as a pixel art teacher: does the depth read from back to front, and are the steps between layers clear?

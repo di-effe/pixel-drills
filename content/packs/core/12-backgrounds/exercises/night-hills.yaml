@@ -1,0 +1,16 @@
+id: night-hills
+title: The same hills at night
+skills: [bg.atmospheric]
+canvas: { w: 96, h: 64 }
+palette: any, max 6 colours
+brief: |
+  Redraw your three hill layers under a dark night sky. Far hills should be close to the sky colour, and the nearest hills almost black.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+rubric:
+  - "The far layer is close to the sky colour even though the sky is dark"
+  - "The nearest layer has the strongest contrast with the sky"
+reviewPrompt: |
+  Does the depth still read at night? Comment on the steps between layers.

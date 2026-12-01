@@ -1,0 +1,17 @@
+id: m12-backgrounds
+title: Backgrounds, depth & parallax
+order: 12
+skills:
+  - { id: bg.depth, title: Layered depth, lesson: 'lessons/01-depth.md#atmospheric' }
+  - { id: bg.atmospheric, title: Atmospheric perspective, lesson: 'lessons/01-depth.md#atmospheric' }
+  - { id: bg.parallax, title: Parallax, lesson: 'lessons/01-depth.md#parallax' }
+  - { id: bg.foreground-separation, title: Separating the gameplay layer, lesson: 'lessons/02-separation.md#separation' }
+lessons: [lessons/01-depth.md, lessons/02-separation.md]
+generators:
+  - id: depth-order
+    skills: [bg.depth, bg.atmospheric]
+  - id: depth-pick-correct
+    skills: [bg.depth, bg.atmospheric]
+  - id: contrast-separation-ab
+    skills: [bg.foreground-separation]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-parallax.yaml }

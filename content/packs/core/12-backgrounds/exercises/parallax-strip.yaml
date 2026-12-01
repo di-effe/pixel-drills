@@ -1,0 +1,16 @@
+id: parallax-strip
+title: A seamless parallax strip
+skills: [bg.parallax, bg.depth]
+canvas: { w: 64, h: 32 }
+palette: any, max 5 colours
+brief: |
+  Draw one far-hills strip, 64 px wide, that wraps horizontally: the right edge must continue into the left edge. Keep the contrast low.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 5 }
+rubric:
+  - "The left and right edges match, so the strip scrolls without a seam"
+  - "The strip is calm, with low contrast and few details"
+reviewPrompt: |
+  Will this strip scroll without a visible seam? Check the edges and the contrast.

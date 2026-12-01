@@ -1,0 +1,681 @@
+# M12 authored items: depth, atmospheric perspective, parallax, separation.
+
+- id: bg-job
+  type: mcq
+  skills: [bg.depth]
+  difficulty: 1
+  prompt: "What is the main job of a game background?"
+  options:
+    - { id: a, text: "To add depth and mood without distracting from the gameplay", correct: true }
+    - { id: b, text: "To be the most detailed part of the screen" }
+    - { id: c, text: "To use the brightest colours" }
+    - { id: d, text: "To hide the sprites" }
+  explain:
+    correct: "The player watches the action first."
+    perOption:
+      b: "Detail in the background competes with the gameplay."
+      c: "Bright colours pull the eye away from the action."
+      d: "The background should help the sprites stand out."
+
+- id: bg-layers
+  type: mcq
+  skills: [bg.depth]
+  difficulty: 1
+  prompt: "Why are backgrounds drawn in layers?"
+  options:
+    - { id: a, text: "Layers give depth and can move at different speeds", correct: true }
+    - { id: b, text: "It makes the file smaller" }
+    - { id: c, text: "It removes the need for a palette" }
+    - { id: d, text: "Engines cannot draw one big image" }
+  explain:
+    correct: "Layers are the base of both depth cues and parallax."
+    perOption:
+      b: "Size is not the reason."
+      c: "The layers share the palette."
+      d: "They can."
+
+- id: atmos-def
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 1
+  prompt: "What is atmospheric perspective?"
+  options:
+    - { id: a, text: "Distant things lose contrast and move toward the sky colour", correct: true }
+    - { id: b, text: "Distant things get larger" }
+    - { id: c, text: "Distant things get more detail" }
+    - { id: d, text: "Distant things get darker in every scene" }
+  explain:
+    correct: "Air and haze soften far objects."
+    perOption:
+      b: "Size is a different depth cue."
+      c: "Far things lose detail."
+      d: "They move toward the sky colour, which may be light or dark."
+
+- id: atmos-far-day
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 1
+  prompt: "In a bright day scene, how should the farthest hills look?"
+  options:
+    - { id: a, text: "Pale and close to the sky colour", correct: true }
+    - { id: b, text: "The darkest layer in the scene" }
+    - { id: c, text: "The most saturated layer" }
+    - { id: d, text: "The same as the nearest hills" }
+  explain:
+    correct: "They fade into the haze."
+    perOption:
+      b: "Dark far hills look near."
+      c: "Saturation drops with distance."
+      d: "Equal layers show no depth."
+
+- id: atmos-near
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 1
+  prompt: "Which layer should have the strongest contrast with the sky?"
+  options:
+    - { id: a, text: "The nearest layer", correct: true }
+    - { id: b, text: "The farthest layer" }
+    - { id: c, text: "The middle layer only" }
+    - { id: d, text: "All of them equally" }
+  explain:
+    correct: "Contrast grows toward the viewer."
+    perOption:
+      b: "That flips the depth."
+      c: "Contrast grows steadily with each layer."
+      d: "Equal contrast looks flat."
+
+- id: atmos-night
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 2
+  prompt: "In a night scene, how should the farthest hills look?"
+  options:
+    - { id: a, text: "Close to the dark sky colour, only a little different from it", correct: true }
+    - { id: b, text: "Bright and pale, like at day" }
+    - { id: c, text: "Pure black" }
+    - { id: d, text: "The most colourful layer" }
+  explain:
+    correct: "The rule is closeness to the sky colour, not lightness."
+    perOption:
+      b: "Pale hills on a dark sky stand out and look near."
+      c: "Black has the strongest contrast, so it reads as the nearest layer."
+      d: "Colour does not mean distance."
+
+- id: atmos-rule-general
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 2
+  prompt: "What is the general rule behind atmospheric perspective?"
+  options:
+    - { id: a, text: "The farther a layer is, the closer its colour is to the sky colour", correct: true }
+    - { id: b, text: "The farther, the lighter" }
+    - { id: c, text: "The farther, the darker" }
+    - { id: d, text: "The farther, the warmer" }
+  explain:
+    correct: "It holds for day, dusk and night."
+    perOption:
+      b: "That is only true under a dark near layer and a bright sky."
+      c: "That is only true under a dark sky."
+      d: "Temperature is a side effect and not the rule."
+
+- id: atmos-saturation
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 2
+  prompt: "What usually happens to saturation with distance?"
+  options:
+    - { id: a, text: "It drops, so far layers are less vivid", correct: true }
+    - { id: b, text: "It rises" }
+    - { id: c, text: "It stays the same" }
+    - { id: d, text: "It flips to the complement" }
+  explain:
+    correct: "Haze washes colour out."
+    perOption:
+      b: "Far layers do not get more vivid."
+      c: "Haze lowers saturation."
+      d: "Hue flips are not part of the effect."
+
+- id: atmos-flip
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 2
+  prompt: "A far layer is stronger than a near layer. What does the viewer see?"
+  options:
+    - { id: a, text: "The depth looks flipped and confusing", correct: true }
+    - { id: b, text: "A more realistic scene" }
+    - { id: c, text: "A parallax effect" }
+    - { id: d, text: "Nothing, depth comes from size only" }
+  explain:
+    correct: "Contrast order is the main cue."
+    perOption:
+      b: "It breaks the rule."
+      c: "Parallax is motion."
+      d: "Contrast is a strong cue as well."
+
+- id: atmos-steps
+  type: mcq
+  skills: [bg.depth]
+  difficulty: 2
+  prompt: "How many layers read well in a small game scene?"
+  options:
+    - { id: a, text: "Three to five with clear steps between them", correct: true }
+    - { id: b, text: "As many as possible, with tiny steps" }
+    - { id: c, text: "Exactly one" }
+    - { id: d, text: "Twenty, all different" }
+  explain:
+    correct: "Clear steps read better than many near-identical layers."
+    perOption:
+      b: "Tiny steps look like noise."
+      c: "One layer gives no depth."
+      d: "The palette and the eye run out."
+
+- id: atmos-cool
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 3
+  prompt: "Why do far layers often lean slightly cooler (bluer)?"
+  options:
+    - { id: a, text: "Haze scatters blue, so distant objects pick up the colour of the sky", correct: true }
+    - { id: b, text: "Blue is the easiest colour to draw" }
+    - { id: c, text: "Engines render blue faster" }
+    - { id: d, text: "Cool colours are always far" }
+  explain:
+    correct: "That is how air looks, and it is a good default."
+    perOption:
+      b: "Ease is not the reason."
+      c: "Rendering has nothing to do with it."
+      d: "Temperature is only a hint."
+
+- id: atmos-sunset
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 3
+  prompt: "At sunset the sky is orange. How should the far hills look?"
+  options:
+    - { id: a, text: "Tinted toward the orange of the sky, with low contrast", correct: true }
+    - { id: b, text: "Blue and bright" }
+    - { id: c, text: "Black" }
+    - { id: d, text: "Green and saturated" }
+  explain:
+    correct: "The rule is closeness to the sky colour."
+    perOption:
+      b: "They would not match the sky."
+      c: "Black has the strongest contrast."
+      d: "Saturated far layers look near."
+
+- id: atmos-fog
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 3
+  prompt: "You want a sense of thick fog. What do you change?"
+  options:
+    - { id: a, text: "Move every layer closer to the sky colour, the far ones the most", correct: true }
+    - { id: b, text: "Add more outlines" }
+    - { id: c, text: "Make the near layers brighter" }
+    - { id: d, text: "Add more colours" }
+  explain:
+    correct: "Fog is atmospheric perspective at a stronger setting."
+    perOption:
+      b: "Outlines add contrast."
+      c: "That removes the fog feel."
+      d: "Colours do not make fog."
+
+- id: atmos-outline
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 3
+  prompt: "Should far hills have a dark outline?"
+  options:
+    - { id: a, text: "No, an outline adds contrast that far layers should not have", correct: true }
+    - { id: b, text: "Yes, to make them stand out" }
+    - { id: c, text: "Yes, on every layer the same" }
+    - { id: d, text: "Only at night" }
+  explain:
+    correct: "Far layers are soft and quiet."
+    perOption:
+      b: "Standing out makes them look near."
+      c: "The same outline flattens the depth."
+      d: "Night does not change the rule."
+
+- id: atmos-detail
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 2
+  prompt: "How much detail should a far layer have?"
+  options:
+    - { id: a, text: "Little: big simple shapes", correct: true }
+    - { id: b, text: "Lots, to show it is far" }
+    - { id: c, text: "The same as the near layer" }
+    - { id: d, text: "None, only noise" }
+  explain:
+    correct: "Detail also fades with distance."
+    perOption:
+      b: "Detail makes a layer look near."
+      c: "Equal detail flattens the depth."
+      d: "Noise is not simple shape."
+
+- id: atmos-flat-colour
+  type: mcq
+  skills: [bg.depth]
+  difficulty: 2
+  prompt: "Three hill layers have exactly the same colour. What happens?"
+  options:
+    - { id: a, text: "They merge into one shape and there is no depth", correct: true }
+    - { id: b, text: "The scene looks deeper" }
+    - { id: c, text: "The scene looks more realistic" }
+    - { id: d, text: "The layers look like parallax" }
+  explain:
+    correct: "With no change there is no depth cue."
+    perOption:
+      b: "Equal layers give no cue."
+      c: "It reads as flat."
+      d: "Parallax needs motion."
+
+- id: atmos-sky-gradient
+  type: mcq
+  skills: [bg.atmospheric]
+  difficulty: 3
+  prompt: "How can a sky help the depth of a scene?"
+  options:
+    - { id: a, text: "Make it lightest at the horizon, where the far hills fade into it", correct: true }
+    - { id: b, text: "Make it darkest at the horizon" }
+    - { id: c, text: "Use a hard black band" }
+    - { id: d, text: "Fill it with detail" }
+  explain:
+    correct: "A bright horizon matches haze."
+    perOption:
+      b: "Hills fade less into a dark horizon."
+      c: "Black bands are a strong contrast."
+      d: "Detail pulls the eye up."
+
+- id: atmos-limited
+  type: mcq
+  skills: [bg.depth]
+  difficulty: 3
+  prompt: "Your palette is small. How do you still get three clear layers?"
+  options:
+    - { id: a, text: "Use one ramp and take a colour from it for each layer", correct: true }
+    - { id: b, text: "Use a different hue for every layer" }
+    - { id: c, text: "Skip the far layer" }
+    - { id: d, text: "Add dithering between layers" }
+  explain:
+    correct: "A shared ramp gives steps that fit together."
+    perOption:
+      b: "Hues clash and hide the order."
+      c: "The layer is part of the depth."
+      d: "Dithering adds noise and no clear step."
+
+- id: par-def
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 1
+  prompt: "What is parallax in a scrolling game?"
+  options:
+    - { id: a, text: "Far layers move slower than near layers", correct: true }
+    - { id: b, text: "All layers move at the same speed" }
+    - { id: c, text: "Near layers stay still" }
+    - { id: d, text: "Layers move at random" }
+  explain:
+    correct: "Different speeds give a sense of depth in motion."
+    perOption:
+      b: "That is a flat scroll."
+      c: "Near layers move fastest."
+      d: "Speed follows distance."
+
+- id: par-speed
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 1
+  prompt: "Which layer moves the fastest on screen?"
+  options:
+    - { id: a, text: "The nearest layer", correct: true }
+    - { id: b, text: "The sky" }
+    - { id: c, text: "The farthest hills" }
+    - { id: d, text: "They all move equally" }
+  explain:
+    correct: "Near things sweep past, far things barely move."
+    perOption:
+      b: "The sky moves slowest."
+      c: "Far things move slowly."
+      d: "That would be no parallax."
+
+- id: par-sky
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 2
+  prompt: "How fast does the sky usually scroll?"
+  options:
+    - { id: a, text: "Not at all, or very slowly", correct: true }
+    - { id: b, text: "Faster than the playfield" }
+    - { id: c, text: "At the camera speed" }
+    - { id: d, text: "Backwards" }
+  explain:
+    correct: "It is the farthest layer."
+    perOption:
+      b: "That flips the depth."
+      c: "That makes it look near."
+      d: "Layers move with the camera, only slower."
+
+- id: par-match
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 2
+  prompt: "A layer scrolls slowly but is very high in contrast. What is the problem?"
+  options:
+    - { id: a, text: "Its look says near but its speed says far", correct: true }
+    - { id: b, text: "Nothing, speed is the only cue" }
+    - { id: c, text: "The layer is not seamless" }
+    - { id: d, text: "It uses too many colours" }
+  explain:
+    correct: "Art and speed must tell the same story."
+    perOption:
+      b: "Contrast is a cue as well."
+      c: "That is a separate issue."
+      d: "The problem is the mismatch."
+
+- id: par-wrap
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 2
+  prompt: "How can a layer scroll forever?"
+  options:
+    - { id: a, text: "Draw it as a strip whose right edge continues into its left edge", correct: true }
+    - { id: b, text: "Draw a very long image" }
+    - { id: c, text: "Reverse the layer at the end" }
+    - { id: d, text: "Fade it out at the end" }
+  explain:
+    correct: "It is the same seamless idea as in tiles."
+    perOption:
+      b: "It will still end."
+      c: "A flip shows a mirrored seam."
+      d: "A fade shows a gap."
+
+- id: par-whole-pixels
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 3
+  prompt: "A far layer scrolls 0.3 px per frame. How do you move it on a pixel grid?"
+  options:
+    - { id: a, text: "One whole pixel every few frames", correct: true }
+    - { id: b, text: "Blur it by 0.3 px" }
+    - { id: c, text: "Draw it at a smaller scale" }
+    - { id: d, text: "Move it only when the player jumps" }
+  explain:
+    correct: "Whole pixels keep the art crisp."
+    perOption:
+      b: "Blur breaks pixel art."
+      c: "Mixed scales break the pixel density."
+      d: "Speed would be uneven."
+
+- id: par-widths
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 3
+  prompt: "Why give layers strips of different widths?"
+  options:
+    - { id: a, text: "The whole picture does not repeat at the same place", correct: true }
+    - { id: b, text: "To save memory" }
+    - { id: c, text: "To make the layers seamless" }
+    - { id: d, text: "To change the palette" }
+  explain:
+    correct: "The pattern period of each layer differs."
+    perOption:
+      b: "Widths do not save much."
+      c: "Seams are an edge issue."
+      d: "Width does not change colour."
+
+- id: par-speed-ratio
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 3
+  prompt: "A hero moves at speed 1. Which set of layer speeds is the most sensible, from far to near?"
+  options:
+    - { id: a, text: "0.1, 0.25, 0.5", correct: true }
+    - { id: b, text: "0.5, 0.25, 0.1" }
+    - { id: c, text: "0.5, 0.5, 0.5" }
+    - { id: d, text: "2, 3, 4" }
+  explain:
+    correct: "Speeds grow steadily toward the playfield."
+    perOption:
+      b: "The far layer would move the fastest."
+      c: "No speed change means no parallax."
+      d: "Layers would move faster than the hero."
+
+- id: par-too-many
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 3
+  prompt: "What is a good reason to limit the number of parallax layers?"
+  options:
+    - { id: a, text: "Each layer costs drawing time and can clutter the screen", correct: true }
+    - { id: b, text: "Engines cannot draw more than three" }
+    - { id: c, text: "More layers make the speed constant" }
+    - { id: d, text: "Layers must be an odd number" }
+  explain:
+    correct: "Three to five layers usually give enough depth."
+    perOption:
+      b: "They can."
+      c: "Speed is set per layer."
+      d: "There is no such rule."
+
+- id: par-top-down
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 4
+  prompt: "Does parallax work in a top-down game?"
+  options:
+    - { id: a, text: "Not in the same way: it is mostly a side-view effect", correct: true }
+    - { id: b, text: "Yes, in the same way for the ground" }
+    - { id: c, text: "No, never in any form" }
+    - { id: d, text: "Only at night" }
+  explain:
+    correct: "Top-down games may use it for clouds or fog above the map."
+    perOption:
+      b: "Ground tiles move together."
+      c: "Cloud and fog layers can use it."
+      d: "Time of day does not matter."
+
+- id: sep-def
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 1
+  prompt: "What is the gameplay layer?"
+  options:
+    - { id: a, text: "The player, the enemies and the items the player acts on", correct: true }
+    - { id: b, text: "The sky" }
+    - { id: c, text: "The farthest hills" }
+    - { id: d, text: "The UI frame" }
+  explain:
+    correct: "These must always be easy to read."
+    perOption:
+      b: "The sky is a background."
+      c: "They are a background too."
+      d: "The UI is a different layer."
+
+- id: sep-value
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 1
+  prompt: "What should separate a character from the background?"
+  options:
+    - { id: a, text: "A clear difference in value", correct: true }
+    - { id: b, text: "A different hue only" }
+    - { id: c, text: "A thinner outline" }
+    - { id: d, text: "More detail on the background" }
+  explain:
+    correct: "Value is the strongest separator, and it survives greyscale."
+    perOption:
+      b: "Hues of the same value merge in grey."
+      c: "Outline thickness does not make the value difference."
+      d: "Detail makes the figure harder to read."
+
+- id: sep-grey
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 1
+  prompt: "How do you test whether a figure stands out?"
+  options:
+    - { id: a, text: "View the scene in greyscale", correct: true }
+    - { id: b, text: "Zoom in to 800%" }
+    - { id: c, text: "Add more colours" }
+    - { id: d, text: "Count the pixels" }
+  explain:
+    correct: "If you can still find the figure in grey, the value gap works."
+    perOption:
+      b: "Zoom does not test value."
+      c: "Colour does not help in grey."
+      d: "Pixel count says nothing about contrast."
+
+- id: sep-calm
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 2
+  prompt: "How should a background compare with the gameplay layer?"
+  options:
+    - { id: a, text: "Calmer: lower contrast and lower saturation", correct: true }
+    - { id: b, text: "Busier, to look rich" }
+    - { id: c, text: "Equal in contrast" }
+    - { id: d, text: "Brighter than the sprites" }
+  explain:
+    correct: "The strongest values belong to the things the player acts on."
+    perOption:
+      b: "A busy background hides the player."
+      c: "Equal contrast competes for attention."
+      d: "Bright things pull the eye."
+
+- id: sep-hue-trap
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 2
+  prompt: "A red hero stands on a green hill of the same value. What is the risk?"
+  options:
+    - { id: a, text: "In greyscale, or for colour-blind players, the hero disappears", correct: true }
+    - { id: b, text: "None, red and green are opposites" }
+    - { id: c, text: "The hero looks bigger" }
+    - { id: d, text: "The palette is too small" }
+  explain:
+    correct: "Hue differences are not enough."
+    perOption:
+      b: "They are opposite in hue and equal in value."
+      c: "Size does not change."
+      d: "The palette is not the cause."
+
+- id: sep-avoid-values
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 2
+  prompt: "The hero is mid-grey in value. Which ground is best behind them?"
+  options:
+    - { id: a, text: "Clearly lighter or clearly darker", correct: true }
+    - { id: b, text: "Mid-grey too" }
+    - { id: c, text: "A slightly different mid-grey" }
+    - { id: d, text: "It does not matter" }
+  explain:
+    correct: "Keep the ground away from the sprite value."
+    perOption:
+      b: "It matches the hero."
+      c: "Too close to separate."
+      d: "It does."
+
+- id: sep-busy
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 3
+  prompt: "Where should busy detail go in a background?"
+  options:
+    - { id: a, text: "In the far layers or at the edges of the screen, away from the action", correct: true }
+    - { id: b, text: "Directly behind the hero" }
+    - { id: c, text: "Only in the foreground" }
+    - { id: d, text: "Nowhere" }
+  explain:
+    correct: "Quiet texture near the sprites keeps their edges clear."
+    perOption:
+      b: "It hides the edge of the hero."
+      c: "A busy foreground hides the action."
+      d: "Calm does not mean empty."
+
+- id: sep-foreground
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 3
+  prompt: "How should a foreground layer (grass, branches) be treated?"
+  options:
+    - { id: a, text: "Keep it at the edges, dark and simple", correct: true }
+    - { id: b, text: "Cover the middle of the screen" }
+    - { id: c, text: "Make it bright and detailed" }
+    - { id: d, text: "Draw it in the far layer colours" }
+  explain:
+    correct: "It adds depth without hiding the action."
+    perOption:
+      b: "It blocks the view."
+      c: "It pulls the eye away from the hero."
+      d: "It would look far."
+
+- id: sep-fix
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 3
+  prompt: "The hero is lost in the scene. What is the best first fix?"
+  options:
+    - { id: a, text: "Change the background value behind the hero", correct: true }
+    - { id: b, text: "Redraw the hero" }
+    - { id: c, text: "Add an outline to every background layer" }
+    - { id: d, text: "Add more layers" }
+  explain:
+    correct: "The background is calmer and easier to change than the hero."
+    perOption:
+      b: "The hero design may be fine."
+      c: "That adds contrast everywhere."
+      d: "More layers add clutter."
+
+- id: sep-outline
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 3
+  prompt: "How can an outline help a hero on a busy background?"
+  options:
+    - { id: a, text: "A dark or light outline separates the shape from the colours behind it", correct: true }
+    - { id: b, text: "It makes the background calmer" }
+    - { id: c, text: "It removes the need for a value gap" }
+    - { id: d, text: "It makes the sprite larger" }
+  explain:
+    correct: "An outline is a quick fix for a busy background."
+    perOption:
+      b: "It does not change the background."
+      c: "A value gap is still the better fix."
+      d: "It adds only one pixel."
+
+- id: sep-enemy
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 4
+  prompt: "Enemies and hazards on a dark background should be\u2026"
+  options:
+    - { id: a, text: "Clearly lighter or more saturated than the background", correct: true }
+    - { id: b, text: "The same value as the ground" }
+    - { id: c, text: "Darker than the ground" }
+    - { id: d, text: "As calm as the background" }
+  explain:
+    correct: "The things that can hurt must be seen first."
+    perOption:
+      b: "They would be hidden."
+      c: "They are lost on dark ground."
+      d: "Danger needs attention."
+
+- id: bg-scale
+  type: mcq
+  skills: [bg.depth]
+  difficulty: 2
+  prompt: "A background hill layer is drawn at double the pixel size of the sprites. What is wrong?"
+  options:
+    - { id: a, text: "The pixel scale is mixed, which breaks the look of the scene", correct: true }
+    - { id: b, text: "Nothing, bigger hills look farther" }
+    - { id: c, text: "The hills need more colours" }
+    - { id: d, text: "The hills are not seamless" }
+  explain:
+    correct: "Keep one pixel size across a scene."
+    perOption:
+      b: "Mixed pixel sizes look like a mistake, not depth."
+      c: "Colours are not the problem."
+      d: "Seams are a separate issue."
