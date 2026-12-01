@@ -1,0 +1,69 @@
+/**
+ * `npm run preview -- <generatorId> [count] [difficulty]` renders a contact sheet to
+ * tools/out/<id>.png so a human (or Claude) can look at the output.
+ * Each generator needs a case in `renderInstance` below.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { deflateSync } from 'node:zlib';
+import { createRng } from '../src/core/rng';
+import { generators } from '../src/core/registry';
+import '../src/generators';
+import { renderPayload, type LightDirectionPayload } from '../src/generators/light-direction';
+import { PixelBuffer } from '../src/render/buffer';
+import type { QuestionInstance } from '../src/core/types';
+
+function crc32(buf: Uint8Array): number {
+  let c, crc = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c = (crc ^ buf[i]!) & 0xff;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    crc = (crc >>> 8) ^ c;
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function chunk(type: string, data: Uint8Array): Buffer {
+  const out = Buffer.alloc(12 + data.length);
+  out.writeUInt32BE(data.length, 0);
+  out.write(type, 4, 'ascii');
+  out.set(data, 8);
+  out.writeUInt32BE(crc32(out.subarray(4, 8 + data.length)), 8 + data.length);
+  return out;
+}
+export function encodePng(b: PixelBuffer): Buffer {
+  const raw = Buffer.alloc((b.width * 4 + 1) * b.height);
+  for (let y = 0; y < b.height; y++) {
+    raw[y * (b.width * 4 + 1)] = 0;
+    raw.set(b.data.subarray(y * b.width * 4, (y + 1) * b.width * 4), y * (b.width * 4 + 1) + 1);
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(b.width, 0); ihdr.writeUInt32BE(b.height, 4);
+  ihdr[8] = 8; ihdr[9] = 6;
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', new Uint8Array(0)),
+  ]);
+}
+
+function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
+  if (id === 'light-direction') return renderPayload(q.payload as LightDirectionPayload);
+  throw new Error(`preview-generator: no renderer for "${id}"`);
+}
+
+const [id, countArg, diffArg] = process.argv.slice(2);
+if (!id) throw new Error('usage: npm run preview -- <generatorId> [count] [difficulty]');
+const count = Number(countArg ?? 24), difficulty = Number(diffArg ?? 5), scale = 4, cols = 6;
+const gen = generators.get(id);
+const imgs = Array.from({ length: count }, (_, i) =>
+  renderInstance(id, gen(createRng(i + 1), { seed: i + 1, difficulty }, { source: 'preview' })).scaled(scale));
+const w = imgs[0]!.width, h = imgs[0]!.height, pad = 4, rows = Math.ceil(count / cols);
+const sheet = new PixelBuffer(cols * (w + pad) + pad, rows * (h + pad) + pad);
+sheet.fill([24, 24, 24]);
+imgs.forEach((im, i) => {
+  const ox = pad + (i % cols) * (w + pad), oy = pad + Math.floor(i / cols) * (h + pad);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const p = im.get(x, y); sheet.set(ox + x, oy + y, p.rgb, p.a);
+  }
+});
+mkdirSync('tools/out', { recursive: true });
+writeFileSync(`tools/out/${id}.png`, encodePng(sheet));
+console.log(`wrote tools/out/${id}.png (${count} samples, difficulty ${difficulty})`);

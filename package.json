@@ -10,6 +10,7 @@
     "preview:build": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "preview": "tsx tools/preview-generator.ts",
     "content:check": "tsx tools/validate-content.ts",
     "content:status": "tsx tools/content-status.ts"
   },
