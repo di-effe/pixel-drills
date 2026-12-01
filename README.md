@@ -23,7 +23,8 @@ exported PNGs wherever a rule can be measured.
   outlines, value spread, hue shift, light direction, pillow, banding, tile seams.
 - Spaced repetition per skill, a dashboard with a mastery heat strip per module, practice mode, a timed boss quiz per
   module, a portfolio of attempts, and review packets you can paste into a chat for a critique.
-- A mini pixel editor in the page (`fix-pixels`, `draw-to-spec`) for repair and drawing drills.
+- A mini pixel editor in the page: for repair and drawing drills (`fix-pixels`, `draw-to-spec`), and an optional
+  drawing editor on exercises up to 64×64, so you can start without installing anything.
 - Lessons with live demo widgets, linked from every answer's explanation.
 
 ## Run it

@@ -19,6 +19,7 @@ M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
 
 ## Done
 (Titles only, newest milestone first; full detail in `git log`. Limits that matter are under "Known limits".)
+- [x] **M11 (exercise editor)**: `ui/draw-editor.ts` (optional built-in editor on the exercise page: pencil, eraser, line, rect, filled rect, fill, eyedropper, grid, undo/redo, free palette up to `max N colours` with recolour-a-slot, or a fixed palette file; draft in localStorage; PNG import and download; "Check my drawing" feeds the same `runChecks`/overlay/rubric/portfolio flow), `exercises/editor-config.ts` (pure: config from the exercise, drafts, `imageToCells`), model gained `paintCells`/`rectCells`/`fillRegion`/`floodFill`/palette edits and `MAX_DRAW_SIZE` 64. 385 tests; checked in Chromium (draw, preview, draft after reload, check, 360 px, fixed palette, 160x144 gets 'use an external editor'). Canvases above 64x64 are not offered
 - [x] **M10**: M10.5 `fix-orphans` generator (`fix-pixels`, `generators/fix-orphans.ts`); M10.4c Boss quiz flow; M10.4a polish; M10.3 M17 capstone content; M10.2 M16 UI, fonts & HUD; M10.1 M15 views
 - [x] **M9**: M9.4 M14 animation; M9.3b M13 content; M9.3a M13 engine; M9.2b M12 content; M9.2a M12 engine; M9.1b M11 content; M9.1a M11 engine
 - [x] **M8**: M8.5b M10 content; M8.5a M10 engine; M8.4b M09 content; M8.4a M09 engine; M8.3b M08 Dithering content; M8.3a M08 dithering engine; M8.2 M07 Anti-aliasing; M8.1 M06 Colour & palettes
@@ -32,6 +33,7 @@ M10 content is done (M15-M17). Only polish remains (CLAUDE.md §11).
 - [x] **M0**: M0 Skeleton progress store (export/import), licences, README/CONTRIBUTING/CI/templates
 
 ## Known limits
+- Exercise editor: no layers, frames, selections or zoom beyond the large/1x toggle; palette recolouring is not part of undo; a 64x64 canvas is drawn at scale 10 at most (640 px wide); not tried with a touch screen or a pen.
 - Theory in every module (M01-M17) is written by Claude and unreviewed by the maintainer: worth a skim, esp. M06 shift conventions, M11-M17 numbers (head counts, 2:1 iso, parallax ratios).
 - Most M06-M17 items are mcq without figures or variants; no demo widgets beyond `light-stage` and `line-playground` (`ramp-builder`, `dither-playground`, `tile-repeat-viewer`, `onion-skin-player`, `parallax-viewer` would help).
 - Missing generators from CLAUDE.md §6: `ramp-order`, `ramp-odd-one-out`, `palette-swap-ab`, `material-match`, `tile-edge-match`, `autotile-fill-missing`, `anim-timing-ab`, `boiling-spot`, `outline.inner` generator.

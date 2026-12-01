@@ -38,3 +38,7 @@ widths are cropped in the sheet: it is a preview only, the app shows them whole.
 
 ## Generator order in module.yaml is not a difficulty order (2026-12-01)
 Generators are listed per module for mixed practice; the scheduler picks by skill mastery, not by list position.
+
+## 2026-12-01 — Exercise editor: indexed palette, 64x64 cap, no layers
+The built-in exercise editor keeps cells as palette indexes (like indexed mode), so recolouring a slot recolours its pixels and the colour count stays honest. Palette edits are not undoable (undo snapshots hold cells only). The cap is 64x64 and there are no layers or frames on purpose: bigger or animated work belongs in a desktop editor, and the editor must not turn into one. The result is a plain RGBA image, so it goes through exactly the same graders as an imported PNG. Drafts live in localStorage under `pixel-drills:draft:<exerciseId>` and are dropped if the canvas size or palette no longer matches.
+

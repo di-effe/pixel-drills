@@ -8,4 +8,5 @@ Format: one section per tagged release. Nothing is tagged yet.
   exercises and a boss quiz; M00 is a placeholder.
 - 12 question types, a mini pixel editor, graders for exercise PNGs, spaced repetition per skill,
   dashboard, practice mode, portfolio and review-packet export.
+- Optional built-in drawing editor for exercises up to 64×64 (tools, palette, drafts, PNG import and download).
 - Licences: MIT for code, CC BY-SA 4.0 for `content/`.
