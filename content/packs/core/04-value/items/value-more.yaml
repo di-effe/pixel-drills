@@ -3,6 +3,7 @@
   type: mcq
   skills: [value.scale]
   difficulty: 2
+  hint: "Plan like a traffic light: how many families do you need to cover the whole range from one end to the other?"
   prompt: "A simple way to plan a sprite's values is to group everything into three families. Which?"
   options:
     - { id: a, text: "Dark, mid and light", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [value.grayscale-test, value.contrast]
   difficulty: 1
+  hint: "Think about what happens to detail when your eyes are half closed, and what is left."
   prompt: "What does squinting at your sprite do for you?"
   options:
     - { id: a, text: "It blurs the details so you see the main light and dark shapes", correct: true }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [value.scale]
   difficulty: 3
+  hint: "Imagine twelve greys within a few pixels. Can the eye tell neighbours apart?"
   prompt: "A 16×16 sprite uses 12 different values in its shading. What is the likely result?"
   options:
     - { id: a, text: "Neighbouring values are too close to read, so the shading looks noisy rather than smooth", correct: true }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [value.contrast, value.space]
   difficulty: 2
+  hint: "The knight and the dungeon share the same end of the range. What must change between them?"
   prompt: "A dark knight walks in a dark dungeon and gets lost. Which change helps most?"
   options:
     - { id: a, text: "Give the knight lighter edges or a lighter mid value than the background", correct: true }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [value.contrast]
   difficulty: 3
+  hint: "Attention goes where the difference is biggest. How do you make one thing the biggest difference?"
   prompt: "You want the player to notice a key item in a calm scene. Which approach is the most reliable?"
   options:
     - { id: a, text: "Give it the strongest value contrast in the scene, and keep the rest softer", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [value.contrast, value.space]
   difficulty: 3
+  hint: "Distance and haze go together. What does air do to the contrast of far things?"
   prompt: "In a landscape, far hills should usually have..."
   options:
     - { id: a, text: "Lower contrast, closer to the sky's value", correct: true }
@@ -105,6 +111,7 @@
   type: mcq
   skills: [value.scale]
   difficulty: 4
+  hint: "Two things decide how light something looks: what it is made of, and what falls on it."
   prompt: "A white shirt in shadow and a black shirt in sunlight can end up with a similar value. What does this show?"
   options:
     - { id: a, text: "An object's value comes from its own colour and from the light on it", correct: true }
@@ -122,6 +129,7 @@
   type: mcq
   skills: [value.scale]
   difficulty: 3
+  hint: "Look at how the ramp steps are spaced. What does a big jump look like on a rounded form?"
   prompt: "In a 5-colour ramp, the darkest two colours are nearly the same, and there is a big jump to the third. What is the effect on the shading?"
   options:
     - { id: a, text: "The darks read as one band, and the jump looks like a hard step in the form", correct: true }
@@ -139,6 +147,7 @@
   type: mcq
   skills: [value.scale, value.contrast]
   difficulty: 3
+  hint: "If the shadow and the outline are the same colour, can you still see the edge between them?"
   prompt: "Your shadows are the same near-black as the outline. What is lost?"
   options:
     - { id: a, text: "The inner shapes in the shadow, because they merge with the outline", correct: true }
@@ -156,6 +165,7 @@
   type: mcq
   skills: [value.contrast, value.grayscale-test]
   difficulty: 2
+  hint: "Pick the pair with the biggest gap in lightness, in a direction that suits a HUD."
   prompt: "Which text and panel pair is the most readable on a HUD?"
   options:
     - { id: a, text: "Light text on a dark panel, with a clear value gap", correct: true }
@@ -173,6 +183,7 @@
   type: mcq
   skills: [value.grayscale-test]
   difficulty: 3
+  hint: "Which property of a colour stays visible when some hues look alike?"
   prompt: "Why does value contrast help players with colour-vision differences?"
   options:
     - { id: a, text: "Lightness differences stay visible even when some hues look alike", correct: true }
@@ -190,6 +201,7 @@
   type: mcq
   skills: [value.contrast, value.space]
   difficulty: 3
+  hint: "Think of a thin bright edge on the far side of a dark shape. What does it do between the sprite and what is behind it?"
   prompt: "What is a rim light on a sprite, and what does it do for value?"
   options:
     - { id: a, text: "A thin light edge on the side away from the viewer's light, which separates a dark sprite from a dark background", correct: true }
@@ -207,6 +219,7 @@
   type: mcq
   skills: [value.scale, value.contrast]
   difficulty: 3
+  hint: "If everything is bright, what is the viewer's eye drawn to?"
   prompt: "Your sprite has bright highlights on every surface. What happens to the focal point?"
   options:
     - { id: a, text: "The highlights compete and no area stands out", correct: true }
@@ -224,6 +237,7 @@
   type: mcq
   skills: [value.scale]
   difficulty: 4
+  hint: "Equal brightness to the eye is hard to judge. Which view removes hue so you can compare only lightness?"
   prompt: "You choose two hues that look equally bright to you, a green and a purple. How do you check that they really match in value?"
   options:
     - { id: a, text: "Put them side by side in grayscale or read their lightness (for example OKLab L)", correct: true }
@@ -241,6 +255,7 @@
   type: mcq
   skills: [value.contrast, value.space]
   difficulty: 2
+  hint: "The sprite stays as it is. What around it can you change, or add, to separate it?"
   prompt: "A bright sprite sits on a bright sky. Which fix keeps the sprite as it is?"
   options:
     - { id: a, text: "Darken the sky behind the action, or add a dark outline to the sprite", correct: true }
@@ -258,6 +273,7 @@
   type: mcq
   skills: [value.scale, value.contrast]
   difficulty: 3
+  hint: "A cast shadow sits between two other values in the picture. Which two?"
   prompt: "How dark should a cast shadow on the ground be?"
   options:
     - { id: a, text: "Darker than the ground it falls on, but lighter than the object's own outline", correct: true }
@@ -275,6 +291,7 @@
   type: mcq
   skills: [value.scale, value.contrast]
   difficulty: 4
+  hint: "A night scene can live in the dark half of the range. What must still stand apart?"
   prompt: "A night scene should still be readable. Which strategy fits best?"
   options:
     - { id: a, text: "Compress values into the dark half, but keep a clear gap between the objects that matter and their surroundings", correct: true }
@@ -292,6 +309,7 @@
   type: mcq
   skills: [value.space, value.grayscale-test]
   difficulty: 2
+  hint: "If the shape still reads with all inner detail removed, what does that say about it?"
   prompt: "You fill your sprite with a single flat dark colour and the shape stays recognisable. What does this tell you?"
   options:
     - { id: a, text: "The silhouette is strong, so it will read at a glance", correct: true }
@@ -309,6 +327,7 @@
   type: mcq
   skills: [value.scale]
   difficulty: 4
+  hint: "You cannot add colours. What can you change about the edges where the bands meet?"
   prompt: "A smooth sky gradient with 4 steps still looks banded at 1×. How can you ease it without adding colours?"
   options:
     - { id: a, text: "Break the band edges with a small dither or a staggered edge, so the steps blend", correct: true }
@@ -326,6 +345,7 @@
   type: mcq
   skills: [value.contrast]
   difficulty: 4
+  hint: "Same lightness means no difference in value at the border. What does that do to the edge?"
   prompt: "Two colours have the same lightness (OKLab L) but different hues. In the game, what is the relationship at the edge between them?"
   options:
     - { id: a, text: "Low edge contrast: the border looks soft or vibrates, and it is hard to read at 1×", correct: true }
@@ -343,6 +363,7 @@
   type: mcq
   skills: [value.scale, value.grayscale-test]
   difficulty: 2
+  hint: "Eight greys that are almost the same read as one. What should you do with neighbours that barely differ?"
   prompt: "Your grayscale check of a 16×16 icon shows 8 slightly different greys. What do you try first?"
   options:
     - { id: a, text: "Merge neighbouring greys until 3–5 clear steps remain", correct: true }
@@ -360,6 +381,7 @@
   type: mcq
   skills: [value.contrast, value.space]
   difficulty: 3
+  hint: "One structure holds the picture together, the other sits on top. Which goes first?"
   prompt: "When you design a scene, which comes first: value structure or colour choices?"
   options:
     - { id: a, text: "Value structure first, then colour on top of it", correct: true }

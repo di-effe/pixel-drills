@@ -3,6 +3,7 @@
   type: pair-match
   skills: [value.scale, value.contrast, value.grayscale-test]
   difficulty: 2
+  hint: "Pair the terms you know first. Then look at which meanings are about the whole picture and which about neighbouring areas."
   prompt: "Match each value term to its meaning."
   pairs:
     - { id: value, left: "Value", right: "How light or dark a colour looks, whatever its hue" }
