@@ -45,7 +45,10 @@ function route(): void {
   const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'), el('a', { href: '#/' }, 'Home'), el('a', { href: '#/session/10' }, 'Session'), el('a', { href: '#/practice' }, 'Practice'));
   app.replaceChildren(nav, page);
   const sessionN = /^#\/session(?:\/(\d+))?$/.exec(location.hash);
-  if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route);
+  if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, {
+    progress,
+    save: (p) => { progress = p; saveProgress(p); },
+  });
   else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
   else if (location.hash.startsWith('#/lesson/')) page.append(el('p', {}, 'Lessons arrive with the lesson reader (milestone 4).'));
   else home(page);

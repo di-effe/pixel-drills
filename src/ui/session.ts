@@ -1,15 +1,28 @@
+import { bundledModules } from '../core/content-bundle';
+import type { Progress } from '../core/progress';
 import { createRng } from '../core/rng';
-import { planSession } from '../session/plan';
+import { planScheduled, type ModuleInfo } from '../session/plan';
 import { summarise, type Result } from '../session/score';
 import { allSources } from '../session/sources';
+import { recordSession } from '../srs/record';
 import { el } from './dom';
 import { runQuestion } from './question-runner';
 
-/** A mixed session of n questions, then a summary. Scheduling by skill arrives in M3; this picks varied questions. */
-export function mountSession(host: HTMLElement, n: number, restart: () => void): () => void {
+export interface SessionDeps {
+  progress: Progress;
+  /** Persist the new progress (the app keeps it in memory and localStorage). */
+  save(p: Progress): void;
+}
+
+const debugOn = (): boolean => new URLSearchParams(location.search).has('debug');
+
+/** A scheduled session of n questions (due reviews, current module, older skills), saved to progress at the end. */
+export function mountSession(host: HTMLElement, n: number, restart: () => void, deps: SessionDeps): () => void {
   const ctl = new AbortController();
   const sessionSeed = Math.floor(Math.random() * 2 ** 31);
-  const plan = planSession(allSources(), n, createRng(sessionSeed));
+  const now = new Date();
+  const modules: ModuleInfo[] = bundledModules().map((m) => ({ id: m.def.id, order: m.def.order, skills: m.def.skills.map((k) => k.id) }));
+  const plan = planScheduled({ sources: allSources(), modules, progress: deps.progress, now, n, rng: createRng(sessionSeed) });
   const results: Result[] = [];
   const stage = el('div', { class: 'stage' });
   host.replaceChildren(el('h2', {}, 'Session'), stage);
@@ -19,23 +32,26 @@ export function mountSession(host: HTMLElement, n: number, restart: () => void):
       const p = plan[i]!;
       const q = p.source.make(p.seed, p.difficulty);
       const out = await runQuestion(stage, q, {
-        progressLabel: `Question ${i + 1} of ${plan.length}`,
+        progressLabel: `Question ${i + 1} of ${plan.length}${debugOn() ? ` [${p.reason}: ${p.skill}, seed ${sessionSeed}]` : ''}`,
         nextLabel: i === plan.length - 1 ? 'Finish (Enter)' : 'Next (Enter)',
         signal: ctl.signal,
       });
       if (ctl.signal.aborted) return;
       results.push({ question: q, correct: out.correct, hintUsed: out.hintUsed, ms: out.ms });
     }
-    showSummary();
+    const next = recordSession(deps.progress, results, now);
+    deps.save(next);
+    showSummary(next.streak.count);
   })();
 
-  function showSummary(): void {
+  function showSummary(streak: number): void {
     const s = summarise(results);
     const secs = Math.round(s.totalMs / 1000);
     const misses = results.filter((r) => !r.correct);
     stage.replaceChildren(el('section', { class: 'question summary', 'aria-label': 'Session summary' },
       el('h3', {}, `${s.correct} of ${s.total} correct`),
       el('p', {}, `Score ${s.score.toFixed(1)} / ${s.total} (${Math.round(s.accuracy * 100)}%), ${Math.floor(secs / 60)}m ${secs % 60}s. A hint counts as half a point.`),
+      el('p', {}, `Progress saved. Streak: ${streak} day${streak === 1 ? '' : 's'}.`),
       el('h4', {}, 'By skill (weakest first)'),
       el('ul', { class: 'skill-list' }, ...s.skills.map((k) =>
         el('li', {}, `${k.skill}: ${k.right}/${k.total} ${k.right === k.total ? '✓' : k.right === 0 ? '✗' : '~'}`))),
