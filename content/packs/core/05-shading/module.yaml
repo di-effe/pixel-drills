@@ -3,17 +3,17 @@ title: Light & shading
 order: 5
 skills:
   - { id: shading.light-direction, title: Reading the light direction, lesson: 'lessons/01-one-light.md#reading' }
-  - { id: shading.forms, title: Form tones on basic shapes }
-  - { id: shading.terminator, title: The terminator }
-  - { id: shading.core-shadow, title: Core shadow }
-  - { id: shading.reflected, title: Reflected light }
-  - { id: shading.cast-shadow, title: Cast shadows }
-  - { id: shading.ambient-occlusion, title: Occlusion shadows }
-  - { id: shading.pillow, title: Pillow shading }
-  - { id: shading.banding, title: Banding }
-  - { id: shading.multiple-lights, title: Multiple lights }
+  - { id: shading.forms, title: Form tones on basic shapes, lesson: 'lessons/02-forms.md#tones' }
+  - { id: shading.terminator, title: The terminator, lesson: 'lessons/02-forms.md#terminator' }
+  - { id: shading.core-shadow, title: Core shadow, lesson: 'lessons/02-forms.md#core-shadow' }
+  - { id: shading.reflected, title: Reflected light, lesson: 'lessons/02-forms.md#reflected' }
+  - { id: shading.cast-shadow, title: Cast shadows, lesson: 'lessons/02-forms.md#cast' }
+  - { id: shading.ambient-occlusion, title: Occlusion shadows, lesson: 'lessons/02-forms.md#occlusion' }
+  - { id: shading.pillow, title: Pillow shading, lesson: 'lessons/03-common-errors.md#pillow' }
+  - { id: shading.banding, title: Banding, lesson: 'lessons/03-common-errors.md#banding' }
+  - { id: shading.multiple-lights, title: Multiple lights, lesson: 'lessons/03-common-errors.md#mixed' }
   - { id: shading.materials, title: Materials and light }
-lessons: [lessons/01-one-light.md]
+lessons: [lessons/01-one-light.md, lessons/02-forms.md, lessons/03-common-errors.md]
 generators:
   - id: light-direction
     skills: [shading.light-direction]
