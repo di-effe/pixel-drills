@@ -4,6 +4,11 @@ A free, open-source, browser-based interactive course on pixel art foundations f
 indie game makers: lines, shapes, outlines, value, shading, colour, anti-aliasing,
 dithering, texture, tiles, characters and animation.
 
+> [!WARNING]
+> **Very early version, not ready for daily use.** Expect bugs, rough edges and unreviewed theory.
+> Content and progress formats may still change, so a saved progress file or portfolio may stop loading.
+> Feedback is welcome through the issue templates.
+
 ![A Pixel Drills practice question: where is the light coming from?](docs/screenshot.png)
 
 You draw in a real pixel art editor (Aseprite, LibreSprite, Pixelorama…). Pixel Drills
