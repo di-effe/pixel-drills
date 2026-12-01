@@ -14,7 +14,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (nothing)
 
 ## Done
-- [x] M1.3 `src/render/forms.ts`: `cubeForm`, `cylinderForm` (ported), `coneForm`, `torusForm` (ray-marched, tilted 58°), `FORMS` registry map + `FormId`; 8 tests in `tests/forms.test.ts` (footprint, unit normals, lamp-side brighter). ASCII-checked cone/torus; PNG contact sheet comes with M1.4
+- [x] M1.3 `src/render/forms.ts`: `cubeForm`, `cylinderForm` (ported), `coneForm`, `torusForm` (ray-marched, tilted 58°), `FORMS` registry map + `FormId`; 10 tests in `tests/forms.test.ts` (footprint, unit normals, lamp-side brighter). ASCII-checked cone/torus; PNG contact sheet comes with M1.4
 - [x] M1.2 `src/render/shading.ts`: normals → Lambert → bands, `renderShaded` (sphere form, 8 light dirs, errors pillow/castWrong/mixed, outline = ramp[0], reflected light, cast shadow); `FormFn`/`FormSpec` plug-in point for new forms; 7 tests
 - [x] M1.1 `src/render/`: `PixelBuffer` (RGBA, integer `scaled`, `drawToCanvas`), `colour.ts` (hex/HSV/OKLab L), `ramp.ts` (`buildRamp` with hue shift); 9 tests
 - [x] M0 Skeleton: Vite+TS, RNG, registries, Zod schemas, content loader, `content:check`,
