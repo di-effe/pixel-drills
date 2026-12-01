@@ -27,7 +27,8 @@ There is no CLA. You must own what you submit.
 
 A lesson that describes something visual must show it. Use `figure` blocks (`CLAUDE.md` section 7.4): show the right
 way next to the common mistake, mark the problem pixels in red, and give every picture a caption that says what to look
-at. `tests/figures.test.ts` checks that every figure renders and has a caption.
+at. `tests/figures.test.ts` checks that every figure renders and has a caption. Run `npm run figures -- <module-dir>` to see a
+module's figures on a contact sheet before opening a PR, and look at them.
 
 ## Code
 

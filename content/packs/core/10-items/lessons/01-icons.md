@@ -38,18 +38,6 @@ At 16x16 there are about 250 pixels in total. Spend them on a few big decisions:
 
 ```figure
 renderer: pixel-art
-params: { art: ["................", "................", "............x...", "...........xbx..", "..........xbx...", ".........xbx....", "........xbx.....", ".......xbx......", "....x.xbx.......", "...xkxbx........", "....xkx.........", "...xwxkx........", "..xwx.x.........", ".xwx............", "xkx.............", ".x.............."], palette: { x: "#1b1b24", b: "#cfd8e8", s: "#8a96b0", k: "#e6c04a", w: "#8a5a36" } }
-caption: Realistic proportions: a thin blade and a small hilt. At this size they nearly vanish.
-scale: 10
----
-renderer: pixel-art
-params: { art: ["................", "................", "............xx..", "...........xbbx.", "..........xbsx..", ".........xbsx...", "..x.....xbsx....", ".xkx...xbsx.....", "..xkx.xbsx......", "...xkxbsx.......", "....xksx........", "...xwxkx........", "..xwx.xkx.......", ".xwx...xkx......", "xkx.....x.......", ".x.............."], palette: { x: "#1b1b24", b: "#cfd8e8", s: "#8a96b0", k: "#e6c04a", w: "#8a5a36" } }
-caption: Exaggerated: a thicker blade and a bigger crossguard. It reads at once.
-scale: 10
-```
-
-```figure
-renderer: pixel-art
 params: { art: ["................", "................", "......xxxx......", ".....xccccx.....", ".....xccccx.....", "......xggx......", ".....xggggx.....", "....xllllggx....", "...xlwllggggx...", "...xlllgggggx...", "..xlllggggggdx..", "...xlggggggdx...", "...xggggggddx...", "....xggggddx....", ".....xggddx.....", "......xxxx......"], palette: { x: "#1b1b24", g: "#cc52a3", l: "#fa96d9", d: "#802662", w: "#ffffff", c: "#c9a86a" } }
 caption: A wide value range: highlight, body and shadow are clearly different.
 scale: 10
@@ -57,6 +45,18 @@ scale: 10
 renderer: pixel-art
 params: { art: ["................", "................", "......xxxx......", ".....xccccx.....", ".....xccccx.....", "......xggx......", ".....xggggx.....", "....xllllggx....", "...xlwllggggx...", "...xlllgggggx...", "..xlllggggggdx..", "...xlggggggdx...", "...xggggggddx...", "....xggggddx....", ".....xggddx.....", "......xxxx......"], palette: { x: "#3a3550", g: "#7a5a8a", l: "#8a6a98", d: "#6a4a7a", w: "#9a7aa8", c: "#8a7a6a" } }
 caption: All the colours squeezed into one value range: the same icon goes flat.
+scale: 10
+```
+
+```figure
+renderer: pixel-art
+params: { art: ["................", "................", "............x...", "...........xbx..", "..........xbx...", ".........xbx....", "........xbx.....", ".......xbx......", "....x.xbx.......", "...xkxbx........", "....xkx.........", "...xwxkx........", "..xwx.x.........", ".xwx............", "xkx.............", ".x.............."], palette: { x: "#1b1b24", b: "#cfd8e8", s: "#8a96b0", k: "#e6c04a", w: "#8a5a36" } }
+caption: Realistic proportions: a thin blade and a small hilt. At this size they nearly vanish.
+scale: 10
+---
+renderer: pixel-art
+params: { art: ["................", "................", "............xx..", "...........xbbx.", "..........xbsx..", ".........xbsx...", "..x.....xbsx....", ".xkx...xbsx.....", "..xkx.xbsx......", "...xkxbsx.......", "....xksx........", "...xwxkx........", "..xwx.xkx.......", ".xwx...xkx......", "xkx.....x.......", ".x.............."], palette: { x: "#1b1b24", b: "#cfd8e8", s: "#8a96b0", k: "#e6c04a", w: "#8a5a36" } }
+caption: Exaggerated: a thicker blade and a bigger crossguard. It reads at once.
 scale: 10
 ```
 

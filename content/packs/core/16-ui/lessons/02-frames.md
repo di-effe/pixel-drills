@@ -14,18 +14,6 @@ Dialogue boxes and buttons come in many sizes, but you cannot draw each one. A *
 
 ```figure
 renderer: ui-frame
-params: { mode: stretch, w: 48, h: 24 }
-caption: Scaling the whole frame: the border is thick on one axis and thin on the other.
-scale: 6
----
-renderer: ui-frame
-params: { mode: tile, w: 48, h: 24 }
-caption: Tiling the whole frame: the corners appear inside the box.
-scale: 6
-```
-
-```figure
-renderer: ui-frame
 params: { mode: nine, w: 12, h: 12 }
 caption: The source frame: one small drawing.
 scale: 10
@@ -33,6 +21,18 @@ scale: 10
 renderer: ui-frame
 params: { mode: nine, w: 48, h: 24 }
 caption: 9-slice: the corners are copied, the edges and the centre repeat. The border stays the same thickness.
+scale: 6
+```
+
+```figure
+renderer: ui-frame
+params: { mode: stretch, w: 48, h: 24 }
+caption: Scaling the whole frame: the border is thick on one axis and thin on the other.
+scale: 6
+---
+renderer: ui-frame
+params: { mode: tile, w: 48, h: 24 }
+caption: Tiling the whole frame: the corners appear inside the box.
 scale: 6
 ```
 

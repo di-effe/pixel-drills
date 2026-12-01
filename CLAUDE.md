@@ -531,7 +531,13 @@ caption: A smooth quarter arc.
 ```
 ````
 `params` accepts nested lists and maps without quotes on keys (`pixels: [[0,0],[1,1]]`, `art: ["xx.", "x.."]`). Every
-figure needs a caption (a test enforces it) and must render. `lines-figure` alone covers straight lines (`runs`, `ratio`),
+figure needs a caption (a test enforces it) and must render. Renderers for figures (all in `src/render/lesson-figures.ts` unless noted; params are readable, see the doc comment on each):
+`pixel-art` (hand-drawn rows + a palette, optional `repeat` and `silhouette`), `lit-form` (sphere, cube, cylinder, cone, torus under
+one lamp, with the shading errors), `outline-form`, `crate` (the four views), `character`, `dither`, `aa-disc`, `clusters`,
+`material`, `tile-repeat`, `ui-frame` (9-slice and its two mistakes), `pixel-text`, `hills` (depth layers), `bounce-frames`;
+plus `lines-figure`, `colour-chips`, `value-bars`, `value-swatch`, `scene-layers` and the other quiz renderers.
+`npm run figures -- <module-dir>` renders a module's figures to a contact sheet in `tools/out/` so you can look at them.
+`lines-figure` alone covers straight lines (`runs`, `ratio`),
 arcs, circles (`disc`) and hand-drawn art (`art`: `x` line, `c` fill, `o` red mark).
 
 Demo widgets live in a `demos` registry (e.g. `light-stage`, `ramp-builder`,

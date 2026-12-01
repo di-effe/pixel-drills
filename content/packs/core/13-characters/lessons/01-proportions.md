@@ -14,18 +14,6 @@ Proportion is measured in **heads**: the height of the whole character divided b
 
 ```figure
 renderer: character
-params: { h: 16, heads: 4 }
-caption: 16 px, 4 heads: the head is 4 px, with room for two eyes.
-scale: 10
----
-renderer: character
-params: { h: 16, heads: 8 }
-caption: 16 px, 8 heads: the head is 2 px. There is no room for a face.
-scale: 10
-```
-
-```figure
-renderer: character
 params: { heads: 2 }
 caption: Chibi (about 2 heads): a big head, short body.
 scale: 6
@@ -44,6 +32,18 @@ renderer: character
 params: { heads: 8 }
 caption: Realistic (8 heads): the head is small.
 scale: 6
+```
+
+```figure
+renderer: character
+params: { h: 16, heads: 4 }
+caption: 16 px, 4 heads: the head is 4 px, with room for two eyes.
+scale: 10
+---
+renderer: character
+params: { h: 16, heads: 8 }
+caption: 16 px, 8 heads: the head is 2 px. There is no room for a face.
+scale: 10
 ```
 
 ## Silhouette {#silhouette}
