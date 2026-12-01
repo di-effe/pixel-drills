@@ -147,3 +147,8 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 
 /* Must come after the base .settings-grid rule: stack label above control on narrow screens */
 @media (max-width: 560px) { .settings-grid { grid-template-columns: 1fr; gap: 4px; } .settings-grid select { width: 100%; } }
+
+/* A- / A+ in the menu */
+.text-size { margin-left: auto; display: inline-flex; gap: 4px; }
+.text-btn { padding: 2px 8px; min-width: 2.25rem; font-weight: 600; }
+.text-btn:disabled { opacity: 0.4; cursor: default; }

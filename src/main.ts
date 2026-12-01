@@ -31,13 +31,37 @@ function applySettings(p: Progress): void {
 const save = (p: Progress): void => { progress = p; saveProgress(p); applySettings(p); };
 applySettings(progress);
 
+const TEXT_SIZES = ['normal', 'large', 'xlarge'] as const;
+const TEXT_NAMES = { normal: 'normal', large: 'large', xlarge: 'extra large' } as const;
+
+/** A− / A+ in the menu: steps the text size through Settings' three levels without reloading the page (a session in progress stays). */
+function textSizeControls(): HTMLElement {
+  const status = el('span', { class: 'sr-only', 'aria-live': 'polite' });
+  const minus = el('button', { type: 'button', class: 'text-btn', 'aria-label': 'Smaller text', title: 'Smaller text' }, 'A−') as HTMLButtonElement;
+  const plus = el('button', { type: 'button', class: 'text-btn', 'aria-label': 'Larger text', title: 'Larger text' }, 'A+') as HTMLButtonElement;
+  const refreshButtons = (): void => {
+    const i = TEXT_SIZES.indexOf(progress.settings.textSize);
+    minus.disabled = i <= 0; plus.disabled = i >= TEXT_SIZES.length - 1;
+  };
+  const step = (d: number): void => {
+    const i = Math.min(TEXT_SIZES.length - 1, Math.max(0, TEXT_SIZES.indexOf(progress.settings.textSize) + d));
+    save({ ...progress, settings: { ...progress.settings, textSize: TEXT_SIZES[i]! } });
+    refreshButtons();
+    status.textContent = `Text size: ${TEXT_NAMES[TEXT_SIZES[i]!]}`;
+    if (location.hash.startsWith('#/settings')) route(); // the Settings dropdown must show the new value
+  };
+  minus.addEventListener('click', () => step(-1)); plus.addEventListener('click', () => step(1));
+  refreshButtons();
+  return el('span', { class: 'text-size', role: 'group', 'aria-label': 'Text size' }, minus, plus, status);
+}
+
 function route(): void {
   unmount?.();
   unmount = undefined;
   const page = el('main');
   const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'),
     el('a', { href: '#/' }, 'Home'), el('a', { href: '#/lessons' }, 'Lessons'), el('a', { href: '#/practice' }, 'Practice'),
-    el('a', { href: '#/exercises' }, 'Exercises'), el('a', { href: '#/session/10' }, 'Session'), el('a', { href: '#/settings' }, 'Settings'));
+    el('a', { href: '#/exercises' }, 'Exercises'), el('a', { href: '#/session/10' }, 'Session'), el('a', { href: '#/settings' }, 'Settings'), textSizeControls());
   app.replaceChildren(nav, page);
   const sessionN = /^#\/session(?:\/(\d+))?$/.exec(location.hash);
   if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, { progress, save });
