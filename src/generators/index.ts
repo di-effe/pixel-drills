@@ -1,4 +1,5 @@
 import { generators, renderers } from '../core/registry';
+import { curveClickBump, curveMonotonic } from './curve-monotonic';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
 import { linePickClean } from './line-pick-clean';
@@ -20,6 +21,8 @@ generators.register('multi-object-consistency', multiObjectConsistency);
 generators.register('line-ratio-jaggies', lineRatioJaggies);
 generators.register('line-pick-clean', linePickClean);
 generators.register('doubles-click', doublesClick);
+generators.register('curve-monotonic', curveMonotonic);
+generators.register('curve-click-bump', curveClickBump);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
