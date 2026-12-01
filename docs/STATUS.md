@@ -16,10 +16,11 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - [ ] N5 Accessibility: colour-vision simulation toggle on images, high-contrast theme
 - [ ] N6 Progress view: mastery trend per skill and an activity calendar (data already stored)
 - [ ] N7 Graders for anti-aliasing, dithering and animation (those exercises only check size/palette/orphans)
+- [ ] N7b `light-consistency` with cast shadows (decided, option A): exercise spec names the shadow colour(s), the grader drops them before finding objects; still merged = 'couldn't check', not fail. Fixtures with touching shadows, then add it to the M05 shading exercises
 - [ ] N8 Home: show 'N of 34 lessons read' and 'N of 85 exercises passed' on the path cards
 - [ ] N9 The maintainer (or a pixel artist) reviews the unreviewed theory, hints and the hand-made art (potion, sword, key, walk poses)
 - [ ] N10 Release: bump to 0.1.0, tag `v0.1.0`, GitHub Release (after the maintainer's testing; CHANGELOG 'Unreleased' becomes 0.1.0); remove the WIP notice and README warning when leaving 'early version'
-- [ ] Optional leftovers: Playwright screenshots; `draw-to-spec` with several palette colours; a `fix-pixels` drill for banding; PNG import is done in the exercise editor; figures/variants for the silhouette and outline items; `outline.inner` generator; 16 light directions (`dir-ring` UI for 16); `banding` in exercise autoChecks (cast shadows merge regions)
+- [ ] Optional leftovers: Playwright screenshots; `draw-to-spec` with several palette colours; a `fix-pixels` drill for banding; PNG import is done in the exercise editor; figures/variants for the silhouette and outline items; `outline.inner` generator; `banding` in exercise autoChecks (cast shadows merge regions)
 
 ## In progress
 (nothing; everything is committed and pushed, `main` = `origin/main`)
@@ -58,7 +59,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - Lesson pictures are static (no zoom toggle). A single-generator Practice drill repeats once its handful of tasks is used up.
 - Exercise editor: no layers, frames or selections; palette recolouring is not part of undo; canvases above 64x64 go to an external editor; not tried with touch screens or a pen on a real device (only emulated).
 - Missing generators from CLAUDE.md §6: `ramp-order`, `ramp-odd-one-out`, `palette-swap-ab`, `material-match`, `tile-edge-match`, `autotile-fill-missing`, `anim-timing-ab`, `boiling-spot`, `outline.inner`.
-- `light-consistency` and `banding` cannot sit in exercises where a cast shadow touches the form (regions merge).
+- `light-consistency` and `banding` cannot sit in exercises where a cast shadow touches the form (regions merge); fix planned in N7b.
 
 ## Gotchas (learned the hard way this session)
 - Lesson figures: a paragraph that runs straight into a bullet list (no blank line) is ONE paragraph, so two figures anchored inside it land after the list in REVERSE order. After inserting figures, scan for adjacent figure blocks and check their order (see `tools/lesson_edit.py`: `after()` inserts after the end of the paragraph).
@@ -69,8 +70,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - Shell: never `pkill -f '<pattern>'` with a pattern that appears in the running command itself (it kills the shell, exit 144); filter `pgrep` output instead. A hash-only `Page.navigate` does not reload in the CDP smoke scripts: go via `about:blank`.
 
 ## Open questions for the user
-- M4.3b (16 light directions): wanted? It needs a 16-position `dir-ring` UI. Skipped for now.
-- To make `light-consistency` usable with cast shadows, either split regions by the shadow's colour or require a gap between forms and shadows. Preference?
+(none; both earlier questions answered 2026-12-01, see `docs/decisions.md`: 8 light directions only; `light-consistency` drops a named shadow colour)
 
 ## Notes for the next session
 - Working with the maintainer: they test on localhost (`npm run dev`) and on the live site, as a beginner, and send screenshots (a file path to a PNG works: read it) or quote the sentence that confused them. Treat each report as a real defect: reproduce it, fix the cause (often the code that draws a picture), add a test, explain in plain words. They say 'push' when they want it live: push, wait for CI + Pages (`gh run list`), check the site returns 200. Never push unasked. Stale browser cache: Ctrl+Shift+R.

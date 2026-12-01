@@ -42,3 +42,9 @@ Generators are listed per module for mixed practice; the scheduler picks by skil
 ## 2026-12-01 — Exercise editor: indexed palette, 64x64 cap, no layers
 The built-in exercise editor keeps cells as palette indexes (like indexed mode), so recolouring a slot recolours its pixels and the colour count stays honest. Palette edits are not undoable (undo snapshots hold cells only). The cap is 64x64 and there are no layers or frames on purpose: bigger or animated work belongs in a desktop editor, and the editor must not turn into one. The result is a plain RGBA image, so it goes through exactly the same graders as an imported PNG. Drafts live in localStorage under `pixel-drills:draft:<exerciseId>` and are dropped if the canvas size or palette no longer matches.
 
+
+## Light directions stay at 8 (2026-12-01)
+The maintainer decided against 16 light directions. With 3-5 flat bands on a small sprite, a 22.5 degree change moves only a few pixels or none, so some questions would have two right answers or none. Picking one of 8 directions and keeping it consistent is the skill that matters. If ever added, only at difficulty 5 on large forms.
+
+## light-consistency: exercises name the cast-shadow colour (2026-12-01)
+Problem: the grader finds objects as islands of touching opaque pixels, so a cast shadow touching its form (good practice) merges with it, skewing the light estimate, and a shadow reaching a neighbour merges two objects. Decision (maintainer, option A): the exercise spec names the cast-shadow colour(s); the grader drops those pixels before finding islands. If objects still merge, the grader reports "couldn't check" instead of failing. Rejected: requiring a gap between form and shadow (teaches floating shadows).
