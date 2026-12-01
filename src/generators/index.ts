@@ -8,6 +8,7 @@ import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, renderBars, renderGreyBars, 
 import { grayscaleMatch, readabilityAb, valueExtreme, valueOrder, sliderLuminance } from './value';
 import { doublesClick } from './doubles-click';
 import { lineRatioJaggies } from './line-ratio-jaggies';
+import { fixLine } from './fix-line';
 import { linePickClean } from './line-pick-clean';
 import { LINE_PIXELS, renderLinePixels } from '../render/lines';
 import { LINES_FIGURE, renderLinesFigure } from '../render/lines-figure';
@@ -28,6 +29,7 @@ generators.register('multi-object-consistency', multiObjectConsistency);
 generators.register('line-ratio-jaggies', lineRatioJaggies);
 generators.register('line-pick-clean', linePickClean);
 generators.register('doubles-click', doublesClick);
+generators.register('fix-line', fixLine);
 generators.register('curve-monotonic', curveMonotonic);
 generators.register('curve-click-bump', curveClickBump);
 generators.register('circle-pick-best', circlePickBest);

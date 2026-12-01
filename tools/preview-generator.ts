@@ -47,6 +47,8 @@ export function encodePng(b: PixelBuffer): Buffer {
   ]);
 }
 
+import { toDisplay as require_toDisplay } from '../src/ui/mini-editor-model';
+
 function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
   if (id === 'light-direction') return renderImage((q.payload as DirRingPayload).image);
   if (id === 'tone-click' || id === 'line-ratio-jaggies' || id === 'doubles-click' || id === 'curve-click-bump' || id === 'circle-click-bump' || id === 'outline-doubles-click') {
@@ -79,6 +81,11 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
       if (p.options[i]!.id === q.answer) for (let x = 0; x < 32; x++) row.set(i * 34 + 1 + x, 34, [60, 220, 90]);
     });
     return row;
+  }
+  if (id === 'fix-line') {
+    // The flawed drawing on its stage; the repaired line is not shown (the test proves it exists).
+    const f = q.payload as import('../src/questions/fix-pixels').FixPixelsPayload;
+    return require_toDisplay(f, f.bg);
   }
   if (id === 'slider-luminance') return renderImage((q.payload as { image: import('../src/render/image-ref').ImageRef }).image);
   if (id === 'value-order') {

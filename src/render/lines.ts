@@ -24,6 +24,8 @@ export interface BuiltLine {
   flaw: Flaw;
   /** The pixels that carry the flaw: the whole odd run, or the extra pixel of a double. */
   flawPixels: Pixel[];
+  /** The same line without the flaw, in the same position: a known-good repair (used to check a fix-pixels drill is solvable). */
+  clean: Pixel[];
   /** Length of the planted odd run, when flaw is long/short. */
   flawRun?: number;
 }
@@ -103,17 +105,20 @@ export function buildLine(rng: Rng, opts: LineOptions): BuiltLine | undefined {
 
   // Random orientation: transpose (steep lines), mirror either way, then place in the canvas.
   const { steep, flipX, flipY } = opts.layout ?? randomLayout(rng);
+  // A repair keeps the endpoints: same columns, same number of steps, runs spread evenly again.
+  const cleanBase = pixelsFromRuns(drawn === runs ? runs : cleanRuns(drawn.reduce((a, b) => a + b, 0), drawn.length - 1));
+  let cleanMoved = cleanBase.map((p) => (steep ? { x: p.y, y: p.x } : p));
   let moved = pixels.map((p) => (steep ? { x: p.y, y: p.x } : p));
   let flaws = flawPixels.map((p) => (steep ? { x: p.y, y: p.x } : p));
   const maxX = Math.max(...moved.map((p) => p.x)), maxY = Math.max(...moved.map((p) => p.y));
   const fx = (p: Pixel) => ({ x: flipX ? maxX - p.x : p.x, y: flipY ? maxY - p.y : p.y });
-  moved = moved.map(fx); flaws = flaws.map(fx);
+  moved = moved.map(fx); flaws = flaws.map(fx); cleanMoved = cleanMoved.map(fx);
   if (Math.max(maxX, maxY) + 2 > LINE_SIZE) return undefined;
   // Several options share a layout: centre them so they sit in the same place. Single lines get a random position.
   const ox = opts.layout ? Math.floor((LINE_SIZE - maxX - 1) / 2) : rng.int(1, Math.max(1, LINE_SIZE - maxX - 2));
   const oy = opts.layout ? Math.floor((LINE_SIZE - maxY - 1) / 2) : rng.int(1, Math.max(1, LINE_SIZE - maxY - 2));
   const shift = (p: Pixel) => ({ x: p.x + ox, y: p.y + oy });
-  return { pixels: moved.map(shift), runs: drawn, median: med, flaw: opts.flaw, flawPixels: flaws.map(shift), flawRun };
+  return { pixels: moved.map(shift), runs: drawn, median: med, flaw: opts.flaw, flawPixels: flaws.map(shift), clean: cleanMoved.map(shift), flawRun };
 }
 
 /** Retry `buildLine` until the flaw is plantable (bounded; throws if the parameters can never work). */

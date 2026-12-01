@@ -16,9 +16,11 @@ describe('question types', () => {
         const q = generators.get(id)(createRng(s), { seed: s, difficulty: 1 + (s % 5) }, { source: 'test' });
         const def = questionTypes.get(q.type);
         // click-pixel answers are regions; a right answer is one click inside the region.
-        const right = q.type === 'click-pixel' ? [(q.answer as ClickPixelAnswer).regions[0]![0]!] : q.answer;
+        // fix-pixels answers are check specs; the learner submits edited cells, so use the stored known repair.
+        const right = q.type === 'click-pixel' ? [(q.answer as ClickPixelAnswer).regions[0]![0]!]
+          : q.type === 'fix-pixels' ? (q.answer as { solution: number[] }).solution : q.answer;
         expect(def.check(q, right), `${id} #${s}`).toBe(true);
-        expect(def.check(q, q.type === 'click-pixel' ? [] : '__nope__'), `${id} #${s}`).toBe(false);
+        expect(def.check(q, q.type === 'click-pixel' || q.type === 'fix-pixels' ? [] : '__nope__'), `${id} #${s}`).toBe(false);
         expect(q.hint, `${id} has a hint`).toBeTruthy();
       }
     }

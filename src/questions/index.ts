@@ -1,6 +1,7 @@
 import { questionTypes } from '../core/registry';
 import { clickPixel } from './click-pixel';
 import { dirRing } from './dir-ring';
+import { fixPixels } from './fix-pixels';
 import { mcq } from './mcq';
 import { order } from './order';
 import { pairMatch } from './pair-match';
@@ -17,3 +18,4 @@ questionTypes.register(spotError.id, spotError);
 questionTypes.register(order.id, order);
 questionTypes.register(sliderEstimate.id, sliderEstimate);
 questionTypes.register(pairMatch.id, pairMatch);
+questionTypes.register(fixPixels.id, fixPixels);
