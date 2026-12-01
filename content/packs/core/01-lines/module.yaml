@@ -16,6 +16,8 @@ generators:
     skills: [lines.jaggies, lines.doubles, lines.straight]
   - id: doubles-click
     skills: [lines.doubles]
+  - id: fix-line
+    skills: [lines.jaggies, lines.doubles]
   - id: curve-monotonic
     skills: [lines.curves]
   - id: curve-click-bump
