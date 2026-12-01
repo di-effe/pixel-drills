@@ -1,0 +1,243 @@
+# M05 authored items, third batch: tones of a form, terminator, reflected light, occlusion, other shapes.
+- id: tone-order
+  type: mcq
+  skills: [shading.forms]
+  difficulty: 2
+  prompt: "A sphere is lit from the top-left. Which order of tones do you meet walking from the highlight toward the bottom-right edge?"
+  options:
+    - { id: a, text: "Highlight, light, halftone, core shadow, reflected light", correct: true }
+    - { id: b, text: "Highlight, core shadow, halftone, light, reflected light" }
+    - { id: c, text: "Core shadow, halftone, light, highlight, reflected light" }
+    - { id: d, text: "Light, highlight, reflected light, halftone, core shadow" }
+  variants:
+    - prompt: "Light comes from the top-left. Which sequence of tones runs across a sphere from the lamp side to the far edge?"
+  explain:
+    correct: "Tones step down as the surface turns away from the lamp: highlight, light, halftone, then the core shadow past the terminator. A thin reflected light sits at the far edge."
+    perOption:
+      b: "The core shadow cannot sit between the highlight and the halftone. It is past the terminator, on the far side."
+      c: "This starts in the dark. Walking from the lamp side, you meet the brightest tones first."
+      d: "Reflected light belongs at the shadow-side edge, not in the middle of the sequence, and the halftone comes before the core shadow."
+- id: highlight-size
+  type: mcq
+  skills: [shading.forms]
+  difficulty: 2
+  prompt: "On a small shaded sphere, how big should the highlight usually be?"
+  options:
+    - { id: a, text: "A small area, clearly smaller than the light tone around it", correct: true }
+    - { id: b, text: "Half the sphere, so the lit side looks bright" }
+    - { id: c, text: "A single pixel is the only correct size" }
+    - { id: d, text: "As large as the core shadow, for balance" }
+  explain:
+    correct: "The highlight is where the surface faces the lamp most directly, so it is a small spot. The light tone around it carries the broad lit area."
+    perOption:
+      b: "Making the lightest tone cover half the form flattens it. The broad lit area is the light tone; the highlight is only the brightest spot."
+      c: "A one-pixel highlight can work at tiny sizes, but there is no single correct size. It depends on the form and the resolution."
+      d: "The tones are not balanced for equal area. The highlight is usually the smallest tone and the halftone and core shadow are larger."
+- id: terminator-on-cube
+  type: mcq
+  skills: [shading.terminator, shading.forms]
+  difficulty: 2
+  prompt: "Where is the terminator on a cube that has one bright face and one dark face?"
+  options:
+    - { id: a, text: "On the edge where the two faces meet", correct: true }
+    - { id: b, text: "In the middle of the bright face" }
+    - { id: c, text: "Along the outline of the dark face only" }
+    - { id: d, text: "A cube has no terminator" }
+  explain:
+    correct: "The terminator is where the lit side gives way to the shadow side. On a cube the surface turns away from the lamp suddenly, at the edge between faces, so the change is a hard line instead of a gradient."
+    perOption:
+      b: "A flat face is one tone. Nothing turns away from the lamp in its middle."
+      c: "The outline is a drawing choice. The terminator is a lighting boundary, even when it sits inside the sprite."
+      d: "Every form lit by one lamp has a boundary between light and shadow. On flat-faced forms it is just a sharp edge."
+- id: terminator-moves
+  type: mcq
+  skills: [shading.terminator, shading.light-direction]
+  difficulty: 3
+  prompt: "You move the lamp from the top-left to the bottom-left of a sphere. What happens to the terminator?"
+  options:
+    - { id: a, text: "It rotates with the lamp, staying perpendicular to the light direction", correct: true }
+    - { id: b, text: "It stays where it was; only the highlight moves" }
+    - { id: c, text: "It disappears, because the lamp is now below" }
+    - { id: d, text: "It moves to the outline" }
+  explain:
+    correct: "The terminator is defined by the light, so it rotates when the lamp moves. It always runs across the form at right angles to the light direction."
+    perOption:
+      b: "Highlight, terminator and core shadow all depend on the lamp, and all of them move together."
+      c: "A lamp from below still lights half the sphere and leaves half in shadow, so a terminator still exists."
+      d: "The outline is a drawing choice. The terminator sits inside the shape, between the lit and shadow sides."
+- id: core-shadow-vs-outline
+  type: mcq
+  skills: [shading.core-shadow]
+  difficulty: 2
+  prompt: "Why should the core shadow not run along the very edge of the form?"
+  options:
+    - { id: a, text: "The edge can pick up reflected light, so the darkest band sits a little inside it", correct: true }
+    - { id: b, text: "Because the outline already takes the darkest colour of the palette" }
+    - { id: c, text: "Because shadows are never allowed to touch the outline" }
+    - { id: d, text: "Because the core shadow belongs on the lit side" }
+  explain:
+    correct: "Light bounces back onto the shadow-side edge, so that edge is a little lighter than the core shadow just inside it. That gap is what makes the form read as round."
+    perOption:
+      b: "The outline colour is a separate choice. Even with no outline at all, the darkest tone still sits just inside the edge."
+      c: "There is no such rule. On flat forms or at tiny sizes the shadow can reach the edge. The point is that, on curved forms, reflected light usually lifts the edge."
+      d: "The core shadow is on the side turned away from the lamp."
+- id: reflected-source
+  type: mcq
+  skills: [shading.reflected]
+  difficulty: 2
+  prompt: "Where does reflected light come from?"
+  options:
+    - { id: a, text: "Light bouncing off the floor and nearby surfaces back onto the shadow side", correct: true }
+    - { id: b, text: "A second lamp on the shadow side" }
+    - { id: c, text: "The highlight spreading across the form" }
+    - { id: d, text: "The outline colour showing through" }
+  explain:
+    correct: "Surfaces near the form catch light from the lamp and bounce some of it back. It is much weaker than the main light, so it only lifts the shadow side slightly."
+    perOption:
+      b: "A second lamp would be a different lighting setup. Reflected light is a weak bounce, not a source."
+      c: "The highlight belongs to the lit side. Reflected light comes from the surroundings and appears on the opposite side."
+      d: "Reflected light is a lighting effect. The outline is a drawing choice."
+- id: reflected-colour
+  type: mcq
+  skills: [shading.reflected, shading.forms]
+  difficulty: 3
+  prompt: "A ball sits on a bright green floor. What can the reflected light on its shadow side look like?"
+  options:
+    - { id: a, text: "A faint, slightly greenish lift, still darker than the halftone", correct: true }
+    - { id: b, text: "A bright green band as light as the highlight" }
+    - { id: c, text: "Pure black, because it is in shadow" }
+    - { id: d, text: "The same tone as the core shadow" }
+  explain:
+    correct: "Bounce light picks up some of the colour of the surface it comes from. It stays weak: darker than the halftone, so the shadow side still reads as shadow."
+    perOption:
+      b: "A reflected light as bright as the highlight looks like a second lamp and destroys the form."
+      c: "Pure black would drop the reflected light altogether. Some bounce light should lift the edge slightly."
+      d: "If it is the same as the core shadow, it is not doing anything. The point is a slightly lighter edge."
+- id: cast-shadow-length
+  type: mcq
+  skills: [shading.cast-shadow, shading.light-direction]
+  difficulty: 3
+  prompt: "What does a long cast shadow tell you about the lamp?"
+  options:
+    - { id: a, text: "The lamp is low, close to the horizon", correct: true }
+    - { id: b, text: "The lamp is high, nearly overhead" }
+    - { id: c, text: "The lamp is very bright" }
+    - { id: d, text: "The lamp is behind the viewer" }
+  explain:
+    correct: "The lower the lamp, the longer the shadow it throws. A high lamp throws a short shadow tucked under the form."
+    perOption:
+      b: "A high lamp makes a short shadow. The two are opposites."
+      c: "Brightness does not change shadow length. The angle of the lamp does."
+      d: "Where the lamp is around the form decides which way the shadow points, not how long it is."
+- id: cast-shadow-job
+  type: mcq
+  skills: [shading.cast-shadow]
+  difficulty: 1
+  prompt: "Besides showing the light direction, what does a cast shadow do for a sprite?"
+  options:
+    - { id: a, text: "It anchors the object to the ground", correct: true }
+    - { id: b, text: "It replaces the core shadow" }
+    - { id: c, text: "It makes the highlight brighter" }
+    - { id: d, text: "It hides the outline" }
+  explain:
+    correct: "A shadow on the floor tells the eye the object sits on that floor, instead of floating."
+    perOption:
+      b: "They are different things: the core shadow is on the form, the cast shadow is on the floor."
+      c: "A shadow does not change the highlight. Contrast around it may make it read stronger, but that is not its job."
+      d: "A cast shadow touches the object but does not remove or replace the outline."
+- id: occlusion-where
+  type: mcq
+  skills: [shading.ambient-occlusion]
+  difficulty: 2
+  prompt: "Where would you add an occlusion shadow on a barrel standing on the floor?"
+  options:
+    - { id: a, text: "In the thin crease where the barrel meets the floor, on every side", correct: true }
+    - { id: b, text: "Only on the side opposite the lamp, along the whole height" }
+    - { id: c, text: "On the very top of the barrel" }
+    - { id: d, text: "In the middle of the highlight" }
+  explain:
+    correct: "Little light reaches a crease where two surfaces nearly touch, so it is dark whatever the lamp does. That is why occlusion shadows appear on every side of the contact."
+    perOption:
+      b: "That describes the core shadow, which depends on the lamp. Occlusion depends on how enclosed the spot is."
+      c: "The top is open to the light and is not enclosed."
+      d: "The highlight is the most exposed point of the form, which is the opposite of an enclosed crease."
+- id: occlusion-vs-cast
+  type: mcq
+  skills: [shading.ambient-occlusion, shading.cast-shadow]
+  difficulty: 3
+  prompt: "How is an occlusion shadow different from a cast shadow?"
+  options:
+    - { id: a, text: "Occlusion is a dark crease where surfaces meet and does not depend on the lamp; a cast shadow is thrown away from the lamp", correct: true }
+    - { id: b, text: "They are the same thing with two names" }
+    - { id: c, text: "Occlusion is on the lit side; a cast shadow is on the shadow side" }
+    - { id: d, text: "Occlusion is only for characters; cast shadows are only for objects" }
+  explain:
+    correct: "A cast shadow is the shape the form blocks from the lamp, so it points away from it. Occlusion comes from enclosed spots receiving little light from anywhere."
+    perOption:
+      b: "They overlap near the contact point, but they have different causes and behave differently when the lamp moves."
+      c: "Neither is tied to a side like that. Occlusion sits wherever surfaces nearly touch."
+      d: "Both apply to any form, character or object."
+- id: cube-tones
+  type: mcq
+  skills: [shading.forms]
+  difficulty: 2
+  prompt: "A cube is lit from above and the left. Which description of its three visible faces is right?"
+  options:
+    - { id: a, text: "Top face lightest, left face mid, right face darkest", correct: true }
+    - { id: b, text: "All three faces get the same tone so the cube stays solid" }
+    - { id: c, text: "Right face lightest, because it is farthest from the lamp" }
+    - { id: d, text: "Each face gets a smooth gradient from light to dark" }
+  explain:
+    correct: "Flat faces take one tone each. The top faces the lamp most, the left face less, and the right face turns away, so it is darkest."
+    perOption:
+      b: "Equal tones remove the difference between faces and the cube turns into a flat hexagon."
+      c: "Being far from the lamp makes a surface darker, not lighter. What matters is which way each face points."
+      d: "Gradients belong on curved surfaces. A flat face receives the same light everywhere, so it gets one tone."
+- id: cylinder-bands
+  type: mcq
+  skills: [shading.forms]
+  difficulty: 3
+  prompt: "A cylinder stands upright, lit from the left. In which direction do its tone bands run?"
+  options:
+    - { id: a, text: "Vertically, along its length", correct: true }
+    - { id: b, text: "Horizontally, in rings around it" }
+    - { id: c, text: "Diagonally, from the highlight to the corner" }
+    - { id: d, text: "In circles, like a sphere" }
+  explain:
+    correct: "An upright cylinder curves around its axis but is straight along it. Each vertical line has the same angle to the lamp, so the tones form vertical stripes."
+    perOption:
+      b: "Horizontal rings would mean the surface changes angle going up and down, which it does not on a straight cylinder lit from the side."
+      c: "Diagonal bands would need the surface to turn along its length."
+      d: "Circular bands are a sphere's behaviour, because a sphere curves in every direction."
+- id: cone-tones
+  type: mcq
+  skills: [shading.forms]
+  difficulty: 4
+  prompt: "How do the tone bands of an upright cone differ from those of a cylinder?"
+  options:
+    - { id: a, text: "They are straight like a cylinder's, but they narrow toward the tip", correct: true }
+    - { id: b, text: "They run in horizontal rings" }
+    - { id: c, text: "A cone is shaded like a flat-faced cube" }
+    - { id: d, text: "A cone has no light side" }
+  explain:
+    correct: "A cone curves around its axis like a cylinder, so its bands are lines running toward the tip. Since the cone narrows, the bands converge."
+    perOption:
+      b: "Rings would only appear if the shape curved along its length, like a sphere."
+      c: "A cone's surface is smooth and curved around the axis, so it needs gradual tone steps."
+      d: "Any form has a side turned toward the lamp."
+- id: torus-tone
+  type: mcq
+  skills: [shading.forms, shading.ambient-occlusion]
+  difficulty: 5
+  prompt: "A ring (torus) lies tilted toward the viewer, lit from the top-left. Which part usually needs the strongest shadow?"
+  options:
+    - { id: a, text: "The inner wall of the hole, on the side facing away from the lamp", correct: true }
+    - { id: b, text: "The outer edge nearest the lamp" }
+    - { id: c, text: "The whole ring, evenly" }
+    - { id: d, text: "Nothing: a ring is always lit" }
+  explain:
+    correct: "The inner wall of the hole facing away from the lamp is turned from the light and partly enclosed by the ring itself, so it is the darkest area."
+    perOption:
+      b: "The outer edge near the lamp faces the light, which is where the highlight goes."
+      c: "Even shadows would erase the form. The ring needs a light side and a shadow side."
+      d: "Every form lit by a single lamp has a shadow side."

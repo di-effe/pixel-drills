@@ -1,0 +1,280 @@
+# M05 authored items, fourth batch: whole-scene consistency, lamp height, workflow, materials.
+- id: scene-spot-lamp
+  type: mcq
+  skills: [shading.multiple-lights, shading.light-direction]
+  difficulty: 2
+  prompt: "Three crates share one scene. Two have their highlight on the top-left; the third has it on the top-right. What is the problem?"
+  options:
+    - { id: a, text: "The third crate implies a second lamp, so the scene's light is inconsistent", correct: true }
+    - { id: b, text: "Nothing: variety makes a scene more interesting" }
+    - { id: c, text: "The first two crates are wrong; the odd one is right" }
+    - { id: d, text: "The crates need thicker outlines" }
+  explain:
+    correct: "One scene, one lamp. Highlights should sit on the same side for every object, so the odd crate looks pasted in from another image."
+    perOption:
+      b: "Variety in shapes and colours is good. Light direction is the one thing that must agree, unless you really have two lamps."
+      c: "Whichever side is in the majority is not the point; what matters is that they all agree. Fix the odd one out to match the rest."
+      d: "Outlines do not fix a lighting mismatch."
+- id: two-lamps-ok
+  type: mcq
+  skills: [shading.multiple-lights]
+  difficulty: 4
+  prompt: "When is it acceptable for a sprite to show light from two directions?"
+  options:
+    - { id: a, text: "When it is a deliberate second light, such as a weaker rim light or a coloured fill, and the main light is still clear", correct: true }
+    - { id: b, text: "Whenever the shading looks too plain" }
+    - { id: c, text: "Never; two lights are always an error" }
+    - { id: d, text: "When the highlight sits in the centre" }
+  explain:
+    correct: "A scene can have more than one lamp, but one must dominate, and each extra lamp must behave consistently. A subtle rim light or a coloured fill is a deliberate choice."
+    perOption:
+      b: "Adding a second light to make it look more interesting usually produces confusion, not depth."
+      c: "More than one light is a real technique, as long as it is deliberate and the main light stays readable."
+      d: "A highlight in the centre is the sign of pillow shading, which is not a second light."
+- id: lamp-height-shadow
+  type: mcq
+  skills: [shading.light-direction, shading.cast-shadow]
+  difficulty: 3
+  prompt: "The cast shadow under a sphere is short and tucked right beneath it. Where is the lamp?"
+  options:
+    - { id: a, text: "High, nearly overhead", correct: true }
+    - { id: b, text: "Low, near the horizon" }
+    - { id: c, text: "Behind the viewer" }
+    - { id: d, text: "On the shadow's side" }
+  explain:
+    correct: "A lamp that is almost overhead throws a short shadow close to the object. A low lamp stretches it."
+    perOption:
+      b: "A low lamp gives a long shadow."
+      c: "Position around the form changes the shadow's direction, not just its length. A short shadow under the object points to a high lamp."
+      d: "The shadow always falls away from the lamp, so the lamp cannot be on the shadow's side."
+- id: lamp-height-top
+  type: mcq
+  skills: [shading.light-direction, shading.forms]
+  difficulty: 3
+  prompt: "What changes on a sphere when you raise the lamp from low to nearly overhead (keeping its direction)?"
+  options:
+    - { id: a, text: "More of the top gets lit, the highlight moves up, and the cast shadow shortens", correct: true }
+    - { id: b, text: "Nothing changes, only the direction matters" }
+    - { id: c, text: "The sphere turns completely dark" }
+    - { id: d, text: "The core shadow moves to the top" }
+  explain:
+    correct: "Raising the lamp turns the lit area toward the top of the form and pulls the cast shadow in. Direction and height both define the light."
+    perOption:
+      b: "Direction is only half of it. Height changes how much of the form is lit and how long the shadow is."
+      c: "A high lamp lights the top strongly. It is the lower part that falls into shadow."
+      d: "The core shadow moves down and away, not onto the top."
+- id: first-step
+  type: mcq
+  skills: [shading.light-direction]
+  difficulty: 1
+  prompt: "You want to shade a new sprite. What is the first decision?"
+  options:
+    - { id: a, text: "Where the lamp is", correct: true }
+    - { id: b, text: "How many colours to use for the highlight" }
+    - { id: c, text: "Which tone is the darkest" }
+    - { id: d, text: "How thick the outline should be" }
+  explain:
+    correct: "Every other tone follows from the lamp's position: highlight, terminator, core shadow and cast shadow. Choose it first, and keep it for the whole piece."
+    perOption:
+      b: "Colour counts come later, once you know what each tone has to describe."
+      c: "The darkest tone depends on where the shadow side is, which depends on the lamp."
+      d: "Outline thickness is a style choice that has no effect on the light logic."
+- id: check-order
+  type: mcq
+  skills: [shading.light-direction, shading.pillow]
+  difficulty: 2
+  prompt: "A friend shows you a shaded orb and you cannot tell where the lamp is. What is the most likely cause?"
+  options:
+    - { id: a, text: "Pillow shading: the lightest tone is in the middle and the edges darken evenly", correct: true }
+    - { id: b, text: "The palette has too many colours" }
+    - { id: c, text: "The outline is too dark" }
+    - { id: d, text: "The sprite is too small to zoom in" }
+  explain:
+    correct: "If the light source cannot be found, the shading is following the shape's centre, not a lamp. That is pillow shading."
+    perOption:
+      b: "A large palette can still show a clear lamp. The problem is where the tones are placed."
+      c: "A dark outline does not hide the lamp. It would not stop you reading the highlight."
+      d: "Zoom does not change where the lamp is. A well-shaded orb is readable at any size."
+- id: highlight-centre
+  type: mcq
+  skills: [shading.pillow, shading.forms]
+  difficulty: 2
+  prompt: "Where should the highlight sit on a sphere lit from the top-left?"
+  options:
+    - { id: a, text: "Toward the top-left, away from the exact centre", correct: true }
+    - { id: b, text: "In the exact centre" }
+    - { id: c, text: "On the bottom-right edge" }
+    - { id: d, text: "Spread evenly around the outline" }
+  explain:
+    correct: "The highlight is where the surface faces the lamp, so it sits toward the lamp, not in the middle."
+    perOption:
+      b: "A centred highlight is the mark of pillow shading, and it loses the light direction."
+      c: "The bottom-right is the shadow side when the lamp is top-left."
+      d: "A highlight spread around the outline is light from every direction, which flattens the form."
+- id: banding-cause
+  type: mcq
+  skills: [shading.banding]
+  difficulty: 3
+  prompt: "Which of these shading habits most often causes banding?"
+  options:
+    - { id: a, text: "Adding each ramp colour as a thin layer that copies the outline", correct: true }
+    - { id: b, text: "Using a single light direction" }
+    - { id: c, text: "Giving the core shadow its own tone" }
+    - { id: d, text: "Painting the highlight small" }
+  explain:
+    correct: "Layer-by-layer shading that follows the outline produces stripes of equal width. Shapes should come from the form turning away from the lamp."
+    perOption:
+      b: "A single lamp is the goal."
+      c: "A separate core shadow tone is good practice."
+      d: "A small highlight is correct. Banding is about the tones around it forming stripes."
+- id: banding-sizes
+  type: mcq
+  skills: [shading.banding]
+  difficulty: 4
+  prompt: "How do you break up banding without adding colours?"
+  options:
+    - { id: a, text: "Make the tone areas different sizes and shape their edges along the terminator", correct: true }
+    - { id: b, text: "Make every band exactly one pixel wide" }
+    - { id: c, text: "Mirror the stripes on the other side" }
+    - { id: d, text: "Blur the edges between bands" }
+  explain:
+    correct: "Bands read as a pattern because they are the same width and share the outline's shape. Varying the areas and aiming the edges along the terminator makes them describe the form."
+    perOption:
+      b: "Evenly thin stripes are still stripes. The problem is the equal width."
+      c: "Mirroring repeats the problem on the other side and makes the lamp ambiguous."
+      d: "Blurring is anti-aliasing at best, and in pixel art it adds colours without fixing the layout."
+- id: cast-wrong-side
+  type: mcq
+  skills: [shading.cast-shadow, shading.light-direction]
+  difficulty: 2
+  prompt: "A crate has its highlight on the top-left and its cast shadow also on the left of the floor. What do you change?"
+  options:
+    - { id: a, text: "Move the cast shadow to the right side, away from the lamp", correct: true }
+    - { id: b, text: "Nothing; both effects can share a side" }
+    - { id: c, text: "Make the shadow lighter" }
+    - { id: d, text: "Remove the highlight" }
+  explain:
+    correct: "A cast shadow always falls away from the lamp, so with a lamp on the left, it belongs on the right."
+    perOption:
+      b: "Light and shadow cannot share a side. If they do, the light is contradicting itself."
+      c: "Lightening a shadow on the wrong side keeps the error."
+      d: "The highlight was correct, so remove the contradiction by fixing the shadow."
+- id: reflected-too-bright
+  type: mcq
+  skills: [shading.reflected]
+  difficulty: 3
+  prompt: "The reflected light on a ball is nearly as bright as its light tone. What is the likely effect?"
+  options:
+    - { id: a, text: "The shadow side stops reading as shadow and the form looks flat", correct: true }
+    - { id: b, text: "The ball looks glossier" }
+    - { id: c, text: "The ball looks bigger" }
+    - { id: d, text: "No effect; bounce light is always a good thing" }
+  explain:
+    correct: "Reflected light must stay weaker than the lit side. When it competes with it, the terminator disappears and the ball looks lit from both sides."
+    perOption:
+      b: "Gloss comes from a sharp, small highlight, not from a bright bounce on the shadow side."
+      c: "Brightness does not change apparent size."
+      d: "Bounce light is subtle. It lifts the shadow side, but it must not rival the lamp."
+- id: no-core-shadow
+  type: mcq
+  skills: [shading.core-shadow, shading.forms]
+  difficulty: 3
+  prompt: "A ball's shadow side is one flat mid-dark tone with no darker band. What is missing?"
+  options:
+    - { id: a, text: "A core shadow just past the terminator", correct: true }
+    - { id: b, text: "A second highlight" }
+    - { id: c, text: "Another outline" }
+    - { id: d, text: "A lighter background" }
+  explain:
+    correct: "Without a darker band past the terminator, the form never seems to turn away from the lamp, so it looks washed out."
+    perOption:
+      b: "A second highlight would imply another lamp."
+      c: "More outline lines do not describe how the surface turns."
+      d: "Background brightness can change contrast but not the missing tone on the form."
+- id: metal-highlight
+  type: mcq
+  skills: [shading.materials]
+  difficulty: 4
+  prompt: "Compared with a matte ball, how is a polished metal ball usually shaded?"
+  options:
+    - { id: a, text: "Higher contrast, with a small sharp highlight and hard-edged tone changes", correct: true }
+    - { id: b, text: "Lower contrast, with soft slow transitions" }
+    - { id: c, text: "No highlight at all" }
+    - { id: d, text: "The same as matte, only a different hue" }
+  explain:
+    correct: "Shiny surfaces reflect the light and the surroundings, so they show strong contrast and crisp transitions, with a tiny bright highlight."
+    perOption:
+      b: "Soft, low-contrast transitions describe a rough matte surface."
+      c: "A metal highlight is typically strong and small."
+      d: "Material changes how light behaves on the surface, not only its colour."
+- id: matte-shading
+  type: mcq
+  skills: [shading.materials]
+  difficulty: 3
+  prompt: "Which shading suits a rough, matte surface such as clay?"
+  options:
+    - { id: a, text: "Gentle tone steps, a broad soft highlight and a low-contrast core shadow", correct: true }
+    - { id: b, text: "A single bright pixel highlight with deep black shadow" }
+    - { id: c, text: "A mirror-like copy of the surroundings" }
+    - { id: d, text: "Stripes of equal width" }
+  explain:
+    correct: "A rough surface scatters light, so highlights are wide and soft and the contrast between tones is lower."
+    perOption:
+      b: "That describes a polished surface, with a crisp highlight and strong contrast."
+      c: "Reflecting the surroundings is mirror-like. Clay scatters light."
+      d: "Even stripes are banding, an error on any material."
+- id: lamp-from-below
+  type: mcq
+  skills: [shading.light-direction, shading.forms]
+  difficulty: 3
+  prompt: "A sphere has its highlight at the bottom and its darkest band at the top. Where is the lamp, and how does it feel?"
+  options:
+    - { id: a, text: "Below the sphere; the light feels unusual and can look eerie", correct: true }
+    - { id: b, text: "Above the sphere; it looks natural" }
+    - { id: c, text: "Behind the viewer; it looks flat" }
+    - { id: d, text: "There is no lamp" }
+  explain:
+    correct: "The highlight points to the lamp, which is below here. Light from below is unusual outdoors, so it reads as dramatic or eerie. It can be used on purpose."
+    perOption:
+      b: "A lamp above would put the highlight at the top."
+      c: "A lamp behind the viewer lights the front of the form fairly evenly and moves the highlight toward the middle."
+      d: "The highlight and the shadow side clearly describe a lamp's position."
+- id: lamp-hint-direction
+  type: mcq
+  skills: [shading.light-direction]
+  slots: { side: [left, right, top, bottom] }
+  difficulty: 1
+  prompt: "A sphere's darkest area is on its {side}. Where is the lamp?"
+  options:
+    - { id: a, text: "On the left" }
+    - { id: b, text: "On the right" }
+    - { id: c, text: "At the top" }
+    - { id: d, text: "At the bottom" }
+  answers:
+    left: b
+    right: a
+    top: d
+    bottom: c
+  explain:
+    correct: "The core shadow sits on the side turned away from the lamp, so the lamp is on the opposite side to the {side}."
+    perOption:
+      a: "The lamp is on the left only when the dark area is on the right."
+      b: "The lamp is on the right only when the dark area is on the left."
+      c: "The lamp is at the top only when the dark area is at the bottom."
+      d: "The lamp is at the bottom only when the dark area is at the top."
+- id: shadow-colour
+  type: mcq
+  skills: [shading.cast-shadow, shading.forms]
+  difficulty: 4
+  prompt: "How should the cast shadow colour relate to the floor colour?"
+  options:
+    - { id: a, text: "A darker, usually slightly cooler version of the floor, not plain black", correct: true }
+    - { id: b, text: "Pure black, so it stands out" }
+    - { id: c, text: "Lighter than the floor, so it looks soft" }
+    - { id: d, text: "The same colour as the object" }
+  explain:
+    correct: "A shadow is the floor with less light on it, so it is the floor colour made darker. Shifting it a little toward cooler hues keeps it lively. A pure black blob looks like a hole."
+    perOption:
+      b: "Black breaks the link to the floor and the shadow looks cut out."
+      c: "A shadow takes light away, so it must be darker than the lit floor."
+      d: "A shadow belongs to the surface it falls on, not to the casting object."
