@@ -98,3 +98,25 @@ describe('value-order', () => {
     expect(seen.size).toBeGreaterThanOrEqual(1000);
   });
 });
+
+describe('slider-luminance', () => {
+  it('the answer is the true OKLab value in percent; check accepts within tolerance only', async () => {
+    const { questionTypes } = await import('../src/core/registry');
+    await import('../src/questions');
+    const def = questionTypes.get('slider-estimate');
+    for (let s = 1; s <= 150; s++) {
+      const q = make('slider-luminance', s, 1 + (s % 5));
+      const p = q.payload as { image: ImageRef; tolerance: number };
+      expect(q.answer).toBe(Math.round(valueOf(swatch(p.image)) * 100));
+      expect(def.check(q, q.answer)).toBe(true);
+      expect(def.check(q, (q.answer as number) + p.tolerance)).toBe(true);
+      expect(def.check(q, (q.answer as number) + p.tolerance + 1)).toBe(false);
+      expect(def.check(q, 'x')).toBe(false);
+    }
+  });
+  it('varies enough: at least 1,000 distinct questions over 1,000 seeds', () => {
+    const seen = new Set<string>();
+    for (let s = 1; s <= 1000; s++) seen.add(JSON.stringify(make('slider-luminance', s).payload));
+    expect(seen.size).toBeGreaterThanOrEqual(1000);
+  });
+});

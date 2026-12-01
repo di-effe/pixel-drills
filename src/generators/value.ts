@@ -169,3 +169,33 @@ export const valueOrder: Generator = (rng: Rng, params, ctx): QuestionInstance =
     provenance: { generatorId: 'value-order', seed, params: { difficulty, darkFirst } },
   };
 };
+
+/** `slider-luminance` (`slider-estimate`): how light is this saturated colour in grey, 0-100? Tolerance shrinks with difficulty. */
+export const sliderLuminance: Generator = (rng: Rng, params, ctx): QuestionInstance => {
+  const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
+  const seed = (params.seed as number | undefined) ?? 0;
+  const tolerance = ({ 1: 20, 2: 15, 3: 12, 4: 8, 5: 6 } as Record<number, number>)[difficulty]!;
+  let hex: string | undefined;
+  for (let a = 0; a < 200 && !hex; a++) hex = colourWithValue(rng, 0.2 + rng.next() * 0.75);
+  if (!hex) throw new Error(`slider-luminance: no colour for seed ${seed}`);
+  const value = Math.round(valueOf(hex) * 100);
+  return {
+    id: `${ctx.source}:slider-luminance:${seed}`,
+    skill: ['value.scale'],
+    type: 'slider-estimate',
+    difficulty,
+    prompt: 'How **light** is this colour once the hue is removed? 0% is black, 100% is white.',
+    payload: { min: 0, max: 100, step: 1, unit: '%', tolerance, start: 50, image: swatchRef(hex) },
+    answer: value,
+    hint: 'Picture the same swatch in grey. Is it nearer black, mid-grey or white? Yellows and greens are lighter than blues and purples.',
+    explain: {
+      correct: `Its value (OKLab lightness) is about ${value}%. Value is separate from hue and saturation, so training your eye to read it is the core of the grayscale test.`,
+      perOption: {
+        low: `You guessed too dark. This colour is lighter in grey than it looks: judge by lightness, not by how strong the hue is (true value ${value}%).`,
+        high: `You guessed too light. This colour is darker in grey than it looks: strong hues can hide a low value (true value ${value}%).`,
+      },
+      lessonRef: 'm04-value/lessons/01-value-basics.md#value',
+    },
+    provenance: { generatorId: 'slider-luminance', seed, params: { difficulty } },
+  };
+};

@@ -8,7 +8,7 @@ import { tokenizeInline } from '../src/ui/inline-md';
 
 describe('question types', () => {
   it('registers dir-ring, pick-correct, spot-error and order', () => {
-    expect(questionTypes.ids()).toEqual(expect.arrayContaining(['dir-ring', 'pick-correct', 'spot-error', 'order']));
+    expect(questionTypes.ids()).toEqual(expect.arrayContaining(['dir-ring', 'pick-correct', 'spot-error', 'order', 'slider-estimate']));
   });
   it('every generator emits a registered type whose check accepts its own answer and rejects others', () => {
     for (const id of generators.ids()) {

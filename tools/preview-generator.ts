@@ -80,6 +80,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     });
     return row;
   }
+  if (id === 'slider-luminance') return renderImage((q.payload as { image: import('../src/render/image-ref').ImageRef }).image);
   if (id === 'value-order') {
     // The items in the correct order, left to right.
     const p = q.payload as { items: { id: string; image: import('../src/render/image-ref').ImageRef }[] };

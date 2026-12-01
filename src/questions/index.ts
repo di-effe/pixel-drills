@@ -4,6 +4,7 @@ import { dirRing } from './dir-ring';
 import { mcq } from './mcq';
 import { order } from './order';
 import { pickCorrect } from './pick-correct';
+import { sliderEstimate } from './slider-estimate';
 import { spotError } from './spot-error';
 
 /** One registration line per question type. */
@@ -13,3 +14,4 @@ questionTypes.register(dirRing.id, dirRing);
 questionTypes.register(pickCorrect.id, pickCorrect);
 questionTypes.register(spotError.id, spotError);
 questionTypes.register(order.id, order);
+questionTypes.register(sliderEstimate.id, sliderEstimate);

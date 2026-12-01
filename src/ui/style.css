@@ -114,3 +114,8 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .order-slot { min-width: 72px; min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed var(--border, #888); border-radius: 6px; padding: 4px; }
 .order-slot.right { border-style: solid; border-color: #3a9d5d; }
 .order-slot.wrong { border-style: solid; border-color: #d1453b; }
+
+/* slider-estimate */
+.slider-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.slider-input { flex: 1; min-width: 120px; }
+.slider-readout { min-width: 4ch; font-weight: 600; }
