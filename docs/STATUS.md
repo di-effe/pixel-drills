@@ -8,7 +8,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 
 ## Next up (ordered; take the first unchecked item)
 - [ ] M4.3b (optional, hard mode): 16 directions for `light-direction` needs a `dir-ring` UI for 16 positions (keys 1-9 only cover nine); the renderer already takes `angle` (degrees clockwise from top). Skip if not wanted; M05 already has 6 generators
-- [ ] M5.2c Remaining analysis: banding (a first attempt, rings of equal edge-distance, did not separate the renderer's `banding` error from clean shading: 0.10 vs 0.08, so it was dropped; the renderer's banding sample is only ring-like on the lit side, try a lit-side/gradient-direction approach); exercise loader must resolve `regions: auto` (use `analysis/regions.ts`) and palette-file refs; add `light-consistency` to `shade-three-forms` autoChecks once cast shadows are handled (they touch forms and merge regions)
+- [ ] M5.2c Remaining analysis (needs a design decision, see Open questions): banding (a first attempt, rings of equal edge-distance, did not separate the renderer's `banding` error from clean shading: 0.10 vs 0.08, so it was dropped; try a lit-side/gradient-direction approach). `light-consistency` is deliberately NOT in `shade-three-forms` autoChecks: the brief asks for cast shadows that touch each form, so the forms merge into one region and the grader fails correct drawings
 
 ## In progress
 (nothing)
@@ -46,7 +46,8 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
       progress store (export/import), licences, README/CONTRIBUTING/CI/templates
 
 ## Open questions for the user
-(none)
+- M4.3b (16 light directions): wanted? It needs a 16-position `dir-ring` UI. Skipped for now.
+- To make `light-consistency` usable with cast shadows, either split regions by the shadow's colour (the darkest ramp colour) or require a gap between forms and shadows. Preference?
 
 ## Notes for the next session
 - UI verification: see header of `tools/ui-smoke.mjs` (vite preview + headless chromium over CDP; screenshots to `tools/out/`, look at them).
