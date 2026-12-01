@@ -68,17 +68,17 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return out;
   }
   if (id === 'shading-spot-error' || id === 'light-elevation') return renderImage((q.payload as SpotErrorPayload).image);
-  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
+  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'depth-pick-correct' || id === 'contrast-separation-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;
     const imgs = p.options.map((o) => renderImage(o.image));
-    const row = new PixelBuffer(imgs.length * 34, 36);
+    const row = new PixelBuffer(imgs.length * (imgs[0]!.width + 2), imgs[0]!.height + 4);
     row.fill([24, 24, 24]);
     imgs.forEach((im, i) => {
       for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) {
-        const px = im.get(x, y); row.set(i * 34 + 1 + x, y, px.rgb, px.a);
+        const px = im.get(x, y); row.set(i * (im.width + 2) + 1 + x, y, px.rgb, px.a);
       }
-      if (p.options[i]!.id === ((q.answer as { pick?: string }).pick ?? q.answer)) for (let x = 0; x < 32; x++) row.set(i * 34 + 1 + x, 34, [60, 220, 90]);
+      if (p.options[i]!.id === ((q.answer as { pick?: string }).pick ?? q.answer)) for (let x = 0; x < im.width; x++) row.set(i * (im.width + 2) + 1 + x, im.height + 2, [60, 220, 90]);
     });
     return row;
   }
@@ -106,13 +106,13 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return row;
   }
   if (id === 'slider-luminance' || id === 'dither-percentage') return renderImage((q.payload as { image: import('../src/render/image-ref').ImageRef }).image);
-  if (id === 'value-order' || id === 'temperature-sort') {
+  if (id === 'depth-order' || id === 'value-order' || id === 'temperature-sort') {
     // The items in the correct order, left to right.
     const p = q.payload as { items: { id: string; image: import('../src/render/image-ref').ImageRef }[] };
     const imgs = (q.answer as string[]).map((a) => renderImage(p.items.find((it) => it.id === a)!.image));
-    const row = new PixelBuffer(imgs.length * 34, 34);
+    const row = new PixelBuffer(imgs.length * (imgs[0]!.width + 2), imgs[0]!.height + 2);
     row.fill([24, 24, 24]);
-    imgs.forEach((im, i) => { for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) { const px = im.get(x, y); row.set(i * 34 + 1 + x, 1 + y, px.rgb, px.a); } });
+    imgs.forEach((im, i) => { for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) { const px = im.get(x, y); row.set(i * (im.width + 2) + 1 + x, 1 + y, px.rgb, px.a); } });
     return row;
   }
   if (id === 'outline-style-identify' || id === 'harmony-identify' || id === 'dither-identify-pattern' || id === 'aa-overdone-spot' || id === 'material-identify') return renderImage((q.payload as SpotErrorPayload).image);
