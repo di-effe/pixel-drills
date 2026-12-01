@@ -3,6 +3,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 2
+  hint: "The outline uses pixels of the canvas too. Count what it takes away on each side."
   prompt: "You need a 16×16 sprite with a 1 px outline. How much room does the form itself get if the outline sits outside it?"
   options:
     - { id: a, text: "14×14, because the outline takes one pixel on each side", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 3
+  hint: "Keeping the planned size means the outline must not push the shape larger. Which side of the edge does it then use?"
   prompt: "Where does the outline go when you want the silhouette to keep its planned size?"
   options:
     - { id: a, text: "Inside the planned silhouette, replacing the outer fill pixels", correct: true }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [outline.colour, outline.full]
   difficulty: 3
+  hint: "Think about both backgrounds. Which edge colour still shows against light, and what else can help on dark?"
   prompt: "A character will walk in front of both a dark cave and a bright meadow. Which outline helps the most?"
   options:
     - { id: a, text: "A dark outline that separates the sprite from the bright meadow, with a lighter rim or fill that still reads on the dark cave", correct: true }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [outline.colour]
   difficulty: 2
+  hint: "If two touching colours are almost alike, can the eye tell where one ends?"
   prompt: "Your outline colour is almost the same as the darkest fill colour next to it. What is the result?"
   options:
     - { id: a, text: "The outline merges with the shadow side, so the shape looks like it has no edge there", correct: true }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [outline.colour]
   difficulty: 3
+  hint: "A pure dark green looks dead. Think of how shadows in the course are shifted, and which way for green."
   prompt: "How do you make a coloured outline for a green plant look natural?"
   options:
     - { id: a, text: "Take a very dark green and shift its hue slightly toward blue", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 3
+  hint: "The clean version has a one-pixel line with no thick spots. How should neighbouring pixels connect?"
   prompt: "Looking at a 1 px outline on a round shape, which corners are clean?"
   options:
     - { id: a, text: "Pixels connected diagonally, with no extra pixel in the inside corner", correct: true }
@@ -105,6 +111,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 2
+  hint: "A transparent background shows whatever is behind the sprite. What can slip through a hole in the edge?"
   prompt: "There is a one-pixel gap in a black outline on a sprite with a transparent background. What happens in the game?"
   options:
     - { id: a, text: "The background shows through the gap and the shape looks cut or leaking", correct: true }
@@ -122,6 +129,7 @@
   type: mcq
   skills: [outline.selective, outline.full]
   difficulty: 4
+  hint: "Rules can be broken with a reason. Where does light remove the need for a dark edge?"
   prompt: "When can a gap in an outline be correct?"
   options:
     - { id: a, text: "Where a strong light hits the edge, as in selective outlining, or where the shape meets a similar neighbour", correct: true }
@@ -139,6 +147,7 @@
   type: mcq
   skills: [outline.inner]
   difficulty: 2
+  hint: "Two parts with the same colour merge. What marks the boundary without changing the fill?"
   prompt: "An arm crosses in front of a torso, and both have the same fill colour. How do you separate them?"
   options:
     - { id: a, text: "Draw an inner line along the edge of the arm", correct: true }
@@ -156,6 +165,7 @@
   type: mcq
   skills: [outline.inner, outline.colour]
   difficulty: 3
+  hint: "Compare the jobs: one line describes the whole shape, the other describes something inside it."
   prompt: "Why are inner lines often lighter than the outer outline?"
   options:
     - { id: a, text: "They describe form inside the shape, so they should be quieter than the silhouette edge", correct: true }
@@ -173,6 +183,7 @@
   type: mcq
   skills: [outline.inner]
   difficulty: 3
+  hint: "Think about 16 pixels with a line on every fold. How much room is left for the shapes themselves?"
   prompt: "A 16×16 sprite has inner lines on every fold, seam and muscle. What is the likely result?"
   options:
     - { id: a, text: "The lines crowd the small shapes and the form gets harder to read", correct: true }
@@ -190,6 +201,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 3
+  hint: "Think about a scene where two objects share a game. What should be the same between them?"
   prompt: "A sprite is drawn at 16×16 with a 1 px outline. You draw a larger 32×32 version for the same game. Which outline fits?"
   options:
     - { id: a, text: "Also 1 px, so every object in the scene has the same pixel size and line weight", correct: true }
@@ -207,6 +219,7 @@
   type: mcq
   skills: [outline.full, outline.selective]
   difficulty: 4
+  hint: "If edge pixels move around from frame to frame, what does the eye see along the edge?"
   prompt: "In a walk cycle, the outline pixels shift by a pixel from frame to frame in odd places. What do you see?"
   options:
     - { id: a, text: "The edge shimmers, a problem sometimes called boiling", correct: true }
@@ -224,6 +237,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 3
+  hint: "The lit side of a sel-out follows the light. Where does the lamp go now?"
   prompt: "The light moves from top-left to top-right. What changes in a sel-out sprite?"
   options:
     - { id: a, text: "The lightened outline moves to the top-right edges", correct: true }
@@ -241,6 +255,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 2
+  hint: "The outline is lightest toward the lamp. What does it do on the opposite side?"
   prompt: "In a sel-out sprite, how does the outline look on the side away from the light?"
   options:
     - { id: a, text: "It is the darkest, as in a normal dark outline", correct: true }
@@ -258,6 +273,7 @@
   type: mcq
   skills: [outline.full, outline.selective]
   difficulty: 4
+  hint: "The background is unknown and busy. Which outline reads the same on any of them?"
   prompt: "A 12×12 icon that will be shown on a busy HUD. Which outline is the safest?"
   options:
     - { id: a, text: "A full dark outline, because it reads the same on every background", correct: true }
@@ -275,6 +291,7 @@
   type: mcq
   skills: [outline.full, outline.colour]
   difficulty: 2
+  hint: "A sprite is judged where it lives. At what size, and against what?"
   prompt: "How do you check whether your outline choice works for a game sprite?"
   options:
     - { id: a, text: "View it at 1× on the real background colours it will appear on", correct: true }
@@ -292,6 +309,7 @@
   type: mcq
   skills: [outline.colour]
   difficulty: 4
+  hint: "Think about what a light edge suggests compared with a dark edge on a fire."
   prompt: "A fire sprite has a bright orange outer ring instead of a dark outline. What does this do?"
   options:
     - { id: a, text: "It reads as glow: the edge is light, so the object looks like it emits light", correct: true }

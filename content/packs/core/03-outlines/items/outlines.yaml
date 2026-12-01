@@ -3,6 +3,7 @@
   type: mcq
   skills: [outline.full, outline.colour]
   difficulty: 1
+  hint: "The name is almost the definition. Look for the option that says one colour, all the way round."
   prompt: "What is a full black outline?"
   options:
     - { id: a, text: "One near-black colour drawn all the way round the sprite", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [outline.colour]
   difficulty: 1
+  hint: "Take it from the sprite's own colours rather than an outside colour. Which part of the ramp?"
   prompt: "What is usually used as the colour of a coloured outline?"
   options:
     - { id: a, text: "The darkest colour of the sprite's own ramp, often hue-shifted", correct: true }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 2
+  hint: "Skipping the outline only works if something else separates the sprite from what is behind it."
   prompt: "When can you leave the outline out?"
   options:
     - { id: a, text: "When the sprite has strong value contrast against every background it will be seen on", correct: true }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [outline.colour]
   difficulty: 2
+  hint: "A harsh black on a bright colour looks heavy. What softer dark could come from the same ramp?"
   prompt: "A saturated yellow sprite looks like a heavy sticker with a black outline. What is a common alternative?"
   options:
     - { id: a, text: "A dark coloured outline, such as a deep orange-brown from the same ramp", correct: true }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 1
+  hint: "The name tells you: selective. What is chosen differently along the edge?"
   prompt: "What is a selective outline (sel-out)?"
   options:
     - { id: a, text: "An outline whose colour changes along the edge: lighter on the lit side, darker on the shadow side", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 2
+  hint: "Lighten the edge that faces the lamp. Where is the lamp in this question?"
   prompt: "The light comes from the top-left. Where is a sel-out lightest?"
   variants:
     - prompt: "A form is lit from the top-left. Which edges of its sel-out are the lightest?"
@@ -107,6 +113,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 3
+  hint: "Compare the two clues the viewer reads: the shading and the lit edge. Do they agree?"
   prompt: "A sphere is shaded with the light at the top-left, but its sel-out is lightest at the bottom-right. What does the viewer see?"
   options:
     - { id: a, text: "The form looks lit from two places at once, and the outline fights the shading", correct: true }
@@ -124,6 +131,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 3
+  hint: "A lighter edge is a weaker edge. Against what backgrounds is that a problem?"
   prompt: "What is the main risk of a sel-out?"
   options:
     - { id: a, text: "The lit edge is lighter, so it can lose contrast against a bright background", correct: true }
@@ -141,6 +149,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 3
+  hint: "Count the edge pixels of an 8×8 sprite. How many can carry a colour change before it looks like noise?"
   prompt: "Why is a sel-out harder to use on an 8×8 sprite?"
   options:
     - { id: a, text: "There are so few edge pixels that the colour change reads as noise, and a plain dark outline is clearer", correct: true }
@@ -158,6 +167,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 2
+  hint: "Take one pixel off every side of the canvas for the outline. What is left for the form?"
   prompt: "You need a 16×16 sprite with a 1 px outline. How much room is left inside for the form?"
   options:
     - { id: a, text: "14×14, because the outline takes one pixel on each side", correct: true }
@@ -175,6 +185,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 1
+  hint: "Think of the narrowest line you can draw. Small sprites rarely use anything wider."
   prompt: "How thick is a standard outline in small-sprite pixel art?"
   options:
     - { id: a, text: "1 pixel", correct: true }
@@ -192,6 +203,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 2
+  hint: "Look at an L-shaped corner. How many sides of the corner pixel touch its neighbours?"
   prompt: "What is a double in an outline?"
   options:
     - { id: a, text: "A corner pixel that touches its neighbours both sideways and up or down, so the line looks 2 px thick there", correct: true }
@@ -209,6 +221,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 2
+  hint: "On a diagonal the pixels still join corner to corner. Which pixel can go without breaking that?"
   prompt: "How do you fix a double on a diagonal edge?"
   options:
     - { id: a, text: "Remove the corner pixel: its neighbours still touch diagonally", correct: true }
@@ -226,6 +239,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 3
+  hint: "The name says it removes something while you draw. What is the flaw in a freehand line?"
   prompt: "What does the pixel-perfect mode of a pencil tool do?"
   options:
     - { id: a, text: "It removes the corner pixel of an L-shape as you draw, so freehand lines have no doubles", correct: true }
@@ -243,6 +257,7 @@
   type: mcq
   skills: [outline.inner]
   difficulty: 1
+  hint: "Think about where the arm crosses the torso: the line is inside the silhouette, not on it."
   prompt: "What are inner lines?"
   options:
     - { id: a, text: "Lines inside the outline that separate overlapping parts, such as an arm and a torso", correct: true }
@@ -260,6 +275,7 @@
   type: mcq
   skills: [outline.inner]
   difficulty: 2
+  hint: "The outer outline should stay the boldest. How should the inner ones compare?"
   prompt: "How should the value of an inner line compare with the outer outline?"
   options:
     - { id: a, text: "Lighter, so the outer outline stays the loudest line", correct: true }
@@ -277,6 +293,7 @@
   type: mcq
   skills: [outline.inner]
   difficulty: 2
+  hint: "Count the lines on a sprite that small. What happens to the shapes between them?"
   prompt: "A 16×16 sprite has an inner line around every part. What is the likely problem?"
   options:
     - { id: a, text: "Too many lines make it busy and flatten its volume", correct: true }
@@ -294,6 +311,7 @@
   type: mcq
   skills: [outline.colour]
   difficulty: 1
+  hint: "An outline has to separate the shape from the background. Which direction in value does that?"
   prompt: "Compared with the fill it surrounds, an outline should usually be..."
   options:
     - { id: a, text: "darker", correct: true }
@@ -311,6 +329,7 @@
   type: mcq
   skills: [outline.full, outline.colour]
   difficulty: 2
+  hint: "In a set, the same rule should apply everywhere. What does a mix look like?"
   prompt: "A tileset has sprites with black outlines and a few others with no outline. What is the problem?"
   options:
     - { id: a, text: "The styles clash: the picture looks like it comes from two different games", correct: true }
@@ -328,6 +347,7 @@
   type: mcq
   skills: [outline.full]
   difficulty: 3
+  hint: "With very few pixels, what makes the outline of the shape stand out from any background?"
   prompt: "Why do very small sprites (8×8 or 16×16) often keep a full dark outline?"
   options:
     - { id: a, text: "A dark outline separates the few pixels from any background, so the silhouette stays readable", correct: true }
@@ -345,6 +365,7 @@
   type: mcq
   skills: [outline.full, outline.colour]
   difficulty: 3
+  hint: "You must work on dark and light backgrounds. Which edge stays visible on the bright one, and what carries the dark?"
   prompt: "A sprite will appear on both dark caves and bright snow. Which outline is the safest choice?"
   options:
     - { id: a, text: "A dark outline, which stays visible on bright backgrounds, and strong inside values to hold up on dark ones", correct: true }
@@ -362,6 +383,7 @@
   type: mcq
   skills: [outline.selective]
   difficulty: 2
+  hint: "On the side away from the light, the outline is not lightened. Which end of the range is it?"
   prompt: "On a sel-out, the edge on the shadow side should be..."
   options:
     - { id: a, text: "the darkest outline colour", correct: true }

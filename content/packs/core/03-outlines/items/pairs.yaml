@@ -3,6 +3,7 @@
   type: pair-match
   skills: [outline.full, outline.selective, outline.colour]
   difficulty: 2
+  hint: "Match the plain styles first (full black, coloured, none), then the one that changes along the edge."
   prompt: "Match each outline style to how it behaves."
   pairs:
     - { id: black, left: "Full black outline", right: "One near-black colour all the way round, whatever the light" }
