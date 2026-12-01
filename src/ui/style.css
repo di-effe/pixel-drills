@@ -261,3 +261,7 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .lesson-step { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .lesson-next { margin-left: auto; font-weight: 600; text-align: right; }
 @media (pointer: coarse) { .lesson-step a { display: inline-block; padding: 10px 4px; } .lesson-after a { display: inline-block; padding: 10px 4px; } }
+
+/* Exercises page extras */
+.ex-meta { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+.boss-badge { background: transparent; color: var(--accent); border: 1px solid var(--accent); margin-left: 8px; }

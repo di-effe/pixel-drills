@@ -1,4 +1,6 @@
 import { bundledExercises, bundledModules, bundledPalette } from '../core/content-bundle';
+import { exerciseIndex, exerciseNeighbours, summariseAttempts } from './exercises-model';
+import { topicLinks } from './topic-links';
 import type { PixelImage, QuestionUi } from '../core/registry';
 import { attemptStore, newAttemptId, rubricLines, type Attempt } from '../exercises/attempts';
 import { describeCheck } from '../exercises/describe';
@@ -13,25 +15,6 @@ import { zoom } from './zoom-state';
 
 const MARK_COLOUR = { orphan: '#ff3b30', jaggy: '#ff9500', double: '#ffd60a', other: '#0a84ff' } as const;
 const MARK_NAME = { orphan: 'orphan (red)', jaggy: 'jaggy (orange)', double: 'double (yellow)', other: 'other (blue)' } as const;
-
-/** `#/exercises`: every exercise grouped by topic (module); `#/exercises?topic=<moduleId>` shows one topic. */
-export function mountExerciseList(host: HTMLElement): void {
-  const all = bundledExercises();
-  const topic = new URLSearchParams(location.hash.split('?')[1] ?? '').get('topic');
-  const mods = [...bundledModules()].sort((a, b) => a.def.order - b.def.order)
-    .filter((m) => (!topic || m.def.id === topic) && all.some((e) => e.moduleId === m.def.id));
-  const one = topic ? mods[0] : undefined;
-  host.append(
-    el('h2', {}, one ? `Exercises: ${one.def.title}` : 'Exercises'),
-    ...(one ? [el('p', { class: 'note' }, el('a', { href: '#/exercises' }, 'All exercises'))] : []),
-    el('p', {}, 'Draw it yourself, then get it checked. Draw in the built-in editor (canvases up to 64×64) or in your own pixel art editor and drop the PNG here (export at 1× scale). Rules that code can measure are checked automatically; the rest is a self-review you can send to Claude.'),
-    ...(mods.length ? mods.flatMap((m) => [
-      el('h3', {}, m.def.title),
-      el('ul', {}, ...all.filter((e) => e.moduleId === m.def.id)
-        .sort((a, b) => (a.exercise.order ?? 99) - (b.exercise.order ?? 99))
-        .map(({ exercise: e }) => el('li', {}, el('a', { href: `#/exercise/${e.id}` }, e.title), el('span', { class: 'note' }, ` ${e.canvas.w}×${e.canvas.h}`)))),
-    ]) : [el('p', {}, 'No exercises yet.')]));
-}
 
 /** `#/exercise/<id>`: brief, checklist, PNG drop zone, annotated results, rubric, review packet, history. */
 export function mountExercise(host: HTMLElement, id: string): () => void {
@@ -53,6 +36,10 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer?.files[0]; if (f) void submit(f); });
   fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) void submit(f); });
 
+  const mods = bundledModules();
+  const topicTitle = mods.find((m) => m.def.id === found.moduleId)?.def.title ?? found.moduleId;
+  const passedBadge = el('span', { class: 'read-badge' }, '✓ Passed');
+  passedBadge.hidden = true;
   const cfg = editorConfig(ex, bundledPalette);
   const drawSection = el('div', { class: 'draw-section' });
   let editor: DrawEditor | undefined;
@@ -72,16 +59,29 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
   } else drawSection.append(el('p', { class: 'note' }, cfg.reason ?? 'The built-in editor is not available for this exercise.'));
 
   host.append(
-    el('p', { class: 'note' }, el('a', { href: '#/exercises' }, 'Exercises'), ` › ${ex.title}`),
-    el('h2', {}, ex.title),
+    el('p', { class: 'note' }, el('a', { href: '#/exercises' }, 'Exercises'), ' › ', el('a', { href: `#/exercises?topic=${found.moduleId}` }, topicTitle), ` › ${ex.title}`),
+    el('h2', {}, ex.title, ' ', passedBadge),
     el('div', { class: 'lesson' }, ...ex.brief.trim().split(/\n/).map((l) => el('p', {}, ...inline(l)))),
     el('h3', {}, 'What will be checked'),
     el('ul', {}, ...ex.autoChecks.map((c) => el('li', {}, describeCheck(c, ex)))),
     ...(ex.rubric.length ? [el('p', { class: 'note' }, `Plus ${ex.rubric.length} self-review question${ex.rubric.length === 1 ? '' : 's'} after the checks.`)] : []),
     drawSection, el('p', { class: 'note' }, 'Or draw in your own editor, export a PNG at 1× scale and drop it here:'),
     fileInput, drop, results,
-    el('h3', {}, 'Your attempts'), history);
+    el('h3', {}, 'Your attempts'), history, footer());
   void renderHistory();
+
+  /** The way on: previous/next exercise in course order, then lessons and practice for this topic. */
+  function footer(): HTMLElement {
+    const { prev, next } = exerciseNeighbours(exerciseIndex(mods, bundledExercises()), ex.id);
+    const links = topicLinks(mods, found!.moduleId);
+    return el('nav', { class: 'lesson-foot', 'aria-label': 'Where next' },
+      el('div', { class: 'lesson-step' },
+        prev ? el('a', { href: `#/exercise/${prev.id}` }, `← ${prev.title}`) : el('span', {}),
+        next ? el('a', { href: `#/exercise/${next.id}`, class: 'lesson-next' }, `${next.title} →`) : el('span', {})),
+      el('p', { class: 'lesson-after' }, `More on ${topicTitle}: `,
+        links.lessons ? el('a', { href: links.lessons }, 'Lessons') : '', links.lessons && links.practice ? ' · ' : '',
+        links.practice ? el('a', { href: links.practice }, 'Practice') : ''));
+  }
 
   async function submit(file: File): Promise<void> {
     results.replaceChildren(el('p', {}, 'Reading the image…'));
@@ -159,6 +159,7 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
   async function renderHistory(): Promise<void> {
     let list: Attempt[] = [];
     try { list = await attemptStore.forExercise(ex.id); } catch { history.replaceChildren(el('p', { class: 'note' }, 'Attempts can\'t be stored in this browser.')); return; }
+    passedBadge.hidden = !summariseAttempts(list).get(ex.id)?.passed;
     if (!list.length) { history.replaceChildren(el('p', { class: 'note' }, 'No saved attempts yet.')); return; }
     history.replaceChildren(el('div', { class: 'gallery' }, ...list.map((a) => {
       const img = el('img', { src: a.png, alt: `Attempt from ${a.at.slice(0, 10)}`, class: 'attempt-img' });

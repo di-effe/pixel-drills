@@ -13,4 +13,5 @@ Format: one section per tagged release. Nothing is tagged yet.
 - GitHub Pages deploy workflow, favicon.
 - Home redesign: quiet hero, a numbered path (Lessons, Practice, Exercises, Session) and topic tiles with pixel icons; topic-scoped Practice and Exercises links.
 - Lessons page redesign: topic cards with reading time and teasers, read tracking with a Continue button, and next/previous links at the end of each lesson.
+- Exercises page redesign: topic cards, check summary, best result and passed status per exercise, a Continue button, and next/previous links on each exercise.
 - Licences: MIT for code, CC BY-SA 4.0 for `content/`.
