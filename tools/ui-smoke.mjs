@@ -51,5 +51,19 @@ for (const gen of ['gen:light-direction', 'gen:light-pick-correct', 'gen:shading
   }
   results[gen + ':next'] = await ev(`document.querySelector('.q-meta span')?.textContent`);
 }
+// A whole 5-question session, answering whatever type comes up, then the summary screen.
+await send('Page.navigate', { url: 'http://localhost:4173/#/session/5' }); await send('Page.reload'); await sleep(800);
+const types = [];
+for (let i = 0; i < 5; i++) {
+  types.push(await ev(`document.querySelector('.q-meta span')?.textContent + ' | ' + (document.querySelector('canvas.clickable') ? 'click-pixel' : document.querySelector('.dir-ring') ? 'dir-ring' : document.querySelector('.pick-grid') ? 'pick-correct' : document.querySelector('.choice-btn[role=checkbox]') ? 'mcq-multi' : document.querySelector('.spot-error') ? 'spot-error' : 'mcq')`));
+  const clickable = await ev(`!!document.querySelector('canvas.clickable')`);
+  if (clickable) await ev(`(()=>{const c=document.querySelector('canvas.clickable');const r=c.getBoundingClientRect();c.dispatchEvent(new MouseEvent('click',{clientX:r.left+r.width*0.5,clientY:r.top+r.height*0.5,bubbles:true}));})()`);
+  else { await key('1'); await sleep(100); if (!(await ev(`!!document.querySelector('.feedback .verdict')`))) await key('Enter'); }
+  await sleep(150);
+  if (i === 0) await shot('session-1-feedback');
+  await key('Enter'); await sleep(200);
+}
+await shot('session-2-summary');
+results.session = { types, summary: await ev(`document.querySelector('.summary')?.innerText?.slice(0,300)`) };
 console.log(JSON.stringify(results, null, 1)); console.log('ERRORS:', errors);
 ws.close(); process.exit(0);

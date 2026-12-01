@@ -4,6 +4,7 @@ import './questions';
 import { loadProgress, exportProgress, importProgress, saveProgress } from './core/progress';
 import { el } from './ui/dom';
 import { mountPractice } from './ui/practice';
+import { mountSession } from './ui/session';
 
 const app = document.getElementById('app')!;
 let progress = loadProgress();
@@ -30,8 +31,10 @@ function home(host: HTMLElement): void {
     else alert(`Import failed: ${r.error}`);
   };
   host.append(
-    el('p', {}, 'Train your eye for pixel art. Sessions and the module map arrive in a later milestone; for now, try ',
-      el('a', { href: '#/practice' }, 'Practice'), '.'),
+    el('p', {}, 'Train your eye for pixel art with short drills. Every answer comes with the theory behind it.'),
+    el('p', {}, el('a', { class: 'next-btn linkbtn', href: '#/session/10' }, "Start today's session (10 questions)"), ' ',
+      el('a', { href: '#/session/5' }, '5'), ' · ', el('a', { href: '#/session/20' }, '20')),
+    el('p', {}, 'Or pick a topic yourself in ', el('a', { href: '#/practice' }, 'Practice'), '. The module map and spaced repetition arrive in the next milestone.'),
     exportBtn, ' ', file);
 }
 
@@ -39,9 +42,11 @@ function route(): void {
   unmount?.();
   unmount = undefined;
   const page = el('main');
-  const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'), el('a', { href: '#/' }, 'Home'), el('a', { href: '#/practice' }, 'Practice'));
+  const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'), el('a', { href: '#/' }, 'Home'), el('a', { href: '#/session/10' }, 'Session'), el('a', { href: '#/practice' }, 'Practice'));
   app.replaceChildren(nav, page);
-  if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
+  const sessionN = /^#\/session(?:\/(\d+))?$/.exec(location.hash);
+  if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route);
+  else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
   else if (location.hash.startsWith('#/lesson/')) page.append(el('p', {}, 'Lessons arrive with the lesson reader (milestone 4).'));
   else home(page);
 }

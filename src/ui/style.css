@@ -18,6 +18,9 @@ button, select { font: inherit; color: var(--text); background: var(--panel-2); 
 button:disabled { cursor: default; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
 .next-btn { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; }
+.linkbtn { display: inline-block; text-decoration: none; padding: 8px 16px; border-radius: 6px; }
+.summary h3 { margin: 0 0 4px; }
+.skill-list { columns: 2 260px; }
 .question { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
 .q-meta { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px; }
 .prompt { font-size: 18px; margin: 8px 0 12px; }
