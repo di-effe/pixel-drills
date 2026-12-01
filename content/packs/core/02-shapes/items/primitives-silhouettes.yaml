@@ -1,0 +1,238 @@
+# M02 authored items: primitives and silhouettes.
+- id: primitives-definition
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 1
+  prompt: "In this course, what are *primitives*?"
+  options:
+    - { id: a, text: "Simple building-block shapes such as circles, rectangles and triangles", correct: true }
+    - { id: b, text: "The first colours you pick for a palette" }
+    - { id: c, text: "Pixels that are not part of the outline" }
+    - { id: d, text: "Old-fashioned pixel art techniques" }
+  explain:
+    correct: "Most objects can be broken down into a few simple shapes. Building from them gives you the proportions before any detail."
+    perOption:
+      b: "Palettes come later. Primitives are about shape."
+      c: "A pixel that is not part of the outline is just an inner pixel. Primitives are whole shapes."
+      d: "Primitives are not a technique from a period. They are a way to plan any object."
+
+- id: primitives-tree
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 1
+  prompt: "Which primitives build a simple tree?"
+  options:
+    - { id: a, text: "A circle for the crown and a thin rectangle for the trunk", correct: true }
+    - { id: b, text: "Two triangles side by side" }
+    - { id: c, text: "A single large rectangle" }
+    - { id: d, text: "Three equal circles in a row" }
+  explain:
+    correct: "A round crown on a thin trunk is the classic tree silhouette: a wide soft shape on a narrow straight one."
+    perOption:
+      b: "Two triangles read more like mountains or a tent."
+      c: "A plain rectangle has no crown to show it is a tree."
+      d: "Three circles in a row look like a caterpillar or beads."
+
+- id: primitives-house
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 1
+  prompt: "Which primitives build a simple house, seen from the front?"
+  options:
+    - { id: a, text: "A rectangle for the walls and a triangle for the roof", correct: true }
+    - { id: b, text: "A circle and a rectangle" }
+    - { id: c, text: "Two circles" }
+    - { id: d, text: "A triangle only" }
+  explain:
+    correct: "A box with a pointed roof is the front view of a house. The triangle sits on the rectangle and is slightly wider than it."
+    perOption:
+      b: "A circle on a rectangle reads as a tree or a lollipop."
+      c: "Two circles are closer to a snowman or a face."
+      d: "A triangle alone is a tent or a mountain: the box of the walls is missing."
+
+- id: primitives-snowman
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 2
+  prompt: "A snowman is three circles. How should their sizes be arranged?"
+  options:
+    - { id: a, text: "Largest at the bottom, shrinking toward the head", correct: true }
+    - { id: b, text: "All three the same size" }
+    - { id: c, text: "Largest in the middle" }
+    - { id: d, text: "Smallest at the bottom" }
+  explain:
+    correct: "A stack that narrows toward the top looks stable and reads at once. The size change is what makes it a snowman and not a row of balls."
+    perOption:
+      b: "Three equal circles look like a stack of balls, with no sense of a body and a head."
+      c: "A big middle gives a top-heavy or pot-bellied figure, and it stops reading as a snowman."
+      d: "The big circle on top looks as if it will fall over."
+
+- id: primitives-order
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 2
+  prompt: "In what order should you place the shapes of a new object?"
+  options:
+    - { id: a, text: "Largest shapes first, smaller ones after", correct: true }
+    - { id: b, text: "Small details first, then the big shapes around them" }
+    - { id: c, text: "Any order: it does not change the result" }
+    - { id: d, text: "Colour first, shape last" }
+  explain:
+    correct: "The big shapes fix the proportions and the silhouette. Small details then have a base to sit on."
+    perOption:
+      b: "Details placed first force the big shapes to fit around them, and the proportions end up wrong."
+      c: "The order matters: a wrong proportion discovered late means redrawing the details too."
+      d: "Colour cannot rescue a weak shape. Shape comes first."
+
+- id: primitives-mix
+  type: mcq
+  skills: [shapes.primitives]
+  difficulty: 3
+  prompt: "Why mix circles, rectangles and triangles in one object instead of using only one kind?"
+  options:
+    - { id: a, text: "Contrast between curved and straight edges makes the shape more interesting and easier to read", correct: true }
+    - { id: b, text: "It saves palette colours" }
+    - { id: c, text: "Rectangles are easier to shade than circles" }
+    - { id: d, text: "A single shape type is forbidden in pixel art" }
+  explain:
+    correct: "A soft curve next to a hard edge or a point gives the eye something to hold on to. An object made of one kind of shape reads as bland."
+    perOption:
+      b: "Shape variety has nothing to do with the number of colours."
+      c: "Shading is not about shape variety, and every form can be shaded."
+      d: "Nothing is forbidden. A ball is a circle. The advice is about adding contrast."
+
+- id: silhouette-definition
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 1
+  prompt: "What is a *silhouette*?"
+  options:
+    - { id: a, text: "The outer shape of an object filled with one flat colour", correct: true }
+    - { id: b, text: "The darkest colour in the palette" }
+    - { id: c, text: "A shadow cast on the ground" }
+    - { id: d, text: "The outline drawn around a sprite" }
+  explain:
+    correct: "The silhouette is what remains when you remove all colour, shading and inner detail: just the outer shape."
+    perOption:
+      b: "A silhouette is a shape, not a colour."
+      c: "A cast shadow is a different thing: it lies on a surface. A silhouette is the object itself."
+      d: "The outline is a line around the sprite. The silhouette is the whole filled shape."
+
+- id: silhouette-test
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 1
+  prompt: "How can you test whether a sprite has a strong silhouette?"
+  options:
+    - { id: a, text: "Fill it with one flat colour and see whether you can still tell what it is", correct: true }
+    - { id: b, text: "Add more detail and check again" }
+    - { id: c, text: "Count its colours" }
+    - { id: d, text: "Mirror it horizontally" }
+  explain:
+    correct: "Without colour or shading, only the shape is left. If it is readable then, the base is strong."
+    perOption:
+      b: "Detail can hide a weak shape from you. Remove it to test the shape."
+      c: "The number of colours says nothing about the silhouette."
+      d: "Mirroring is useful for checking symmetry, not for checking readability."
+
+- id: silhouette-priority
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 2
+  prompt: "Why design the silhouette before the details?"
+  options:
+    - { id: a, text: "At game sizes the shape is read first and often only, so detail cannot rescue an unclear shape", correct: true }
+    - { id: b, text: "Details are not allowed in pixel art" }
+    - { id: c, text: "A silhouette needs fewer pixels to draw" }
+    - { id: d, text: "It makes the sprite easier to animate" }
+  explain:
+    correct: "At 16×16 the player sees the shape before anything else. Shading and detail added on a weak shape stay weak."
+    perOption:
+      b: "Details are welcome once the shape works."
+      c: "The pixel count is not the reason. Readability is."
+      d: "Animation does benefit from a clear shape, but the main reason is how the sprite reads."
+
+- id: silhouette-detail
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 2
+  prompt: "A character wears a bright red scarf on a red-brown torso. Does it help the silhouette?"
+  options:
+    - { id: a, text: "No: the colour inside the shape does not change its outer edge. A scarf only counts if it sticks out of the outline", correct: true }
+    - { id: b, text: "Yes: every bright colour improves the silhouette" }
+    - { id: c, text: "Yes, but only on a dark background" }
+    - { id: d, text: "No, because red cannot be seen on small sprites" }
+  explain:
+    correct: "The silhouette is the outer edge only. Colour changes help the inside read, but to change the silhouette the scarf has to change the shape, for example with trailing ends."
+    perOption:
+      b: "Colour is not shape. A flat fill hides it completely."
+      c: "A background colour does not turn inner colour into outer shape."
+      d: "Red is visible. The point is that colour is not part of the silhouette."
+
+- id: silhouette-gap
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 3
+  prompt: "A character's arm hangs against its body, and in a flat silhouette the arm disappears into the torso. What is the usual fix?"
+  options:
+    - { id: a, text: "Leave a gap of background between the arm and the body, or pose the arm away from the body", correct: true }
+    - { id: b, text: "Colour the arm brighter" }
+    - { id: c, text: "Make the outline thicker" }
+    - { id: d, text: "Remove the arm" }
+  explain:
+    correct: "A gap (negative space) lets the arm keep its own shape in the silhouette. Posing it away from the body does the same."
+    perOption:
+      b: "Colour does not exist in a silhouette, so it cannot fix the shape."
+      c: "A thicker outline fills the gap and makes the merge worse."
+      d: "Removing the arm fixes nothing: the character is then missing a limb."
+
+- id: silhouette-distinct
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 3
+  prompt: "Two enemies in your game have almost the same silhouette but different colours. What is the problem?"
+  options:
+    - { id: a, text: "Players tell enemies apart by shape first, so they will confuse them, especially for colour-blind players or when the sprites are small", correct: true }
+    - { id: b, text: "There is no problem: colour is enough" }
+    - { id: c, text: "Enemies should always share one silhouette" }
+    - { id: d, text: "It makes the file bigger" }
+  explain:
+    correct: "Shape is read first and works for everyone. Give each enemy type its own silhouette, and use colour as an extra cue."
+    perOption:
+      b: "Colour is a weaker cue than shape, and it fails for some players and in some lighting."
+      c: "One shared silhouette makes the types hard to learn."
+      d: "File size does not depend on the silhouette."
+
+- id: silhouette-exaggerate
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 3
+  prompt: "At 16×16 a character's pointed hat barely shows above the head. What helps most?"
+  options:
+    - { id: a, text: "Exaggerate it: make the hat taller and the tip clearer than in real life", correct: true }
+    - { id: b, text: "Add a detailed pattern to the hat" }
+    - { id: c, text: "Shrink the character" }
+    - { id: d, text: "Keep it realistic so it looks natural" }
+  explain:
+    correct: "Small sprites have few pixels, so the defining features must be larger than life to survive. Exaggeration keeps the character recognisable."
+    perOption:
+      b: "A pattern is inner detail, which is lost at this size and does not change the silhouette."
+      c: "A smaller sprite leaves even fewer pixels for the hat."
+      d: "Realistic proportions often make small features vanish."
+
+- id: silhouette-1x
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 2
+  prompt: "At which zoom should you judge a silhouette?"
+  options:
+    - { id: a, text: "At 1×, the size the player sees, as well as zoomed in", correct: true }
+    - { id: b, text: "Only at large zoom, where every pixel is visible" }
+    - { id: c, text: "Zoom does not matter" }
+    - { id: d, text: "Only after smoothing the image" }
+  explain:
+    correct: "Large zoom hides readability problems. At 1× you see what the player sees: a feature that vanishes there is not part of the silhouette."
+    perOption:
+      b: "Zoomed in you can see every pixel, but readability is about the whole shape at game size."
+      c: "Zoom changes how readable a shape is. Always check both."
+      d: "Smoothing blurs the pixels and hides the real shape. Never judge it that way."

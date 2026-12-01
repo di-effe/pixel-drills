@@ -1,0 +1,19 @@
+id: three-primitive-items
+title: Three items from primitives only
+skills: [shapes.primitives, shapes.silhouette]
+canvas: { w: 48, h: 24 }
+palette: any, max 3 colours
+brief: |
+  Using only circles, rectangles and triangles, draw three simple items side by side: a tree, a house and a snowman (or any three you like).
+  Flat colour only, no shading, no outline: just the silhouette. Use at most 3 colours in total. Keep a gap between the items.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 3 }
+  - { grader: orphans, max: 0 }
+rubric:
+  - "Each item is recognisable from its silhouette alone"
+  - "Every item mixes at least two kinds of primitive"
+  - "The circles in them are clean: symmetric, with no bumps"
+reviewPrompt: |
+  Critique these three items as silhouettes: readability at 1x, proportions of the primitives, clean circles.

@@ -1,0 +1,18 @@
+id: circle-four-sizes
+title: Circles at 4, 6, 8 and 12 px
+skills: [shapes.circles]
+canvas: { w: 48, h: 16 }
+palette: any, max 1 colour
+brief: |
+  Draw four filled circles side by side, left to right: 4, 6, 8 and 12 px across. One colour, transparent background.
+  Leave at least one empty pixel between circles, or they merge into one shape. Draw each at its own size; do not scale one up.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: circle-clean, count: 4, sizes: [4, 6, 8, 12] }
+rubric:
+  - "Each circle has a flat stretch on each side, then a steady trim toward the corners"
+  - "The four circles look like the same family of shapes"
+reviewPrompt: |
+  Critique these four circles as a pixel art teacher: symmetry at each size, corner trimming, consistency across sizes.

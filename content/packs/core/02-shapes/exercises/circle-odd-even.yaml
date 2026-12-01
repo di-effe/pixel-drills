@@ -1,0 +1,17 @@
+id: circle-odd-even
+title: Odd and even circles
+skills: [shapes.circles]
+canvas: { w: 48, h: 16 }
+palette: any, max 1 colour
+brief: |
+  Draw four filled circles, left to right: 5, 6, 7 and 9 px across. One colour, transparent background, a gap between them.
+  Notice that 5, 7 and 9 have a single centre pixel and 6 has its centre between four pixels.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: circle-clean, count: 4, sizes: [5, 6, 7, 9] }
+rubric:
+  - "I can point to the centre pixel of the odd circles"
+reviewPrompt: |
+  Critique these circles: are the odd ones centred on a single pixel, are the small sizes as round as they can be?

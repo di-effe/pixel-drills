@@ -1,0 +1,17 @@
+id: circle-big
+title: Large circles at 16 and 24 px
+skills: [shapes.circles]
+canvas: { w: 48, h: 28 }
+palette: any, max 1 colour
+brief: |
+  Draw a 16 px and a 24 px filled circle side by side, left to right. One colour, transparent background.
+  Larger circles have longer flat stretches and more steps, so symmetry is harder to keep by eye. Use mirror drawing.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: circle-clean, count: 2, sizes: [16, 24] }
+rubric:
+  - "The run lengths along each quarter change steadily, with no step that jumps back"
+reviewPrompt: |
+  Critique these large circles: do the runs along each edge change steadily, is there any flat spot or bump?

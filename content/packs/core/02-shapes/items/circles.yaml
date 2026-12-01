@@ -1,0 +1,247 @@
+# M02 authored items: circles.
+- id: circle-from-square
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 1
+  figure: { renderer: lines-figure, params: { disc: 8 } }
+  prompt: "How is a small pixel circle built?"
+  variants:
+    - prompt: "Which description fits this 8 px circle best?"
+  options:
+    - { id: a, text: "A square with its corners trimmed, the corners losing the most pixels", correct: true }
+    - { id: b, text: "A diamond with its points rounded off" }
+    - { id: c, text: "Eight straight lines of equal length joined in a ring" }
+    - { id: d, text: "A square with every edge pixel removed" }
+  explain:
+    correct: "Start from the square and trim the corners. The trim is largest at the corner and shrinks in steady steps toward the middle of each side."
+    perOption:
+      b: "Starting from a diamond makes the shape too pointed. The sides need to be long and flat before they turn."
+      c: "A ring of straight segments makes an octagon with a different rhythm. A circle has run lengths that change gradually all round."
+      d: "Removing the whole edge only makes a smaller square."
+
+- id: circle-symmetry
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 1
+  prompt: "Which symmetry does a clean pixel circle have?"
+  options:
+    - { id: a, text: "Left-right and top-bottom: every edge pixel has a partner on the other three sides", correct: true }
+    - { id: b, text: "Only left-right" }
+    - { id: c, text: "None: pixel circles are always a bit uneven" }
+    - { id: d, text: "Only top-bottom" }
+  explain:
+    correct: "A circle is the same on all sides, so its pixels mirror left-right and top-bottom. A pixel with no partner is a flaw."
+    perOption:
+      b: "Top-bottom matters just as much. A circle that is only left-right symmetric looks egg-shaped or lopsided."
+      c: "Small sizes limit the choices, but each good circle is still perfectly symmetric."
+      d: "Left-right matters just as much. A circle that is only top-bottom symmetric looks lopsided."
+
+- id: circle-too-square
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { disc: 12, exponent: 4 } }
+  prompt: "This shape is symmetric, but it does not read as a circle. What is wrong?"
+  options:
+    - { id: a, text: "The corners are not trimmed enough, so the sides look flat", correct: true }
+    - { id: b, text: "The corners are trimmed too much" }
+    - { id: c, text: "It has a bump on one side" }
+    - { id: d, text: "It is too small to be a circle" }
+  explain:
+    correct: "Symmetry is not enough. The corners must be trimmed by steps that grow toward the corner. Here the trim is too small, so the shape reads as a rounded box."
+    perOption:
+      b: "Over-trimmed corners give a diamond-like shape, with points at the top and sides. This one has flat sides instead."
+      c: "Nothing sticks out of the edge: both sides match."
+      d: "Size is not the issue: a 12 px circle has plenty of room to look round."
+
+- id: circle-too-pointed
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { disc: 12, exponent: 1.55 } }
+  prompt: "This shape is symmetric, but it looks like a diamond. What went wrong?"
+  options:
+    - { id: a, text: "The corners are trimmed too much, so the top and sides come to points", correct: true }
+    - { id: b, text: "The corners are not trimmed enough" }
+    - { id: c, text: "One pixel is missing from the edge" }
+    - { id: d, text: "The outline is two pixels thick" }
+  explain:
+    correct: "The flat stretches at the top, bottom, left and right are too short. Trim the corners less so each side keeps a longer flat run before it turns."
+    perOption:
+      b: "That gives a squarish shape with flat sides. This one is the opposite."
+      c: "Both sides match, so no single pixel is missing."
+      d: "This is a filled shape, so outline thickness is not the issue."
+
+- id: circle-bump-fix
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { disc: 10, plus: [[2, 0]] } }
+  prompt: "One pixel on this circle has no mirror partner. What should you do?"
+  options:
+    - { id: a, text: "Remove it, or add its three mirror partners if you want the bulge", correct: true }
+    - { id: b, text: "Leave it: a little unevenness gives the circle character" }
+    - { id: c, text: "Add a second pixel next to it" }
+    - { id: d, text: "Make the whole circle smaller" }
+  explain:
+    correct: "A single pixel breaks the symmetry. Remove it, or repeat it on all four sides so the shape stays symmetric."
+    perOption:
+      b: "At this size one pixel is a big change, and it reads as a mistake, not as character."
+      c: "Two odd pixels make a bigger bump. Fix the cause: the symmetry."
+      d: "Scaling down does not remove the unmatched pixel."
+
+- id: circle-quick-check
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 2
+  prompt: "What is the fastest way to check that a circle is clean?"
+  options:
+    - { id: a, text: "Flip it horizontally and vertically and look for pixels that change", correct: true }
+    - { id: b, text: "Count the total number of pixels" }
+    - { id: c, text: "Zoom out until it looks round" }
+    - { id: d, text: "Compare its colour with the background" }
+  explain:
+    correct: "A clean circle looks the same after both flips. Any pixel that changes has no partner, so it is a bump or a dent."
+    perOption:
+      b: "Two different shapes can have the same pixel count. The count says nothing about symmetry."
+      c: "Zooming out hides small flaws, and they still show up in the game. Check on the real pixels."
+      d: "Colour has nothing to do with the shape."
+
+- id: circle-draw-quarter
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 2
+  prompt: "Which method gives you a symmetric circle with the least effort?"
+  options:
+    - { id: a, text: "Draw one quarter, then mirror it horizontally and vertically (or turn on symmetry mode)", correct: true }
+    - { id: b, text: "Draw the full outline freehand with a 1 px pencil" }
+    - { id: c, text: "Draw it large and shrink it with smooth scaling" }
+    - { id: d, text: "Draw the left half and copy it as is to the right" }
+  explain:
+    correct: "Only one quarter has to be right. Mirroring copies it to the other three, so symmetry is guaranteed."
+    perOption:
+      b: "Freehand circles usually come out lopsided. You then have to find and fix every unmatched pixel."
+      c: "Smooth scaling blurs the edge with in-between colours and breaks the pixel grid. Always draw at the final size."
+      d: "Copying without flipping repeats the left edge on the right, so the left and right edges point the wrong way."
+
+- id: circle-widths-4
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 2
+  figure: { renderer: lines-figure, params: { disc: 4 } }
+  prompt: "How many pixels wide is each row of this 4 px circle, from top to bottom?"
+  options:
+    - { id: a, text: "2, 4, 4, 2", correct: true }
+    - { id: b, text: "4, 4, 4, 4" }
+    - { id: c, text: "1, 3, 3, 1" }
+    - { id: d, text: "2, 2, 4, 4" }
+  explain:
+    correct: "The top and bottom rows lose one pixel at each corner, so they are 2 wide. The middle rows are the full 4."
+    perOption:
+      b: "That is a plain square: no corners trimmed."
+      c: "A 4 px circle is 4 wide in the middle. Rows 1, 3, 3, 1 would be a 3 px shape."
+      d: "A circle is symmetric top to bottom, so the narrow rows come at both ends."
+
+- id: circle-widths-6
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 3
+  figure: { renderer: lines-figure, params: { disc: 6 } }
+  prompt: "How many pixels wide is each row of this 6 px circle, from top to bottom?"
+  options:
+    - { id: a, text: "4, 6, 6, 6, 6, 4", correct: true }
+    - { id: b, text: "2, 4, 6, 6, 4, 2" }
+    - { id: c, text: "6, 6, 6, 6, 6, 6" }
+    - { id: d, text: "4, 4, 6, 6, 4, 4" }
+  explain:
+    correct: "Only the top and bottom rows are trimmed, by one pixel at each corner. Four rows keep the full width, which gives the flat left and right sides."
+    perOption:
+      b: "That trims too much, so the sides are not flat and the shape is a diamond-ish hexagon."
+      c: "No trimming: a square."
+      d: "Rows 2 and 5 would be only 4 wide, which pinches the circle: the sides are too short."
+
+- id: circle-widths-8
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 3
+  figure: { renderer: lines-figure, params: { disc: 8 } }
+  prompt: "How many pixels wide is each row of this 8 px circle, from top to bottom?"
+  options:
+    - { id: a, text: "4, 6, 8, 8, 8, 8, 6, 4", correct: true }
+    - { id: b, text: "2, 6, 8, 8, 8, 8, 6, 2" }
+    - { id: c, text: "6, 8, 8, 8, 8, 8, 8, 6" }
+    - { id: d, text: "4, 6, 8, 8, 8, 6, 6, 4" }
+  explain:
+    correct: "The trim shrinks in steps: 2 pixels off each side of the top row, then 1, then none. The change goes one way only."
+    perOption:
+      b: "A 2 px top row trims too much. It makes the top look pointed."
+      c: "That trims only one pixel at the top: the corners are too square."
+      d: "The rows are not symmetric top to bottom. Row 6 should mirror row 3."
+
+- id: circle-odd-even
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 3
+  prompt: "Which diameter gives a circle with a single centre pixel?"
+  options:
+    - { id: a, text: "An odd diameter, such as 7", correct: true }
+    - { id: b, text: "An even diameter, such as 8" }
+    - { id: c, text: "Any diameter" }
+    - { id: d, text: "Only diameters that are powers of two" }
+  explain:
+    correct: "An odd size has a middle row and a middle column that cross at one pixel. An even size has the centre between four pixels."
+    perOption:
+      b: "An even size has two middle rows and two middle columns, so the centre falls between pixels."
+      c: "The centre pixel depends on whether the diameter is odd or even."
+      d: "Powers of two (4, 8, 16) are even, so they have no single centre pixel."
+
+- id: circle-scale-up
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 3
+  prompt: "You need a 16 px circle. You have a clean 8 px one. Is doubling its pixels (2x nearest-neighbour) a good plan?"
+  options:
+    - { id: a, text: "No: the edge gets 2 px steps and the circle looks blocky. Redraw it at 16 px", correct: true }
+    - { id: b, text: "Yes: it is perfectly symmetric, so it is a perfect 16 px circle" }
+    - { id: c, text: "Yes, but only if you smooth it afterwards" }
+    - { id: d, text: "No, because 8 doubled is 18" }
+  explain:
+    correct: "Doubling keeps the symmetry but turns every step into a 2 px step. A real 16 px circle has 1 px steps, so mixing the two breaks the pixel density of the picture."
+    perOption:
+      b: "Symmetry is only half of it. The blocky steps still look wrong next to other 1 px detail."
+      c: "Smoothing blurs the edge into in-between colours. That is not clean pixel art."
+      d: "8 doubled is 16. The arithmetic is fine; the problem is the 2 px steps."
+
+- id: circle-ellipse
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 3
+  prompt: "What rules does a pixel ellipse (a stretched circle) follow?"
+  options:
+    - { id: a, text: "The same as a circle: symmetric on both axes, with edge steps that change in one direction", correct: true }
+    - { id: b, text: "None: ellipses can be drawn freehand" }
+    - { id: c, text: "It only needs to be symmetric left to right" }
+    - { id: d, text: "Its steps must all be 1 px" }
+  explain:
+    correct: "An ellipse is a circle with different axis lengths. The symmetry rule and the steady-change rule are the same."
+    perOption:
+      b: "Freehand ellipses come out lumpy for the same reasons circles do."
+      c: "Top-bottom symmetry is needed too, or the ellipse looks tilted or egg-shaped."
+      d: "On the long axis the runs are longer than 1 px by design. What matters is that they change steadily."
+
+- id: circle-compare-sizes
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 4
+  prompt: "Why is a 5 px circle hard to make look round?"
+  options:
+    - { id: a, text: "There are so few pixels that each trimmed corner is a big part of the shape: a single pixel changes it a lot", correct: true }
+    - { id: b, text: "Odd sizes cannot be circles" }
+    - { id: c, text: "Circles below 8 px do not exist in pixel art" }
+    - { id: d, text: "Small circles need anti-aliasing" }
+  explain:
+    correct: "With 5 pixels across, one pixel is 20% of the width. The shape is built from a handful of pixels, so choose them carefully and keep symmetry."
+    perOption:
+      b: "Odd sizes are fine, and they have a centre pixel."
+      c: "Tiny circles are everywhere: coins, eyes, bullets, dots."
+      d: "Anti-aliasing is a later topic and not needed for the shape to read as round."

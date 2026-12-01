@@ -1,0 +1,17 @@
+id: boss-circle-set
+title: "Boss: a set of five clean circles"
+skills: [shapes.circles]
+canvas: { w: 72, h: 24 }
+palette: any, max 1 colour
+brief: |
+  Draw five filled circles side by side, left to right: 5, 8, 11, 14 and 18 px across. One colour, transparent background, a gap between them.
+  Every circle has to pass: symmetric on both axes, corners trimmed by steady steps, no stray pixel. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: orphans, max: 0 }
+  - { grader: circle-clean, count: 5, sizes: [5, 8, 11, 14, 18] }
+rubric:
+  - "I checked each circle by flipping it, not only by eye"
+reviewPrompt: |
+  Final check of the Shapes module: are all five circles clean, symmetric and consistent in style?

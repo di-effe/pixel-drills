@@ -1,0 +1,18 @@
+id: circle-eight
+title: Draw one clean 8 px circle
+skills: [shapes.circles]
+canvas: { w: 16, h: 16 }
+palette: any, max 1 colour
+brief: |
+  Draw one filled circle, 8 px across, in a single colour on a transparent background.
+  Rows from top to bottom should be 4, 6, 8, 8, 8, 8, 6, 4 pixels wide. Tip: draw the top-left quarter, then mirror it.
+  Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 1 }
+  - { grader: circle-clean, count: 1, sizes: [8] }
+rubric:
+  - "It reads as round at 1x, not as a box or a diamond"
+  - "I checked it by flipping it horizontally and vertically"
+reviewPrompt: |
+  Critique this small circle: symmetry, how the corners are trimmed, how it reads at 1x.

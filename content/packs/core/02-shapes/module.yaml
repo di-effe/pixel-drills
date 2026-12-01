@@ -1,0 +1,16 @@
+id: m02-shapes
+title: Shapes & circles
+order: 2
+skills:
+  - { id: shapes.circles, title: Clean circles, lesson: 'lessons/01-circles.md#circles' }
+  - { id: shapes.primitives, title: Building from primitives, lesson: 'lessons/02-primitives-and-silhouettes.md#primitives' }
+  - { id: shapes.silhouette, title: Silhouette first, lesson: 'lessons/02-primitives-and-silhouettes.md#silhouette' }
+lessons: [lessons/01-circles.md, lessons/02-primitives-and-silhouettes.md]
+generators:
+  - id: circle-pick-best
+    skills: [shapes.circles]
+  - id: circle-click-bump
+    skills: [shapes.circles]
+  - id: silhouette-guess
+    skills: [shapes.silhouette, shapes.primitives]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-circle-set.yaml }
