@@ -2,7 +2,7 @@ import { bundledLessons, bundledModules } from '../core/content-bundle';
 import { parseLesson, type Block, type FigureItem } from '../core/markdown';
 import { createRng } from '../core/rng';
 import type { Difficulty } from '../core/types';
-import { pickVariety } from '../session/variety';
+import { makeDistinct, pickVariety } from '../session/variety';
 import { allSources } from '../session/sources';
 import { demos } from './demos';
 import { el, inline } from './dom';
@@ -80,10 +80,12 @@ export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): (
     const rng = createRng(Math.floor(Math.random() * 2 ** 31));
     quiz.replaceChildren();
     const picks = pickVariety(pool, QUIZ_LENGTH, rng); // no question twice in one quiz
+    const seen = new Set<string>();
     for (let i = 0; i < picks.length && !ctl.signal.aborted; i++) {
       const src = picks[i]!;
       const seed = Math.floor(Math.random() * 2 ** 31);
-      const q = src.make(seed, (src.difficulty ?? rng.int(1, 3)) as Difficulty);
+      const level = rng.int(1, 3);
+      const q = makeDistinct((sd) => src.make(sd, (src.difficulty ?? level) as Difficulty), seed, seen);
       await runQuestion(quiz, q, { progressLabel: `Quiz ${i + 1} of ${picks.length}`, signal: ctl.signal, scored: false });
     }
     if (!ctl.signal.aborted) {

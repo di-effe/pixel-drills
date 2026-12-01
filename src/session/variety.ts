@@ -1,4 +1,5 @@
 import type { Rng } from '../core/rng';
+import type { QuestionInstance } from '../core/types';
 
 /** Anything a drill can pick from: a generator (new seed each time) or an authored item (a fixed question). */
 export interface Pickable { id: string; kind: 'generator' | 'item' }
@@ -20,15 +21,41 @@ export function pickVariety<T extends Pickable>(pool: readonly T[], n: number, r
 }
 
 /**
- * One pick for an open-ended run (Practice): avoids authored items already shown (`used`) and the source shown last, and
- * relaxes those rules in that order when the pool runs out. Records an authored item in `used`.
+ * One pick for an open-ended run (Practice): every source is used once before any is used again (so a generator with only a few
+ * variants cannot come round twice early), never the same source twice in a row, ties broken at random. `counts` records how
+ * often each source was shown in this run; clear it when a new run starts.
  */
-export function pickFresh<T extends Pickable>(pool: readonly T[], used: Set<string>, lastId: string | undefined, rng: Rng): T {
-  const fresh = (s: T): boolean => s.kind === 'generator' || !used.has(s.id);
-  let cands = pool.filter((s) => fresh(s) && s.id !== lastId);
-  if (!cands.length) cands = pool.filter((s) => s.id !== lastId);   // everything seen: start the items over
+export function pickFresh<T extends Pickable>(pool: readonly T[], counts: Map<string, number>, lastId: string | undefined, rng: Rng): T {
+  const n = (s: T): number => counts.get(s.id) ?? 0;
+  const least = Math.min(...pool.map(n));
+  let cands = pool.filter((s) => n(s) === least && s.id !== lastId);
+  if (!cands.length) cands = pool.filter((s) => s.id !== lastId);   // only the last source is left at the lowest count
   if (!cands.length) cands = [...pool];
   const pick = rng.pick(cands);
-  if (pick.kind === 'item') used.add(pick.id);
+  counts.set(pick.id, n(pick) + 1);
   return pick;
+}
+
+/**
+ * Tasks whose wording IS the whole task ("Draw a 2:1 line...") look identical when a generator picks the same parameters again.
+ * Picture questions (a lamp to find, a flaw to click) differ by their picture, so they have no key and are never retried.
+ */
+export function questionKey(q: Pick<QuestionInstance, 'type' | 'prompt'>): string | undefined {
+  return q.type === 'draw-to-spec' ? `draw:${q.prompt}` : undefined;
+}
+
+/**
+ * Builds a question; if its task was already shown in this run, tries other seeds (up to `tries`) before accepting the repeat
+ * (a generator with only a few variants may have no unseen one left). Records the key in `seen`.
+ */
+export function makeDistinct(make: (seed: number) => QuestionInstance, seed: number, seen: Set<string>, tries = 12): QuestionInstance {
+  let q = make(seed);
+  for (let k = 1; k <= tries; k++) {
+    const key = questionKey(q);
+    if (key === undefined || !seen.has(key)) break;
+    q = make(seed + k * 7919);
+  }
+  const key = questionKey(q);
+  if (key !== undefined) seen.add(key);
+  return q;
 }

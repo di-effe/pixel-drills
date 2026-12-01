@@ -4,7 +4,7 @@ import { generators } from '../core/registry';
 import { createRng } from '../core/rng';
 import type { Difficulty, QuestionInstance } from '../core/types';
 import { allSources } from '../session/sources';
-import { pickFresh } from '../session/variety';
+import { makeDistinct, pickFresh } from '../session/variety';
 import { el } from './dom';
 import { icon, moduleHue } from './home-art';
 import { humanize, levelPool, LEVELS, summaryText } from './practice-model';
@@ -18,7 +18,8 @@ import { runQuestion } from './question-runner';
 export function mountPractice(host: HTMLElement): () => void {
   let ctl = new AbortController();
   let tally = { right: 0, total: 0 };
-  const used = new Set<string>(); // authored items already shown in this drill
+  const used = new Map<string, number>(); // how often each source was shown in this drill
+  const seen = new Set<string>();         // tasks already shown (see makeDistinct)
   let lastId: string | undefined;
 
   const modules = bundledModules().filter((m) => m.items.length > 0);
@@ -39,11 +40,11 @@ export function mountPractice(host: HTMLElement): () => void {
     if (kind === 'all' || kind === 'topic') {
       const ids = new Set(kind === 'topic' ? topics.find((m) => m.def.id === id)!.def.skills.map((k) => k.id) : []);
       const pool = levelPool(allSources().filter((src) => kind === 'all' || src.skills.some((k) => ids.has(k))), difficulty);
-      const src = pickFresh(pool, used, lastId, rng); // no authored question twice, and never the same source back to back
+      const src = pickFresh(pool, used, lastId, rng); // every source once before any repeats, never the same one back to back
       lastId = src.id;
-      return src.make(seed, (src.difficulty ?? difficulty) as Difficulty);
+      return makeDistinct((sd) => src.make(sd, (src.difficulty ?? difficulty) as Difficulty), seed, seen);
     }
-    if (kind === 'gen') return generators.get(id!)(rng, { seed, difficulty }, { source: 'practice' });
+    if (kind === 'gen') return makeDistinct((sd) => generators.get(id!)(createRng(sd), { seed: sd, difficulty }, { source: 'practice' }), seed, seen);
     const all = modules.find((m) => m.def.id === id)!.items;
     const near = all.filter((i) => Math.abs(i.item.difficulty - difficulty) <= 1);
     const picked = pickFresh((near.length ? near : all).map((e) => ({ ...e, id: e.item.id, kind: 'item' as const })), used, lastId, rng);
@@ -85,7 +86,7 @@ export function mountPractice(host: HTMLElement): () => void {
   const start = el('button', { type: 'button', class: 'next-btn', onclick: () => begin() }, 'Start drill') as HTMLButtonElement;
 
   function begin(): void {
-    ctl.abort(); ctl = new AbortController(); tally = { right: 0, total: 0 }; used.clear(); lastId = undefined;
+    ctl.abort(); ctl = new AbortController(); tally = { right: 0, total: 0 }; used.clear(); seen.clear(); lastId = undefined;
     score.textContent = ''; summary.textContent = ''; stop.hidden = false; start.textContent = 'Restart drill';
     void loop(ctl);
   }

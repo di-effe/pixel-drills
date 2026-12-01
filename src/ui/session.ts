@@ -6,6 +6,7 @@ import { summarise, type Result } from '../session/score';
 import { allSources } from '../session/sources';
 import { recordSession } from '../srs/record';
 import { debug } from './debug';
+import { makeDistinct } from '../session/variety';
 import { el } from './dom';
 import { runQuestion } from './question-runner';
 
@@ -26,10 +27,11 @@ export function mountSession(host: HTMLElement, n: number, restart: () => void, 
   const stage = el('div', { class: 'stage' });
   host.replaceChildren(el('h2', {}, 'Session'), stage);
 
+  const seenTasks = new Set<string>();
   void (async () => {
     for (let i = 0; i < plan.length; i++) {
       const p = plan[i]!;
-      const q = p.source.make(p.seed, p.difficulty);
+      const q = makeDistinct((sd) => p.source.make(sd, p.difficulty), p.seed, seenTasks);
       const out = await runQuestion(stage, q, {
         progressLabel: `Question ${i + 1} of ${plan.length}${debug.on ? ` [${p.reason}: ${p.skill}, seed ${sessionSeed}]` : ''}`,
         nextLabel: i === plan.length - 1 ? 'Finish (Enter)' : 'Next (Enter)',

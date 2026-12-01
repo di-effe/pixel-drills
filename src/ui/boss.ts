@@ -5,6 +5,7 @@ import { summarise, type Result } from '../session/score';
 import { allSources } from '../session/sources';
 import { recordSession } from '../srs/record';
 import type { SessionDeps } from './session';
+import { makeDistinct } from '../session/variety';
 import { el } from './dom';
 import { runQuestion } from './question-runner';
 
@@ -53,9 +54,10 @@ export function mountBoss(host: HTMLElement, moduleId: string, restart: () => vo
       update();
     });
     host.insertBefore(timer, stage);
+    const seenTasks = new Set<string>();
     for (let i = 0; i < plan.length && !timedOut; i++) {
       const p = plan[i]!;
-      const q = p.source.make(p.seed, p.difficulty);
+      const q = makeDistinct((sd) => p.source.make(sd, p.difficulty), p.seed, seenTasks);
       const qrun = new AbortController();
       qctl.signal.addEventListener('abort', () => qrun.abort());
       const out = await Promise.race([

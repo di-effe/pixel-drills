@@ -57,7 +57,9 @@ export const drawLineRatio: Generator = (rng, params, ctx): QuestionInstance => 
   const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
   const seed = (params.seed as number | undefined) ?? 0;
   const n = rng.pick(RATIOS[difficulty]!);
-  const runs = Math.min(Math.floor((GRID - 3) / n), difficulty <= 2 ? 5 : 7); // the whole line must fit in the grid (n <= 5 gives >= 4 runs)
+  // The whole line must fit in the grid (n <= 5 gives >= 4 runs). The length varies too, so there are about ten different tasks, not four.
+  const maxRuns = Math.min(Math.floor((GRID - 3) / n), difficulty <= 2 ? 5 : 7);
+  const runs = rng.int(Math.max(4, maxRuns - 2), maxRuns);
   const { bg, fg } = lineColours(rng);
   const solution = blank();
   for (const p of pixelsFromRuns(new Array<number>(runs).fill(n))) solution[(p.y + 2) * GRID + p.x + 2] = 1;
