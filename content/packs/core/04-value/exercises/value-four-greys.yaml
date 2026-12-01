@@ -1,0 +1,18 @@
+id: value-four-greys
+title: Shade a ball with four greys
+skills: [value.scale]
+canvas: { w: 16, h: 16 }
+palette: any, max 4 colours
+brief: |
+  Draw a ball about 12 px across and shade it using only four greys (no hue at all), lit from the top-left.
+  The four greys must be clearly different from one another: a real dark, a real light, and two steps between. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+  - { grader: orphans, max: 0 }
+  - { grader: value-spread, neutral: true, minRange: 0.5, minGap: 0.1 }
+rubric:
+  - "The lightest grey is on the top-left, the darkest on the bottom-right"
+  - "It reads as round at 1x"
+reviewPrompt: |
+  Critique this four-grey ball: are the steps even, is the form round, does the light stay consistent?

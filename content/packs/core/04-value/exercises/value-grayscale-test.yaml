@@ -1,0 +1,19 @@
+id: value-grayscale-test
+title: A sprite that passes the grayscale test
+skills: [value.grayscale-test, value.contrast]
+canvas: { w: 16, h: 16 }
+palette: any, max 6 colours
+brief: |
+  Draw a simple 12 px object (a mushroom, a potion, a gem) in colour, with at most 6 colours.
+  When you turn it grey, the object and its parts must still read: every neighbouring pair of colours has to be clearly different in value.
+  Transparent background. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: orphans, max: 0 }
+  - { grader: value-spread, minRange: 0.45, minGap: 0.06 }
+rubric:
+  - "I turned it grey and could still read every part"
+  - "No two neighbouring colours turn into the same grey"
+reviewPrompt: |
+  Critique this sprite's value structure: contrast between parts, does it pass the grayscale test, where is the focal point?

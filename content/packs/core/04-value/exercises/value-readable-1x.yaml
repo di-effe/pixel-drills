@@ -1,0 +1,19 @@
+id: value-readable-1x
+title: A sprite that reads at 1x on a mid-grey
+skills: [value.contrast, value.space]
+canvas: { w: 16, h: 24 }
+palette: any, max 6 colours
+brief: |
+  Draw a small figure (a character, a robot or an animal) about 12 × 20 px, with a clear silhouette and a gap of negative space between its limbs.
+  It must stay readable against a mid-grey background: use a dark outline, and keep the body clearly lighter or darker than mid-grey.
+  Transparent background. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 6 }
+  - { grader: orphans, max: 0 }
+  - { grader: value-spread, minRange: 0.5 }
+rubric:
+  - "I checked it at 1x on a mid-grey background"
+  - "The limbs are separated by gaps, not merged into one block"
+reviewPrompt: |
+  Critique this figure for readability: silhouette, negative space between limbs, contrast with a mid-grey background at 1x.

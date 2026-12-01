@@ -1,0 +1,325 @@
+# M04 authored items: value, value scales, contrast, grayscale test, space.
+- id: value-definition
+  type: mcq
+  skills: [value.scale]
+  difficulty: 1
+  prompt: "What is *value* in a colour?"
+  variants:
+    - prompt: "In art, what does the *value* of a colour mean?"
+  options:
+    - { id: a, text: "How light or dark it is, whatever its hue", correct: true }
+    - { id: b, text: "How vivid or dull it is" }
+    - { id: c, text: "Which hue it is, such as red or green" }
+    - { id: d, text: "How many pixels use it" }
+  explain:
+    correct: "Value is lightness. It is what remains if you turn the colour into a grey."
+    perOption:
+      b: "That is saturation: how pure the colour is."
+      c: "That is hue. Value is separate from hue."
+      d: "The number of pixels is about area, not about the colour."
+
+- id: value-vs-hsv
+  type: mcq
+  skills: [value.scale]
+  difficulty: 3
+  prompt: "A pure yellow and a pure blue both have V = 100% in HSV. In grey, which is lighter?"
+  options:
+    - { id: a, text: "The yellow, by a wide margin", correct: true }
+    - { id: b, text: "The blue, by a wide margin" }
+    - { id: c, text: "They are exactly the same grey" }
+    - { id: d, text: "It depends on the monitor, so nobody can say" }
+  explain:
+    correct: "The eye is much more sensitive to yellow and green than to blue. HSV's V only measures the strongest channel, so it misses that. For judging value, think grey."
+    perOption:
+      b: "Blue looks dark to the eye. A saturated blue can be less than half as light as yellow."
+      c: "HSV says they match, but the eye does not."
+      d: "Monitors differ a little, but the large gap between yellow and blue is the same everywhere."
+
+- id: value-hue-clue
+  type: mcq
+  skills: [value.scale]
+  difficulty: 2
+  prompt: "Which of these hues is usually the lightest when fully saturated?"
+  options:
+    - { id: a, text: "Yellow", correct: true }
+    - { id: b, text: "Blue" }
+    - { id: c, text: "Purple" }
+    - { id: d, text: "Dark red" }
+  explain:
+    correct: "Yellow is the lightest of the saturated hues. Green is next, and blue and purple are the darkest."
+    perOption:
+      b: "Blue is one of the darkest saturated hues."
+      c: "Purple sits near blue, among the darkest."
+      d: "Dark red is dark by its name and by its value."
+
+- id: value-scale-steps
+  type: mcq
+  skills: [value.scale]
+  difficulty: 2
+  prompt: "How many value steps does a pixel art sprite usually need?"
+  options:
+    - { id: a, text: "Three to seven: more steps look like the same tone", correct: true }
+    - { id: b, text: "As many as possible, at least 20" }
+    - { id: c, text: "Always exactly two" }
+    - { id: d, text: "One per hue" }
+  explain:
+    correct: "Most forms read well with 3 to 7 steps. Beyond that, neighbouring steps are too close to tell apart at game size."
+    perOption:
+      b: "Twenty steps would be so close together that you could not see the edges between them."
+      c: "Two steps (light and dark) is a stencil. It can work for icons but not for forms with volume."
+      d: "Value steps do not depend on how many hues you use."
+
+- id: value-scale-even
+  type: mcq
+  skills: [value.scale]
+  difficulty: 2
+  prompt: "In a 5-step grey scale, two neighbouring steps are almost the same grey. What should you do?"
+  options:
+    - { id: a, text: "Move them apart so every step is clearly different from the next", correct: true }
+    - { id: b, text: "Leave it: nobody will notice" }
+    - { id: c, text: "Add a sixth step between them" }
+    - { id: d, text: "Make all five steps the same grey" }
+  explain:
+    correct: "Two steps that look the same waste a colour and make the shading look flat. Spread the steps so each is distinct."
+    perOption:
+      b: "The player may not name the problem, but flat spots in the shading show."
+      c: "That makes the gap between those two even smaller on a crowded scale."
+      d: "That removes the shading altogether."
+
+- id: value-scale-range
+  type: mcq
+  skills: [value.scale]
+  difficulty: 2
+  prompt: "A sprite uses only mid-greys, with no real dark and no real light. How does it look?"
+  options:
+    - { id: a, text: "Washed out and flat, because it has little global contrast", correct: true }
+    - { id: b, text: "Sharp and detailed" }
+    - { id: c, text: "Too dark" }
+    - { id: d, text: "The same as any other sprite" }
+  explain:
+    correct: "Without a dark and a light at the ends, the whole picture sits in a narrow band of values and looks faded."
+    perOption:
+      b: "Sharpness needs contrast, and this sprite has little."
+      c: "Mid-greys are not dark."
+      d: "The spread of values changes how a sprite feels and reads."
+
+- id: value-compare-grey
+  type: mcq
+  skills: [value.scale, value.grayscale-test]
+  difficulty: 2
+  prompt: "Why is it useful to design in grey first?"
+  options:
+    - { id: a, text: "Value is solved without hue getting in the way, and the sprite then works in any palette", correct: true }
+    - { id: b, text: "Grey uses fewer bytes in the PNG" }
+    - { id: c, text: "Grey sprites are required for game engines" }
+    - { id: d, text: "It avoids needing an outline" }
+  explain:
+    correct: "If the values are right, recolouring keeps the form readable. If you start with hue, you may mistake a hue difference for a value difference."
+    perOption:
+      b: "File size is not the reason."
+      c: "Engines accept any colour."
+      d: "An outline is a separate decision."
+
+- id: contrast-global-local
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 2
+  prompt: "What is the difference between global and local contrast?"
+  options:
+    - { id: a, text: "Global is the spread across the whole picture; local is the difference between neighbouring areas", correct: true }
+    - { id: b, text: "Global is about colour, local is about value" }
+    - { id: c, text: "Global is for big sprites, local is for small ones" }
+    - { id: d, text: "They mean the same thing" }
+  explain:
+    correct: "Global contrast is darkest to lightest. Local contrast is what sits next to what. A sprite can fail on local contrast even in a picture with plenty of global contrast."
+    perOption:
+      b: "Both are about value."
+      c: "Size is not the distinction."
+      d: "They are different, and you need both."
+
+- id: contrast-same-value
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 3
+  prompt: "A bright red sprite stands on a green background of the same value. What happens in play?"
+  options:
+    - { id: a, text: "The edge shimmers and the shape is hard to read, especially for colour-blind players", correct: true }
+    - { id: b, text: "It stands out perfectly, because red and green are opposites" }
+    - { id: c, text: "Nothing: hue contrast is as good as value contrast" }
+    - { id: d, text: "It only matters when the sprite moves" }
+  explain:
+    correct: "With equal values the shape is carried by hue alone. In grey it nearly disappears, and the eye finds the edge uncomfortable."
+    perOption:
+      b: "Opposite hues contrast in hue, not in value, and value is what defines shape."
+      c: "Hue contrast is weaker for shape reading and fails entirely for some players."
+      d: "It matters when still too. Motion can make it worse."
+
+- id: contrast-focal-point
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 2
+  prompt: "Where does the eye go first in a picture?"
+  options:
+    - { id: a, text: "To the area with the strongest local contrast", correct: true }
+    - { id: b, text: "To the biggest area" }
+    - { id: c, text: "To the centre of the canvas" }
+    - { id: d, text: "To the darkest pixel" }
+  explain:
+    correct: "The eye is drawn to the strongest difference between neighbours. Use it: put the highest contrast on what the player needs to see."
+    perOption:
+      b: "A big, even area is calm. It is the edges and sharp changes that grab attention."
+      c: "The centre helps but it loses to strong contrast elsewhere."
+      d: "A dark pixel on a dark area is invisible. Contrast with the neighbours is what counts."
+
+- id: contrast-low-bg
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 3
+  prompt: "Gameplay sprites keep disappearing against a detailed background. What is a reliable fix?"
+  options:
+    - { id: a, text: "Lower the background's contrast and keep the sprites' contrast higher", correct: true }
+    - { id: b, text: "Make the sprites more colourful" }
+    - { id: c, text: "Add more detail to the sprites" }
+    - { id: d, text: "Make the background brighter" }
+  explain:
+    correct: "The thing to read should have the strongest contrast. A calmer background lets it stand out."
+    perOption:
+      b: "Hue does not fix a value problem."
+      c: "More detail on a busy background adds noise."
+      d: "A brighter background does not separate the sprites from it."
+
+- id: grayscale-test-what
+  type: mcq
+  skills: [value.grayscale-test]
+  difficulty: 1
+  prompt: "What does the grayscale test show you?"
+  options:
+    - { id: a, text: "Whether the picture reads by value alone, with no help from hue", correct: true }
+    - { id: b, text: "Whether the colours are in the palette" }
+    - { id: c, text: "How many colours you used" }
+    - { id: d, text: "Whether the pixels are aligned to the grid" }
+  explain:
+    correct: "Without hue, only value is left. If the shapes and the focal point still read, the picture is solid."
+    perOption:
+      b: "Palette membership is checked by other tools."
+      c: "The grey view does not count colours."
+      d: "Pixels are always on the grid."
+
+- id: grayscale-test-fail
+  type: mcq
+  skills: [value.grayscale-test]
+  difficulty: 2
+  prompt: "In grey, two neighbouring parts of your sprite become the same grey. What is the correct fix?"
+  options:
+    - { id: a, text: "Change the value of one of them", correct: true }
+    - { id: b, text: "Make one more saturated" }
+    - { id: c, text: "Shift one's hue by 180°" }
+    - { id: d, text: "Ignore it: the colour version is fine" }
+  explain:
+    correct: "The parts are not separated by value. Make one lighter or darker, and the colour version will read better too."
+    perOption:
+      b: "Saturation changes the colour's strength, not its value, so the greys stay close."
+      c: "A hue shift changes the hue, and may leave the value unchanged."
+      d: "It may look fine in your room, but players with different screens or colour vision will not see the difference."
+
+- id: grayscale-test-how
+  type: mcq
+  skills: [value.grayscale-test]
+  difficulty: 2
+  prompt: "How can you view your sprite in grey in a pixel editor?"
+  options:
+    - { id: a, text: "Use a grayscale or desaturate view, or put a grey layer set to the color blend mode on top", correct: true }
+    - { id: b, text: "Delete the saturated colours from the palette" }
+    - { id: c, text: "Make the canvas smaller" }
+    - { id: d, text: "Zoom in until the colours blur" }
+  explain:
+    correct: "A temporary grey view lets you check the values and then return to colour without changing the picture."
+    perOption:
+      b: "That changes your art, and it is hard to undo."
+      c: "Canvas size does not remove colour."
+      d: "Zooming in shows pixels more clearly. It never greys them."
+
+- id: grayscale-yellow-blue
+  type: mcq
+  skills: [value.grayscale-test, value.scale]
+  difficulty: 3
+  prompt: "A yellow text box on a blue panel looks bold in colour. What is likely to happen in grayscale?"
+  options:
+    - { id: a, text: "It stays clear, because yellow and blue are far apart in value", correct: true }
+    - { id: b, text: "It vanishes, because yellow and blue have the same value" }
+    - { id: c, text: "The text turns dark" }
+    - { id: d, text: "Nothing can be said without the exact colours" }
+  explain:
+    correct: "Yellow is among the lightest hues and blue is among the darkest, so the pair keeps a big value gap in grey."
+    perOption:
+      b: "They have very different values. Red on green is the pair that often shares a value."
+      c: "Yellow stays light in grey."
+      d: "The hue families alone tell us much about value."
+
+- id: space-definition
+  type: mcq
+  skills: [value.space]
+  difficulty: 1
+  prompt: "What is negative space?"
+  options:
+    - { id: a, text: "The empty area around and between the parts of an object", correct: true }
+    - { id: b, text: "A dark area of the palette" }
+    - { id: c, text: "Pixels with a negative colour value" }
+    - { id: d, text: "The shadow of an object" }
+  explain:
+    correct: "The object is positive space. The areas around and between its parts are negative space, and they have shapes of their own."
+    perOption:
+      b: "Negative space is about shape, not about a palette."
+      c: "Colours have no negative values."
+      d: "Shadow is a tone on a surface. Negative space is empty area."
+
+- id: space-gap
+  type: mcq
+  skills: [value.space]
+  difficulty: 2
+  prompt: "A character's two legs merge into one block in the silhouette. What helps?"
+  options:
+    - { id: a, text: "Leave a gap of negative space between the legs", correct: true }
+    - { id: b, text: "Colour the legs differently" }
+    - { id: c, text: "Make the legs shorter" }
+    - { id: d, text: "Add an outline between them" }
+  explain:
+    correct: "A gap lets each leg read as its own shape. Space between parts is what separates them in a silhouette."
+    perOption:
+      b: "Colour does not change the silhouette."
+      c: "Shorter legs are still one block if they touch."
+      d: "An outline fills the gap, and the legs are still joined."
+
+- id: space-read
+  type: mcq
+  skills: [value.space]
+  difficulty: 3
+  prompt: "You cannot tell why a shape does not read well. What is a useful trick?"
+  options:
+    - { id: a, text: "Look at the negative space around it: its shapes often show the problem faster", correct: true }
+    - { id: b, text: "Add more detail inside the shape" }
+    - { id: c, text: "Zoom in until you see single pixels" }
+    - { id: d, text: "Mirror the sprite" }
+  explain:
+    correct: "The eye reads the object and the space around it together. Awkward gaps, thin necks and blobs show up as ugly negative shapes."
+    perOption:
+      b: "Detail inside does not change how the outline reads."
+      c: "Zooming in loses the whole-shape view."
+      d: "Mirroring checks symmetry, not readability."
+
+- id: contrast-1x
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 2
+  prompt: "At which size should you check contrast?"
+  options:
+    - { id: a, text: "At 1×, the size the player sees", correct: true }
+    - { id: b, text: "Only zoomed in at 800%" }
+    - { id: c, text: "Only on a large monitor" }
+    - { id: d, text: "Size does not matter for contrast" }
+  explain:
+    correct: "At 1× a faint difference between neighbours can vanish. Test the contrast at game size."
+    perOption:
+      b: "Zoomed in, even small differences are easy to see. The player does not zoom."
+      c: "Monitor size is not the point. The pixel size on screen is, and that is set by the game's scale."
+      d: "Small differences are lost at small sizes."

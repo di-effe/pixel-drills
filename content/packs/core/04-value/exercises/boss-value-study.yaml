@@ -1,0 +1,18 @@
+id: boss-value-study
+title: "Boss: a value study"
+skills: [value.scale, value.contrast, value.grayscale-test, value.space]
+canvas: { w: 24, h: 24 }
+palette: any, max 5 colours
+brief: |
+  Draw one object of your choice, about 18 px, using exactly the values you need and no more: at most five colours, with a clear dark, a clear light and steps in between.
+  Put the strongest contrast at the part you want the eye to go to first. Transparent background. Export a PNG at 1x scale.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 5 }
+  - { grader: orphans, max: 0 }
+  - { grader: value-spread, minRange: 0.5, minGap: 0.07 }
+rubric:
+  - "I can say where the focal point is and which contrast creates it"
+  - "It passes the grayscale test"
+reviewPrompt: |
+  Final check of the Value module: value steps, focal point, grayscale test, readability at 1x.
