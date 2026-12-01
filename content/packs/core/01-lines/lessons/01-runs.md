@@ -53,6 +53,8 @@ params: { ratio: 2 }
 
 Lines between those ratios are fine too. A line with runs 2, 3, 2, 3 has a ratio of 2.5:1. It still has a rhythm, because the pattern repeats. What matters is that the pattern is regular.
 
+**Why alternate?** A run has to be a whole number of pixels, so a slope of 2.5 across for every 1 down cannot be drawn with equal runs. There are no half pixels. The straightest answer the grid allows is to alternate 2 and 3: two runs cover 5 pixels across for 2 steps, and 5 ÷ 2 = 2.5. Only the whole-number ratios (1:1, 2:1, 3:1…) give equal runs. Every other slope needs a pattern like this, spread as evenly as you can.
+
 ```figure
 renderer: lines-figure
 params: { runs: [2, 3, 2, 3, 2, 3] }
