@@ -7,12 +7,44 @@ A line in pixel art is not drawn; it is counted. The eye reads a line as straigh
 ## Runs {#runs}
 Take a shallow line. It travels along the x axis, and every so often it steps one pixel up or down. The stretch of pixels between two steps is a **run**. A run of 3 means three pixels side by side, then one step.
 
+```figure
+renderer: lines-figure
+params: { runs: [3, 3, 3, 3] }
+caption: Runs of 3: three pixels across, then one step down. Every run has the same length, so the line has one rhythm (a 3:1 line).
+scale: 10
+```
+
+
 A perfectly horizontal or vertical line is a single run. That is the easiest line to draw and it is always clean.
 
 ## Ratios {#ratios}
 When every run has the same length, the line has a **ratio**: run length to step. Runs of 2 give a 2:1 line, runs of 3 give 3:1, and runs of 1 give 1:1, the 45° diagonal.
 
-The longer the run, the flatter the line. Roughly: 1:1 is 45°, 2:1 is about 27°, 3:1 about 18°, 4:1 about 14°. Pick one of the ratios below and read the run lengths under the picture.
+The longer the run, the flatter the line. Roughly: 1:1 is 45°, 2:1 is about 27°, 3:1 about 18°, 4:1 about 14°. Here are four of them, each drawn with its own run length.
+
+```figure
+renderer: lines-figure
+params: { ratio: 1, length: 12 }
+caption: 1:1, runs of 1. A 45° diagonal.
+scale: 8
+---
+renderer: lines-figure
+params: { ratio: 2, length: 12 }
+caption: 2:1, runs of 2. About 27°.
+scale: 8
+---
+renderer: lines-figure
+params: { ratio: 3, length: 12 }
+caption: 3:1, runs of 3. About 18°.
+scale: 8
+---
+renderer: lines-figure
+params: { ratio: 4, length: 12 }
+caption: 4:1, runs of 4. About 14°.
+scale: 8
+```
+
+Pick one of the ratios below and read the run lengths under the picture.
 
 ```demo
 widget: line-playground
@@ -20,6 +52,13 @@ params: { ratio: 2 }
 ```
 
 Lines between those ratios are fine too. A line with runs 2, 3, 2, 3 has a ratio of 2.5:1. It still has a rhythm, because the pattern repeats. What matters is that the pattern is regular.
+
+```figure
+renderer: lines-figure
+params: { runs: [2, 3, 2, 3, 2, 3] }
+caption: Runs 2, 3, 2, 3, 2, 3: a ratio of 2.5:1. The pattern repeats, so it still reads as one straight line.
+scale: 10
+```
 
 The first and last run of a line can be shorter than the rest: the line simply starts or stops part-way through a run.
 
@@ -34,12 +73,41 @@ Draw lines at the ratios above while you learn. The angles that fall between are
 ## Jaggies {#jaggies}
 A **jaggy** is a run that breaks the rhythm: one run much longer or shorter than its neighbours. On a 3:1 line, a run of 5 sticks out as a bulge and a run of 1 as a kink. At game size the line no longer looks straight, even though each pixel is placed neatly.
 
+```figure
+renderer: lines-figure
+params: { runs: [3, 3, 3, 3, 3, 3] }
+caption: Clean. Every run is 3.
+scale: 8
+---
+renderer: lines-figure
+params: { runs: [3, 3, 3, 5, 3, 3], markRun: 3 }
+caption: A jaggy. The red run is 5 in a line of 3s, so the line bulges there.
+scale: 8
+---
+renderer: lines-figure
+params: { runs: [3, 3, 3, 1, 3, 3], markRun: 3 }
+caption: Also a jaggy. A run of 1 makes a kink.
+scale: 8
+```
+
 Use the playground above: choose "Plant a jaggy" and compare the run list with the clean one. The odd number shows up in the run list as well as to the eye.
 
 How to fix one: count the runs, find the odd one, and move pixels along the line until it matches its neighbours. If the lengths cannot all match, spread the difference as evenly as you can (2, 3, 2, 3 rather than 2, 2, 2, 5).
 
 ## Doubles {#doubles}
 A **double** is an extra pixel that sits at the inside of an L-corner. It touches one neighbour above or below and another beside it. Remove it and the line stays connected, so the pixel only adds weight: the line looks thicker in that spot.
+
+```figure
+renderer: lines-figure
+params: { pixels: [[0,0],[1,0],[2,1],[3,1],[4,2],[5,2],[6,3],[7,3]] }
+caption: A clean 2:1 line. Each pixel touches the next only at a corner or along a run.
+scale: 10
+---
+renderer: lines-figure
+params: { pixels: [[0,0],[1,0],[2,1],[3,1],[4,2],[5,2],[6,3],[7,3],[3,2]], mark: [[3,2]] }
+caption: The red pixel is a double. It sits in the inside of an L-corner and makes the line look thicker there. Remove it and nothing is lost.
+scale: 10
+```
 
 A pixel-perfect 1-px line has none. Most editors can do this for you while you draw: in Aseprite the pencil has a "Pixel-perfect" option. Turn it on for line work. Fills and thick strokes are different; there, L-corners are normal.
 
