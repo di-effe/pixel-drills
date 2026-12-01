@@ -2,6 +2,7 @@ import type { Generator } from '../core/registry';
 import type { Rng } from '../core/rng';
 import type { Difficulty, QuestionInstance } from '../core/types';
 import type { PixelBuffer } from '../render/buffer';
+import type { ImageRef } from '../render/image-ref';
 import { hsvToRgb, rgbToHex } from '../render/colour';
 import { FORMS, type FormId } from '../render/forms';
 import { buildRamp, rampFromHex } from '../render/ramp';
@@ -23,6 +24,16 @@ export interface LightDirectionPayload {
   mirrored: boolean; // image is flipped left-right after rendering
   directions: 8;
   error?: ShadingError; // optional shading mistake (used by light-pick-correct)
+}
+
+/** `renderers` registry id for shaded forms; params are a `LightDirectionPayload`. */
+export const LIGHT_SHADED = 'light-shaded';
+export const lightImage = (params: LightDirectionPayload): ImageRef => ({ renderer: LIGHT_SHADED, params });
+
+/** Payload of a `dir-ring` question. */
+export interface DirRingPayload {
+  image: ImageRef;
+  directions: 8;
 }
 
 const DEFAULT_SHAPES: Record<number, FormId[]> = {
@@ -101,7 +112,8 @@ export const lightDirection: Generator = (rng: Rng, params, ctx): QuestionInstan
     type: 'dir-ring',
     difficulty,
     prompt: 'Where is the light coming from?',
-    payload,
+    payload: { image: lightImage(payload), directions: 8 } satisfies DirRingPayload,
+    hint: 'Find the highlight: the lightest pixels. The lamp is on that side of the form. The cast shadow on the floor falls the other way.',
     answer,
     explain: {
       correct:

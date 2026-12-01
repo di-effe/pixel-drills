@@ -1,5 +1,5 @@
-import { generators } from '../core/registry';
-import { lightDirection } from './light-direction';
+import { generators, renderers } from '../core/registry';
+import { LIGHT_SHADED, lightDirection, renderPayload } from './light-direction';
 import { lightPickCorrect } from './light-pick-correct';
 import { shadingSpotError } from './shading-spot-error';
 
@@ -7,3 +7,6 @@ import { shadingSpotError } from './shading-spot-error';
 generators.register('light-direction', lightDirection);
 generators.register('light-pick-correct', lightPickCorrect);
 generators.register('shading-spot-error', shadingSpotError);
+
+/** Image makers the question UIs reach through `ImageRef`. */
+renderers.register(LIGHT_SHADED, renderPayload);

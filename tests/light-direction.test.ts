@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../src/core/rng';
 import { generators } from '../src/core/registry';
 import '../src/generators';
-import { renderPayload, type LightDirectionPayload } from '../src/generators/light-direction';
+import { renderPayload, type DirRingPayload, type LightDirectionPayload } from '../src/generators/light-direction';
 
 const make = (seed: number, difficulty = 5) =>
   generators.get('light-direction')(createRng(seed), { seed, difficulty }, { source: 'test' });
@@ -23,7 +23,7 @@ describe('light-direction generator', () => {
   });
   it('mirroring flips the image and the answer together', () => {
     const q = make(7);
-    const p = q.payload as LightDirectionPayload;
+    const p = (q.payload as DirRingPayload).image.params as LightDirectionPayload;
     const a = renderPayload({ ...p, mirrored: false });
     const b = renderPayload({ ...p, mirrored: true });
     expect(Array.from(a.get(2, 5).rgb)).toEqual(Array.from(b.get(29, 5).rgb));
@@ -34,6 +34,6 @@ describe('light-direction generator', () => {
     expect(seen.size).toBeGreaterThanOrEqual(1000);
   });
   it('low difficulty only uses spheres', () => {
-    for (let s = 1; s <= 50; s++) expect((make(s, 1).payload as LightDirectionPayload).form).toBe('sphere');
+    for (let s = 1; s <= 50; s++) expect(((make(s, 1).payload as DirRingPayload).image.params as LightDirectionPayload).form).toBe('sphere');
   });
 });

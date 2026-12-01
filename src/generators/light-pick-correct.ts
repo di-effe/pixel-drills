@@ -5,7 +5,8 @@ import { hsvToRgb, rgbToHex } from '../render/colour';
 import type { FormId } from '../render/forms';
 import { buildRamp } from '../render/ramp';
 import { LIGHT_NAMES, mirrorDir } from '../render/shading';
-import type { LightDirectionPayload } from './light-direction';
+import type { ImageRef } from '../render/image-ref';
+import { lightImage, type LightDirectionPayload } from './light-direction';
 
 /**
  * Generator `light-pick-correct`: "the lamp is at the top-left; which image is lit
@@ -15,7 +16,7 @@ import type { LightDirectionPayload } from './light-direction';
 
 export interface LightPickPayload {
   lamp: number;                      // lamp index the prompt names
-  options: { id: string; image: LightDirectionPayload }[];
+  options: { id: string; image: ImageRef }[];
 }
 
 const SHAPES: Record<number, FormId[]> = {
@@ -52,6 +53,7 @@ export const lightPickCorrect: Generator = (rng: Rng, params, ctx): QuestionInst
 
   const img = (dir: number, error?: 'pillow'): LightDirectionPayload =>
     ({ form, ramp, stage, shadow, dir, mirrored: false, directions: 8, error });
+  const ref = (p: LightDirectionPayload): ImageRef => lightImage(p);
   const kinds = [
     { kind: 'correct', image: img(lamp) },
     { kind: 'mirrored', image: img(wrongSide) },
@@ -59,7 +61,7 @@ export const lightPickCorrect: Generator = (rng: Rng, params, ctx): QuestionInst
     { kind: 'other', image: img(randomDir) },
   ];
   const order = rng.shuffle(kinds);
-  const options = order.map((o, i) => ({ id: String(i), image: o.image }));
+  const options = order.map((o, i) => ({ id: String(i), image: ref(o.image) }));
   const answer = String(order.findIndex((o) => o.kind === 'correct'));
 
   const name = LIGHT_NAMES[lamp]!;
@@ -81,6 +83,7 @@ export const lightPickCorrect: Generator = (rng: Rng, params, ctx): QuestionInst
     difficulty,
     prompt: `The light is at the **${name}**. Which image is lit correctly?`,
     payload: { lamp, options } satisfies LightPickPayload,
+    hint: 'Find the highlight first: it must face the lamp, and the cast shadow must fall away from it. Rule out any image whose lightest spot sits in the middle.',
     answer,
     explain: {
       correct:

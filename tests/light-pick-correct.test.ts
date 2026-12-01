@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../src/core/rng';
 import { generators } from '../src/core/registry';
 import '../src/generators';
-import { renderPayload } from '../src/generators/light-direction';
+import type { LightDirectionPayload } from '../src/generators/light-direction';
+import { renderImage } from '../src/render/image-ref';
 import type { LightPickPayload } from '../src/generators/light-pick-correct';
 
 const make = (seed: number, difficulty = 3) =>
@@ -26,9 +27,9 @@ describe('light-pick-correct generator', () => {
     for (let s = 1; s <= 100; s++) {
       const q = make(s);
       const p = q.payload as LightPickPayload;
-      const imgs = p.options.map((o) => Array.from(renderPayload(o.image).data).join(','));
+      const imgs = p.options.map((o) => Array.from(renderImage(o.image).data).join(','));
       expect(new Set(imgs).size).toBe(4);
-      const correct = p.options.find((o) => o.id === q.answer)!.image;
+      const correct = p.options.find((o) => o.id === q.answer)!.image.params as LightDirectionPayload;
       expect(correct.dir).toBe(p.lamp);
       expect(correct.error).toBeUndefined();
     }

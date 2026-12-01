@@ -5,7 +5,8 @@ import { hsvToRgb, rgbToHex } from '../render/colour';
 import type { FormId } from '../render/forms';
 import { buildRamp } from '../render/ramp';
 import { LIGHT_NAMES, type ShadingError } from '../render/shading';
-import type { LightDirectionPayload } from './light-direction';
+import type { ImageRef } from '../render/image-ref';
+import { lightImage, type LightDirectionPayload } from './light-direction';
 
 /**
  * Generator `shading-spot-error`: one shaded form, the learner names its mistake
@@ -15,7 +16,7 @@ import type { LightDirectionPayload } from './light-direction';
 export type SpotErrorId = 'none' | 'pillow' | 'castWrong' | 'mixedHighlight' | 'banding' | 'reflectedTooBright' | 'noCoreShadow';
 
 export interface SpotErrorPayload {
-  image: LightDirectionPayload;
+  image: ImageRef;
   options: { id: SpotErrorId; label: string }[];
 }
 
@@ -102,7 +103,7 @@ export const shadingSpotError: Generator = (rng: Rng, params, ctx): QuestionInst
         : DIRS_FOR[err] ?? [0, 1, 2, 3, 4, 5, 6, 7]);
   const mirrored = rng.chance(0.5);
 
-  const image: LightDirectionPayload = {
+  const look: LightDirectionPayload = {
     form, ramp, stage, shadow, dir, mirrored, directions: 8, error: RENDER_ERROR[err],
   };
   const options = rng.shuffle(errors).map((id) => ({ id, label: LABELS[id] }));
@@ -142,8 +143,9 @@ export const shadingSpotError: Generator = (rng: Rng, params, ctx): QuestionInst
     type: 'spot-error',
     difficulty,
     prompt: 'What, if anything, is wrong with the shading?',
-    payload: { image, options } satisfies SpotErrorPayload,
+    payload: { image: lightImage(look), options } satisfies SpotErrorPayload,
     answer: err,
+    hint: 'Check in turn: where is the highlight, which way does the cast shadow fall, and do the bands follow the light or just copy the outline?',
     explain: { correct: WHY[err], perOption, lessonRef: 'm05-shading/lessons/03-common-errors.md' },
     provenance: { generatorId: 'shading-spot-error', seed, params: { difficulty, errors, shapes, lowContrast } },
   };

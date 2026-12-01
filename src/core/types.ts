@@ -22,6 +22,7 @@ export interface QuestionInstance {
   prompt: string; // Markdown
   payload: unknown;
   answer: unknown;
+  hint?: string; // shown on request; using it lowers the score
   explain: Explain;
   provenance: Provenance;
 }

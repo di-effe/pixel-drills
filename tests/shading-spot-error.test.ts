@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../src/core/rng';
 import { generators } from '../src/core/registry';
 import '../src/generators';
-import { renderPayload } from '../src/generators/light-direction';
+import { lightImage, type LightDirectionPayload } from '../src/generators/light-direction';
+import { renderImage } from '../src/render/image-ref';
 import type { SpotErrorPayload } from '../src/generators/shading-spot-error';
 
 const make = (seed: number, difficulty = 5) =>
   generators.get('shading-spot-error')(createRng(seed), { seed, difficulty }, { source: 'test' });
-const px = (q: ReturnType<typeof make>) => Array.from(renderPayload((q.payload as SpotErrorPayload).image).data).join(',');
+const look = (q: ReturnType<typeof make>) => (q.payload as SpotErrorPayload).image.params as LightDirectionPayload;
+const px = (q: ReturnType<typeof make>) => Array.from(renderImage((q.payload as SpotErrorPayload).image).data).join(',');
 
 describe('shading-spot-error generator', () => {
   it('is deterministic for a fixed seed', () => {
@@ -26,9 +28,9 @@ describe('shading-spot-error generator', () => {
   it('every error actually changes the picture compared with the clean render', () => {
     for (let s = 1; s <= 300; s++) {
       const q = make(s);
-      const img = (q.payload as SpotErrorPayload).image;
+      const img = look(q);
       if (img.error === undefined) continue;
-      const clean = Array.from(renderPayload({ ...img, error: undefined }).data).join(',');
+      const clean = Array.from(renderImage(lightImage({ ...img, error: undefined })).data).join(',');
       expect(px(q), `seed ${s} error ${img.error}`).not.toBe(clean);
     }
   });
@@ -39,7 +41,7 @@ describe('shading-spot-error generator', () => {
   });
   it('produces >= 1,000 distinct outputs over 1,000 seeds', () => {
     const seen = new Set<string>();
-    for (let s = 1; s <= 1000; s++) seen.add(JSON.stringify((make(s).payload as SpotErrorPayload).image));
+    for (let s = 1; s <= 1000; s++) seen.add(JSON.stringify(look(make(s))));
     expect(seen.size).toBeGreaterThanOrEqual(1000);
   });
 });

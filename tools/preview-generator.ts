@@ -8,7 +8,8 @@ import { deflateSync } from 'node:zlib';
 import { createRng } from '../src/core/rng';
 import { generators } from '../src/core/registry';
 import '../src/generators';
-import { renderPayload, type LightDirectionPayload } from '../src/generators/light-direction';
+import { renderImage } from '../src/render/image-ref';
+import type { DirRingPayload } from '../src/generators/light-direction';
 import type { LightPickPayload } from '../src/generators/light-pick-correct';
 import type { SpotErrorPayload } from '../src/generators/shading-spot-error';
 import { PixelBuffer } from '../src/render/buffer';
@@ -47,12 +48,12 @@ export function encodePng(b: PixelBuffer): Buffer {
 }
 
 function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
-  if (id === 'light-direction') return renderPayload(q.payload as LightDirectionPayload);
-  if (id === 'shading-spot-error') return renderPayload((q.payload as SpotErrorPayload).image);
+  if (id === 'light-direction') return renderImage((q.payload as DirRingPayload).image);
+  if (id === 'shading-spot-error') return renderImage((q.payload as SpotErrorPayload).image);
   if (id === 'light-pick-correct') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;
-    const imgs = p.options.map((o) => renderPayload(o.image));
+    const imgs = p.options.map((o) => renderImage(o.image));
     const row = new PixelBuffer(imgs.length * 34, 36);
     row.fill([24, 24, 24]);
     imgs.forEach((im, i) => {
