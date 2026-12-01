@@ -3,6 +3,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 1
+  hint: "Start from the simplest solid shape with the same width and height, then think about which pixels have to go to make it round."
   figure: { renderer: lines-figure, params: { disc: 8 } }
   prompt: "How is a small pixel circle built?"
   variants:
@@ -23,6 +24,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 1
+  hint: "Fold the circle in half in your mind, both ways. What should every pixel on the edge have across each fold?"
   prompt: "Which symmetry does a clean pixel circle have?"
   options:
     - { id: a, text: "Left-right and top-bottom: every edge pixel has a partner on the other three sides", correct: true }
@@ -40,6 +42,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 2
+  hint: "Look at the corners of the shape. Do they look round, or do they still look like a box?"
   figure: { renderer: lines-figure, params: { disc: 12, exponent: 4 } }
   prompt: "This shape is symmetric, but it does not read as a circle. What is wrong?"
   options:
@@ -58,6 +61,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 2
+  hint: "A circle should look round all the way round. Look at where the edge ends in a point."
   figure: { renderer: lines-figure, params: { disc: 12, exponent: 1.55 } }
   prompt: "This shape is symmetric, but it looks like a diamond. What went wrong?"
   options:
@@ -76,6 +80,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 2
+  hint: "A clean circle looks the same when flipped. What does a lone pixel break, and which two fixes restore it?"
   figure: { renderer: lines-figure, params: { disc: 10, plus: [[2, 0]] } }
   prompt: "One pixel on this circle has no mirror partner. What should you do?"
   options:
@@ -94,6 +99,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 2
+  hint: "You want a test that needs no counting. What does a symmetric shape do when you mirror it?"
   prompt: "What is the fastest way to check that a circle is clean?"
   options:
     - { id: a, text: "Flip it horizontally and vertically and look for pixels that change", correct: true }
@@ -111,6 +117,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 2
+  hint: "A circle is the same four times over. Which approach does the least drawing and keeps the sides equal?"
   prompt: "Which method gives you a symmetric circle with the least effort?"
   options:
     - { id: a, text: "Draw one quarter, then mirror it horizontally and vertically (or turn on symmetry mode)", correct: true }
@@ -128,6 +135,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 2
+  hint: "Draw a 4-by-4 square, then trim the corners. How wide is the top row after trimming?"
   figure: { renderer: lines-figure, params: { disc: 4 } }
   prompt: "How many pixels wide is each row of this 4 px circle, from top to bottom?"
   options:
@@ -146,6 +154,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 3
+  hint: "Rows mirror each other top to bottom, so work out the top three. The middle rows run the full width."
   figure: { renderer: lines-figure, params: { disc: 6 } }
   prompt: "How many pixels wide is each row of this 6 px circle, from top to bottom?"
   options:
@@ -164,6 +173,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 3
+  hint: "The widths grow towards the middle and mirror below it. How much does each row gain on the one above?"
   figure: { renderer: lines-figure, params: { disc: 8 } }
   prompt: "How many pixels wide is each row of this 8 px circle, from top to bottom?"
   options:
@@ -182,6 +192,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 3
+  hint: "Think about where the centre sits. Which kind of width has a pixel exactly in the middle?"
   prompt: "Which diameter gives a circle with a single centre pixel?"
   options:
     - { id: a, text: "An odd diameter, such as 7", correct: true }
@@ -199,6 +210,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 3
+  hint: "Imagine doubling every pixel. What size will the steps along the edge be then?"
   prompt: "You need a 16 px circle. You have a clean 8 px one. Is doubling its pixels (2x nearest-neighbour) a good plan?"
   options:
     - { id: a, text: "No: the edge gets 2 px steps and the circle looks blocky. Redraw it at 16 px", correct: true }
@@ -216,6 +228,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 3
+  hint: "A stretched circle is still a round shape. Which rules of the circle still apply?"
   prompt: "What rules does a pixel ellipse (a stretched circle) follow?"
   options:
     - { id: a, text: "The same as a circle: symmetric on both axes, with edge steps that change in one direction", correct: true }
@@ -233,6 +246,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 4
+  hint: "Count how many pixels the corners take up in a 5 px circle compared with a 20 px one."
   prompt: "Why is a 5 px circle hard to make look round?"
   options:
     - { id: a, text: "There are so few pixels that each trimmed corner is a big part of the shape: a single pixel changes it a lot", correct: true }

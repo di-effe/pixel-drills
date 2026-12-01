@@ -3,6 +3,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 1
+  hint: "The word means basic, first building blocks. Which option lists such shapes?"
   prompt: "In this course, what are *primitives*?"
   options:
     - { id: a, text: "Simple building-block shapes such as circles, rectangles and triangles", correct: true }
@@ -20,6 +21,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 1
+  hint: "Split a tree into the leafy part and the part that holds it up. Which shapes match?"
   prompt: "Which primitives build a simple tree?"
   options:
     - { id: a, text: "A circle for the crown and a thin rectangle for the trunk", correct: true }
@@ -37,6 +39,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 1
+  hint: "Break a house into its walls and its roof. Which simple shapes match each?"
   prompt: "Which primitives build a simple house, seen from the front?"
   options:
     - { id: a, text: "A rectangle for the walls and a triangle for the roof", correct: true }
@@ -54,6 +57,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 2
+  hint: "Think about stability: which ball must carry the other two?"
   prompt: "A snowman is three circles. How should their sizes be arranged?"
   options:
     - { id: a, text: "Largest at the bottom, shrinking toward the head", correct: true }
@@ -71,6 +75,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 2
+  hint: "Which shapes define the object's overall form, and which only refine it?"
   prompt: "In what order should you place the shapes of a new object?"
   options:
     - { id: a, text: "Largest shapes first, smaller ones after", correct: true }
@@ -88,6 +93,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 3
+  hint: "Consider what curved against straight edges does to how interesting a shape is."
   prompt: "Why mix circles, rectangles and triangles in one object instead of using only one kind?"
   options:
     - { id: a, text: "Contrast between curved and straight edges makes the shape more interesting and easier to read", correct: true }
@@ -105,6 +111,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 1
+  hint: "Imagine the object as a cut-out: what is left when all the inside detail is gone?"
   prompt: "What is a *silhouette*?"
   options:
     - { id: a, text: "The outer shape of an object filled with one flat colour", correct: true }
@@ -122,6 +129,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 1
+  hint: "You want to remove everything except the outline. What can you do to the sprite to see only that?"
   prompt: "How can you test whether a sprite has a strong silhouette?"
   options:
     - { id: a, text: "Fill it with one flat colour and see whether you can still tell what it is", correct: true }
@@ -139,6 +147,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 2
+  hint: "Think about how small the sprite is on screen. What does the eye register first, shape or detail?"
   prompt: "Why design the silhouette before the details?"
   options:
     - { id: a, text: "At game sizes the shape is read first and often only, so detail cannot rescue an unclear shape", correct: true }
@@ -156,6 +165,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 2
+  hint: "A silhouette is only the outer edge. Does a colour change inside it alter that edge?"
   prompt: "A character wears a bright red scarf on a red-brown torso. Does it help the silhouette?"
   options:
     - { id: a, text: "No: the colour inside the shape does not change its outer edge. A scarf only counts if it sticks out of the outline", correct: true }
@@ -173,6 +183,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 3
+  hint: "In a flat silhouette the arm and the body become one blob. What separates two shapes?"
   prompt: "A character's arm hangs against its body, and in a flat silhouette the arm disappears into the torso. What is the usual fix?"
   options:
     - { id: a, text: "Leave a gap of background between the arm and the body, or pose the arm away from the body", correct: true }
@@ -190,6 +201,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 3
+  hint: "Think about what a player recognises first in a fast game, and about colour-blind players."
   prompt: "Two enemies in your game have almost the same silhouette but different colours. What is the problem?"
   options:
     - { id: a, text: "Players tell enemies apart by shape first, so they will confuse them, especially for colour-blind players or when the sprites are small", correct: true }
@@ -207,6 +219,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 3
+  hint: "At 16 pixels a small feature disappears. What does real-life proportion have to give way to?"
   prompt: "At 16×16 a character's pointed hat barely shows above the head. What helps most?"
   options:
     - { id: a, text: "Exaggerate it: make the hat taller and the tip clearer than in real life", correct: true }
@@ -224,6 +237,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 2
+  hint: "Think about the size at which the player actually sees the sprite, and about the size you draw it at."
   prompt: "At which zoom should you judge a silhouette?"
   options:
     - { id: a, text: "At 1×, the size the player sees, as well as zoomed in", correct: true }

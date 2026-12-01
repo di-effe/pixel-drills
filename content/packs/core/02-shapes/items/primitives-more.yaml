@@ -3,6 +3,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 1
+  hint: "Break it into a rounded top and a straight stem. Which two simple shapes match?"
   prompt: "Which primitives build a simple mushroom?"
   variants:
     - prompt: "A mushroom is drawn from two primitives. Which pair?"
@@ -22,6 +23,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 2
+  hint: "Break a key into a round part you hold, a long part, and the notches. Which plan has all three?"
   prompt: "You plan a key icon from primitives. Which plan works best?"
   options:
     - { id: a, text: "A ring for the bow, a long thin rectangle for the shaft, two small rectangles for the teeth", correct: true }
@@ -39,6 +41,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 2
+  hint: "Shapes are cheap to change before details exist. When would changing proportions cost least?"
   prompt: "Your sprite's body is the right shape, but the head is too small. When should you fix the proportions?"
   options:
     - { id: a, text: "Now, while the shapes are still simple primitives", correct: true }
@@ -56,6 +59,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 2
+  hint: "Picture three identical circles stacked. What is missing that makes a picture interesting?"
   prompt: "A tree is built from three circles of exactly the same size. What is the main weakness?"
   options:
     - { id: a, text: "It is bland: equal sizes give no rhythm or focus", correct: true }
@@ -73,6 +77,7 @@
   type: mcq
   skills: [shapes.primitives]
   difficulty: 3
+  hint: "Think about what a point does to the eye, compared with a smooth curve."
   prompt: "What does a triangle primitive usually add to an object, compared with a circle?"
   options:
     - { id: a, text: "A sense of direction and a sharp, energetic edge", correct: true }
@@ -90,6 +95,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 2
+  hint: "A stretched circle is still round. Which rule from the circle must still hold?"
   figure: { renderer: lines-figure, params: { art: ["..xxxxxx..", ".xxxxxxxx.", "xxxxxxxxxx", "xxxxxxxxxx", ".xxxxxxxx.", "..xxxxxx.."] } }
   prompt: "This ellipse is symmetric left-right and top-bottom. Which property must still hold?"
   options:
@@ -108,6 +114,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 3
+  hint: "Pixels cannot be half-pixels. What happens when an editor stretches by a fraction?"
   prompt: "You stretch a clean 10 px circle to 10 × 16 with a non-integer resize in your editor. What usually goes wrong?"
   options:
     - { id: a, text: "Uneven steps and blurry or doubled rows: it must be redrawn pixel by pixel", correct: true }
@@ -125,6 +132,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 3
+  hint: "You need one pixel in the exact middle. Which diameters leave a single middle pixel?"
   prompt: "You need a circle that is centred exactly on one pixel, for example a gem on a pixel grid. Which diameters allow that?"
   options:
     - { id: a, text: "Odd diameters: 5, 7, 9 and so on", correct: true }
@@ -142,6 +150,7 @@
   type: mcq
   skills: [shapes.primitives, shapes.silhouette]
   difficulty: 3
+  hint: "A dull silhouette often has parts of similar size. What does variety in size add?"
   prompt: "A character's silhouette feels dull. Which change to the primitives most improves it?"
   options:
     - { id: a, text: "Make one shape clearly larger, one medium and one small, instead of all similar", correct: true }
@@ -159,6 +168,7 @@
   type: mcq
   skills: [shapes.silhouette]
   difficulty: 3
+  hint: "It is not the object. Think about the spaces between and around its parts."
   prompt: "In a silhouette, what is *negative space*?"
   options:
     - { id: a, text: "The empty gaps around and between parts, such as between an arm and the body", correct: true }
@@ -176,6 +186,7 @@
   type: mcq
   skills: [shapes.silhouette, shapes.primitives]
   difficulty: 2
+  hint: "With so few shapes you must keep only what makes the object recognisable. What do you cut first?"
   prompt: "At 8×8, you can afford about three primitives. How do you choose them?"
   options:
     - { id: a, text: "Keep the ones that define the object and drop the rest", correct: true }
@@ -193,6 +204,7 @@
   type: mcq
   skills: [shapes.circles]
   difficulty: 1
+  hint: "Compare a 5 px circle with the 5-by-5 square it grew from. Which pixels are missing?"
   prompt: "This {size} px circle started as a square. What was done to the square?"
   slots: { size: ["5"] }
   figure: { renderer: lines-figure, params: { art: [".xxx.", "xxxxx", "xxxxx", "xxxxx", ".xxx."] } }
