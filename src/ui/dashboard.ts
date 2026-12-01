@@ -1,7 +1,7 @@
-import { bundledModules } from '../core/content-bundle';
+import { bundledExercises, bundledModules } from '../core/content-bundle';
 import type { Progress } from '../core/progress';
 import { allSources } from '../session/sources';
-import { dueCount, moduleMap, type ModuleRow } from './dashboard-model';
+import { dueCount, isNewLearner, moduleMap, type ModuleRow } from './dashboard-model';
 import { attemptStore } from '../exercises/attempts';
 import { el } from './dom';
 
@@ -23,7 +23,7 @@ export function mountHome(host: HTMLElement, progress: Progress): void {
   }).catch(() => { /* storage unavailable: no portfolio section */ });
 
   host.append(
-    el('p', {}, 'Train your eye for pixel art with short drills. Every answer comes with the theory behind it.'),
+    welcome(mods, isNewLearner(progress)),
     el('div', { class: 'today' },
       el('a', { class: 'next-btn linkbtn', href: '#/session/10' }, "Start today's session (10 questions)"),
       el('span', { class: 'sizes' }, ' or ', el('a', { href: '#/session/5' }, '5'), ' · ', el('a', { href: '#/session/20' }, '20')),
@@ -35,6 +35,33 @@ export function mountHome(host: HTMLElement, progress: Progress): void {
     ...rows.map((r) => moduleCard(r, bossOf.get(r.id), progress.bosses[r.id])),
     portfolio,
     el('p', {}, 'Or pick a topic yourself in ', el('a', { href: '#/practice' }, 'Practice'), '. ', el('a', { href: '#/settings' }, 'Settings'), ' has export and import.'));
+}
+
+/** The first module that has lessons, with its first lesson and first non-boss exercise: the suggested starting point. */
+function welcome(mods: ReturnType<typeof bundledModules>, isNew: boolean): HTMLElement {
+  const first = [...mods].sort((a, b) => a.def.order - b.def.order).find((m) => m.def.lessons.length);
+  const lesson = first ? `#/lesson/${first.def.id}/${first.def.lessons[0]}` : '#/practice';
+  const exercise = first ? bundledExercises().filter((e) => e.moduleId === first.def.id && !e.exercise.id.startsWith('boss'))
+    .sort((a, b) => (a.exercise.order ?? 99) - (b.exercise.order ?? 99))[0] : undefined;
+  const body = [
+    el('p', {}, 'Pixel Drills trains your eye for pixel art with short drills. Every answer, right or wrong, comes with the theory behind it. You draw in a pixel art editor (or the built-in one); the app checks what code can measure.'),
+    el('h3', {}, 'What you can do here'),
+    el('ul', {},
+      el('li', {}, el('a', { href: '#/practice' }, 'Practice'), ': pick a topic and drill it as long as you like. Nothing is recorded, so it is the safe place to start.'),
+      el('li', {}, el('a', { href: '#/exercises' }, 'Exercises'), ': drawing assignments with a checklist. Draw in the built-in editor or in Aseprite, and the app checks the result.'),
+      el('li', {}, 'Daily session (below): a mixed set of questions picked by spaced repetition. It counts towards your progress.'),
+      el('li', {}, 'Module map (below): your mastery per skill, and a boss check for each module.')),
+    el('h3', {}, 'Suggested start'),
+    el('ol', {},
+      el('li', {}, 'Read the first lesson', first ? ` (${first.def.title})` : '', ': ', el('a', { href: lesson }, 'open it'), '.'),
+      el('li', {}, 'Try a few questions in ', el('a', { href: '#/practice' }, 'Practice'), '.'),
+      el('li', {}, exercise ? el('span', {}, 'Do your first exercise: ', el('a', { href: `#/exercise/${exercise.exercise.id}` }, exercise.exercise.title), '.') : 'Try an exercise.'),
+      el('li', {}, 'Then start your first session.')),
+    el('p', { class: 'note' }, 'Early version: expect rough edges. Your progress is stored in this browser; Settings has export and import.'),
+  ];
+  const d = el('details', { class: 'welcome today' }, el('summary', {}, isNew ? 'Welcome to Pixel Drills' : 'How Pixel Drills works'), ...body);
+  if (isNew) d.setAttribute('open', '');
+  return d;
 }
 
 function moduleCard(row: ModuleRow, boss?: { minScore: number }, record?: { best: number; passedAt?: string }): HTMLElement {

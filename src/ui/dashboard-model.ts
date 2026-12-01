@@ -56,3 +56,7 @@ export function resetModule(progress: Progress, skillIds: string[]): Progress {
   for (const id of skillIds) delete skills[id];
   return { ...progress, skills };
 }
+
+/** True until the learner has answered anything or tried a boss: Home then shows the welcome and a suggested start. */
+export const isNewLearner = (p: Progress): boolean =>
+  Object.values(p.skills).every((k) => k.answers === 0) && Object.keys(p.bosses).length === 0 && p.streak.count === 0;

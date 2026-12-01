@@ -478,6 +478,7 @@ values. Show the setup, never the answer (no marks that give it away).
 ```yaml
 id: shade-three-forms
 title: Shade a sphere, a cube and a cylinder
+order: 2                       # optional: rank in the module (1 = start here, used by the Home page)
 skills: [shading.forms, shading.light-direction]
 canvas: { w: 64, h: 24 }
 palette: content/palettes/drills-ramps.yaml#red   # or "any, max 6 colours"

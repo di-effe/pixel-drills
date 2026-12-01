@@ -155,3 +155,15 @@ describe('dashboard model', () => {
     expect(Object.keys(p.skills)).toHaveLength(2); // input untouched
   });
 });
+
+describe('isNewLearner', () => {
+  it('is true for empty progress, false after answers, a boss attempt or a streak', async () => {
+    const { isNewLearner } = await import('../src/ui/dashboard-model');
+    const p = emptyProgress();
+    expect(isNewLearner(p)).toBe(true);
+    const answered = { ...p, skills: { 'lines.ratios': { ...newSkill(), answers: 3 } } };
+    expect(isNewLearner(answered)).toBe(false);
+    expect(isNewLearner({ ...p, bosses: { m01: { best: 0.5 } } })).toBe(false);
+    expect(isNewLearner({ ...p, streak: { count: 1 } })).toBe(false);
+  });
+});

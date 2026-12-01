@@ -94,6 +94,8 @@ export type ModuleDef = z.infer<typeof ModuleSchema>;
 export const ExerciseSchema = z.object({
   id,
   title: z.string(),
+  /** Optional rank inside the module (1 = start here). Home suggests the lowest-ranked non-boss exercise. */
+  order: z.number().int().positive().optional(),
   skills: z.array(z.string()).min(1),
   canvas: z.object({ w: z.number().int().positive(), h: z.number().int().positive() }),
   palette: z.string().optional(),
