@@ -1,5 +1,6 @@
 import { questionTypes, type QuestionUi, type QuestionView } from '../core/registry';
 import type { QuestionInstance } from '../core/types';
+import { debug } from './debug';
 import { el, inline } from './dom';
 import { zoom } from './zoom-state';
 
@@ -17,8 +18,6 @@ export interface RunOptions {
   /** Abort when the view goes away: listeners are removed and the promise never settles. */
   signal?: AbortSignal;
 }
-
-const debugOn = (): boolean => new URLSearchParams(location.search).has('debug');
 
 /**
  * Shows one question: prompt, the type's own UI, hint (H), zoom toggle (Z), then a feedback panel
@@ -86,7 +85,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       if (q.explain.lessonRef) {
         lines.push(el('p', {}, el('a', { class: 'theory-link', href: `#/lesson/${q.explain.lessonRef}` }, 'Show me the theory')));
       }
-      if (debugOn()) {
+      if (debug.on) {
         lines.push(el('pre', { class: 'debug' }, `${q.id}\n${JSON.stringify(q.provenance)}`));
       }
       feedback.className = `feedback ${correct ? 'is-right' : 'is-wrong'}`;

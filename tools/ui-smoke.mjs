@@ -65,5 +65,11 @@ for (let i = 0; i < 5; i++) {
 }
 await shot('session-2-summary');
 results.session = { types, summary: await ev(`document.querySelector('.summary')?.innerText?.slice(0,300)`) };
+// Home dashboard and settings, now that the session above has left some progress behind.
+await ev(`location.hash = '#/'`); await sleep(600);
+await shot('home');
+results.home = await ev(`document.querySelector('.stats')?.innerText`);
+await ev(`location.hash = '#/settings'`); await sleep(600);
+await shot('settings');
 console.log(JSON.stringify(results, null, 1)); console.log('ERRORS:', errors);
 ws.close(); process.exit(0);

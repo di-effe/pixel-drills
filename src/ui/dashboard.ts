@@ -1,0 +1,41 @@
+import { bundledModules } from '../core/content-bundle';
+import type { Progress } from '../core/progress';
+import { allSources } from '../session/sources';
+import { dueCount, moduleMap, type ModuleRow } from './dashboard-model';
+import { el } from './dom';
+
+export function mountHome(host: HTMLElement, progress: Progress): void {
+  const mods = bundledModules();
+  const contentSkills = new Set(allSources().flatMap((s) => s.skills));
+  const rows = moduleMap(mods.map((m) => ({ id: m.def.id, title: m.def.title, order: m.def.order, skills: m.def.skills })), contentSkills, progress, new Date());
+  const due = dueCount(rows);
+  const streak = progress.streak.count;
+
+  host.append(
+    el('p', {}, 'Train your eye for pixel art with short drills. Every answer comes with the theory behind it.'),
+    el('div', { class: 'today' },
+      el('a', { class: 'next-btn linkbtn', href: '#/session/10' }, "Start today's session (10 questions)"),
+      el('span', { class: 'sizes' }, ' or ', el('a', { href: '#/session/5' }, '5'), ' · ', el('a', { href: '#/session/20' }, '20')),
+      el('p', { class: 'stats' },
+        el('span', {}, `🔥 Streak: ${streak} day${streak === 1 ? '' : 's'}`), ' · ',
+        el('span', {}, due ? `${due} skill${due === 1 ? '' : 's'} due for review` : 'Nothing due, sessions will mix new and older skills'))),
+    el('h2', {}, 'Module map'),
+    el('p', { class: 'note' }, 'Each box is one skill; the number is your mastery (0 to 100). ★ mastered, ⏰ review due, – no drills yet.'),
+    ...rows.map(moduleCard),
+    el('p', {}, 'Or pick a topic yourself in ', el('a', { href: '#/practice' }, 'Practice'), '. ', el('a', { href: '#/settings' }, 'Settings'), ' has export and import.'));
+}
+
+function moduleCard(row: ModuleRow): HTMLElement {
+  const pct = row.mastery === undefined ? 'no drills yet' : `${Math.round(row.mastery * 100)}% mastery`;
+  return el('section', { class: 'module-card', 'aria-label': row.title },
+    el('h3', {}, row.title, el('span', { class: 'mod-pct' }, ` ${pct}`)),
+    el('div', { class: 'heat-strip' }, ...row.skills.map((s) => {
+      const label = !s.hasContent ? 'no drills yet' : `${Math.round(s.mastery * 100)}%${s.mastered ? ', mastered' : ''}${s.status === 'due' ? ', review due' : ''}${s.status === 'new' ? ', not started' : ''}`;
+      return el('span', {
+        class: `heat${s.hasContent ? '' : ' empty'}${s.mastered ? ' mastered' : ''}`,
+        style: `--m:${s.mastery.toFixed(2)}`,
+        title: `${s.title}: ${label}`,
+        role: 'img', 'aria-label': `${s.title}: ${label}`,
+      }, s.hasContent ? String(Math.round(s.mastery * 100)) : '–', s.mastered ? '★' : s.status === 'due' ? '⏰' : '');
+    })));
+}

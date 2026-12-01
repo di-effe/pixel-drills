@@ -15,7 +15,7 @@ export const ProgressSchema = z.object({
   streak: z.object({ count: z.number().int(), lastDay: z.string().optional() }),
   settings: z.object({
     defaultZoom: z.enum(['1x', 'large']),
-    theme: z.enum(['dark', 'light']),
+    theme: z.enum(['auto', 'dark', 'light']),
     debug: z.boolean(),
   }),
 });
@@ -26,7 +26,7 @@ export const emptyProgress = (): Progress => ({
   skills: {},
   seen: {},
   streak: { count: 0 },
-  settings: { defaultZoom: 'large', theme: 'dark', debug: false },
+  settings: { defaultZoom: 'large', theme: 'auto', debug: false },
 });
 
 const KEY = 'pixel-drills:progress';

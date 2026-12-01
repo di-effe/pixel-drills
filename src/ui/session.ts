@@ -5,6 +5,7 @@ import { planScheduled, type ModuleInfo } from '../session/plan';
 import { summarise, type Result } from '../session/score';
 import { allSources } from '../session/sources';
 import { recordSession } from '../srs/record';
+import { debug } from './debug';
 import { el } from './dom';
 import { runQuestion } from './question-runner';
 
@@ -13,8 +14,6 @@ export interface SessionDeps {
   /** Persist the new progress (the app keeps it in memory and localStorage). */
   save(p: Progress): void;
 }
-
-const debugOn = (): boolean => new URLSearchParams(location.search).has('debug');
 
 /** A scheduled session of n questions (due reviews, current module, older skills), saved to progress at the end. */
 export function mountSession(host: HTMLElement, n: number, restart: () => void, deps: SessionDeps): () => void {
@@ -32,7 +31,7 @@ export function mountSession(host: HTMLElement, n: number, restart: () => void, 
       const p = plan[i]!;
       const q = p.source.make(p.seed, p.difficulty);
       const out = await runQuestion(stage, q, {
-        progressLabel: `Question ${i + 1} of ${plan.length}${debugOn() ? ` [${p.reason}: ${p.skill}, seed ${sessionSeed}]` : ''}`,
+        progressLabel: `Question ${i + 1} of ${plan.length}${debug.on ? ` [${p.reason}: ${p.skill}, seed ${sessionSeed}]` : ''}`,
         nextLabel: i === plan.length - 1 ? 'Finish (Enter)' : 'Next (Enter)',
         signal: ctl.signal,
       });

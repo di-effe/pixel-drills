@@ -117,3 +117,41 @@ describe('streak', () => {
     expect(r.success && r.data.skills.a!.run).toBe(0);
   });
 });
+
+import { dueCount, moduleMap, resetModule } from '../src/ui/dashboard-model';
+
+describe('dashboard model', () => {
+  const modules = [
+    { id: 'b', title: 'B', order: 2, skills: [{ id: 'b.one', title: 'B one' }] },
+    { id: 'a', title: 'A', order: 1, skills: [{ id: 'a.one', title: 'A one' }, { id: 'a.two', title: 'A two' }, { id: 'a.none', title: 'No drills' }] },
+  ];
+  const content = new Set(['a.one', 'a.two', 'b.one']);
+  const strong = { ...newSkill(), mastery: 0.9, answers: 25, sessions: ['1', '2', '3'], due: '2027-01-01T00:00:00.000Z' };
+  const weak = { ...newSkill(), mastery: 0.3, answers: 4, sessions: ['1'], due: '2026-11-01T00:00:00.000Z' };
+  const progress = { ...emptyProgress(), skills: { 'a.one': strong, 'a.two': weak } };
+  const rows = moduleMap(modules, content, progress, NOW);
+
+  it('orders modules, averages only skills with content, counts mastered', () => {
+    expect(rows.map((r) => r.id)).toEqual(['a', 'b']);
+    expect(rows[0]!.mastery).toBeCloseTo(0.6);
+    expect(rows[0]!.mastered).toBe(1);
+    expect(rows[1]!.mastery).toBe(0);
+    expect(rows[0]!.skills.find((s) => s.id === 'a.none')!.hasContent).toBe(false);
+  });
+  it('a module with no content has no mastery number', () => {
+    expect(moduleMap([{ id: 'x', title: 'X', order: 1, skills: [{ id: 'x.k', title: 'k' }] }], new Set(), emptyProgress(), NOW)[0]!.mastery).toBeUndefined();
+  });
+  it('reports statuses and the due count', () => {
+    const cells = Object.fromEntries(rows.flatMap((r) => r.skills).map((s) => [s.id, s.status]));
+    expect(cells).toEqual({ 'a.one': 'waiting', 'a.two': 'due', 'a.none': 'new', 'b.one': 'new' });
+    expect(dueCount(rows)).toBe(1);
+  });
+  it('resetModule drops only that module\'s skills and keeps streak and seen', () => {
+    const p = { ...progress, streak: { count: 4, lastDay: '2026-12-01' }, seen: { 'x:y:1': '2026-12-01T00:00:00.000Z' } };
+    const out = resetModule(p, ['a.one']);
+    expect(Object.keys(out.skills)).toEqual(['a.two']);
+    expect(out.streak).toEqual(p.streak);
+    expect(out.seen).toEqual(p.seen);
+    expect(Object.keys(p.skills)).toHaveLength(2); // input untouched
+  });
+});
