@@ -185,7 +185,7 @@
   skills: [chars.silhouette]
   difficulty: 1
   hint: "Fill a character with one flat colour. What remains?"
-  prompt: "What is a silhouette?"
+  prompt: "In character design, what is a silhouette?"
   options:
     - { id: a, text: "The outline of a character filled with a single colour", correct: true }
     - { id: b, text: "The shadow on the ground" }
