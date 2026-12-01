@@ -9,7 +9,7 @@ import type { FormId } from '../render/forms';
  * own renderer, and small 16x16 icons for the three ways to use the app and for every module.
  */
 
-// --- hero: three lit forms from the course's own renderer, on a transparent background
+// --- hero: three lit forms from the course's own renderer (3 tones each), on a transparent background
 const HERO: { form: FormId; hue: number; shift: number }[] = [
   { form: 'cube', hue: 215, shift: -12 }, { form: 'sphere', hue: 10, shift: 14 }, { form: 'cone', hue: 245, shift: -12 },
 ];
@@ -18,8 +18,11 @@ const STAGE: RGB = [1, 2, 3], SHADOW: RGB = [4, 5, 6]; // marker colours, turned
 /** The forms in one row, drawn at integer `scale` straight onto the page (no background box). */
 export function heroForms(scale: number): HTMLCanvasElement {
   const parts = HERO.map(({ form, hue, shift }) => {
+    // Three tones only: dark, mid, light. The renderer wants 6 ramp slots (outline, core, shadow, mid, light, highlight):
+    // outline and both shadow slots share the dark tone, the two light slots share the light tone.
     const base = hsvToRgb([hue, 0.5, 0.86]);
-    const ramp = buildRamp({ base, steps: 6, hueShift: shift }).map((c) => rgbToHex(c));
+    const [dark, mid, light] = buildRamp({ base, steps: 3, hueShift: shift, valueRange: [0.5, 0.98] }).map((c) => rgbToHex(c)) as [string, string, string];
+    const ramp = [dark, dark, dark, mid, light, light];
     const p: LightDirectionPayload = { form, ramp, stage: rgbToHex(STAGE), shadow: rgbToHex(SHADOW), dir: 7, mirrored: false, directions: 8 };
     return renderPayload(p);
   });
