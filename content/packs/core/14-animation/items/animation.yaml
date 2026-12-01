@@ -4,6 +4,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 1
+  hint: "Pixel art animation does not need film speeds. Roughly how many drawings per second?"
   prompt: "What frame rate is typical for pixel art game animations?"
   options:
     - { id: a, text: "About 8 to 12 frames per second", correct: true }
@@ -21,6 +22,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 1
+  hint: "It already reads well. Is there a reason to add more drawings?"
   prompt: "A walk cycle already reads well at 6 frames. What should you do?"
   options:
     - { id: a, text: "Leave it, more frames are not needed", correct: true }
@@ -38,6 +40,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 1
+  hint: "To make a pose stand out you give it more time. How?"
   prompt: "How do you emphasise a pose in a short animation?"
   options:
     - { id: a, text: "Hold the frame a little longer", correct: true }
@@ -55,6 +58,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 2
+  hint: "Heavy things take time to start and stop. What does that do to the frames in the fast part?"
   prompt: "How do you make something look heavy?"
   options:
     - { id: a, text: "Slow starts and stops, with fewer frames in the fast part of the move", correct: true }
@@ -72,6 +76,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 2
+  hint: "A feather is not pulled down like a rock. How should its fall look compared with the rock's?"
   prompt: "How should a light feather move compared with a heavy rock?"
   options:
     - { id: a, text: "Slower falling, with gentle easing and a drifting path", correct: true }
@@ -89,6 +94,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 1
+  hint: "Spacing is about distance between frames. Between which two things?"
   prompt: "What is spacing in animation?"
   options:
     - { id: a, text: "The distance an object moves between two frames", correct: true }
@@ -106,6 +112,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 2
+  hint: "A thrown ball slows down at the top. What happens to the distance between frames there?"
   prompt: "A ball is thrown up. Where in the path are the frames closest together?"
   options:
     - { id: a, text: "Near the top, where the ball is slowest", correct: true }
@@ -123,6 +130,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 2
+  hint: "A bouncing ball is fastest near the ground. What does that mean for the gaps between frames there?"
   prompt: "Where are the frames furthest apart in a bounce?"
   options:
     - { id: a, text: "Near the ground, where the ball is fastest", correct: true }
@@ -140,6 +148,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 2
+  hint: "Equal steps every frame. What kind of thing moves like that?"
   prompt: "An object moves exactly the same distance every frame. How does it look?"
   options:
     - { id: a, text: "Mechanical, like a lift or a machine", correct: true }
@@ -157,6 +166,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 2
+  hint: "Nothing in nature moves in a straight line while thrown. What path do the frames make?"
   prompt: "What path does a thrown ball follow across frames?"
   options:
     - { id: a, text: "A smooth curve (an arc)", correct: true }
@@ -174,6 +184,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 3
+  hint: "A swinging arm pivots at the shoulder. What path does the hand follow?"
   prompt: "A character swings an arm. What should the hand's path through the frames look like?"
   options:
     - { id: a, text: "A smooth arc", correct: true }
@@ -191,6 +202,7 @@
   type: mcq
   skills: [anim.timing]
   difficulty: 2
+  hint: "Onion skin helps you see where you are in the motion. What does it show?"
   prompt: "What does the onion skin tool show?"
   options:
     - { id: a, text: "The previous and next frames as faint copies", correct: true }
@@ -208,6 +220,7 @@
   type: mcq
   skills: [anim.principles]
   difficulty: 2
+  hint: "A ball changes shape in the air and on impact. What does that show about it?"
   prompt: "What does squash and stretch do to a bouncing ball?"
   options:
     - { id: a, text: "It flattens at the contact and stretches in the air, to show weight and speed", correct: true }
@@ -225,6 +238,7 @@
   type: mcq
   skills: [anim.principles]
   difficulty: 3
+  hint: "On an 8x8 sprite there is little to squash. How much is enough?"
   prompt: "At 8x8 how much squash do you use?"
   options:
     - { id: a, text: "A single pixel is enough", correct: true }
@@ -242,6 +256,7 @@
   type: mcq
   skills: [anim.principles]
   difficulty: 1
+  hint: "Before a jump you crouch. What is that small move called?"
   prompt: "What is anticipation?"
   options:
     - { id: a, text: "A small move in the opposite direction before the main action", correct: true }
@@ -259,6 +274,7 @@
   type: mcq
   skills: [anim.principles]
   difficulty: 2
+  hint: "After the main action stops, some parts keep going: hair, a cape. What is that called?"
   prompt: "What is follow-through?"
   options:
     - { id: a, text: "Parts of the body, or loose items, that keep moving after the main action stops", correct: true }
@@ -276,6 +292,7 @@
   type: mcq
   skills: [anim.cycles]
   difficulty: 2
+  hint: "A loop joins its end to its start. What must the last frame do, and what must it not do?"
   prompt: "What must the last frame of a looping cycle do?"
   options:
     - { id: a, text: "Lead into the first frame without repeating it", correct: true }
@@ -293,6 +310,7 @@
   type: mcq
   skills: [anim.cycles]
   difficulty: 2
+  hint: "If the last frame is the same as the first one, how long is that pose seen?"
   prompt: "Why does repeating the first frame at the end of a cycle look wrong?"
   options:
     - { id: a, text: "The pose is held twice as long, which shows as a pause", correct: true }
@@ -310,6 +328,7 @@
   type: mcq
   skills: [anim.cycles]
   difficulty: 3
+  hint: "A loop's problem is at the join. How do you watch for it, and at what size?"
   prompt: "How do you check a loop?"
   options:
     - { id: a, text: "Play it on repeat at 1x and watch the join", correct: true }
@@ -327,6 +346,7 @@
   type: mcq
   skills: [anim.idle]
   difficulty: 1
+  hint: "An idle is small and subtle. How many drawings does it often need?"
   prompt: "How many frames does a simple idle animation often have?"
   options:
     - { id: a, text: "2 to 4", correct: true }
@@ -344,6 +364,7 @@
   type: mcq
   skills: [anim.idle]
   difficulty: 2
+  hint: "At 16x16, an idle is a hint of life, not a dance. How far does the body move?"
   prompt: "How far should the body move in an idle at 16x16?"
   options:
     - { id: a, text: "One or two pixels", correct: true }
@@ -361,6 +382,7 @@
   type: mcq
   skills: [anim.idle]
   difficulty: 2
+  hint: "In a breath, the chest leads. What follows it?"
   prompt: "Which parts move first in a breathing idle?"
   options:
     - { id: a, text: "The chest and the shoulders, then the head slightly later", correct: true }
@@ -378,6 +400,7 @@
   type: mcq
   skills: [anim.walk-run]
   difficulty: 2
+  hint: "A walk has four key poses. Name them in the order they happen."
   prompt: "Which key poses does a basic walk cycle have?"
   options:
     - { id: a, text: "Contact, down, passing and up", correct: true }
@@ -395,6 +418,7 @@
   type: mcq
   skills: [anim.walk-run]
   difficulty: 2
+  hint: "At contact the foot meets the ground. Which foot, and how are the legs?"
   prompt: "What happens at the contact pose?"
   options:
     - { id: a, text: "The front heel touches the ground and the legs are spread wide", correct: true }
@@ -412,6 +436,7 @@
   type: mcq
   skills: [anim.walk-run]
   difficulty: 3
+  hint: "At the passing pose one leg swings past the other. What are the legs doing, and how high is the body?"
   prompt: "What happens at the passing pose?"
   options:
     - { id: a, text: "The legs cross under the body, the body is a little higher than at the down pose", correct: true }
@@ -429,6 +454,7 @@
   type: mcq
   skills: [anim.walk-run]
   difficulty: 3
+  hint: "When you walk, your head moves up and down a little. By how much, in pixels?"
   prompt: "What does the head do during a walk?"
   options:
     - { id: a, text: "It bobs up and down by about one pixel", correct: true }
@@ -446,6 +472,7 @@
   type: mcq
   skills: [anim.walk-run]
   difficulty: 3
+  hint: "A walk always has one foot on the ground. What changes in a run?"
   prompt: "What is the main difference between a run and a walk?"
   options:
     - { id: a, text: "There are moments when both feet are in the air", correct: true }
@@ -463,6 +490,7 @@
   type: mcq
   skills: [anim.attack]
   difficulty: 1
+  hint: "An attack is a wind-up, a hit and what comes after. Name the three."
   prompt: "What are the three parts of an attack animation?"
   options:
     - { id: a, text: "Anticipation, strike and recovery", correct: true }
@@ -480,6 +508,7 @@
   type: mcq
   skills: [anim.attack]
   difficulty: 2
+  hint: "The hit is the fastest part. How long is it?"
   prompt: "How long should the strike be?"
   options:
     - { id: a, text: "Very short: one or two frames", correct: true }
@@ -497,6 +526,7 @@
   type: mcq
   skills: [anim.attack]
   difficulty: 2
+  hint: "Why would the player need time after the strike?"
   prompt: "Why is the recovery usually slower than the strike?"
   options:
     - { id: a, text: "It lets the player see the end of the attack and react", correct: true }
@@ -514,6 +544,7 @@
   type: mcq
   skills: [anim.smears]
   difficulty: 1
+  hint: "A smear is for something very fast. What does it do to a moving part?"
   prompt: "What is a smear frame?"
   options:
     - { id: a, text: "A frame that stretches a fast-moving part across its path", correct: true }
@@ -531,6 +562,7 @@
   type: mcq
   skills: [anim.smears]
   difficulty: 2
+  hint: "A smear is brief. How many frames does a slash use?"
   prompt: "How many smear frames does a slash usually need?"
   options:
     - { id: a, text: "One or two", correct: true }
@@ -548,6 +580,7 @@
   type: mcq
   skills: [anim.smears]
   difficulty: 3
+  hint: "A smear is part of the object moving. Which colours should it take?"
   prompt: "What colour should a smear have?"
   options:
     - { id: a, text: "The colours of the object, with the highlights stretched", correct: true }
@@ -565,6 +598,7 @@
   type: mcq
   skills: [anim.subpixel]
   difficulty: 2
+  hint: "Sub-pixel means less than a pixel. How can a shape move less than a pixel?"
   prompt: "What is sub-pixel animation?"
   options:
     - { id: a, text: "Moving a shape by less than a pixel by changing the colour of its edge pixels", correct: true }
@@ -582,6 +616,7 @@
   type: mcq
   skills: [anim.subpixel]
   difficulty: 3
+  hint: "Sub-pixel animation works with soft shading. What kind of motion suits it?"
   prompt: "When does sub-pixel animation work best?"
   options:
     - { id: a, text: "For slow, small motions on shapes with a soft shading ramp", correct: true }
@@ -599,6 +634,7 @@
   type: mcq
   skills: [anim.principles]
   difficulty: 2
+  hint: "A still shape that flickers from frame to frame has a name. What is it?"
   prompt: "What is boiling in pixel animation?"
   options:
     - { id: a, text: "Unwanted flicker in shapes that should be still", correct: true }
@@ -616,6 +652,7 @@
   type: mcq
   skills: [anim.principles]
   difficulty: 3
+  hint: "To stop shapes flickering, what do you copy, and what do you change?"
   prompt: "How do you avoid boiling?"
   options:
     - { id: a, text: "Copy the parts that do not move and change only the pixels that belong to the motion", correct: true }
@@ -633,6 +670,7 @@
   type: mcq
   skills: [anim.fx]
   difficulty: 1
+  hint: "A small spark is brief. How many frames?"
   prompt: "How long is a small effect such as a hit spark?"
   options:
     - { id: a, text: "Three to six frames", correct: true }
@@ -650,6 +688,7 @@
   type: mcq
   skills: [anim.fx]
   difficulty: 2
+  hint: "A hit flash is brightest first. How does it go afterwards?"
   prompt: "How does a hit flash usually look?"
   options:
     - { id: a, text: "The lightest colour for one frame, then it fades through the ramp", correct: true }
@@ -667,6 +706,7 @@
   type: mcq
   skills: [anim.fx]
   difficulty: 3
+  hint: "An effect adds drama. What must it never take away from?"
   prompt: "What must an effect not do?"
   options:
     - { id: a, text: "Hide the character or the enemy the player has to watch", correct: true }
@@ -684,6 +724,7 @@
   type: mcq
   skills: [anim.fx]
   difficulty: 3
+  hint: "A dust puff spreads and fades. What happens to its size and contrast over time?"
   prompt: "A dust puff when a character lands: how does it change over its frames?"
   options:
     - { id: a, text: "It grows, gets lighter and smaller in contrast, then disappears", correct: true }
