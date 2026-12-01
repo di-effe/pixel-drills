@@ -1,0 +1,9 @@
+id: m00-setup
+title: Setup & the medium
+order: 0
+skills:
+  - { id: medium.resolution, title: Resolution and integer scaling }
+  - { id: medium.zoom, title: Judging at game scale }
+  - { id: medium.aseprite-setup, title: Editor setup }
+lessons: []
+generators: []

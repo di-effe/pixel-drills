@@ -1,0 +1,15 @@
+# Placeholder item that exercises the schema. Real M00 content comes with the module milestone.
+- id: integer-scaling
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 1
+  prompt: "Your sprite is 16×16. Which display scale keeps it crisp?"
+  options:
+    - { id: a, text: "3× (48×48)", correct: true }
+    - { id: b, text: "2.5× (40×40)" }
+    - { id: c, text: "Whatever fits the window, smoothed" }
+  explain:
+    correct: "Integer scaling gives every source pixel the same number of screen pixels, so no pixel looks bigger than its neighbours."
+    perOption:
+      b: "A fractional scale makes some source pixels 2 screen pixels wide and others 3, which distorts the art."
+      c: "Smoothing blends neighbouring pixels and destroys the hard edges the art relies on."
