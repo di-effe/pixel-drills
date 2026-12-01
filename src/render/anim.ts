@@ -63,3 +63,15 @@ export function animColours(rng: Rng): { bg: string; fg: string; ground: string 
   };
   return { bg: hex(hue, 0.3, 0.25), fg: hex((hue + rng.int(60, 300)) % 360, 0.55, 0.95), ground: hex(hue, 0.25, 0.45) };
 }
+
+/** `anim-trail`: the positions of one object in every frame of a hop, drawn as 3x3 dots on one image (a spacing chart). */
+export const ANIM_TRAIL = 'anim-trail';
+export interface TrailParams { w: number; h: number; groundY: number; points: { x: number; y: number }[]; bg: string; fg: string; ground: string }
+export function renderTrail(p: TrailParams): PixelBuffer {
+  const buf = new PixelBuffer(p.w, p.h);
+  buf.fill(hexToRgb(p.bg));
+  const ground = hexToRgb(p.ground), fg = hexToRgb(p.fg);
+  for (let y = p.groundY; y < p.h; y++) for (let x = 0; x < p.w; x++) buf.set(x, y, ground);
+  for (const pt of p.points) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) buf.set(Math.round(pt.x) + dx, Math.round(pt.y) + dy, fg);
+  return buf;
+}

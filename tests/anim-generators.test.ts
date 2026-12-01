@@ -75,3 +75,26 @@ describe('anim-order-frames', () => {
     expect(seen.size).toBeGreaterThanOrEqual(1000);
   });
 });
+
+describe('anim-arc-check', () => {
+  const gen = (s: number, d = 3) => generators.get('anim-arc-check')(createRng(s), { seed: s, difficulty: d }, { source: 'test' });
+  it('only the parabola chart has gaps that shrink toward the apex; the others are explained', () => {
+    for (let s = 1; s <= 100; s++) {
+      const q = gen(s, [1, 2, 3, 4, 5][s % 5]);
+      const opts = (q.payload as { options: { id: string; image: { params: { points: { y: number }[] } } }[] }).options;
+      const kind = (pts: { y: number }[]) => {
+        const half = Math.floor(pts.length / 2), gaps = pts.slice(0, half).map((p, i) => i ? Math.abs(pts[i - 1]!.y - p.y) : 0).slice(1);
+        const first = gaps[0]!, last = gaps[gaps.length - 1]!;
+        return Math.abs(first - last) < 1 ? 'linear' : first > last ? 'parabola' : 'floaty';
+      };
+      for (const o of opts) expect(kind(o.image.params.points), `seed ${s} ${o.id}`).toBe(o.id);
+      expect(q.answer).toBe('parabola');
+      for (const o of opts) if (o.id !== q.answer) expect(q.explain.perOption![o.id]).toBeTruthy();
+    }
+  });
+  it('produces >= 1,000 distinct outputs over 1,000 seeds', () => {
+    const seen = new Set<string>();
+    for (let s = 1; s <= 1000; s++) seen.add(JSON.stringify(gen(s, [1, 2, 3, 4, 5][s % 5]).payload));
+    expect(seen.size).toBeGreaterThanOrEqual(1000);
+  });
+});

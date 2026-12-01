@@ -1,7 +1,9 @@
 import type { Generator } from '../core/registry';
 import type { Rng } from '../core/rng';
 import type { Difficulty, QuestionInstance } from '../core/types';
-import { animColours, ballRef, bumpFrame, planHop, type Hop } from '../render/anim';
+import { ANIM_TRAIL, animColours, ballRef, bumpFrame, planHop, type Hop } from '../render/anim';
+
+const LESSON = 'm14-animation/lessons/01-timing.md';
 
 /**
  * Animation drills on one hopping ball (see render/anim.ts):
@@ -45,6 +47,7 @@ export const animWrongFrame: Generator = (rng, params, ctx): QuestionInstance =>
     explain: {
       correct: `Frame ${k + 1} was moved ${Math.round(moved)} px ${delta < 0 ? 'up' : 'down'} off the arc. A bounce follows a parabola: even frames in time give wide spacing at the bottom (fast) and tight spacing at the top (slow). A frame off that curve reads as a stutter when played.`,
       perOption,
+      lessonRef: `${LESSON}#spacing`,
     },
     provenance: { generatorId: 'anim-wrong-frame', seed, params: { difficulty, frames: n, odd: k, delta } },
   };
@@ -74,7 +77,50 @@ export const animOrderFrames: Generator = (rng, params, ctx): QuestionInstance =
     explain: {
       correct: 'The ball moves steadily across the screen while its height follows an arc. Reading position and spacing together tells you the order, which is what an animator checks when scrubbing a timeline.',
       perOption,
+      lessonRef: `${LESSON}#spacing`,
     },
     provenance: { generatorId: 'anim-order-frames', seed, params: { difficulty, count, start } },
+  };
+};
+
+/**
+ * `anim-arc-check` (`pick-correct`): the frame positions of one hop drawn as a spacing chart (onion skin of dots).
+ * A real bounce is a parabola sampled at even times: wide gaps at the bottom, tight gaps at the apex.
+ * The wrong charts: constant gaps (a mechanical lift, no ease) and the opposite easing (floaty: slow at the ground).
+ */
+export const animArcCheck: Generator = (rng, params, ctx): QuestionInstance => {
+  const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
+  const seed = (params.seed as number | undefined) ?? 0;
+  const hop = hopFor(rng, difficulty);
+  const n = hop.frames.length, apex = rng.int(16, 26);
+  const { bg, fg, ground } = animColours(rng);
+  const base = hop.frames.map((f) => f.cx);
+  const chart = (shape: (t: number) => number) => ({
+    renderer: ANIM_TRAIL,
+    params: { w: hop.w, h: hop.h, groundY: hop.groundY, bg, fg, ground, points: base.map((x, i) => ({ x: Math.round(x * 100) / 100, y: Math.round((hop.groundY - 1 - apex * shape(i / (n - 1))) * 100) / 100 })) },
+  });
+  const opts = rng.shuffle([
+    { id: 'parabola', image: chart((t) => 4 * t * (1 - t)) },
+    { id: 'linear', image: chart((t) => 1 - Math.abs(2 * t - 1)) },
+    { id: 'floaty', image: chart((t) => (t < 0.5 ? (2 * t) ** 2 : (2 * (1 - t)) ** 2)) },
+  ]);
+  return {
+    id: `${ctx.source}:anim-arc-check:${seed}`,
+    skill: ['anim.timing', 'anim.principles'],
+    type: 'pick-correct',
+    difficulty,
+    prompt: 'Each chart shows where a bouncing ball is in every frame of one hop (one dot per frame). Which chart has the **spacing of a real bounce**?',
+    payload: { options: opts.map((o) => ({ id: o.id, image: o.image })) },
+    answer: 'parabola',
+    hint: 'A ball moves fastest near the ground and slowest at the top of the hop. Where should the dots be far apart, and where close together?',
+    explain: {
+      correct: 'The dots are far apart near the ground (the ball is fast) and bunch up near the top (the ball slows down and turns). This is ease in and ease out, and it follows gravity.',
+      perOption: {
+        linear: 'The vertical steps are all the same size, so the ball rises and falls at a constant speed. It looks like a lift, not a bounce. Real motion eases in and out around the top.',
+        floaty: 'Here the dots bunch up near the ground and spread out near the top: the easing is the wrong way round. The ball seems to float up and then slam down with no weight.',
+      },
+      lessonRef: `${LESSON}#spacing`,
+    },
+    provenance: { generatorId: 'anim-arc-check', seed, params: { difficulty, frames: n, apex } },
   };
 };

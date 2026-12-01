@@ -69,7 +69,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return out;
   }
   if (id === 'shading-spot-error' || id === 'light-elevation') return renderImage((q.payload as SpotErrorPayload).image);
-  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'silhouette-readability-ab' || id === 'depth-pick-correct' || id === 'contrast-separation-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
+  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'anim-arc-check' || id === 'silhouette-readability-ab' || id === 'depth-pick-correct' || id === 'contrast-separation-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;
     const imgs = p.options.map((o) => renderImage(o.image));
@@ -123,7 +123,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
 
 const [id, countArg, diffArg] = process.argv.slice(2);
 if (!id) throw new Error('usage: npm run preview -- <generatorId> [count] [difficulty]');
-const count = Number(countArg ?? 24), difficulty = Number(diffArg ?? 5), scale = id.startsWith('anim-') ? 2 : 4, cols = id.startsWith('anim-') ? 1 : 6;
+const count = Number(countArg ?? 24), difficulty = Number(diffArg ?? 5), scale = id.startsWith('anim-') && id !== 'anim-arc-check' ? 2 : 4, cols = id.startsWith('anim-') && id !== 'anim-arc-check' ? 1 : 3;
 const gen = generators.get(id);
 const imgs = Array.from({ length: count }, (_, i) =>
   renderInstance(id, gen(createRng(i + 1), { seed: i + 1, difficulty }, { source: 'preview' })).scaled(scale));

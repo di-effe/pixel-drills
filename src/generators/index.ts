@@ -6,8 +6,8 @@ import { OUTLINE_DOUBLES, outlineDoublesClick, outlineStyleIdentify, renderOutli
 import { OUTLINE_STYLED, renderOutlined } from '../render/outlines';
 import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, renderBars, renderGreyBars, renderSwatch } from '../render/value';
 import { grayscaleMatch, readabilityAb, valueExtreme, valueOrder, sliderLuminance } from './value';
-import { animOrderFrames, animWrongFrame } from './anim';
-import { ANIM_BALL, renderBallFrame } from '../render/anim';
+import { animArcCheck, animOrderFrames, animWrongFrame } from './anim';
+import { ANIM_BALL, ANIM_TRAIL, renderBallFrame, renderTrail } from '../render/anim';
 import { drawCircle, drawLineRatio } from './draw';
 import { harmonyIdentify, rampPickBest, temperatureSort } from './colour';
 import { COLOUR_CHIPS, renderChips } from '../render/chips';
@@ -87,6 +87,7 @@ generators.register('draw-circle', drawCircle);
 generators.register('draw-line-ratio', drawLineRatio);
 generators.register('anim-wrong-frame', animWrongFrame);
 generators.register('anim-order-frames', animOrderFrames);
+generators.register('anim-arc-check', animArcCheck);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
@@ -101,6 +102,7 @@ renderers.register(DITHER_ART, renderDither);
 renderers.register(CLUSTER_ART, renderClusters);
 renderers.register(SCENE_LAYERS, renderLayers);
 renderers.register(ANIM_BALL, renderBallFrame);
+renderers.register(ANIM_TRAIL, renderTrail);
 renderers.register(VALUE_SWATCH, renderSwatch);
 renderers.register(VALUE_BARS, renderBars);
 renderers.register(VALUE_GREY_BARS, renderGreyBars);
