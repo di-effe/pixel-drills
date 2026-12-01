@@ -1,4 +1,8 @@
 import { generators, renderers } from '../core/registry';
+import { doublesClick } from './doubles-click';
+import { lineRatioJaggies } from './line-ratio-jaggies';
+import { linePickClean } from './line-pick-clean';
+import { LINE_PIXELS, renderLinePixels } from '../render/lines';
 import { LIGHT_SHADED, lightDirection, renderPayload } from './light-direction';
 import { lightElevation } from './light-elevation';
 import { lightPickCorrect } from './light-pick-correct';
@@ -13,7 +17,11 @@ generators.register('light-pick-correct', lightPickCorrect);
 generators.register('shading-spot-error', shadingSpotError);
 generators.register('tone-click', toneClick);
 generators.register('multi-object-consistency', multiObjectConsistency);
+generators.register('line-ratio-jaggies', lineRatioJaggies);
+generators.register('line-pick-clean', linePickClean);
+generators.register('doubles-click', doublesClick);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
 renderers.register(LIGHT_SCENE, renderScene);
+renderers.register(LINE_PIXELS, renderLinePixels);
