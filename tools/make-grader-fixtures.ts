@@ -57,12 +57,24 @@ function sphere(dir: number, error?: ShadingError) {
   tones.forEach((t, i) => { if (t === 'stage' || t === 'cast') image.data[i * 4 + 3] = 0; });
   return image;
 }
-const spheres: Record<string, ReturnType<typeof sphere>> = {
+const spheres: Record<string, { width: number; height: number; data: Uint8ClampedArray }> = {
   'light-direction/pass/top-left': sphere(7),
   'light-direction/fail/bottom-right': sphere(3),
   'pillow/pass/lit-top-left': sphere(7),
   'pillow/fail/pillow': sphere(7, 'pillow'),
 };
+/** Two spheres side by side, lit from lamp directions `a` and `b`. */
+function pair(a: number, b: number) {
+  const l = sphere(a), r = sphere(b), w = l.width;
+  const data = new Uint8ClampedArray(w * 2 * l.height * 4);
+  for (let y = 0; y < l.height; y++) {
+    data.set(l.data.subarray(y * w * 4, (y + 1) * w * 4), y * w * 8);
+    data.set(r.data.subarray(y * w * 4, (y + 1) * w * 4), y * w * 8 + w * 4);
+  }
+  return { width: w * 2, height: l.height, data };
+}
+spheres['light-consistency/pass/same-lamp'] = pair(7, 7);
+spheres['light-consistency/fail/mixed-lamps'] = pair(7, 3);
 for (const [path, img] of Object.entries(spheres)) {
   const [id, side, name] = path.split('/');
   mkdirSync(`tests/fixtures/graders/${id}/${side}`, { recursive: true });
