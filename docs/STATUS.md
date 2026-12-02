@@ -4,10 +4,15 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (under ~100 lines). Update it at the end of every task, before committing.
 
 ## Current milestone
-Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed from `main` after tests + content:check). All 18 modules have lessons (with 264 pictures), 694 authored questions (each with a hint), generators, exercises and boss quizzes; the app has Home / Lessons / Practice / Exercises / Session / Settings, an in-browser drawing editor, text size, backup/restore, and a work-in-progress notice. Now: the maintainer tests it as a BEGINNER and reports what is unclear; fix those and polish (CLAUDE.md §11).
+Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed from `main` after tests + content:check). All modules except M00 (Setup, one placeholder question) have lessons (with 264 pictures), 694 authored questions (each with a hint), generators, exercises and boss quizzes; the app has Home / Lessons / Practice / Exercises / Session / Settings, an in-browser drawing editor, text size, backup/restore, and a work-in-progress notice. Now: the maintainer tests it as a BEGINNER and reports what is unclear; fix those and polish (CLAUDE.md §11).
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] N1 The maintainer's own test notes (they said they have a few as an end user; not received yet): turn each into a task here, fix the quick ones first
+- [ ] N1 The maintainer's first test notes (2026-12-02), one at a time:
+  - [ ] N1a Practice 'Setup & the medium' asks only one question (16x16, crisp display scale). CAUSE: M00 was never built, it holds one placeholder item, no lessons/generators/exercises/boss. Build M00 per CLAUDE.md §6
+  - [ ] N1b More zoom levels: 'Which line is the cleanest...' shows 4 images too small to work with
+  - [ ] N1c Let the learner retry a question (useful while debugging too)
+  - [ ] N1d 'Click the bump' questions: the explanation and the picture of the right answer are hard to read, especially after a wrong click
+  - [ ] N1e 'Repair the line' did not say that you delete part of the line and redraw it
 - [ ] L2 Keep the beginner pass going, lesson by lesson. For each lesson: (a) check every picture against the numbers in its caption with an INDEPENDENT calculation (two real bugs were found this way: a '3:1' picture with a 2 in it, an arc that was not symmetric); (b) define every word where it first appears (`python3 tools/term-pass.py`); (c) introduce every interactive widget by name where it first appears and put it next to the text that uses it; (d) say what each number means (the 'ratio' and 'step' lessons were the model). Only M01 lesson 1 and the Curves section got the full treatment; the rest got pictures and glosses
 - [ ] L3 The quiz questions (694) and the exercise briefs (85) were NOT term-scanned or checked against their pictures; do the same pass there
 - [ ] N2 'Mistakes' review page: list recent misses (question id = source:generator:seed, so each can be replayed exactly) with 'try again'
