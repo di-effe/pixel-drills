@@ -52,6 +52,11 @@ describe('editor model: shapes, fill, palette', () => {
 });
 
 describe('editorConfig', () => {
+  it('is not offered for a scaled-export exercise (integer-scale check)', () => {
+    const c = editorConfig({ canvas: { w: 64, h: 64 }, palette: 'any, max 4 colours', autoChecks: [{ grader: 'integer-scale' }] }, pal(undefined));
+    expect(c.available).toBe(false);
+    expect(c.reason).toMatch(/1x/);
+  });
   it('free palette: reads "max N colours"', () => {
     const c = editorConfig({ canvas: { w: 16, h: 16 }, palette: 'any, max 6 colours' }, pal(undefined));
     expect(c).toMatchObject({ available: true, max: 6 });

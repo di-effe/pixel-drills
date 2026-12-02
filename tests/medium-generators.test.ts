@@ -47,7 +47,7 @@ describe('medium renderers', () => {
 });
 
 describe('scale-crisp-pick', () => {
-  it('only the answer is a whole-number, unsmoothed scale; every other option is explained', () => {
+  it('only the answer is a whole-number, unsmoothed scale; no option shrinks the sprite; every other option is explained', () => {
     for (let s = 1; s <= 200; s++) {
       const q = make('scale-crisp-pick', s, diffs[s % 5]);
       const os = opts(q);
@@ -55,6 +55,8 @@ describe('scale-crisp-pick', () => {
       for (const o of os) {
         const p = o.image.params as { factor: number; smooth: boolean };
         expect(Number.isInteger(p.factor) && !p.smooth, `seed ${s} ${o.id}`).toBe(o.id === q.answer);
+        expect(p.factor).toBeGreaterThanOrEqual(1);
+        if (o.id !== q.answer && !p.smooth) expect(p.factor).toBeGreaterThan(1);
         if (o.id !== q.answer) expect(q.explain.perOption![o.id]).toBeTruthy();
       }
     }
@@ -103,10 +105,10 @@ describe('scale-fit', () => {
   it('produces >= 1,000 distinct outputs over 1,000 seeds', () => expect(distinct('scale-fit')).toBeGreaterThanOrEqual(1000));
 });
 
-describe('texel-mix-spot', () => {
+describe('mixed-pixels-spot', () => {
   it('exactly one sprite has a different scale; the answer region is that sprite and nothing else', () => {
     for (let s = 1; s <= 200; s++) {
-      const q = make('texel-mix-spot', s, diffs[s % 5]);
+      const q = make('mixed-pixels-spot', s, diffs[s % 5]);
       const p = q.payload as ClickPixelPayload, a = q.answer as ClickPixelAnswer;
       const scene = p.image.params as MixedSceneParams;
       expect(p.image.renderer).toBe(MIXED_SCENE);
@@ -119,5 +121,5 @@ describe('texel-mix-spot', () => {
       expect(renderMixedScene(scene).width).toBe(scene.w);
     }
   });
-  it('produces >= 1,000 distinct outputs over 1,000 seeds', () => expect(distinct('texel-mix-spot')).toBeGreaterThanOrEqual(1000));
+  it('produces >= 1,000 distinct outputs over 1,000 seeds', () => expect(distinct('mixed-pixels-spot')).toBeGreaterThanOrEqual(1000));
 });

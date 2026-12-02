@@ -8,7 +8,8 @@ import { MAX_DRAW_SIZE } from '../ui/mini-editor-model';
  * How the in-app drawing editor is set up for one exercise (pure, no DOM):
  *  - `palette: <file>.yaml`  -> a fixed palette from the file, no editing;
  *  - `palette: any, max N colours` -> free colours, up to N (default 16 when the text has no number).
- * Canvases larger than `MAX_DRAW_SIZE` are not offered: they are drawn in an external editor.
+ * Canvases larger than `MAX_DRAW_SIZE` are not offered: they are drawn in an external editor. Nor are exercises
+ * checked by `integer-scale`: they practise a scaled export, and the built-in editor saves at 1x only.
  */
 export interface EditorConfig {
   available: boolean;
@@ -27,9 +28,10 @@ export interface EditorConfig {
 const START = ['#1b1b24', '#5a5a6e', '#a3a3b8', '#f0f0f5'];
 const MAX_FREE = 32;
 
-export function editorConfig(ex: Pick<Exercise, 'canvas' | 'palette'>, palettes: PaletteLookup): EditorConfig {
+export function editorConfig(ex: Pick<Exercise, 'canvas' | 'palette'> & { autoChecks?: { grader: string }[] }, palettes: PaletteLookup): EditorConfig {
   const { w, h } = ex.canvas;
   const base = { w, h, max: 16, start: START.slice(0, 4) };
+  if (ex.autoChecks?.some((c) => c.grader === 'integer-scale')) return { ...base, available: false, reason: 'This exercise checks a scaled-up export, which the built-in editor cannot make (it saves at 1x). Use an external editor for this one.' };
   if (w > MAX_DRAW_SIZE || h > MAX_DRAW_SIZE) return { ...base, available: false, reason: `This canvas is ${w}×${h}. The built-in editor handles up to ${MAX_DRAW_SIZE}×${MAX_DRAW_SIZE}: use an external editor for this one.` };
   const ref = (ex.palette ?? '').trim().split('#')[0]!; // a `#name` fragment (a ramp inside the file) is ignored
   if (ref.endsWith('.yaml')) {

@@ -37,7 +37,7 @@ import { lightPickCorrect } from './light-pick-correct';
 import { LIGHT_SCENE, multiObjectConsistency, renderScene } from './multi-object-consistency';
 import { shadingSpotError } from './shading-spot-error';
 import { toneClick } from './tone-click';
-import { scaleCrispPick, scaleFit, texelMixSpot } from './medium';
+import { scaleCrispPick, scaleFit, mixedPixelsSpot } from './medium';
 import { MIXED_SCENE, SCALED_SPRITE, renderMixedScene, renderScaledSprite } from '../render/medium';
 
 /** One registration line per generator. */
@@ -102,7 +102,7 @@ generators.register('anim-order-frames', animOrderFrames);
 generators.register('anim-arc-check', animArcCheck);
 generators.register('scale-crisp-pick', scaleCrispPick);
 generators.register('scale-fit', scaleFit);
-generators.register('texel-mix-spot', texelMixSpot);
+generators.register('mixed-pixels-spot', mixedPixelsSpot);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);

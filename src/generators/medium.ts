@@ -9,7 +9,7 @@ import { MIXED_SCENE, SCALED_SPRITE, SPRITE_IDS, SPRITE_NAMES, sceneBox, type Mi
  * Drills for module M00 (Setup & the medium):
  *  - `scale-crisp-pick` (`pick-correct`): one 8x8 sprite shown at a whole-number scale, a fractional scale and smoothed; pick the crisp one.
  *  - `scale-fit` (`mcq`): screen arithmetic. The largest whole-number scale that fits a screen, whole tiles across a view, a sprite's size on screen.
- *  - `texel-mix-spot` (`click-pixel`): sprites on the ground at one scale; click the one drawn at another (mixed pixel sizes).
+ *  - `mixed-pixels-spot` (`click-pixel`): sprites on the ground at one scale; click the one drawn at another (mixed pixel sizes).
  */
 const L1 = 'm00-setup/lessons/01-the-medium.md';
 const L2 = 'm00-setup/lessons/02-canvas-and-editor.md';
@@ -19,11 +19,11 @@ const stage = (rng: Rng): string => rgbToHex(hsvToRgb([rng.int(0, 359), 0.2, 0.2
 // --- scale-crisp-pick
 /** Whole-number scale and how far the fractional ones are from it: big gaps at difficulty 1, near-integers at 5. */
 const CRISP: Record<number, { k: number[]; off: number[]; smooth: boolean }> = {
-  1: { k: [2], off: [0.5], smooth: true },
-  2: { k: [2, 3], off: [0.5], smooth: true },
-  3: { k: [3], off: [0.5], smooth: true },
-  4: { k: [3, 4], off: [0.5, 0.25], smooth: false },
-  5: { k: [4], off: [0.25], smooth: false },
+  1: { k: [2], off: [0.5], smooth: true }, // 2x against 1.5x (see `sign`): art pixels 1 or 2 screen pixels, a 100% difference
+  2: { k: [2], off: [0.5], smooth: true },
+  3: { k: [2, 3], off: [0.5], smooth: true },
+  4: { k: [3], off: [0.5, 0.25], smooth: false },
+  5: { k: [4], off: [0.25, 0.5], smooth: false },
 };
 
 export const scaleCrispPick: Generator = (rng, params, ctx): QuestionInstance => {
@@ -31,8 +31,9 @@ export const scaleCrispPick: Generator = (rng, params, ctx): QuestionInstance =>
   const seed = (params.seed as number | undefined) ?? 0;
   const t = CRISP[difficulty]!;
   const sprite = rng.pick(SPRITE_IDS), hue = rng.int(0, 359), bg = stage(rng), k = rng.pick(t.k);
-  const sign = rng.chance(0.5) ? 1 : -1, off = rng.pick(t.off);
-  const frac = k + sign * off, frac2 = k - sign * rng.pick(t.off), smoothF = k + (rng.chance(0.5) ? 0.5 : -0.5);
+  const sign = difficulty === 1 || rng.chance(0.5) ? -1 : 1, off = rng.pick(t.off);
+  const up = (f: number) => (f < 1.5 ? f + 1 : f); // never below 1.5x: shrinking drops pixels, a different fault
+  const frac = up(k + sign * off), frac2 = up(k - sign * rng.pick(t.off)), smoothF = up(k + (rng.chance(0.5) ? 0.5 : -0.5));
   const img = (factor: number, smooth = false) => ({ renderer: SCALED_SPRITE, params: { sprite, hue, factor, smooth, bg } });
   const raw = [{ id: 'whole', image: img(k) }, { id: 'fractional', image: img(frac) },
     t.smooth ? { id: 'smoothed', image: img(smoothF, true) } : { id: 'fractional2', image: img(frac2) }];
@@ -157,7 +158,7 @@ export const scaleFit: Generator = (rng, params, ctx): QuestionInstance => {
   };
 };
 
-// --- texel-mix-spot
+// --- mixed-pixels-spot
 /** The shared scale of the scene and the scale of the odd sprite, per difficulty: very different at 1, one step apart at 5. */
 const MIX: Record<number, [number, number][]> = {
   1: [[3, 1]],
@@ -167,7 +168,7 @@ const MIX: Record<number, [number, number][]> = {
   5: [[3, 2], [3, 4], [2, 3]],
 };
 
-export const texelMixSpot: Generator = (rng, params, ctx): QuestionInstance => {
+export const mixedPixelsSpot: Generator = (rng, params, ctx): QuestionInstance => {
   const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
   const seed = (params.seed as number | undefined) ?? 0;
   const [base, oddK] = rng.pick(MIX[difficulty]!);
@@ -201,7 +202,7 @@ export const texelMixSpot: Generator = (rng, params, ctx): QuestionInstance => {
   const payload: ClickPixelPayload = { image: { renderer: MIXED_SCENE, params: scene }, labels: { w, keys, cells } };
   const answer: ClickPixelAnswer = { regions: [region], tolerance: 1 };
   return {
-    id: `${ctx.source}:texel-mix-spot:${seed}`,
+    id: `${ctx.source}:mixed-pixels-spot:${seed}`,
     skill: ['medium.resolution', 'medium.zoom'],
     type: 'click-pixel',
     difficulty,
@@ -214,6 +215,6 @@ export const texelMixSpot: Generator = (rng, params, ctx): QuestionInstance => {
       perOption,
       lessonRef: `${L1}#density`,
     },
-    provenance: { generatorId: 'texel-mix-spot', seed, params: { difficulty, base, oddK, odd, sprites: ids } },
+    provenance: { generatorId: 'mixed-pixels-spot', seed, params: { difficulty, base, oddK, odd, sprites: ids } },
   };
 };

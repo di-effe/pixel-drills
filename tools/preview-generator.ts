@@ -118,7 +118,7 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return row;
   }
   if (id === 'outline-style-identify' || id === 'harmony-identify' || id === 'dither-identify-pattern' || id === 'aa-overdone-spot' || id === 'material-identify' || id === 'view-identify' || id === 'proportion-identify') return renderImage((q.payload as SpotErrorPayload).image);
-  if (id === 'texel-mix-spot') {
+  if (id === 'mixed-pixels-spot') {
     // A green strip under the odd sprite shows the answer.
     const img = renderImage((q.payload as import('../src/questions/click-pixel').ClickPixelPayload).image);
     const out = new PixelBuffer(img.width, img.height + 3);
