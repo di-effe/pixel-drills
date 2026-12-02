@@ -37,12 +37,12 @@ describe('scheduler', () => {
       expect(new Set(items).size).toBe(items.length);
     }
   });
-  it('a new learner gets the first playable module (M00 is a placeholder with < 3 sources)', () => {
+  it('a new learner starts with the first module (M00 Setup)', () => {
     const cur = currentModule(modules, sources, emptyProgress());
-    expect(cur?.id).toBe('m01-lines');
+    expect(cur?.id).toBe('m00-setup');
     const p = plan(emptyProgress());
     expect(p).toHaveLength(10);
-    for (const x of p) expect(x.skill.startsWith('lines.')).toBe(true);
+    for (const x of p) expect(x.skill.startsWith('medium.')).toBe(true);
   });
   it('splits roughly 60/30/10 when there are due skills and older skills', () => {
     const progress: Progress = {

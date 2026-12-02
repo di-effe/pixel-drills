@@ -37,6 +37,8 @@ import { lightPickCorrect } from './light-pick-correct';
 import { LIGHT_SCENE, multiObjectConsistency, renderScene } from './multi-object-consistency';
 import { shadingSpotError } from './shading-spot-error';
 import { toneClick } from './tone-click';
+import { scaleCrispPick, scaleFit, texelMixSpot } from './medium';
+import { MIXED_SCENE, SCALED_SPRITE, renderMixedScene, renderScaledSprite } from '../render/medium';
 
 /** One registration line per generator. */
 generators.register('light-direction', lightDirection);
@@ -98,6 +100,9 @@ generators.register('draw-line-ratio', drawLineRatio);
 generators.register('anim-wrong-frame', animWrongFrame);
 generators.register('anim-order-frames', animOrderFrames);
 generators.register('anim-arc-check', animArcCheck);
+generators.register('scale-crisp-pick', scaleCrispPick);
+generators.register('scale-fit', scaleFit);
+generators.register('texel-mix-spot', texelMixSpot);
 
 /** Image makers the question UIs reach through `ImageRef`. */
 renderers.register(LIGHT_SHADED, renderPayload);
@@ -116,4 +121,6 @@ renderers.register(ANIM_TRAIL, renderTrail);
 renderers.register(VALUE_SWATCH, renderSwatch);
 renderers.register(VALUE_BARS, renderBars);
 renderers.register(VALUE_GREY_BARS, renderGreyBars);
+renderers.register(SCALED_SPRITE, renderScaledSprite);
+renderers.register(MIXED_SCENE, renderMixedScene);
 import '../render/lesson-figures';

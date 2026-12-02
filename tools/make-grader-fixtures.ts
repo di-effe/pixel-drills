@@ -21,7 +21,15 @@ function lineRows(runs: number[]): string[] {
   return runs.map((n) => { const row = '.'.repeat(x) + 'a'.repeat(n) + '.'.repeat(w - x - n); x += n; return row; });
 }
 const disc = (d: number, ex = 2) => { const r = d / 2; return Array.from({ length: d }, (_, y) => [...Array(d)].map((_, x) => (Math.abs(x + .5 - r) ** ex + Math.abs(y + .5 - r) ** ex <= r ** ex ? 'a' : '.')).join('')); };
+/** Nearest-neighbour resize of ASCII rows by any factor (the fractional case gives uneven pixels). */
+const resize = (rows: string[], f: number) => { const w = Math.round(rows[0]!.length * f), h = Math.round(rows.length * f); return Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => rows[Math.floor((y + 0.5) * rows.length / h)]![Math.floor((x + 0.5) * rows[0]!.length / w)]).join('')); };
+const HEART = ['.aa.aa.', 'abbabba', 'abbbbba', '.abbba.', '..aba..', '...a...'];
 const fixtures: Record<string, Record<string, string[]>> = {
+  'integer-scale/pass/heart-3x': { f: resize(HEART, 3) },
+  // a 2.5x resize (18x15), padded with transparency to 21x18 so the size divides by 3 and only the uneven pixels fail
+  'integer-scale/fail/heart-2.5x-padded': { f: resize(HEART, 2.5).map((r) => r.padEnd(21, '.')).concat(Array(3).fill('.'.repeat(21))) },
+  // a clean 3x export, then one block edge blended with a mid colour (what smoothing does along every edge)
+  'integer-scale/fail/blended-edge': { f: resize(HEART, 3).map((r, y) => (y === 4 ? r.slice(0, 3) + 'c' + r.slice(4) : r)) },
   'value-spread/pass/four-greys': { f: ['ghij'] },
   'value-spread/fail/too-close': { f: ['ghmj'] },
   'value-spread/fail/has-hue': { f: ['ghnj'] },

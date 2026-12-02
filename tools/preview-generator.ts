@@ -69,17 +69,18 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return out;
   }
   if (id === 'shading-spot-error' || id === 'light-elevation') return renderImage((q.payload as SpotErrorPayload).image);
-  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'font-legibility-ab' || id === 'nine-slice-spot' || id === 'hud-contrast-ab' || id === 'iso-line-pick' || id === 'anim-arc-check' || id === 'silhouette-readability-ab' || id === 'depth-pick-correct' || id === 'contrast-separation-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
+  if (id === 'light-pick-correct' || id === 'line-pick-clean' || id === 'curve-monotonic' || id === 'circle-pick-best' || id === 'selout-pick-correct' || id === 'value-extreme' || id === 'ramp-pick-best' || id === 'dither-good-bad' || id === 'noise-ab' || id === 'font-legibility-ab' || id === 'scale-crisp-pick' || id === 'nine-slice-spot' || id === 'hud-contrast-ab' || id === 'iso-line-pick' || id === 'anim-arc-check' || id === 'silhouette-readability-ab' || id === 'depth-pick-correct' || id === 'contrast-separation-ab' || id === 'tile-wrap-pick' || id === 'repetition-ab' || id === 'item-set-pick-fit' || id === 'icon-readability-ab' || id === 'aa-pick-correct' || id === 'grayscale-match' || id === 'readability-ab') {
     // One row of the 4 options; the correct one gets a green strip along the bottom.
     const p = q.payload as LightPickPayload;
     const imgs = p.options.map((o) => renderImage(o.image));
-    const row = new PixelBuffer(imgs.length * (imgs[0]!.width + 2), imgs[0]!.height + 4);
+    const cw = Math.max(...imgs.map((im) => im.width)), ch = Math.max(...imgs.map((im) => im.height)); // options may differ in size
+    const row = new PixelBuffer(imgs.length * (cw + 2), ch + 4);
     row.fill([24, 24, 24]);
     imgs.forEach((im, i) => {
       for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) {
-        const px = im.get(x, y); row.set(i * (im.width + 2) + 1 + x, y, px.rgb, px.a);
+        const px = im.get(x, y); row.set(i * (cw + 2) + 1 + x, y, px.rgb, px.a);
       }
-      if (p.options[i]!.id === ((q.answer as { pick?: string }).pick ?? q.answer)) for (let x = 0; x < im.width; x++) row.set(i * (im.width + 2) + 1 + x, im.height + 2, [60, 220, 90]);
+      if (p.options[i]!.id === ((q.answer as { pick?: string }).pick ?? q.answer)) for (let x = 0; x < im.width; x++) row.set(i * (cw + 2) + 1 + x, ch + 2, [60, 220, 90]);
     });
     return row;
   }
@@ -117,6 +118,16 @@ function renderInstance(id: string, q: QuestionInstance): PixelBuffer {
     return row;
   }
   if (id === 'outline-style-identify' || id === 'harmony-identify' || id === 'dither-identify-pattern' || id === 'aa-overdone-spot' || id === 'material-identify' || id === 'view-identify' || id === 'proportion-identify') return renderImage((q.payload as SpotErrorPayload).image);
+  if (id === 'texel-mix-spot') {
+    // A green strip under the odd sprite shows the answer.
+    const img = renderImage((q.payload as import('../src/questions/click-pixel').ClickPixelPayload).image);
+    const out = new PixelBuffer(img.width, img.height + 3);
+    out.fill([24, 24, 24]);
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const c = img.get(x, y); out.set(x, y, c.rgb, c.a); }
+    for (const px of (q.answer as import('../src/questions/click-pixel').ClickPixelAnswer).regions[0]!) for (let y = img.height + 1; y < img.height + 3; y++) out.set(px.x, y, [60, 220, 90]);
+    return out;
+  }
+  if (id === 'scale-fit') return renderImage({ renderer: 'scaled-sprite', params: { sprite: 'coin', factor: 1 } }); // text only; a placeholder tile
   if (id === 'silhouette-guess') return renderImage((q.payload as { figure: import('../src/render/image-ref').ImageRef }).figure);
   throw new Error(`preview-generator: no renderer for "${id}"`);
 }
@@ -127,12 +138,12 @@ const count = Number(countArg ?? 24), difficulty = Number(diffArg ?? 5), scale =
 const gen = generators.get(id);
 const imgs = Array.from({ length: count }, (_, i) =>
   renderInstance(id, gen(createRng(i + 1), { seed: i + 1, difficulty }, { source: 'preview' })).scaled(scale));
-const w = imgs[0]!.width, h = imgs[0]!.height, pad = 4, rows = Math.ceil(count / cols);
+const w = Math.max(...imgs.map((im) => im.width)), h = Math.max(...imgs.map((im) => im.height)), pad = 4, rows = Math.ceil(count / cols);
 const sheet = new PixelBuffer(cols * (w + pad) + pad, rows * (h + pad) + pad);
 sheet.fill([24, 24, 24]);
 imgs.forEach((im, i) => {
   const ox = pad + (i % cols) * (w + pad), oy = pad + Math.floor(i / cols) * (h + pad);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+  for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) {
     const p = im.get(x, y); sheet.set(ox + x, oy + y, p.rgb, p.a);
   }
 });

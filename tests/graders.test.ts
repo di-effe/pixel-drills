@@ -22,6 +22,7 @@ const SPECS: Record<string, Record<string, unknown>> = {
   'outline-clean': {},
   'value-spread': { neutral: true, minRange: 0.5, minGap: 0.1 },
   'hue-shift': { minShift: 10 },
+  'integer-scale': { k: 3 },
 };
 
 describe('png helper', () => {
@@ -46,6 +47,11 @@ describe.each(Object.keys(SPECS))('grader %s fixtures', (id) => {
 
 describe('grader details', () => {
   const load = (p: string) => decodePng(readFileSync(`tests/fixtures/graders/${p}.png`));
+  it('integer-scale marks the mixed block and rejects sizes that do not divide', () => {
+    const r = graders.get('integer-scale')(load('integer-scale/fail/blended-edge'), { k: 3 });
+    expect(r.marks).toEqual([{ x: 4, y: 4, kind: 'other' }]);
+    expect(graders.get('integer-scale')(load('integer-scale/pass/heart-3x'), { k: 2 }).pass).toBe(false);
+  });
   it('canvas-size hints at scaled exports', () => {
     const r = graders.get('canvas-size')(load('canvas-size/fail/16x16-scaled'), { w: 8, h: 8 });
     expect(r.messages.join(' ')).toMatch(/scaled up 2×/);

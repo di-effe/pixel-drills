@@ -1,6 +1,7 @@
 import { graders } from '../core/registry';
 import { banding } from './banding';
 import { canvasSize } from './canvas-size';
+import { integerScale } from './integer-scale';
 import { circleClean } from './circles';
 import { curveMonotonic } from './curve-monotonic';
 import { doubles } from './doubles';
@@ -33,3 +34,4 @@ graders.register('banding', banding);
 graders.register('circle-clean', circleClean);
 graders.register('outline-clean', outlineClean);
 graders.register('value-spread', valueSpread);
+graders.register('integer-scale', integerScale);
