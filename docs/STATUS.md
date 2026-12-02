@@ -13,6 +13,11 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
   - [ ] N1c Let the learner retry a question (useful while debugging too)
   - [ ] N1d 'Click the bump' questions: the explanation and the picture of the right answer are hard to read, especially after a wrong click
   - [ ] N1e 'Repair the line' did not say that you delete part of the line and redraw it
+- [ ] N11 The maintainer's notes on the new M00 Setup module (2026-12-02):
+  - [ ] N11a 'You turn on a grid set to 16x16 on a 64x64 canvas. What does it help you see?' (`setup-grid-tile-size`) is unclear: give the lesson more context, reword the question, or both
+  - [ ] N11b `scale-crisp-pick` with the heart showed two options that looked identical plus a blurred one: the whole and fractional versions must differ visibly at every level (check which level and scale)
+  - [ ] N11c 'Your sprites look soft and blurry in your game engine...' (`setup-engine-filter`): the lesson never teaches texture filters (point/nearest vs linear)
+  - [ ] N11d 'Your engine rotates a sword sprite by 30 degrees...' (`setup-rotate-sprite`): the lesson never covers resampling or rotation
 - [ ] L2 Keep the beginner pass going, lesson by lesson. For each lesson: (a) check every picture against the numbers in its caption with an INDEPENDENT calculation (two real bugs were found this way: a '3:1' picture with a 2 in it, an arc that was not symmetric); (b) define every word where it first appears (`python3 tools/term-pass.py`); (c) introduce every interactive widget by name where it first appears and put it next to the text that uses it; (d) say what each number means (the 'ratio' and 'step' lessons were the model). Only M01 lesson 1 and the Curves section got the full treatment; the rest got pictures and glosses
 - [ ] L3 The quiz questions (694) and the exercise briefs (85) were NOT term-scanned or checked against their pictures; do the same pass there
 - [ ] N2 'Mistakes' review page: list recent misses (question id = source:generator:seed, so each can be replayed exactly) with 'try again'
