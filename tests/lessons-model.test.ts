@@ -29,7 +29,7 @@ describe('lessonIndex on the real content', () => {
   it('lists every lesson of every module once, in course order, with title, minutes and teaser', () => {
     expect(index.length).toBe(bundledModules().reduce((n, m) => n + m.def.lessons.length, 0));
     expect(new Set(index.map((e) => e.ref)).size).toBe(index.length);
-    expect(index[0]!.moduleId).toBe('m01-lines');
+    expect(index[0]!.moduleId).toBe('m00-setup');
     for (const e of index) { expect(e.title).toBeTruthy(); expect(e.minutes).toBeGreaterThanOrEqual(1); expect(e.teaser.length).toBeGreaterThan(20); }
   });
   it('tracks read state, next unread (wrapping) and neighbours', () => {

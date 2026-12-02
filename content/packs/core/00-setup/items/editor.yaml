@@ -1,0 +1,268 @@
+# M00 authored items: canvas sizes, editor setup and export (lesson 02-canvas-and-editor).
+- id: setup-canvas-real-size
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 1
+  hint: "The canvas size is the size of the finished art."
+  prompt: "You want to draw a 16x16 item. How big should the canvas be?"
+  options:
+    - { id: a, text: "16x16, and you zoom in to draw", correct: true }
+    - { id: b, text: "512x512, then shrink it to 16x16 when you are done" }
+    - { id: c, text: "64x64, drawn with a 4-pixel brush" }
+    - { id: d, text: "Any size; the export fixes it" }
+  explain:
+    correct: "Draw at the real size. Zoom only changes your view; every pixel you place is a pixel of the final art."
+    perOption:
+      b: "Shrinking a big drawing blends and drops pixels at random. You lose control of every pixel, which is the whole point of pixel art."
+      c: "A fat brush on a big canvas is pixel art with extra steps, and one slip breaks the grid. Use the real size."
+      d: "Export can scale up cleanly, but it cannot turn a big painting into clean 16x16 pixel art."
+
+- id: setup-start-size
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 1
+  hint: "Big enough to read as a character, small enough to finish."
+  prompt: "Which canvas size is the usual starting point for a beginner's first game sprites?"
+  options:
+    - { id: a, text: "16x16", correct: true }
+    - { id: b, text: "4x4" }
+    - { id: c, text: "256x256" }
+    - { id: d, text: "1920x1080" }
+  explain:
+    correct: "16x16 has room for a readable character or item, and few enough pixels that every one matters and you can finish it."
+    perOption:
+      b: "4x4 is too small for almost anything except a tiny icon or a particle."
+      c: "256x256 is a large illustration: thousands of pixels to control. Build the skills small first."
+      d: "That is a whole HD screen, not a sprite."
+
+- id: setup-power-of-two
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 2
+  hint: "What do 8, 16, 32 and 64 have in common, and what happens when you divide one by another?"
+  prompt: "Why do game sprites and tiles usually use sizes like 8, 16, 32 or 64?"
+  options:
+    - { id: a, text: "They divide evenly into each other and into common screen sizes, so everything lines up on one grid", correct: true }
+    - { id: b, text: "Editors cannot make other sizes" }
+    - { id: c, text: "Other sizes cannot be saved as PNG" }
+    - { id: d, text: "They make the art look more detailed" }
+  explain:
+    correct: "Each size is twice the one before, so a 32x32 sprite covers exactly 2x2 tiles of 16x16, and a 320-wide view holds exactly 20 of them. Sizes that line up save a lot of fiddling."
+    perOption:
+      b: "Editors accept any size, such as 24x24 or 48x40. Powers of two are a convention, not a limit."
+      c: "PNG stores any size."
+      d: "The size alone doesn't add detail. It's about fitting things together."
+
+- id: setup-tile-definition
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 1
+  hint: "Think of a bathroom floor."
+  prompt: "In game art, what is a *tile*?"
+  options:
+    - { id: a, text: "A small square image the game repeats to build floors, walls and terrain", correct: true }
+    - { id: b, text: "A character's animation frame" }
+    - { id: c, text: "One square of the pixel grid" }
+    - { id: d, text: "A window of the editor" }
+  explain:
+    correct: "A tile, often 16x16, is drawn once and repeated across the level. Its size sets the grid the whole game is built on."
+    perOption:
+      b: "A frame is one picture of an animation. Tiles build the world."
+      c: "One square of the grid is a pixel. A tile is a whole small image."
+      d: "Editors have panels and windows; a tile is a piece of game art."
+
+- id: setup-sprite-in-tiles
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 2
+  hint: "Divide the sprite's height by the tile size."
+  prompt: "The game uses 16x16 tiles. How tall is a 16x32 character, measured in tiles?"
+  options:
+    - { id: a, text: "2 tiles", correct: true }
+    - { id: b, text: "1 tile" }
+    - { id: c, text: "32 tiles" }
+    - { id: d, text: "0.5 tiles" }
+  explain:
+    correct: "32 / 16 = 2. Measuring characters in tiles tells you how they fit doors, platforms and gaps in the level."
+    perOption:
+      b: "1 tile would be 16 pixels tall. This character is 32."
+      c: "32 is the height in pixels, not in tiles."
+      d: "That would be 8 pixels tall. Divide 32 by 16."
+
+- id: setup-view-tiles
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 3
+  hint: "Divide the view's width by the tile's width."
+  prompt: "Your game shows a 320x180 view and the tiles are 16x16. How many tiles fit across the view?"
+  options:
+    - { id: a, text: "20", correct: true }
+    - { id: b, text: "11.25" }
+    - { id: c, text: "16" }
+    - { id: d, text: "5120" }
+  explain:
+    correct: "320 / 16 = 20 tiles across. Down it is 180 / 16 = 11.25, so the bottom row is only partly visible."
+    perOption:
+      b: "11.25 is the number down: 180 / 16. Across uses the width."
+      c: "16 is the tile size, not the count."
+      d: "5120 is 320 x 16. Divide instead of multiplying."
+
+- id: setup-pixel-perfect
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 2
+  hint: "A freehand stroke leaves some pixels at the corners. What does this option do with them?"
+  prompt: "What does the **Pixel-perfect** option on the pencil do?"
+  options:
+    - { id: a, text: "Removes the extra corner pixels a freehand stroke leaves, so lines stay one pixel thick", correct: true }
+    - { id: b, text: "Snaps every stroke to a perfectly straight line" }
+    - { id: c, text: "Makes the pencil draw anti-aliased (soft) edges" }
+    - { id: d, text: "Checks that the canvas has a whole-number size" }
+  explain:
+    correct: "When you drag the pencil, the mouse path creates L-shaped corners (doubles). Pixel-perfect removes them as you draw, so curves and lines stay one pixel thick."
+    perOption:
+      b: "For straight lines there is a line tool. Pixel-perfect keeps your freehand stroke, only thinner."
+      c: "It does the opposite of softening: it keeps strokes hard and thin."
+      d: "It is a pencil option; it doesn't look at the canvas size."
+
+- id: setup-pencil-not-brush
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 2
+  hint: "Which tool puts down exactly one colour per pixel?"
+  prompt: "In a general paint program, why use a hard 1-pixel pencil rather than a soft brush for pixel art?"
+  options:
+    - { id: a, text: "A soft brush blends edges into new in-between colours; the pencil places exact pixels of one colour", correct: true }
+    - { id: b, text: "The brush is slower" }
+    - { id: c, text: "The pencil draws thicker lines" }
+    - { id: d, text: "Brushes cannot use palette colours" }
+  explain:
+    correct: "Pixel art needs full control of every pixel and every colour. A soft brush adds colours you didn't choose and fuzzes the edges."
+    perOption:
+      b: "Speed isn't the issue. A soft brush adds colours and blurs edges."
+      c: "A 1-pixel pencil draws the thinnest line possible."
+      d: "A brush can use a palette colour, but its soft edge mixes it with the background."
+
+- id: setup-indexed-mode
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 3
+  hint: "In this mode, each pixel stores a number that points into the palette."
+  prompt: "What does Aseprite's **Indexed** colour mode do for you?"
+  options:
+    - { id: a, text: "Ties every pixel to a palette entry, so you cannot add a stray colour by accident", correct: true }
+    - { id: b, text: "Numbers the layers" }
+    - { id: c, text: "Makes the canvas grid visible" }
+    - { id: d, text: "Exports a scaled-up copy automatically" }
+  explain:
+    correct: "In Indexed mode each pixel is an index into the palette. Your picture can only contain palette colours, and editing a palette entry recolours every pixel that uses it."
+    perOption:
+      b: "Layers have names, not indexes. Indexed is about colours."
+      c: "The grid is in the View menu."
+      d: "Scaling happens in the export dialog."
+
+- id: setup-tiled-mode
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 2
+  hint: "The game will put copies of your tile next to each other."
+  prompt: "Why turn on **Tiled mode** when drawing a tile?"
+  options:
+    - { id: a, text: "It shows copies around the canvas, so you see the joins (seams) while you draw", correct: true }
+    - { id: b, text: "It splits the canvas into 16x16 squares" }
+    - { id: c, text: "It makes the tile smaller" }
+    - { id: d, text: "It locks the palette" }
+  explain:
+    correct: "Tiled mode repeats the canvas around itself. A line that leaves the right edge comes back on the left, so you can make the tile seamless as you go."
+    perOption:
+      b: "That is a grid. Tiled mode repeats the whole canvas."
+      c: "It doesn't change the tile's size, only how much of it you see."
+      d: "That's Indexed mode."
+
+- id: setup-grid-tile-size
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 2
+  hint: "One grid shows single pixels; the other shows something bigger."
+  prompt: "You turn on a grid set to 16x16 on a 64x64 canvas. What does it help you see?"
+  options:
+    - { id: a, text: "Where each 16x16 tile or sprite cell begins and ends", correct: true }
+    - { id: b, text: "The edges of every single pixel" }
+    - { id: c, text: "Which colours belong to the palette" }
+    - { id: d, text: "How the art looks at 1x" }
+  explain:
+    correct: "A grid at your tile size shows the tile borders, so a 64x64 canvas reads as 4x4 tiles. The separate pixel grid shows single pixels."
+    perOption:
+      b: "That is the pixel grid, a separate option."
+      c: "A grid shows positions, not colours."
+      d: "For 1x, use the preview window."
+
+- id: setup-reference-layer
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 3
+  hint: "You can see it, but it never becomes part of the art."
+  prompt: "What is a **reference layer** for?"
+  options:
+    - { id: a, text: "Holding an image you look at while drawing; it isn't drawn on and isn't exported", correct: true }
+    - { id: b, text: "Storing the palette" }
+    - { id: c, text: "Making a copy of your sprite as a backup" }
+    - { id: d, text: "Tracing a photo pixel by pixel into the final sprite" }
+  explain:
+    correct: "A reference layer keeps a guide image (a sketch, a photo, a colour study) in view without it ending up in your art."
+    perOption:
+      b: "The palette has its own panel."
+      c: "For backups, save a copy of the file. A reference layer is a guide image."
+      d: "Tracing a photo pixel by pixel gives noisy art. Use the reference for shapes and proportions, then draw."
+
+- id: setup-png-not-jpg
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 1
+  hint: "One format keeps every pixel exactly; the other is built for photos."
+  prompt: "Which file format should you export pixel art to?"
+  options:
+    - { id: a, text: "PNG", correct: true }
+    - { id: b, text: "JPG" }
+    - { id: c, text: "Either: they look the same" }
+  explain:
+    correct: "PNG is lossless: every pixel comes back exactly as you drew it, including transparency."
+    perOption:
+      b: "JPG compresses by blurring edges and shifting colours. It smears pixel art and adds new colours."
+      c: "Zoom in on a JPG of pixel art and you will see blotches around every edge."
+
+- id: setup-export-1x
+  type: mcq
+  skills: [medium.aseprite-setup]
+  difficulty: 2
+  hint: "The checks count real pixels, so the file has to be the size you drew."
+  prompt: "A Pixel Drills exercise asks for a 16x16 sprite. At which size should you export the PNG you drop in?"
+  options:
+    - { id: a, text: "1x (100%), so the file is 16x16", correct: true }
+    - { id: b, text: "400%, so the file is 64x64 and easier to see" }
+    - { id: c, text: "250%" }
+    - { id: d, text: "Any size, as long as it is square" }
+  explain:
+    correct: "The checks count real pixels and expect the canvas size the exercise asked for. Pixel Drills zooms the picture for you."
+    perOption:
+      b: "A 4x export has 16 screen pixels per art pixel. The checks would see a 64x64 image and fail the size test."
+      c: "250% is a fraction: uneven pixels, and the wrong size."
+      d: "The size must match the exercise exactly."
+
+- id: setup-export-share
+  type: mcq
+  skills: [medium.aseprite-setup, medium.resolution]
+  difficulty: 2
+  hint: "You want it bigger and still crisp."
+  prompt: "You want to post your 16x16 sprite online so people can see it. Which export is best?"
+  options:
+    - { id: a, text: "400% (64x64) or another whole-number size", correct: true }
+    - { id: b, text: "250%" }
+    - { id: c, text: "100%, and let the website scale it up" }
+    - { id: d, text: "100% as a JPG" }
+  explain:
+    correct: "A whole-number export makes every pixel a clean square at a size people can see. 400% or 800% are common for sharing."
+    perOption:
+      b: "250% is a fraction, so some pixels end up 2 wide and others 3."
+      c: "Websites usually scale with smoothing, so the sprite arrives tiny or blurry."
+      d: "JPG blurs pixel art, and 16x16 is too small to see anyway."

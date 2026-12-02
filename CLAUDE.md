@@ -535,6 +535,7 @@ figure needs a caption (a test enforces it) and must render. Renderers for figur
 `pixel-art` (hand-drawn rows + a palette, optional `repeat` and `silhouette`), `lit-form` (sphere, cube, cylinder, cone, torus under
 one lamp, with the shading errors), `outline-form`, `crate` (the four views), `character`, `dither`, `aa-disc`, `clusters`,
 `material`, `tile-repeat`, `ui-frame` (9-slice and its two mistakes), `pixel-text`, `hills` (depth layers), `bounce-frames`;
+plus `scaled-sprite` (an 8x8 sprite at any scale, nearest or smoothed) and `mixed-scene` (sprites at whole-number scales) in `src/render/medium.ts`;
 plus `lines-figure`, `colour-chips`, `value-bars`, `value-swatch`, `scene-layers` and the other quiz renderers.
 `npm run figures -- <module-dir>` renders a module's figures to a contact sheet in `tools/out/` so you can look at them.
 `lines-figure` alone covers straight lines (`runs`, `ratio`),
@@ -722,4 +723,5 @@ The project is developed in public on GitHub.
 - 2026-12-01 — Exercises can be drawn in a built-in editor (up to 64×64, §4.5); the PNG flow with an external editor stays the main path.
 - 2026-12-01 — GitHub Pages deploy added (`.github/workflows/pages.yml`): `dist/` is published from `main` after tests and `content:check`.
 - 2026-12-01 — Lessons can embed pictures: a `figure` block (renderer id + params + caption, §7.4) drawn by the same renderers as the quiz questions.
+- 2026-12-02 — M00 (Setup & the medium) built in full: it was a one-question placeholder, found by the maintainer in Practice. A new learner now starts there.
 - 2026-12-01 — Lesson rules from the maintainer's beginner testing: define each term where it first appears (`tools/term-pass.py`), introduce an interactive widget by name next to the text that uses it, say what each number of a ratio measures, and check every picture against the numbers in its caption with an independent calculation.

@@ -1,0 +1,20 @@
+id: setup-grey-palette
+title: Stay inside a 4-colour palette
+order: 3
+skills: [medium.aseprite-setup]
+canvas: { w: 16, h: 16 }
+palette: content/palettes/drills-grey4.yaml
+brief: |
+  Load the 4-grey palette (darkest to lightest: #1b1b24, #5a5a6e, #a3a3b8, #f0f0f5) and draw a 16x16 object using only those colours,
+  on a transparent background. In Aseprite you can switch the sprite to Indexed mode (Sprite > Color Mode > Indexed) so
+  no other colour can sneak in.
+  Use the darkest grey for the outline and at least two of the others inside. Export a PNG at 1x.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-subset, palette: content/palettes/drills-grey4.yaml }
+  - { grader: palette-count, min: 3 }
+rubric:
+  - "Each grey has one job (outline, shadow, light, highlight)"
+  - "The object reads at 1x without colour"
+reviewPrompt: |
+  Critique this 4-grey sprite: is each tone used for a clear purpose, and does the object read at 1x?

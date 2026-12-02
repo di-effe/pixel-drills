@@ -4,11 +4,11 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (under ~100 lines). Update it at the end of every task, before committing.
 
 ## Current milestone
-Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed from `main` after tests + content:check). All modules except M00 (Setup, one placeholder question) have lessons (with 264 pictures), 694 authored questions (each with a hint), generators, exercises and boss quizzes; the app has Home / Lessons / Practice / Exercises / Session / Settings, an in-browser drawing editor, text size, backup/restore, and a work-in-progress notice. Now: the maintainer tests it as a BEGINNER and reports what is unclear; fix those and polish (CLAUDE.md §11).
+Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed from `main` after tests + content:check). All 18 modules have lessons (with 264 pictures), 694 authored questions (each with a hint), generators, exercises and boss quizzes; the app has Home / Lessons / Practice / Exercises / Session / Settings, an in-browser drawing editor, text size, backup/restore, and a work-in-progress notice. Now: the maintainer tests it as a BEGINNER and reports what is unclear; fix those and polish (CLAUDE.md §11).
 
 ## Next up (ordered; take the first unchecked item)
 - [ ] N1 The maintainer's first test notes (2026-12-02), one at a time:
-  - [ ] N1a Practice 'Setup & the medium' asks only one question (16x16, crisp display scale). CAUSE: M00 was never built, it holds one placeholder item, no lessons/generators/exercises/boss. Build M00 per CLAUDE.md §6
+  - [x] N1a Practice 'Setup & the medium' asked only one question: M00 was a placeholder. Built in full (see Done)
   - [ ] N1b More zoom levels: 'Which line is the cleanest...' shows 4 images too small to work with
   - [ ] N1c Let the learner retry a question (useful while debugging too)
   - [ ] N1d 'Click the bump' questions: the explanation and the picture of the right answer are hard to read, especially after a wrong click
@@ -22,7 +22,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - [ ] N6 Progress view: mastery trend per skill and an activity calendar (data already stored)
 - [ ] N7 Graders for anti-aliasing, dithering and animation (those exercises only check size/palette/orphans)
 - [ ] N7b `light-consistency` with cast shadows (decided, option A): exercise spec names the shadow colour(s), the grader drops them before finding objects; still merged = 'couldn't check', not fail. Fixtures with touching shadows, then add it to the M05 shading exercises
-- [ ] N8 Home: show 'N of 34 lessons read' and 'N of 85 exercises passed' on the path cards
+- [ ] N8 Home: show 'N of 36 lessons read' and 'N of 90 exercises passed' on the path cards
 - [ ] N9 The maintainer (or a pixel artist) reviews the unreviewed theory, hints and the hand-made art (potion, sword, key, walk poses)
 - [ ] N10 Release: bump to 0.1.0, tag `v0.1.0`, GitHub Release (after the maintainer's testing; CHANGELOG 'Unreleased' becomes 0.1.0); remove the WIP notice and README warning when leaving 'early version'
 - [ ] Optional leftovers: Playwright screenshots; `draw-to-spec` with several palette colours; a `fix-pixels` drill for banding; PNG import is done in the exercise editor; figures/variants for the silhouette and outline items; `outline.inner` generator; `banding` in exercise autoChecks (cast shadows merge regions)
@@ -32,6 +32,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 
 ## Done
 (Newest first; full detail in `git log`. Limits that matter are under "Known limits", traps under "Gotchas".)
+- [x] **N1a M00 Setup built** (was one placeholder question): 2 lessons (pixels, whole-number scaling, smoothing, game scale, mixels; canvas sizes, editor setup, export), 41 questions, generators `scale-crisp-pick`, `scale-fit`, `mixed-pixels-spot` (`src/generators/medium.ts`, renderers `scaled-sprite` / `mixed-scene` in `src/render/medium.ts`), grader `integer-scale` (a clean k-times export), 5 exercises + boss. The built-in editor is not offered where `integer-scale` checks a scaled export. A new learner's session now starts with M00. Aseprite menu names in lesson 2 are from memory: the maintainer should check them
 - [x] **Line playground introduced**: lesson said 'use the playground above' without saying what it is. Widget now has a title, how-to and labelled rows; Jaggies and Doubles embed their own copy with the flaw planted (`flaw` demo param)
 - [x] **Terms defined at first use**: `tools/term-pass.py` (about 75 key terms, course order) found about 40 uses before a definition; 29 short glosses added in 15 lessons; rule in CONTRIBUTING
 - [x] **Run and step introduced slowly**: Lines lesson 1 now has a staircase analogy and three pictures of the same line (plain, runs coloured, steps in red); also 'what the two numbers of a ratio mean', 'how to work out the ratio of a mixed line' (add one repeat, divide by its runs) and 'what if a line drops 2 pixels at once' (it must stay connected, so it is steeper)
@@ -59,6 +60,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - [x] **M0**: M0 Skeleton progress store (export/import), licences, README/CONTRIBUTING/CI/templates
 
 ## Known limits
+- M00 lesson 2 names Aseprite menus (View > Tiled Mode, Sprite > Color Mode > Indexed, Layer > New > New Reference Layer from File, File > Export > Export As with Resize) from memory, not checked against the current Aseprite.
 - Theory, hints and the hand-drawn art in the lessons (potion, sword, key, stick-figure walk poses) are written by Claude and unreviewed by the maintainer or an artist.
 - Hints are first-pass; a few come close to giving the answer away (`ratio-diagonal`, `line-tool-even`, `shift-direction`). CONTRIBUTING has the rule: a nudge, never the answer.
 - Lesson pictures are static (no zoom toggle). A single-generator Practice drill repeats once its handful of tasks is used up.

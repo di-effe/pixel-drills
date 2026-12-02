@@ -1,0 +1,276 @@
+# M00 authored items: pixels, palettes and whole-number scaling (lesson 01-the-medium).
+- id: setup-pixel-definition
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 1
+  hint: "Think of the smallest dot an image can be made of."
+  prompt: "In pixel art, what is a *pixel*?"
+  variants:
+    - prompt: "Which description fits a *pixel* best?"
+  options:
+    - { id: a, text: "One square of a single colour, the smallest part of the image", correct: true }
+    - { id: b, text: "A small group of squares that form one shape" }
+    - { id: c, text: "One colour of the palette" }
+    - { id: d, text: "The grid you draw on" }
+  explain:
+    correct: "A pixel is one square of one colour. Pixel art is small enough that you place each of them on purpose."
+    perOption:
+      b: "A group of same-coloured pixels is a cluster, a later topic. A pixel is a single square."
+      c: "A palette colour can be used by many pixels. The pixel is the square, not the colour."
+      d: "The grid you draw on is the canvas. A pixel is one cell of it."
+
+- id: setup-palette-definition
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 1
+  hint: "Painters hold one on their arm. What is on it?"
+  prompt: "What is a *palette* in pixel art?"
+  options:
+    - { id: a, text: "The set of colours a picture is allowed to use", correct: true }
+    - { id: b, text: "The panel of drawing tools in the editor" }
+    - { id: c, text: "Every colour your screen can show" }
+    - { id: d, text: "The background colour of the canvas" }
+  explain:
+    correct: "A palette is the fixed set of colours you pick from. Pixel art keeps it small, so every colour has a clear job."
+    perOption:
+      b: "That is the toolbar. The palette holds colours, not tools."
+      c: "A screen can show millions of colours. A palette is a small, chosen set of them."
+      d: "The background is one colour, often transparent. The palette is the whole set you draw with."
+
+- id: setup-why-limited-palette
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 2
+  hint: "If every pixel could be any colour, what would the eye have to sort out?"
+  prompt: "Why does pixel art usually keep its palette small (often 4 to 32 colours)?"
+  options:
+    - { id: a, text: "Each colour gets a clear job (outline, shadow, light), so the small image stays readable and consistent", correct: true }
+    - { id: b, text: "Modern screens cannot show more colours at small sizes" }
+    - { id: c, text: "PNG files can only store 16 colours" }
+    - { id: d, text: "Fewer colours always make the art look more realistic" }
+  explain:
+    correct: "With few colours, every colour is a decision. Shapes read clearly, sprites across a game match, and stray in-between colours cannot creep in."
+    perOption:
+      b: "Screens show millions of colours at any size. The limit is a choice, not a technical rule."
+      c: "PNG can store millions of colours. The small palette is an artistic choice."
+      d: "A small palette is about clarity and style, not realism. Many palettes are deliberately unrealistic."
+
+- id: setup-native-resolution
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 1
+  hint: "Which size is the art before any zoom or scaling is applied?"
+  prompt: "Your sprite is drawn on a 16x16 canvas and the game shows it at 4x. What is its *native resolution*?"
+  options:
+    - { id: a, text: "16x16", correct: true }
+    - { id: b, text: "64x64" }
+    - { id: c, text: "4x4" }
+    - { id: d, text: "The screen's resolution" }
+  explain:
+    correct: "The native resolution is the size of the art itself: 16x16. Scaling to 4x changes only how big it looks on screen (64x64 screen pixels)."
+    perOption:
+      b: "64x64 is its size on screen at 4x. The art is still 16x16."
+      c: "4 is the scale. The art is 16 pixels on each side."
+      d: "The screen has its own resolution. The sprite's native resolution is the size you drew it at."
+
+- id: setup-scale-meaning
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 1
+  hint: "Scaling repeats each art pixel. How many times across and how many times down?"
+  prompt: "A game shows its art at **3x** scale. What does that mean for each art pixel?"
+  figure: { renderer: scaled-sprite, params: { sprite: gem, hue: 150, factor: 3 } }
+  options:
+    - { id: a, text: "It is drawn as a 3x3 square of screen pixels", correct: true }
+    - { id: b, text: "It is drawn as 3 screen pixels in a row" }
+    - { id: c, text: "It is split into 3 colours" }
+    - { id: d, text: "It is drawn 3 times brighter" }
+  explain:
+    correct: "Scale works on both sides: 3 screen pixels across and 3 down, so one art pixel covers 9 screen pixels and the art keeps its shape."
+    perOption:
+      b: "Stretching only across would squash the art. The scale applies to the width and the height."
+      c: "Scaling copies the pixel's colour; it never adds colours."
+      d: "Scale is about size, not brightness."
+
+- id: setup-fractional-why
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 2
+  hint: "Try to give each of 8 art pixels exactly 2.5 screen pixels. What happens to the half pixels?"
+  prompt: "Why does a **2.5x** scale damage pixel art?"
+  options:
+    - { id: a, text: "A screen pixel cannot be split, so some art pixels get 2 screen pixels and others 3", correct: true }
+    - { id: b, text: "It makes the image too big for most screens" }
+    - { id: c, text: "It changes the colours of the palette" }
+    - { id: d, text: "It does not: any scale above 2x is fine" }
+  explain:
+    correct: "At 2.5x the scaler has to round: art pixels alternate between 2 and 3 screen pixels wide. Rows and columns come out uneven, and clean lines turn lumpy."
+    perOption:
+      b: "2.5x is smaller than 3x, which is fine. The problem is the fraction, not the size."
+      c: "With nearest-neighbour scaling the colours stay. The shapes are what get distorted."
+      d: "Only whole numbers keep every pixel the same size. 2.5x makes uneven pixels however big it is."
+
+- id: setup-smoothing-what
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 2
+  hint: "Look at the edge between two colours. What appears there that was not in the art?"
+  prompt: "What went wrong when this sprite was scaled up?"
+  figure: { renderer: scaled-sprite, params: { sprite: potion, hue: 280, factor: 3, smooth: true } }
+  options:
+    - { id: a, text: "It was smoothed: neighbouring pixels were blended into new colours, so the edges are blurry", correct: true }
+    - { id: b, text: "It was scaled by a fraction, so the pixels are uneven" }
+    - { id: c, text: "It was drawn with too few colours" }
+    - { id: d, text: "Nothing: this is how pixel art should look scaled up" }
+  explain:
+    correct: "Smoothing (bilinear filtering) blends each pixel with its neighbours. It suits photos but blurs every hard edge of pixel art. Use nearest-neighbour scaling instead."
+    perOption:
+      b: "Uneven pixels still have hard edges. Here the edges are soft and full of in-between colours: that is smoothing."
+      c: "The blur adds colours. The original sprite had a handful of crisp ones."
+      d: "Scaled pixel art should show clean, equal squares with hard edges."
+
+- id: setup-fractional-spot
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 3
+  hint: "Compare the widths of the pixels along the outline. Are they all the same?"
+  prompt: "What went wrong when this sprite was scaled up?"
+  figure: { renderer: scaled-sprite, params: { sprite: mushroom, hue: 20, factor: 1.5 } }
+  options:
+    - { id: a, text: "It was scaled by a fraction, so some pixels are wider or taller than others", correct: true }
+    - { id: b, text: "It was smoothed, so the edges are blurry" }
+    - { id: c, text: "Its pixels are a different size from the rest of the scene" }
+    - { id: d, text: "Nothing: the scaling is clean" }
+  explain:
+    correct: "This is 1.5x: art pixels alternate between 1 and 2 screen pixels. The edges are still hard, but the steps along the cap are uneven."
+    perOption:
+      b: "The edges are hard and there are no new colours, so it was not smoothed."
+      c: "There is only one sprite here. Mixed pixel sizes need a scene to compare against."
+      d: "A clean scale makes every pixel the same square. Here some steps are 1 wide and others 2."
+
+- id: setup-nearest-neighbour
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 2
+  hint: "You want a scaler that only copies pixels and never mixes them."
+  prompt: "Which kind of scaling keeps pixel art crisp?"
+  options:
+    - { id: a, text: "Nearest-neighbour: each screen pixel copies the closest art pixel", correct: true }
+    - { id: b, text: "Bilinear: each screen pixel blends the four nearest art pixels" }
+    - { id: c, text: "Bicubic: a smoother blend over a wider area" }
+    - { id: d, text: "Any kind, as long as the scale is large enough" }
+  explain:
+    correct: "Nearest-neighbour only repeats pixels, so with a whole-number scale every art pixel becomes a clean square."
+    perOption:
+      b: "Bilinear blends pixels into new colours and blurs every edge."
+      c: "Bicubic is even smoother, which is good for photos and bad for pixel art."
+      d: "A blending scaler blurs at any size. What matters is that it copies instead of blending."
+
+- id: setup-css-pixelated
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 3
+  hint: "Browsers smooth images by default. One CSS rule asks for hard pixels instead."
+  prompt: "You show your sprite on a web page at 4x and it looks blurry. What is the usual fix?"
+  options:
+    - { id: a, text: "Add the CSS rule `image-rendering: pixelated` to the image", correct: true }
+    - { id: b, text: "Save the sprite as JPG instead of PNG" }
+    - { id: c, text: "Show it at 3.5x instead" }
+    - { id: d, text: "Add more colours to the sprite" }
+  explain:
+    correct: "Browsers scale images with smoothing by default. `image-rendering: pixelated` switches to nearest-neighbour, so each pixel stays a hard square."
+    perOption:
+      b: "JPG blurs edges and shifts colours on its own. It makes things worse."
+      c: "A fractional scale adds uneven pixels on top of the blur."
+      d: "The blur comes from the scaler, not from the art."
+
+- id: setup-engine-filter
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 3
+  hint: "Game engines have a setting that decides how a texture is sampled when it is scaled."
+  prompt: "Your sprites look soft and blurry in your game engine, but crisp in your editor. What should you check first?"
+  options:
+    - { id: a, text: "The texture filter: set it to point / nearest instead of linear", correct: true }
+    - { id: b, text: "The sprite's palette size" }
+    - { id: c, text: "Whether the sprite has an outline" }
+    - { id: d, text: "The frame rate of the game" }
+  explain:
+    correct: "Engines often default to linear (smoothed) filtering. Point or nearest filtering copies pixels, which is what pixel art needs. Check the camera or window scale is a whole number too."
+    perOption:
+      b: "The palette doesn't cause blur. Blur comes from how the engine scales the image."
+      c: "An outline doesn't stop the engine from blending pixels when it scales them."
+      d: "Frame rate affects motion, not how sharp a still sprite looks."
+
+- id: setup-black-bars
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 3
+  hint: "If the screen is not a whole multiple of the game's size, which is worse: uneven pixels or a border?"
+  prompt: "A 320x180 game runs on a 1366x768 laptop at 4x (1280x720), with a thin border around it. Why not stretch it to fill the screen?"
+  options:
+    - { id: a, text: "Filling the screen needs about 4.27x, a fraction, which would make pixels uneven", correct: true }
+    - { id: b, text: "Stretching would make the game run slower" }
+    - { id: c, text: "Laptop screens cannot show images bigger than 1280x720" }
+    - { id: d, text: "No reason: stretching to fill the screen is better" }
+  explain:
+    correct: "1366 / 320 = 4.27. Only whole-number scales keep every pixel the same size, so the game uses 4x and leaves a small border. Players accept a border; they notice wobbly pixels."
+    perOption:
+      b: "Speed is not the issue. The fractional scale is."
+      c: "The laptop can show 1366x768. The game stops at 1280x720 only to keep a whole-number scale."
+      d: "Stretching to 4.27x gives some pixels 4 screen pixels and others 5, which distorts the art."
+
+- id: setup-stretch-aspect
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 4
+  hint: "Compare the scale across with the scale down when the image is stretched to 1920x1200."
+  prompt: "A 320x180 game is stretched to fill a 1920x1200 screen exactly. What happens to its pixels?"
+  options:
+    - { id: a, text: "They become taller than they are wide: 6x across but about 6.67x down", correct: true }
+    - { id: b, text: "Nothing: 1920 / 320 = 6 is a whole number" }
+    - { id: c, text: "They become wider than they are tall" }
+    - { id: d, text: "The colours change but the shapes stay" }
+  explain:
+    correct: "1920 / 320 = 6, but 1200 / 180 = 6.67. Stretching gives a different scale down than across, so the pixels are no longer square, and the fraction down also makes rows uneven. Use 6x (1920x1080) with a border at the top and bottom."
+    perOption:
+      b: "The width is a whole number, but the height is not. Both sides must use the same whole-number scale."
+      c: "Down is stretched more than across (6.67 against 6), so the pixels get taller, not wider."
+      d: "Nearest-neighbour stretching keeps the colours. The shapes are what suffer."
+
+- id: setup-scale-art-unchanged
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 2
+  hint: "Where does the scaling happen: in your file or on the screen?"
+  prompt: "Your game shows a 16x16 sprite at 5x. What size should the sprite file be?"
+  options:
+    - { id: a, text: "16x16: the game scales it when it draws the screen", correct: true }
+    - { id: b, text: "80x80, already scaled" }
+    - { id: c, text: "Any size, the game will fix it" }
+    - { id: d, text: "5x5" }
+  explain:
+    correct: "Keep game art at 1x. The game scales the whole screen at once, which keeps every sprite at the same pixel size and lets you change the scale later."
+    perOption:
+      b: "A pre-scaled file locks in the scale, wastes memory, and mixes badly with art the game scales itself."
+      c: "If the files have different sizes per pixel, the game cannot make them match. Keep them all at 1x."
+      d: "5 is the scale, not a size."
+
+- id: setup-limited-palette-figure
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 1
+  hint: "Count the different colours in the coin, ignoring the background."
+  prompt: "How many colours does this 8x8 coin use (not counting the background)?"
+  figure: { renderer: scaled-sprite, params: { sprite: coin, hue: 45, factor: 1 } }
+  options:
+    - { id: a, text: "5", correct: true }
+    - { id: b, text: "2" }
+    - { id: c, text: "12" }
+    - { id: d, text: "64" }
+  explain:
+    correct: "Five colours: a dark outline, a dark shade, a mid tone, a light tone and a highlight. A small palette like this is typical: each colour has one job."
+    perOption:
+      b: "Look again at the inside of the coin: there are several tones of yellow, not just one."
+      c: "There are fewer than that. Count each distinct colour once, however many pixels use it."
+      d: "64 is the number of pixels in an 8x8 grid, not the number of colours."

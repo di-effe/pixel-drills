@@ -1,0 +1,20 @@
+id: setup-export-scaled
+title: Export a clean 4x copy
+order: 2
+skills: [medium.resolution, medium.aseprite-setup]
+canvas: { w: 64, h: 64 }
+palette: any, max 4 colours
+brief: |
+  Take a 16x16 sprite (the one from the first exercise is fine) and export it at 400%, so the PNG is 64x64.
+  In Aseprite: File > Export > Export As, set Resize to 400%, save as PNG. Make sure no smoothing is applied:
+  every art pixel must become a clean 4x4 square.
+  Drop the 64x64 PNG here. The check looks at every 4x4 block: each one must be a single colour.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: integer-scale, k: 4 }
+  - { grader: palette-count, max: 4 }
+rubric:
+  - "I exported from the editor at a whole-number size, not by resizing in another program"
+  - "Opened at 100% in an image viewer, every pixel is a crisp square"
+reviewPrompt: |
+  Check that this 4x export is crisp: equal square pixels, hard edges, no blur.

@@ -2,8 +2,15 @@ id: m00-setup
 title: Setup & the medium
 order: 0
 skills:
-  - { id: medium.resolution, title: Resolution and integer scaling }
-  - { id: medium.zoom, title: Judging at game scale }
-  - { id: medium.aseprite-setup, title: Editor setup }
-lessons: []
-generators: []
+  - { id: medium.resolution, title: Resolution and integer scaling, lesson: 'lessons/01-the-medium.md#scaling' }
+  - { id: medium.zoom, title: Judging at game scale, lesson: 'lessons/01-the-medium.md#zoom' }
+  - { id: medium.aseprite-setup, title: Editor setup, lesson: 'lessons/02-canvas-and-editor.md#setup' }
+lessons: [lessons/01-the-medium.md, lessons/02-canvas-and-editor.md]
+generators:
+  - id: scale-crisp-pick
+    skills: [medium.resolution]
+  - id: scale-fit
+    skills: [medium.resolution]
+  - id: mixed-pixels-spot
+    skills: [medium.resolution, medium.zoom]
+boss: { items: 20, minScore: 0.8, timeLimitSec: 600, exercise: exercises/boss-item-export.yaml }

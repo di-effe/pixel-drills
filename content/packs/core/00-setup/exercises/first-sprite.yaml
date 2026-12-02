@@ -1,0 +1,20 @@
+id: setup-first-sprite
+title: Your first 16x16 sprite
+order: 1
+skills: [medium.aseprite-setup]
+canvas: { w: 16, h: 16 }
+palette: any, max 4 colours
+brief: |
+  Set up your editor and draw one simple object on a 16x16 canvas: a cup, a key, an apple, anything you like.
+  Before you draw: make the canvas 16x16 (not bigger), pick the pencil with Pixel-perfect on, turn on the pixel grid,
+  and open the preview window at 1x or 2x. Use at most 4 colours on a transparent background.
+  Export a PNG at 1x (100%) and drop it here.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+rubric:
+  - "I drew on a 16x16 canvas and zoomed in, rather than shrinking a bigger drawing"
+  - "I kept the preview at game size open and looked at it while drawing"
+  - "At 1x, someone could guess what the object is"
+reviewPrompt: |
+  This is a beginner's first 16x16 sprite. Is the object readable at 1x? Give one or two concrete, encouraging suggestions.

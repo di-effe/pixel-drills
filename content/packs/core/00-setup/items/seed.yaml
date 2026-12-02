@@ -1,4 +1,4 @@
-# Placeholder item that exercises the schema. Real M00 content comes with the module milestone.
+# M00 authored item: the first question of the course (integer scaling).
 - id: integer-scaling
   type: mcq
   skills: [medium.resolution]

@@ -34,10 +34,10 @@ describe('summariseAttempts', () => {
 
 describe('exerciseIndex on the real content', () => {
   const index = exerciseIndex(bundledModules(), bundledExercises());
-  it('has every exercise once, in course order, with the 2:1 line first and each boss after its topic exercises', () => {
+  it('has every exercise once, in course order, with the first Setup sprite first and each boss after its topic exercises', () => {
     expect(index.length).toBe(bundledExercises().length);
     expect(new Set(index.map((e) => e.id)).size).toBe(index.length);
-    expect(index[0]!.id).toBe('line-two-to-one');
+    expect(index[0]!.id).toBe('setup-first-sprite');
     for (const m of bundledModules()) {
       const own = index.filter((e) => e.moduleId === m.def.id);
       const firstBoss = own.findIndex((e) => e.boss);

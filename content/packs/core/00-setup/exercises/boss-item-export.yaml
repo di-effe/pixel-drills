@@ -1,0 +1,18 @@
+id: setup-boss-item-export
+title: "Boss: two items, exported at 3x"
+skills: [medium.resolution, medium.aseprite-setup]
+canvas: { w: 48, h: 24 }
+palette: any, max 6 colours
+brief: |
+  On a 16x8 canvas, draw two 8x8 items side by side (for example a coin and a potion) sharing one palette of at most 6 colours,
+  on a transparent background. Check them at 1x in the preview while you draw.
+  Then export at 300%, so the PNG is 48x24, with every art pixel a clean 3x3 square. Drop the 48x24 PNG here.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: integer-scale, k: 3 }
+  - { grader: palette-count, max: 6 }
+rubric:
+  - "Both items read at 1x"
+  - "They share one palette and look like they belong to the same game"
+reviewPrompt: |
+  Final check of the Setup module: two 8x8 items exported at 3x. Are they readable at game size, consistent with each other, and is the export crisp?

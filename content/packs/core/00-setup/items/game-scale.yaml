@@ -1,0 +1,183 @@
+# M00 authored items: judging at game scale and one pixel size per scene (lesson 01-the-medium).
+- id: setup-judge-at-1x
+  type: mcq
+  skills: [medium.zoom]
+  difficulty: 1
+  hint: "Who looks at your sprite at 12x zoom, and who looks at it at game size?"
+  prompt: "You draw zoomed in at 12x. Why should you keep checking the sprite at 1x or 2x as well?"
+  variants:
+    - prompt: "Why is it not enough to judge a sprite at the zoom you draw at?"
+  options:
+    - { id: a, text: "The player sees it small; details that work at 12x can turn into noise or vanish at game size", correct: true }
+    - { id: b, text: "Editors draw colours differently at high zoom" }
+    - { id: c, text: "1x shows the pixel grid more clearly" }
+    - { id: d, text: "It isn't needed: if it looks right zoomed in, it looks right everywhere" }
+  explain:
+    correct: "Zoom is for placing pixels; game scale is for judging them. Readability, silhouette and noise only show at the size the player sees."
+    perOption:
+      b: "The colours are the same at every zoom. What changes is how many pixels the eye can take in at once."
+      c: "At 1x you cannot see single pixels at all. You see the overall impression, which is the point."
+      d: "Many sprites that look great at 12x turn into mush at 1x. Check both."
+
+- id: setup-preview-window
+  type: mcq
+  skills: [medium.zoom, medium.aseprite-setup]
+  difficulty: 1
+  hint: "It shows the same canvas, but at a different zoom."
+  prompt: "What is the editor's **preview window** for?"
+  options:
+    - { id: a, text: "Showing the sprite at game size (1x or 2x) while you draw zoomed in", correct: true }
+    - { id: b, text: "Previewing the PNG file before export" }
+    - { id: c, text: "Showing a list of the palette's colours" }
+    - { id: d, text: "Playing music while you draw" }
+  explain:
+    correct: "The preview window shows the canvas at a small zoom while you work at a large one, so you see every change at game scale straight away."
+    perOption:
+      b: "Export has its own dialog. The preview window is a live second view of the canvas."
+      c: "That is the palette panel."
+      d: "It shows the art, not sound."
+
+- id: setup-detail-vanishes
+  type: mcq
+  skills: [medium.zoom]
+  difficulty: 2
+  hint: "How much of a 16x16 sprite is one pixel? How much of the screen is that at 1x?"
+  prompt: "You add a 1-pixel buckle to a 16x16 character's belt. At 12x it looks great. What is most likely at 1x?"
+  options:
+    - { id: a, text: "It is barely visible, or reads as a speck of noise", correct: true }
+    - { id: b, text: "It looks exactly as clear as at 12x" }
+    - { id: c, text: "It becomes the first thing anyone notices" }
+    - { id: d, text: "It disappears from the file" }
+  explain:
+    correct: "At 1x one pixel is tiny. A detail only reads at game size if it has enough contrast and a clear shape; otherwise it is noise. Check it in the preview."
+    perOption:
+      b: "At 12x the buckle is a 12x12 square; at 1x it is a single dot."
+      c: "A single pixel rarely draws the eye, unless it clashes, in which case it reads as a mistake."
+      d: "The pixel stays in the file. It just stops reading as a buckle."
+
+- id: setup-check-often
+  type: mcq
+  skills: [medium.zoom]
+  difficulty: 2
+  hint: "Mistakes found early are cheap to fix."
+  prompt: "When should you look at your sprite at game size?"
+  options:
+    - { id: a, text: "Often, all the way through: after each big change", correct: true }
+    - { id: b, text: "Only once, when it is finished" }
+    - { id: c, text: "Only before you start" }
+    - { id: d, text: "Never; the player can zoom in" }
+  explain:
+    correct: "Checking often catches a weak silhouette or a noisy area before you have built detail on top of it. A preview window makes it free."
+    perOption:
+      b: "If the shape doesn't read when you finish, you have to redo the detail as well."
+      c: "There is nothing to check before you start. Check as the sprite takes shape."
+      d: "Games show sprites at a fixed scale, usually small. The player cannot zoom in on your sprite."
+
+- id: setup-mixels-definition
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 2
+  hint: "The word is short for mixed pixels. What gets mixed?"
+  prompt: "What are *mixels*?"
+  options:
+    - { id: a, text: "Pixels of different sizes in one scene, because sprites were drawn or scaled at different scales", correct: true }
+    - { id: b, text: "Pixels that blend two colours" }
+    - { id: c, text: "Single stray pixels" }
+    - { id: d, text: "The extra pixels at the corners of a freehand line" }
+  explain:
+    correct: "Mixels are mixed pixel sizes: one sprite's pixels are bigger or smaller than its neighbours'. It makes the scene look pasted together."
+    perOption:
+      b: "A pixel always has one colour. Blending is what smoothing does, a different problem."
+      c: "A lone pixel that differs from all its neighbours is an orphan pixel, covered in a later module."
+      d: "Those are doubles (L-corners), which Pixel-perfect removes. Mixels are about scale."
+
+- id: setup-mixed-scene-figure
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 2
+  hint: "Compare the size of one pixel on each sprite, not the size of the sprites."
+  prompt: "What is wrong with this scene?"
+  figure: { renderer: mixed-scene, params: { w: 72, h: 30, groundY: 27, sky: "#3a4766", ground: "#2b3a26", sprites: [{ sprite: slime, hue: 110, k: 2, x: 4 }, { sprite: key, hue: 45, k: 2, x: 24 }, { sprite: gem, hue: 190, k: 3, x: 46 }] } }
+  options:
+    - { id: a, text: "The gem's pixels are bigger than the others': it was drawn at a different scale", correct: true }
+    - { id: b, text: "The sprites use different colours" }
+    - { id: c, text: "The key is too small" }
+    - { id: d, text: "Nothing is wrong" }
+  explain:
+    correct: "The gem is at 3x while the slime and the key are at 2x. Every sprite in a scene should share one pixel size."
+    perOption:
+      b: "Different objects can have different colours. The problem is the size of the pixels."
+      c: "A key can be small. Its pixels match the slime's, which is what matters here."
+      d: "Look at the steps along the gem's outline: they are 3 screen pixels, the others are 2."
+
+- id: setup-resize-sprite
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 3
+  hint: "Which option keeps the sprite's pixels the same size as everyone else's?"
+  prompt: "Your 16x16 tree looks too small next to the 16x32 hero. What should you do?"
+  options:
+    - { id: a, text: "Redraw the tree on a bigger canvas, such as 32x48, at the same pixel size", correct: true }
+    - { id: b, text: "Scale the tree up 2x in the game" }
+    - { id: c, text: "Scale the tree up 1.5x in the editor" }
+    - { id: d, text: "Scale the hero down instead" }
+  explain:
+    correct: "Redrawing keeps one pixel size across the scene and lets you add the detail a bigger tree needs."
+    perOption:
+      b: "A 2x tree has pixels twice as big as the hero's: mixels."
+      c: "1.5x makes uneven pixels as well as mixels."
+      d: "Shrinking the hero by scaling also changes its pixel size, and loses detail."
+
+- id: setup-rotate-sprite
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 4
+  hint: "A pixel grid has only horizontal and vertical edges. What happens to square pixels turned by 30 degrees?"
+  prompt: "Your engine rotates a sword sprite by 30 degrees for a swing. What happens to the pixels?"
+  options:
+    - { id: a, text: "They are resampled onto the screen grid: edges get jagged or blurred, and the pixel size no longer matches the rest", correct: true }
+    - { id: b, text: "Nothing: rotation keeps pixel art exact" }
+    - { id: c, text: "The sword's colours shift toward grey" }
+    - { id: d, text: "The sprite turns into a vector shape" }
+  explain:
+    correct: "Rotating by anything other than 90 degrees forces the engine to resample the art, which breaks the clean pixel grid. Many pixel art games draw rotated frames by hand instead, or keep fast swings short so it shows less."
+    perOption:
+      b: "Only quarter turns (90, 180, 270 degrees) and flips are exact on a pixel grid."
+      c: "With nearest-neighbour sampling the colours stay; the shapes and pixel sizes are what break. With smoothing you also get blur."
+      d: "Engines rotate the image; it is still pixels."
+
+- id: setup-mixels-exception
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 4
+  hint: "The rule is about mixing pixel sizes inside one layer of the game world."
+  prompt: "Which of these is an accepted, deliberate use of a different pixel size?"
+  options:
+    - { id: a, text: "The menus and text drawn at a different scale from the game world, consistently", correct: true }
+    - { id: b, text: "One enemy scaled up 2x to make it look stronger" }
+    - { id: c, text: "A single tree scaled by 1.5x to fill a gap" }
+    - { id: d, text: "A coin scaled down to half size" }
+  explain:
+    correct: "UI is a separate layer the player reads differently, and keeping it at its own fixed scale is common. The rule is consistency: every sprite in the game world shares one pixel size."
+    perOption:
+      b: "A scaled-up enemy has bigger pixels than everything around it: mixels. Draw a bigger enemy instead."
+      c: "1.5x gives both mixels and uneven pixels."
+      d: "Halving a sprite throws away half its pixels and breaks its shapes. Redraw it small."
+
+- id: setup-finer-pixels
+  type: mcq
+  skills: [medium.resolution]
+  difficulty: 5
+  hint: "Same height on screen does not mean same pixel size. Work out the screen size of one art pixel for each."
+  prompt: "The heroes are 16x16 sprites shown at 2x. The boss is a 32x32 sprite shown at 1x, so it is the same height on screen. Is that a problem?"
+  options:
+    - { id: a, text: "Yes: the boss's pixels are half the size of the heroes', which is a mix of pixel sizes", correct: true }
+    - { id: b, text: "No: they are the same size on screen" }
+    - { id: c, text: "No: a bigger canvas always looks better" }
+    - { id: d, text: "Only if the boss uses more colours" }
+  explain:
+    correct: "Each hero pixel is 2x2 screen pixels; each boss pixel is 1x1. The boss looks finer and more detailed than the world around it, so it doesn't belong. Draw it at the heroes' scale (a 16x16 boss) or make the whole game 1x."
+    perOption:
+      b: "Size on screen is not the test. The size of one pixel is."
+      c: "More pixels add detail, but here they come from a different pixel size, which clashes."
+      d: "Colour count is a separate question. The pixel sizes don't match whatever the palette."

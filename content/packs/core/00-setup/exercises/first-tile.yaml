@@ -1,0 +1,19 @@
+id: setup-first-tile
+title: A seamless 16x16 tile in Tiled mode
+order: 4
+skills: [medium.aseprite-setup]
+canvas: { w: 16, h: 16 }
+palette: any, max 4 colours
+brief: |
+  Turn on Tiled mode (View > Tiled Mode, both axes) and draw a 16x16 ground tile: grass, dirt or stone, with a few
+  small marks. Let some marks cross the edge: in Tiled mode they come back on the opposite side, so the tile joins
+  itself without a visible seam. Up to 4 colours, no transparency. Export a PNG at 1x.
+autoChecks:
+  - { grader: canvas-size }
+  - { grader: palette-count, max: 4 }
+  - { grader: tile-seams, maxBreaks: 0 }
+rubric:
+  - "Seen as a 3x3 repeat, no straight line shows where the copies join"
+  - "No single mark stands out so much that the repeat is obvious"
+reviewPrompt: |
+  Critique this 16x16 tile: does it repeat without visible seams, and does any mark make the repetition obvious?

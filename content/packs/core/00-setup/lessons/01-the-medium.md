@@ -1,0 +1,93 @@
+---
+id: the-medium
+title: Pixels, scale and the screen
+---
+Pixel art is a picture made one square at a time, on a grid small enough that every square counts. This page explains how those squares reach the player's screen without getting damaged on the way, and how to judge your work at the size the player will see it.
+
+## What pixel art is {#what}
+A **pixel** is one square of colour, the smallest dot an image is made of. In most pictures you never think about single pixels: a photo has millions of them. In **pixel art** the image is so small that you place each pixel on purpose. A coin might be 8 pixels wide; a whole character 16.
+
+```figure
+renderer: scaled-sprite
+params: { sprite: coin, hue: 45, factor: 1 }
+caption: An 8x8 coin, drawn with 5 colours. At its real size it is tiny.
+scale: 4
+---
+renderer: scaled-sprite
+params: { sprite: coin, hue: 45, factor: 1 }
+caption: The same coin blown up. Every square is one pixel, placed by hand.
+scale: 16
+```
+
+Two things make pixel art its own craft:
+- **Deliberate placement.** At this size one pixel more or less changes the shape. A stray dark pixel on a face can read as a second eye.
+- **A limited palette.** A **palette** is the set of colours a picture is allowed to use. Pixel art keeps it small (often 4 to 32 colours), so every colour has a job: the outline (the dark edge around a shape), shadow, light, and the highlight (the brightest spot).
+
+## Art pixels and screen pixels {#scaling}
+Your art has its own size, its **native resolution**: a sprite (a small picture of one character or object) of 16x16 pixels, or a whole game view of, say, 320x180. A screen has far more pixels than that. To show the art at a sensible size, the game **scales** it up: each art pixel is drawn as a square of several screen pixels.
+
+The **scale** (or zoom) is how many screen pixels wide one art pixel becomes. At 3x, each art pixel becomes a 3x3 square of screen pixels, so a 16x16 sprite covers 48x48 screen pixels. The art does not change; only its size on screen does.
+
+**Use whole numbers only.** At 2x, 3x or 4x every art pixel gets exactly the same square, so the picture keeps its shape. At a fractional scale such as 1.5x, a pixel cannot be split in half: the scaler gives some art pixels 1 screen pixel and others 2 (at 2.5x, some get 2 and others 3). Rows and columns come out uneven, and lines that were clean in your editor turn lumpy.
+
+```figure
+renderer: scaled-sprite
+params: { sprite: mushroom, hue: 0, factor: 2 }
+caption: 2x, a whole number. Every art pixel is a 2x2 square.
+scale: 10
+---
+renderer: scaled-sprite
+params: { sprite: mushroom, hue: 0, factor: 1.5 }
+caption: 1.5x. Art pixels alternate between 1 and 2 screen pixels wide. Look at the cap's outline and the stem.
+scale: 10
+---
+renderer: scaled-sprite
+params: { sprite: mushroom, hue: 0, factor: 2, smooth: true }
+caption: 2x with smoothing. Neighbours are blended into new colours and every edge is blurred.
+scale: 10
+```
+
+The third picture shows the other way to ruin pixel art: **smoothing**. Browsers, image viewers and game engines usually scale images by blending neighbouring pixels, which is right for photos and wrong for pixel art. Turn it off and use **nearest-neighbour** scaling, which simply repeats each pixel. In a game engine this is often a setting called "point" or "nearest" filtering; on a web page it is the CSS rule `image-rendering: pixelated`.
+
+What if the screen size is not a whole multiple of your game's size? Pick the **largest whole-number scale that fits**, and leave the rest of the screen as a border. A 320x180 game on a 1920x1080 screen fits exactly at 6x. On a 1366x768 laptop, 1366 / 320 = 4.27 and 768 / 180 = 4.27, so the game runs at 4x (1280x720) with a thin border. The border (often called black bars) is the price of keeping every pixel the same size, and players accept it.
+
+## Judging at game scale {#zoom}
+You draw zoomed in, at 10x or more, so you can see and click single pixels. But the player sees your sprite at 1x to 4x, in motion, next to everything else on screen. A detail that looks fine at 12x can turn into noise (a scatter of pixels that reads as nothing), or vanish, at game size.
+
+```figure
+renderer: scaled-sprite
+params: { sprite: slime, hue: 120, factor: 1 }
+caption: The slime at 1x, the size of the art itself.
+scale: 1
+---
+renderer: scaled-sprite
+params: { sprite: slime, hue: 120, factor: 1 }
+caption: At 3x, a typical game scale.
+scale: 3
+---
+renderer: scaled-sprite
+params: { sprite: slime, hue: 120, factor: 1 }
+caption: At 12x, the way you see it while drawing.
+scale: 12
+```
+
+So keep a second view of your work at game scale while you draw, and look at it often. Most editors have a small **preview window** for exactly this. Every question in Pixel Drills has a zoom toggle (the **Z** key) for the same reason: judging at 1x is a skill, and it needs practice.
+
+## One pixel size per scene {#density}
+Every sprite in a scene should use the **same scale**. If the hero is drawn at 2x and a tree next to them at 3x, the tree's pixels are bigger than the hero's. The eye notices at once, even when it cannot say why: the scene looks pasted together. Pixel artists call these mismatched pixels **mixels** (mixed pixels).
+
+```figure
+renderer: mixed-scene
+params: { w: 72, h: 30, groundY: 27, sky: "#3a4766", ground: "#2b3a26", sprites: [{ sprite: potion, hue: 200, k: 2, x: 4 }, { sprite: heart, hue: 350, k: 2, x: 24 }, { sprite: mushroom, hue: 20, k: 2, x: 44 }] }
+caption: One scale (2x) for every sprite. The pixels match.
+scale: 4
+---
+renderer: mixed-scene
+params: { w: 72, h: 30, groundY: 27, sky: "#3a4766", ground: "#2b3a26", sprites: [{ sprite: potion, hue: 200, k: 2, x: 4 }, { sprite: heart, hue: 350, k: 3, x: 22 }, { sprite: mushroom, hue: 20, k: 2, x: 50 }] }
+caption: The heart is at 3x. Its pixels are bigger than everyone else's.
+scale: 4
+```
+
+The same rule covers resizing: if a sprite is too small, **redraw it** at the new size. Scaling it up by 2x inside your game art doubles its pixel size and creates mixels. Scaling it by a fraction is worse: it also makes uneven pixels.
+
+The common exceptions are deliberate and stay consistent: a whole background layer drawn at a different scale for depth, or the menus and text drawn at a different scale from the game world.
