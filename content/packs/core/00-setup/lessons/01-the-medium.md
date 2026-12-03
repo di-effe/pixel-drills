@@ -26,7 +26,7 @@ Two things make pixel art its own craft:
 ## Art pixels and screen pixels {#scaling}
 Your art has its own size, its **native resolution**: a sprite (a small picture of one character or object) of 16x16 pixels, or a whole game view of, say, 320x180. A screen has far more pixels than that. To show the art at a sensible size, the game **scales** it up: each art pixel is drawn as a square of several screen pixels.
 
-The **scale** (or zoom) is how many screen pixels wide one art pixel becomes. At 3x, each art pixel becomes a 3x3 square of screen pixels, so a 16x16 sprite covers 48x48 screen pixels. The art does not change; only its size on screen does.
+The **scale** (or zoom) is how many screen pixels wide one art pixel becomes. At 3x, each art pixel becomes a 3x3 square of screen pixels, so a 16x16 sprite covers 48x48 screen pixels. The art does not change; only its size on screen does. At **1x** each art pixel is exactly one screen pixel: the art at its own size, which is also what a small sprite looks like in a game with no zoom.
 
 **Use whole numbers only.** At 2x, 3x or 4x every art pixel gets exactly the same square, so the picture keeps its shape. At a fractional scale such as 1.5x, a pixel cannot be split in half: the scaler gives some art pixels 1 screen pixel and others 2 (at 2.5x, some get 2 and others 3). Rows and columns come out uneven, and lines that were clean in your editor turn lumpy.
 
@@ -82,7 +82,7 @@ scale: 12
 So keep a second view of your work at game scale while you draw, and look at it often. Most editors have a small **preview window** for exactly this. Every question in Pixel Drills has zoom buttons, from 1× (game scale) to Largest, and the **Z** key steps through them, for the same reason: judging at 1x is a skill, and it needs practice.
 
 ## One pixel size per scene {#density}
-Every sprite in a scene should use the **same scale**. If the hero is drawn at 2x and a tree next to them at 3x, the tree's pixels are bigger than the hero's. The eye notices at once, even when it cannot say why: the scene looks pasted together. Pixel artists call these mismatched pixels **mixels** (mixed pixels).
+Every sprite in a scene should use the **same scale**, so that all the pixels in the scene are the same size on screen. This is the **pixel density** rule: one pixel size per scene. If the hero is drawn at 2x and a tree next to them at 3x, the tree's pixels are bigger than the hero's. The eye notices at once, even when it cannot say why: the scene looks pasted together. Pixel artists call these mismatched pixels **mixels** (mixed pixels).
 
 ```figure
 renderer: mixed-scene
@@ -96,7 +96,7 @@ caption: The heart is at 3x. Its pixels are bigger than everyone else's.
 scale: 4
 ```
 
-The same rule covers resizing: if a sprite is too small, **redraw it** at the new size. Scaling it up by 2x inside your game art doubles its pixel size and creates mixels. Scaling it by a fraction is worse: it also makes uneven pixels.
+The same rule covers resizing: if a sprite is too small, **redraw it** at the new size. Scaling it up by 2x inside your game art makes each of its pixels twice as big as the rest of the scene's, which creates mixels. Scaling it by a fraction is worse: it also makes uneven pixels.
 
 The common exceptions are deliberate and stay consistent: a whole background layer drawn at a different scale for depth, or the menus and text drawn at a different scale from the game world.
 
