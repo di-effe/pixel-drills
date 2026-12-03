@@ -18,6 +18,14 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
   - [x] N11b `scale-crisp-pick` with the heart showed two options that looked identical plus a blurred one: the whole and fractional versions must differ visibly at every level (check which level and scale)
   - [x] N11c 'Your sprites look soft and blurry in your game engine...' (`setup-engine-filter`): the lesson never teaches texture filters (point/nearest vs linear)
   - [x] N11d 'Your engine rotates a sword sprite by 30 degrees...' (`setup-rotate-sprite`): the lesson never covers resampling or rotation
+- [ ] N12 The maintainer's Practice notes (2026-12-03), from a fresh test run:
+  - [ ] N12a (General) Show the correct answer by outlining or circling it instead of painting and filling the whole square green
+  - [ ] N12b (M00) What does Aseprite's Indexed colour mode do? Check whether any lesson touches it; if not, add a short section (and maybe a question)
+  - [ ] N12c (M01) 'This curve should keep turning in one smooth direction. Click the bump': the click target should be the offending pixel or the gap where a pixel should be; the check is too forgiving (tighten the tolerance, make the target exact)
+  - [ ] N12d (M01) 'Why is a jaggy easier to see in a line than in a noisy texture?' does not belong in a lines quiz (noisy texture is a later topic): reword or move it
+  - [ ] N12e (M01) 'Why might an artist taper a line toward its end on purpose?': show what a taper is (add a `figure`, and teach it in the lines lesson if missing)
+  - [ ] N12f (M01) 'A 1-px horizontal line and a 1-px 1:1 diagonal... the diagonal looks lighter and thinner. Why?': add a picture; it also appeared twice in one run, so find why the anti-repeat did not stop it (duplicate item, or a variant with a different id?)
+  - [ ] N12g (M02) 'What object is this silhouette?' (answer: rocket): double-check the silhouette image really reads as a rocket; fix the art or the item
 - [ ] L2 Keep the beginner pass going, lesson by lesson. For each lesson: (a) check every picture against the numbers in its caption with an INDEPENDENT calculation (two real bugs were found this way: a '3:1' picture with a 2 in it, an arc that was not symmetric); (b) define every word where it first appears (`python3 tools/term-pass.py`); (c) introduce every interactive widget by name where it first appears and put it next to the text that uses it; (d) say what each number means (the 'ratio' and 'step' lessons were the model). Only M01 lesson 1 and the Curves section got the full treatment; the rest got pictures and glosses
 - [ ] L3 The quiz questions (694) and the exercise briefs (85) were NOT term-scanned or checked against their pictures; do the same pass there
 - [ ] N1f (optional polish, not a maintainer note) The other click drills (jaggies, doubles, orphans, seams, AA) could also show a 'fixed' picture via `ClickPixelPayload.solution`
