@@ -28,7 +28,7 @@ Look at one quarter of the edge. At the top it runs flat for a long stretch. The
 
 ```figure
 renderer: lines-figure
-params: { art: ["....xxcc....", "..xxxxcccc..", ".xxxxxccccc.", ".xxxxxccccc.", "xxxxxxcccccc", "xxxxxxcccccc", "xxxxxxxxxxxx", "xxxxxxxxxxxx", ".xxxxxxxxxx.", ".xxxxxxxxxx.", "..xxxxxxxx..", "....xxxx...."] }
+params: { art: ["....xxcc....", "..xxxxcccc..", ".xxxxxccccc.", ".xxxxxccccc.", "xxxxxxcccccc", "xxxxxxcccccc", "cccccccccccc", "cccccccccccc", ".cccccccccc.", ".cccccccccc.", "..cccccccc..", "....cccc...."] }
 caption: One quarter (bright) is the whole shape: mirror it left-right and top-bottom and you have the circle.
 scale: 12
 ```

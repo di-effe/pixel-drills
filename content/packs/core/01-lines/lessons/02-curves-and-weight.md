@@ -41,7 +41,7 @@ caption: Steeper than 45°: long runs going down.
 scale: 10
 ```
 
-The **45° point** of a curve is the place where the curve runs along that diagonal. It is the red part in the first picture of this section. On one side of it the curve is flatter than a diagonal, on the other side it is steeper.
+The **45° point** of a curve is the place where the curve runs along that diagonal. It is the red part in the first (yellow, red and blue) picture at the top of Curves. On one side of it the curve is flatter than a diagonal, on the other side it is steeper.
 
 ```figure
 renderer: pixel-art
@@ -92,7 +92,7 @@ scale: 9
 
 A bigger circle uses the same idea with more steps in between. Here the numbers are 5, 3, 2, 1, 1, 1, 1, 1, 1, 2, 3, 5. There are more pixels, but the rhythm is the same: down to 1, then back up.
 
-**Why so many 1s in the middle?** Around the 45° point the curve is neither flat nor steep, so for a while every run rounds to 1. A small circle has only two 1s, as in the first example. The bigger the circle, the longer that diagonal stretch lasts. At other sizes the numbers shift a little (a radius-20 arc reads 5, 3, 2, 2, 1, 1, 1, 1, 1, 2, 2, 3, 5), but the rule is always the same: the lengths fall once and rise once.
+**Why so many 1s in the middle?** Around the 45° point the curve is neither flat nor steep, so for a while every run rounds to 1. A small circle has only two 1s, as in the first example. Roughly, the bigger the circle, the longer that diagonal stretch lasts. At other sizes the numbers shift a little (a radius-20 arc reads 5, 3, 2, 2, 1, 1, 1, 1, 1, 2, 2, 3, 5: it has five 1s, not six, because one pixel sits exactly on the diagonal and counts once), but the rule is always the same: the lengths fall once and rise once.
 
 ```figure
 renderer: pixel-art
