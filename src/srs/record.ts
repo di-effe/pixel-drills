@@ -1,6 +1,7 @@
 import type { Progress } from '../core/progress';
 import type { Difficulty, QuestionInstance } from '../core/types';
 import { applyAnswer, applySessionEnd, newSkill, credit } from './mastery';
+import { withMiss, type MissContext } from './misses';
 
 export interface SessionAnswer {
   question: QuestionInstance;
@@ -27,7 +28,7 @@ export function bumpStreak(streak: Progress['streak'], now: Date): Progress['str
  * Fold a finished session into progress. Returns a new object; the input is untouched.
  * Each answer updates every skill its question trains; each skill is rescheduled once at the end.
  */
-export function recordSession(p: Progress, answers: SessionAnswer[], now: Date, sessionId = now.toISOString()): Progress {
+export function recordSession(p: Progress, answers: SessionAnswer[], now: Date, sessionId = now.toISOString(), context: MissContext = 'session'): Progress {
   const skills = { ...p.skills };
   const perSkill = new Map<string, { points: number; total: number }>();
   for (const a of answers) {
@@ -48,7 +49,9 @@ export function recordSession(p: Progress, answers: SessionAnswer[], now: Date, 
   const seen = Object.fromEntries(Object.entries(p.seen).filter(([, iso]) => new Date(iso).getTime() >= cutoff));
   for (const a of answers) seen[a.question.id] = now.toISOString();
 
-  return { ...p, skills, seen, streak: answers.length ? bumpStreak(p.streak, now) : p.streak };
+  let out: Progress = { ...p, skills, seen, streak: answers.length ? bumpStreak(p.streak, now) : p.streak };
+  for (const a of answers) if (!a.correct) out = withMiss(out, a.question, now, context); // first answers only: a retry never reaches here
+  return out;
 }
 
 export { credit };

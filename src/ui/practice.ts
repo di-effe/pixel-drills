@@ -1,3 +1,5 @@
+import type { Progress } from '../core/progress';
+import { withMiss } from '../srs/misses';
 import { bundledModules } from '../core/content-bundle';
 import { expandItem } from '../core/items';
 import { generators } from '../core/registry';
@@ -16,7 +18,7 @@ import { runQuestion } from './question-runner';
  * exact drill types and the five exact levels. A band picks a level at random for each question.
  * `#/practice?topic=<moduleId>` preselects a topic.
  */
-export function mountPractice(host: HTMLElement): () => void {
+export function mountPractice(host: HTMLElement, deps: { progress(): Progress; save(p: Progress): void }): () => void {
   let ctl = new AbortController();
   let tally = { right: 0, total: 0 };
   const used = new Map<string, number>(); // how often each source was shown in this drill
@@ -52,7 +54,7 @@ export function mountPractice(host: HTMLElement): () => void {
     const near = levelPool(all.map((e) => ({ ...e, id: e.item.id, kind: 'item' as const, difficulty: e.item.difficulty })), levels);
     const picked = pickFresh(near, used, lastId, rng);
     lastId = picked.id;
-    return expandItem(picked.item, rng, { source: 'practice', seed, file: picked.file });
+    return expandItem(picked.item, createRng(seed), { source: 'practice', seed, file: picked.file }); // a fresh rng: the question must be rebuildable from its seed
   }
 
   const wanted = new URLSearchParams(location.hash.split('?')[1] ?? '').get('topic');
@@ -96,12 +98,12 @@ export function mountPractice(host: HTMLElement): () => void {
   }
   function finish(): void {
     ctl.abort(); stage.replaceChildren(); stop.hidden = true; start.textContent = 'Start a new drill';
-    summary.textContent = `Drill finished: ${summaryText(tally.right, tally.total)}. Nothing was recorded; use a session for that.`;
+    summary.textContent = `Drill finished: ${summaryText(tally.right, tally.total)}. Scores and the schedule were not changed (use a session for that); wrong answers are on the Mistakes page.`;
   }
 
   host.replaceChildren(
     el('h2', {}, 'Practice'),
-    el('p', {}, 'Free drills on any topic. Nothing here is recorded, so it is the safe place to try things. Every answer explains the principle.'),
+    el('p', {}, 'Free drills on any topic. Practice never changes your scores or schedule, so it is the safe place to try things. Wrong answers are kept on the Mistakes page. Every answer explains the principle.'),
     el('h3', {}, '1. What to practise'), tileBox,
     el('h3', {}, '2. How hard'), levelBox, levelHint,
     el('details', { class: 'how' }, el('summary', {}, 'Advanced: pick one exact drill or level'),
@@ -117,6 +119,7 @@ export function mountPractice(host: HTMLElement): () => void {
       if (mine.signal.aborted) return;
       tally.total++;
       if (out.correct) tally.right++;
+      else deps.save(withMiss(deps.progress(), q, new Date(), 'practice')); // only the Mistakes list: Practice never touches mastery or the schedule
       score.textContent = `Score: ${tally.right}/${tally.total}`;
     }
   }

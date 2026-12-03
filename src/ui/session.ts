@@ -58,6 +58,7 @@ export function mountSession(host: HTMLElement, n: number, restart: () => void, 
         el('li', {}, `${k.skill}: ${k.right}/${k.total} ${k.right === k.total ? '✓' : k.right === 0 ? '✗' : '~'}`))),
       misses.length ? el('h4', {}, 'To review') : null,
       misses.length ? el('ul', {}, ...misses.map((m) => el('li', {}, m.question.prompt.replace(/[*`]/g, '')))) : el('p', {}, 'No misses. Nice.'),
+      misses.length ? el('p', {}, el('a', { href: '#/mistakes' }, 'Try these again on the Mistakes page')) : null,
       el('p', {},
         el('button', { type: 'button', class: 'next-btn', onclick: restart }, 'Start another session'), ' ',
         el('a', { href: '#/' }, 'Home'))));

@@ -13,6 +13,7 @@ import { mountLessonList } from './ui/lesson-list';
 import { debug } from './ui/debug';
 import { el } from './ui/dom';
 import { mountPractice } from './ui/practice';
+import { mountMistakes } from './ui/mistakes';
 import { mountSession } from './ui/session';
 import { mountSettings } from './ui/settings';
 import { zoom } from './ui/zoom-state';
@@ -63,7 +64,7 @@ function route(): void {
   const page = el('main');
   const nav = el('nav', {}, el('h1', {}, 'Pixel Drills'),
     el('a', { href: '#/' }, 'Home'), el('a', { href: '#/lessons' }, 'Lessons'), el('a', { href: '#/practice' }, 'Practice'),
-    el('a', { href: '#/exercises' }, 'Exercises'), el('a', { href: '#/session/10' }, 'Session'), el('a', { href: '#/settings' }, 'Settings'), textSizeControls());
+    el('a', { href: '#/exercises' }, 'Exercises'), el('a', { href: '#/session/10' }, 'Session'), el('a', { href: '#/mistakes' }, 'Mistakes'), el('a', { href: '#/settings' }, 'Settings'), textSizeControls());
   const wip = el('div', { class: 'wip', role: 'note' },
     el('strong', {}, 'Work in progress. '), 'An early version, not ready for daily use: expect bugs, rough edges and unreviewed theory. Saved progress may need a restore after an update. ',
     el('a', { href: 'https://github.com/di-effe/pixel-drills/issues', target: '_blank', rel: 'noopener noreferrer' }, 'Report a problem'), '.');
@@ -73,7 +74,8 @@ function route(): void {
   else if (location.hash.startsWith('#/boss/')) unmount = mountBoss(page, decodeURIComponent(location.hash.slice('#/boss/'.length)), route, { progress, save });
   else if (location.hash.startsWith('#/exercise/')) unmount = mountExercise(page, decodeURIComponent(location.hash.slice('#/exercise/'.length)));
   else if (location.hash === '#/exercises' || location.hash.startsWith('#/exercises?')) mountExerciseList(page);
-  else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page);
+  else if (location.hash === '#/mistakes') unmount = mountMistakes(page, { progress: () => progress, save });
+  else if (location.hash.startsWith('#/practice')) unmount = mountPractice(page, { progress: () => progress, save });
   else if (location.hash.startsWith('#/settings')) mountSettings(page, { progress, save, refresh: route });
   else if (location.hash === '#/lessons') mountLessonList(page, progress);
   else if (location.hash.startsWith('#/lesson/')) unmount = mountLesson(page, location.hash.slice('#/lesson/'.length), { progress: () => progress, save });

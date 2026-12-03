@@ -81,7 +81,7 @@ export function mountBoss(host: HTMLElement, moduleId: string, restart: () => vo
   function finish(results: Result[], timedOut: boolean, now: Date): void {
     const s = summarise(results);
     const v = bossVerdict(s, plan.length, boss!.minScore);
-    let next = results.length ? recordSession(deps.progress, results, now) : deps.progress;
+    let next = results.length ? recordSession(deps.progress, results, now, undefined, 'boss') : deps.progress;
     const old = next.bosses[moduleId];
     next = { ...next, bosses: { ...next.bosses, [moduleId]: {
       best: Math.max(old?.best ?? 0, v.score),
@@ -96,6 +96,7 @@ export function mountBoss(host: HTMLElement, moduleId: string, restart: () => vo
       el('ul', { class: 'skill-list' }, ...s.skills.map((k) => el('li', {}, `${k.skill}: ${k.right}/${k.total}`))),
       misses.length ? el('h4', {}, 'To review') : null,
       misses.length ? el('ul', {}, ...misses.map((m) => el('li', {}, m.question.prompt.replace(/[*`]/g, '')))) : null,
+      misses.length ? el('p', {}, el('a', { href: '#/mistakes' }, 'Try these again on the Mistakes page')) : null,
       boss!.exercise ? el('p', {}, `The boss also has a drawing exercise: `, el('a', { href: `#/exercise/${boss!.exercise.replace(/^exercises\//, '').replace(/\.yaml$/, '')}` }, 'open it')) : null,
       el('p', {},
         el('button', { type: 'button', class: 'next-btn', onclick: restart }, 'Try again'), ' ', el('a', { href: '#/' }, 'Home'))));

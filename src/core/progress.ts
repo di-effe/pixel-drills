@@ -17,6 +17,19 @@ export const ProgressSchema = z.object({
   read: z.record(z.string(), z.string()).default({}),
   /** Module boss checks: best score (0..1) and when it was first passed. Absent in older exports. */
   bosses: z.record(z.string(), z.object({ best: z.number().min(0).max(1), passedAt: z.string().optional() })).default({}),
+  /**
+   * Questions answered wrong on the first try, newest first (at most 50). Each holds just what is needed to rebuild the
+   * exact question: its source (`gen:<id>` or `item:<id>`), seed and difficulty. Absent in older exports.
+   */
+  misses: z.array(z.object({
+    sourceId: z.string(),
+    seed: z.number().int(),
+    difficulty: z.number().int().min(1).max(5),
+    skills: z.array(z.string()),
+    at: z.string(),
+    context: z.enum(['session', 'boss', 'practice', 'lesson']),
+    count: z.number().int().min(1),
+  })).default([]),
   settings: z.object({
     defaultZoom: z.enum(['1x', 'large']),
     theme: z.enum(['auto', 'dark', 'light']),
@@ -34,6 +47,7 @@ export const emptyProgress = (): Progress => ({
   streak: { count: 0 },
   bosses: {},
   read: {},
+  misses: [],
   settings: { defaultZoom: 'large', theme: 'auto', textSize: 'normal', debug: false },
 });
 

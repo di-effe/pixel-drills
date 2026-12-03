@@ -1,3 +1,4 @@
+import { withMiss } from '../srs/misses';
 import { bundledLessons, bundledModules } from '../core/content-bundle';
 import { parseLesson, type Block, type FigureItem } from '../core/markdown';
 import { createRng } from '../core/rng';
@@ -86,10 +87,11 @@ export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): (
       const seed = Math.floor(Math.random() * 2 ** 31);
       const level = rng.int(1, 3);
       const q = makeDistinct((sd) => src.make(sd, (src.difficulty ?? level) as Difficulty), seed, seen);
-      await runQuestion(quiz, q, { progressLabel: `Quiz ${i + 1} of ${picks.length}`, signal: ctl.signal, scored: false });
+      const out = await runQuestion(quiz, q, { progressLabel: `Quiz ${i + 1} of ${picks.length}`, signal: ctl.signal, scored: false });
+      if (!out.correct && !ctl.signal.aborted) deps.save(withMiss(deps.progress(), q, new Date(), 'lesson'));
     }
     if (!ctl.signal.aborted) {
-      quiz.replaceChildren(el('p', {}, 'Quiz done. It does not change your progress; use a session for that.'));
+      quiz.replaceChildren(el('p', {}, 'Quiz done. It does not change your scores or schedule (use a session for that); wrong answers are on the Mistakes page.'));
       quizBtn.hidden = false;
     }
   }

@@ -1,5 +1,6 @@
 import type { Progress } from '../core/progress';
 import { isMastered, status, type SkillStatus } from '../srs/mastery';
+import { withoutMissesOfSkills } from '../srs/misses';
 
 /** What the dashboard needs to know about a module (comes from module.yaml). */
 export interface ModuleView {
@@ -54,7 +55,7 @@ export const dueCount = (rows: ModuleRow[]): number => rows.flatMap((r) => r.ski
 export function resetModule(progress: Progress, skillIds: string[]): Progress {
   const skills = { ...progress.skills };
   for (const id of skillIds) delete skills[id];
-  return { ...progress, skills };
+  return withoutMissesOfSkills({ ...progress, skills }, skillIds);
 }
 
 /** True until the learner has answered anything or tried a boss: Home then shows the welcome and a suggested start. */
