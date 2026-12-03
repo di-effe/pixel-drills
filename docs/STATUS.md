@@ -101,6 +101,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - Practice/quiz variety: `session/variety.ts` (`pickVariety`, `pickFresh` round-robin, `makeDistinct`). A random pick WITH replacement repeats a question in about half of 5-question quizzes.
 - Fractional-scale pictures: a pattern with a 2-pixel period at a .5 scale comes out perfectly regular (2.5 x 2 = 5), so the uneven pixels vanish. Use 3-pixel rhythms or organic shapes, and show the 1x original next to them.
 - `findCurveBumps` counts turns from one end, so with a bump it may flag the curve's legitimate 45-degree turn instead of the bump. Fine as a yes/no 'is it bumpy' check; never use its pixels as the place of the bump (compare with the clean curve instead).
+- `lines-figure` `art` letters: `x` draws BRIGHT and `c` DIM (`o` red). Render the contact sheet and look before 'fixing' a picture from its ASCII alone (an L2 edit inverted a correct picture and had to be reverted). `pixel-art` pictures use their own palette.
 - Shell: never `pkill -f '<pattern>'` with a pattern that appears in the running command itself (it kills the shell, exit 144); filter `pgrep` output instead. A hash-only `Page.navigate` does not reload in the CDP smoke scripts: go via `about:blank`.
 
 ## Open questions for the user
