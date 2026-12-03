@@ -13,7 +13,7 @@ import { pixelFigureEx } from '../ui/figure';
  * payload = { image, labels?, solution? }: `labels` names what every pixel is, so a wrong click can be explained
  *           (feedback looks up `explain.perOption[<label of clicked pixel>]`). `solution` is the same picture with the
  *           mistake fixed, shown beside it after the answer, with the changed spots (`mark`) ringed.
- * After the answer the correct area is filled green and ringed, so it is easy to find at any zoom.
+ * After the answer the correct area is outlined (a few pixels also get a ring); it is never filled, so the art under it stays visible.
  * One region: a click submits at once. Several: clicks toggle and Submit confirms.
  */
 export interface Pixel { x: number; y: number }
@@ -24,7 +24,7 @@ export interface ClickPixelPayload {
   solution?: { image: ImageRef; mark: Pixel[]; caption: string };
 }
 
-/** Targets up to this many pixels get a ring after the answer; bigger areas are tinted instead. */
+/** Targets up to this many pixels get a ring after the answer; bigger areas get only their outline. */
 const SMALL_TARGET = 12;
 
 /** Draws a thick ring around a group of pixels (in canvas pixels at scale `k`), so a 1-pixel target is easy to find. */
@@ -38,6 +38,34 @@ export function ringAround(ctx: CanvasRenderingContext2D, px: Pixel[], k: number
   ctx.save();
   for (const [style, width] of [['rgba(0,0,0,0.75)', w + 6], ['#ffffff', w + 3], [colour, w]] as const) {
     ctx.strokeStyle = style; ctx.lineWidth = width; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** The pixel edges of a region: every side of a region pixel whose neighbour is outside it (in canvas pixels at scale `k`). */
+export function regionEdges(px: Pixel[], k: number): [number, number, number, number][] {
+  const inside = new Set(px.map((p) => `${p.x},${p.y}`));
+  const out = (x: number, y: number) => !inside.has(`${x},${y}`);
+  const edges: [number, number, number, number][] = [];
+  for (const { x, y } of px) {
+    if (out(x, y - 1)) edges.push([x * k, y * k, (x + 1) * k, y * k]);
+    if (out(x, y + 1)) edges.push([x * k, (y + 1) * k, (x + 1) * k, (y + 1) * k]);
+    if (out(x - 1, y)) edges.push([x * k, y * k, x * k, (y + 1) * k]);
+    if (out(x + 1, y)) edges.push([(x + 1) * k, y * k, (x + 1) * k, (y + 1) * k]);
+  }
+  return edges;
+}
+
+/** Outlines a region along its pixel edges (dark halo, white, then the colour), without filling it, so the art stays visible. */
+export function outlineRegion(ctx: CanvasRenderingContext2D, px: Pixel[], k: number, colour: string): void {
+  const edges = regionEdges(px, k);
+  const w = Math.max(2, Math.round(k / 4));
+  ctx.save();
+  ctx.lineCap = 'square';
+  for (const [style, width] of [['rgba(0,0,0,0.75)', w + 4], ['#ffffff', w + 2], [colour, w]] as const) {
+    ctx.strokeStyle = style; ctx.lineWidth = width; ctx.beginPath();
+    for (const [x1, y1, x2, y2] of edges) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+    ctx.stroke();
   }
   ctx.restore();
 }
@@ -83,7 +111,7 @@ export const clickPixel: QuestionTypeDef = {
         for (let j = 1; j < buf.height; j++) { ctx.moveTo(0, j * k + 0.5); ctx.lineTo(buf.width * k, j * k + 0.5); }
         ctx.stroke();
       }
-      if (revealed) { // the correct area: filled green, outlined, and ringed so it stands out at any zoom
+      if (revealed) { // the correct area: outlined, never filled, so the pixels under it stay readable
         const lw = Math.max(1, Math.floor(k / 6));
         for (const r of ans.regions) {
           if (r.length <= SMALL_TARGET) { // a few pixels (a bump, a jaggy): outline each one and ring the spot
@@ -92,10 +120,7 @@ export const clickPixel: QuestionTypeDef = {
               ctx.lineWidth = lw; ctx.strokeStyle = '#ffffff'; ctx.strokeRect(px.x * k + 1, px.y * k + 1, k - 2, k - 2);
             }
             ringAround(ctx, r, k, '#1fd16a');
-          } else { // a large area (a tone, a whole sprite): tint it green
-            ctx.fillStyle = 'rgba(31,209,106,0.45)'; ctx.strokeStyle = '#1fd16a'; ctx.lineWidth = 1;
-            for (const px of r) { ctx.fillRect(px.x * k, px.y * k, k, k); ctx.strokeRect(px.x * k + 0.5, px.y * k + 0.5, k - 1, k - 1); }
-          }
+          } else outlineRegion(ctx, r, k, '#1fd16a'); // a large area (a tone, a whole sprite): its outer edge only
         }
       }
       for (const c of clicks) { // your clicks: white square, or a red cross once revealed
@@ -169,8 +194,8 @@ export const clickPixel: QuestionTypeDef = {
           row.append(el('div', { class: 'click-pane' }, el('p', { class: 'pane-label' }, sol.caption), solFig.root));
         }
         status.textContent = correct
-          ? `✓ Correct: your click is on the right spot, ${ans.regions.every((r) => r.length <= SMALL_TARGET) ? 'ringed' : 'tinted'} in green.`
-          : `✗ The green ${ans.regions.every((r) => r.length <= SMALL_TARGET) ? 'ring marks' : 'tint marks'} the right spot. The red ✗ is where you clicked.`;
+          ? `✓ Correct: your click is on the right spot, ${ans.regions.every((r) => r.length <= SMALL_TARGET) ? 'ringed' : 'outlined'} in green.`
+          : `✗ The green ${ans.regions.every((r) => r.length <= SMALL_TARGET) ? 'ring marks' : 'outline marks'} the right spot. The red ✗ is where you clicked.`;
         if (submitBtn) submitBtn.disabled = true;
       },
     };
