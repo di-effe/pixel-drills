@@ -1,3 +1,4 @@
+import { bundledModules } from '../core/content-bundle';
 import type { Progress } from '../core/progress';
 import { allSources } from '../session/sources';
 import { rebuildMiss } from '../session/rebuild';
@@ -18,6 +19,7 @@ const FROM = { session: 'a session', boss: 'a boss quiz', practice: 'Practice', 
 export function mountMistakes(host: HTMLElement, deps: MistakesDeps): () => void {
   const ctl = new AbortController();
   const sources = allSources();
+  const skillTitle = new Map(bundledModules().flatMap((mod) => mod.def.skills.map((k) => [k.id, k.title] as const)));
 
   function showList(): void {
     const misses = deps.progress().misses;
@@ -32,7 +34,8 @@ export function mountMistakes(host: HTMLElement, deps: MistakesDeps): () => void
 
   function row(m: Miss, now: Date): HTMLElement {
     const q = rebuildMiss(m, sources);
-    const meta = `${m.skills.join(', ') || 'general'} · missed ${m.count === 1 ? 'once' : `${m.count} times`}, last ${backupAge(m.at, now).text}, in ${FROM[m.context]}`;
+    const when = backupAge(m.at, now).text;
+    const meta = `${m.skills.map((k) => skillTitle.get(k) ?? k).join(', ') || 'General'} · missed ${m.count === 1 ? 'once' : `${m.count} times`}${m.count === 1 ? ', ' : ', last '}${when}, in ${FROM[m.context]}`;
     return el('li', { class: 'mistake', 'data-key': missKey(m) },
       el('p', { class: 'mistake-prompt' }, ...(q ? inline(q.prompt) : [el('em', {}, 'This question is no longer in the course.')])),
       el('p', { class: 'note' }, meta),

@@ -31,7 +31,11 @@ function applySettings(p: Progress): void {
   zoom.set(p.settings.defaultZoom === 'large');
   debug.set(p.settings.debug);
 }
-const save = (p: Progress): void => { progress = p; saveProgress(p); applySettings(p); };
+const save = (p: Progress): void => {
+  const settingsChanged = p.settings !== progress.settings; // only a settings change or a restore makes a new object; saving a miss must not reset the zoom level
+  progress = p; saveProgress(p);
+  if (settingsChanged) applySettings(p);
+};
 applySettings(progress);
 
 const TEXT_SIZES = ['normal', 'large', 'xlarge'] as const;

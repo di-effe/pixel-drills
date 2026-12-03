@@ -4,7 +4,7 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 (under ~100 lines). Update it at the end of every task, before committing.
 
 ## Current milestone
-Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed from `main` after tests + content:check). All 18 modules have lessons, 772 authored questions (each with a hint), generators, exercises and boss quizzes; the app has Home / Lessons / Practice / Exercises / Session / Settings, an in-browser drawing editor, text size, backup/restore, and a work-in-progress notice. Now: the maintainer tests it as a BEGINNER and reports what is unclear; fix those and polish (CLAUDE.md §11).
+Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed from `main` after tests + content:check). All 18 modules have lessons, 772 authored questions (each with a hint), generators, exercises and boss quizzes; the app has Home / Lessons / Practice / Exercises / Session / Mistakes / Settings, an in-browser drawing editor, text size, backup/restore, and a work-in-progress notice. Now: the maintainer tests it as a BEGINNER and reports what is unclear; fix those and polish (CLAUDE.md §11).
 
 ## Next up (ordered; take the first unchecked item)
 - [x] N1 The maintainer's first test notes (2026-12-02), all done 2026-12-03:
@@ -42,7 +42,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - [ ] Optional leftovers: Playwright screenshots; `draw-to-spec` with several palette colours; a `fix-pixels` drill for banding; PNG import is done in the exercise editor; figures/variants for the silhouette and outline items; `outline.inner` generator; `banding` in exercise autoChecks (cast shadows merge regions)
 
 ## In progress
-(nothing; everything is committed but NOT pushed: about 20 local commits ahead of `origin/main` (L2 pass), push only when the maintainer says so)
+(nothing; everything is committed, `main` is a few commits ahead of `origin/main` (N2 and its fix), push only when the maintainer says so)
 
 ## Done
 (Newest first; full detail in `git log`. Limits that matter are under "Known limits", traps under "Gotchas".)
