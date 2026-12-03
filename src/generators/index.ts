@@ -38,7 +38,7 @@ import { LIGHT_SCENE, multiObjectConsistency, renderScene } from './multi-object
 import { shadingSpotError } from './shading-spot-error';
 import { toneClick } from './tone-click';
 import { scaleCrispPick, scaleFit, mixedPixelsSpot } from './medium';
-import { MIXED_SCENE, SCALED_SPRITE, renderMixedScene, renderScaledSprite } from '../render/medium';
+import { EDITOR_GRID, MIXED_SCENE, SCALED_SPRITE, renderEditorGrid, renderMixedScene, renderScaledSprite } from '../render/medium';
 
 /** One registration line per generator. */
 generators.register('light-direction', lightDirection);
@@ -123,4 +123,5 @@ renderers.register(VALUE_BARS, renderBars);
 renderers.register(VALUE_GREY_BARS, renderGreyBars);
 renderers.register(SCALED_SPRITE, renderScaledSprite);
 renderers.register(MIXED_SCENE, renderMixedScene);
+renderers.register(EDITOR_GRID, renderEditorGrid);
 import '../render/lesson-figures';

@@ -3,7 +3,7 @@ import type { Rng } from '../core/rng';
 import type { Difficulty, QuestionInstance } from '../core/types';
 import type { ClickPixelAnswer, ClickPixelPayload, Pixel } from '../questions/click-pixel';
 import { hsvToRgb, rgbToHex } from '../render/colour';
-import { MIXED_SCENE, SCALED_SPRITE, SPRITE_IDS, SPRITE_NAMES, sceneBox, type MixedSceneParams, type SceneSprite, type SpriteId } from '../render/medium';
+import { MIXED_SCENE, OBJECT_IDS, PATTERN_IDS, SCALED_SPRITE, SPRITE_NAMES, sceneBox, type MixedSceneParams, type SceneSprite, type SpriteId } from '../render/medium';
 
 /**
  * Drills for module M00 (Setup & the medium):
@@ -18,19 +18,20 @@ const stage = (rng: Rng): string => rgbToHex(hsvToRgb([rng.int(0, 359), 0.2, 0.2
 
 // --- scale-crisp-pick
 /** Whole-number scale and how far the fractional ones are from it: big gaps at difficulty 1, near-integers at 5. */
-const CRISP: Record<number, { k: number[]; off: number[]; smooth: boolean }> = {
-  1: { k: [2], off: [0.5], smooth: true }, // 2x against 1.5x (see `sign`): art pixels 1 or 2 screen pixels, a 100% difference
-  2: { k: [2], off: [0.5], smooth: true },
-  3: { k: [2, 3], off: [0.5], smooth: true },
-  4: { k: [3], off: [0.5, 0.25], smooth: false },
-  5: { k: [4], off: [0.25, 0.5], smooth: false },
+const CRISP: Record<number, { k: number[]; off: number[]; smooth: boolean; sprites: SpriteId[] }> = {
+  1: { k: [2], off: [0.5], smooth: true, sprites: PATTERN_IDS }, // 2x against 1.5x (see `sign`): stripes 1 or 2 screen pixels wide
+  2: { k: [2], off: [0.5], smooth: true, sprites: PATTERN_IDS },
+  3: { k: [2, 3], off: [0.5], smooth: true, sprites: [...PATTERN_IDS, ...OBJECT_IDS] },
+  4: { k: [3], off: [0.5, 0.25], smooth: false, sprites: OBJECT_IDS },
+  5: { k: [4], off: [0.25, 0.5], smooth: false, sprites: OBJECT_IDS },
 };
 
 export const scaleCrispPick: Generator = (rng, params, ctx): QuestionInstance => {
   const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
   const seed = (params.seed as number | undefined) ?? 0;
   const t = CRISP[difficulty]!;
-  const sprite = rng.pick(SPRITE_IDS), hue = rng.int(0, 359), bg = stage(rng), k = rng.pick(t.k);
+  const sprite = rng.pick(t.sprites), hue = rng.int(0, 359), bg = stage(rng), k = rng.pick(t.k);
+  const pattern = PATTERN_IDS.includes(sprite);
   const sign = difficulty === 1 || rng.chance(0.5) ? -1 : 1, off = rng.pick(t.off);
   const up = (f: number) => (f < 1.5 ? f + 1 : f); // never below 1.5x: shrinking drops pixels, a different fault
   const frac = up(k + sign * off), frac2 = up(k - sign * rng.pick(t.off)), smoothF = up(k + (rng.chance(0.5) ? 0.5 : -0.5));
@@ -38,16 +39,19 @@ export const scaleCrispPick: Generator = (rng, params, ctx): QuestionInstance =>
   const raw = [{ id: 'whole', image: img(k) }, { id: 'fractional', image: img(frac) },
     t.smooth ? { id: 'smoothed', image: img(smoothF, true) } : { id: 'fractional2', image: img(frac2) }];
   const options = rng.shuffle(raw);
-  const uneven = (f: number) => `At ${fmt(f)}x, ${fmt(f)} screen pixels per art pixel cannot be split evenly, so some art pixels get ${Math.floor(f)} screen pixels and others ${Math.ceil(f)}. Look along a row: some pixels are wider than their neighbours, and the outline looks lumpy.`;
+  const reference = { renderer: SCALED_SPRITE, params: { sprite, hue, factor: 1, smooth: false, bg } };
+  const uneven = (f: number) => `At ${fmt(f)}x, ${fmt(f)} screen pixels per art pixel cannot be split evenly, so some art pixels get ${Math.floor(f)} screen pixels and others ${Math.ceil(f)}. Look along a row: some pixels are wider than their neighbours, ${pattern ? 'so the one-pixel stripes come out uneven' : 'and the outline looks lumpy'}.`;
   return {
     id: `${ctx.source}:scale-crisp-pick:${seed}`,
     skill: ['medium.resolution'],
     type: 'pick-correct',
     difficulty,
-    prompt: `The same 8x8 **${SPRITE_NAMES[sprite]}** is shown at three display scales. Which one is **crisp**: every art pixel the same size and no new colours?`,
-    payload: { options },
+    prompt: `Above: an 8x8 **${SPRITE_NAMES[sprite]}** at its real size. Below, the same art scaled up three ways. Which one is **crisp**: every art pixel the same size and no new colours?`,
+    payload: { options, reference },
     answer: 'whole',
-    hint: 'Compare the pixels along one row of each picture. Are they all the same width? Are the edges sharp or blurred?',
+    hint: pattern
+      ? 'Every stripe in the original is one pixel wide. In which picture are all the stripes still equally wide, with sharp edges?'
+      : 'Compare the steps along the outline with the original above. Are all the pixels the same width? Are the edges sharp or blurred?',
     explain: {
       correct: `This one is scaled ${k}x, a whole number: every art pixel becomes the same ${k}x${k} square, so the art keeps its shape and its colours. Only whole-number scales keep pixel art crisp.`,
       perOption: {
@@ -173,7 +177,7 @@ export const mixedPixelsSpot: Generator = (rng, params, ctx): QuestionInstance =
   const seed = (params.seed as number | undefined) ?? 0;
   const [base, oddK] = rng.pick(MIX[difficulty]!);
   const n = 4, odd = rng.int(0, n - 1), gap = 4;
-  const ids = rng.shuffle(SPRITE_IDS).slice(0, n) as SpriteId[];
+  const ids = rng.shuffle(OBJECT_IDS).slice(0, n);
   const sprites: SceneSprite[] = [];
   let x = gap;
   ids.forEach((sprite, i) => {

@@ -22,11 +22,19 @@ export const SPRITES = {
   mushroom: ['..oooo..', '.ohllmo.', 'ohlhlmmo', 'ommmmmdo', '.oooooo.', '..owwo..', '..owwo..', '..oooo..'],
   gem: ['........', '..oooo..', '.ohllmo.', 'ohllmmdo', '.omdddo.', '..omdo..', '...oo...', '........'],
   potion: ['...oo...', '...cc...', '..owwo..', '.ohmmmo.', 'ohmmmmdo', 'ommmmmdo', '.ommddo.', '..oooo..'],
+  // Patterns: one-pixel stripes that repeat every 3 pixels. A fractional scale rounds in a 2-pixel rhythm (2.5x: 2, 3, 2, 3),
+  // which never lines up with a 3-pixel pattern, so the same stripe comes out at different widths and the error is easy to see.
+  scarf: ['oooooooo', 'dmldmldm', 'dmldmldm', 'dmldmldm', 'dmldmldm', 'dmldmldm', 'dmldmldm', 'oooooooo'],
+  quilt: ['dmldmldm', 'mldmldml', 'ldmldmld', 'dmldmldm', 'mldmldml', 'ldmldmld', 'dmldmldm', 'mldmldml'],
+  grate: ['oooooooo', 'ohhohhoh', 'ohhohhoh', 'oooooooo', 'ohhohhoh', 'ohhohhoh', 'oooooooo', 'ohhohhoh'],
 } as const satisfies Record<string, readonly string[]>;
 export type SpriteId = keyof typeof SPRITES;
 export const SPRITE_IDS = Object.keys(SPRITES) as SpriteId[];
+/** Patterned sprites (one-pixel stripes in a 3-pixel rhythm) where uneven pixels are easiest to see; the rest are objects. */
+export const PATTERN_IDS: SpriteId[] = ['scarf', 'quilt', 'grate'];
+export const OBJECT_IDS: SpriteId[] = SPRITE_IDS.filter((id) => !PATTERN_IDS.includes(id));
 /** Plain names for prompts and explanations. */
-export const SPRITE_NAMES: Record<SpriteId, string> = { heart: 'heart', coin: 'coin', slime: 'slime', key: 'key', mushroom: 'mushroom', gem: 'gem', potion: 'potion' };
+export const SPRITE_NAMES: Record<SpriteId, string> = { heart: 'heart', coin: 'coin', slime: 'slime', key: 'key', mushroom: 'mushroom', gem: 'gem', potion: 'potion', scarf: 'striped scarf', quilt: 'striped quilt', grate: 'window grate' };
 
 const hsv = (h: number, s: number, v: number): string => rgbToHex(hsvToRgb([((h % 360) + 360) % 360, s, v]));
 /** The sprite palette for one hue: a dark outline, three body tones and a pale highlight, plus the fixed cream and cork. */
@@ -66,12 +74,33 @@ export function resample(cells: (string | null)[][], factor: number, smooth: boo
   }));
 }
 
-export interface ScaledSpriteParams { sprite: SpriteId; hue?: number; factor?: number; smooth?: boolean; bg?: string; pad?: number }
-/** `{ sprite, hue?, factor?, smooth?, bg?, pad? }`: the sprite resized by `factor` (default 1) on a plain background. */
+/**
+ * Turn a grid of colours by `deg` degrees clockwise onto a square canvas big enough to hold it, the way an engine does
+ * with nearest-neighbour sampling: each new pixel takes the colour of the old pixel its centre falls in. Quarter turns
+ * are exact (pixels map one to one); any other angle has to pick pixels again, so some are doubled and some lost.
+ */
+export function rotateCells(cells: (string | null)[][], deg: number): (string | null)[][] {
+  const h = cells.length, w = cells[0]!.length, turns = (((deg % 360) + 360) % 360) / 90;
+  if (Number.isInteger(turns)) {
+    let g = cells;
+    for (let t = 0; t < turns; t++) g = g[0]!.map((_, x) => g.map((row) => row[x]!).reverse()); // 90 degrees clockwise
+    return g;
+  }
+  const n = Math.ceil(Math.hypot(w, h)), a = (deg * Math.PI) / 180, cos = Math.cos(a), sin = Math.sin(a);
+  return Array.from({ length: n }, (_, y) => Array.from({ length: n }, (_, x) => {
+    const dx = x + 0.5 - n / 2, dy = y + 0.5 - n / 2; // turn the centre of the new pixel back into the old grid
+    const sx = Math.floor(cos * dx + sin * dy + w / 2), sy = Math.floor(-sin * dx + cos * dy + h / 2);
+    return cells[sy]?.[sx] ?? null;
+  }));
+}
+
+export interface ScaledSpriteParams { sprite: SpriteId; hue?: number; factor?: number; smooth?: boolean; rotate?: number; bg?: string; pad?: number }
+/** `{ sprite, hue?, factor?, smooth?, rotate?, bg?, pad? }`: the sprite (turned by `rotate` degrees clockwise) resized by `factor` (default 1) on a plain background. */
 export function renderScaledSprite(p: ScaledSpriteParams): PixelBuffer {
   if (!(p.sprite in SPRITES)) throw new Error(`scaled-sprite: unknown sprite "${String(p.sprite)}"`);
   const bg = p.bg ?? '#2a2f45', pad = p.pad ?? 1;
-  const px = resample(spriteCells(p.sprite, p.hue ?? 0), p.factor ?? 1, p.smooth ?? false, bg);
+  const cells = p.rotate ? rotateCells(spriteCells(p.sprite, p.hue ?? 0), p.rotate) : spriteCells(p.sprite, p.hue ?? 0);
+  const px = resample(cells, p.factor ?? 1, p.smooth ?? false, bg);
   const buf = new PixelBuffer(px[0]!.length + 2 * pad, px.length + 2 * pad);
   buf.fill(hexToRgb(bg));
   px.forEach((row, y) => row.forEach((c, x) => buf.set(x + pad, y + pad, c)));
@@ -99,5 +128,28 @@ export function renderMixedScene(p: MixedSceneParams): PixelBuffer {
       for (let dy = 0; dy < s.k; dy++) for (let dx = 0; dx < s.k; dx++) buf.set(box.x + x * s.k + dx, box.y + y * s.k + dy, hexToRgb(c));
     }));
   }
+  return buf;
+}
+
+export const EDITOR_GRID = 'editor-grid';
+export interface EditorGridParams { w: number; h: number; cell: number; zoom?: number; sprites?: { sprite: SpriteId; hue?: number; x: number; y: number }[] }
+/**
+ * `{ w, h, cell, zoom?, sprites? }`: a canvas as an editor shows it, for lesson pictures about grids. Transparency is the
+ * usual grey checker, sprites are drawn at 1x at (x, y), and grid lines (one buffer pixel, drawn BETWEEN art pixels, like
+ * an editor's) mark every `cell` art pixels. `cell: 1` is the pixel grid. Each art pixel is `zoom` buffer pixels (default 4).
+ */
+export function renderEditorGrid(p: EditorGridParams): PixelBuffer {
+  const z = p.zoom ?? 4, cell = p.cell;
+  if (!Number.isInteger(cell) || cell < 1 || !Number.isInteger(z) || z < 2) throw new Error('editor-grid: cell >= 1 and zoom >= 2, whole numbers');
+  const art: (string | null)[][] = Array.from({ length: p.h }, () => new Array<string | null>(p.w).fill(null));
+  for (const s of p.sprites ?? []) spriteCells(s.sprite, s.hue ?? 0).forEach((row, y) => row.forEach((c, x) => { if (c && art[s.y + y]?.[s.x + x] !== undefined) art[s.y + y]![s.x + x] = c; }));
+  const buf = new PixelBuffer(p.w * z + 1, p.h * z + 1);
+  const light = hexToRgb('#9a9aa6'), dark = hexToRgb('#7c7c88'), line = hexToRgb(cell === 1 ? '#3c3c48' : '#5ad1ff');
+  for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) {
+    const c = art[y]![x], col = c ? hexToRgb(c) : (Math.floor(x / 2) + Math.floor(y / 2)) % 2 ? dark : light; // checker in 2x2 art-pixel squares
+    for (let dy = 0; dy < z; dy++) for (let dx = 0; dx < z; dx++) buf.set(x * z + dx, y * z + dy, col);
+  }
+  for (let x = 0; x <= p.w; x += cell) for (let y = 0; y < buf.height; y++) buf.set(Math.min(x * z, buf.width - 1), y, line);
+  for (let y = 0; y <= p.h; y += cell) for (let x = 0; x < buf.width; x++) buf.set(x, Math.min(y * z, buf.height - 1), line);
   return buf;
 }

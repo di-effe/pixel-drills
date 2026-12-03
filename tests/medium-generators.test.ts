@@ -4,7 +4,7 @@ import { generators } from '../src/core/registry';
 import '../src/generators';
 import type { ClickPixelAnswer, ClickPixelPayload } from '../src/questions/click-pixel';
 import { renderImage, type ImageRef } from '../src/render/image-ref';
-import { MIXED_SCENE, SCALED_SPRITE, renderMixedScene, resample, spriteCells, SPRITE_IDS, type MixedSceneParams } from '../src/render/medium';
+import { MIXED_SCENE, PATTERN_IDS, rotateCells, SCALED_SPRITE, renderMixedScene, resample, spriteCells, SPRITE_IDS, type MixedSceneParams } from '../src/render/medium';
 
 const make = (id: string, seed: number, difficulty = 3) => generators.get(id)(createRng(seed), { seed, difficulty }, { source: 'test' });
 const diffs = [1, 2, 3, 4, 5];
@@ -26,6 +26,13 @@ function columnWidths(w: number, factor: number): number[] {
 }
 
 describe('medium renderers', () => {
+  it('a quarter turn keeps every pixel; a 30 degree turn doubles some and loses others', () => {
+    const cells = spriteCells('key', 40);
+    const count = (g: (string | null)[][]) => { const m = new Map<string, number>(); g.flat().forEach((c) => c && m.set(c, (m.get(c) ?? 0) + 1)); return [...m.entries()].sort().join(); };
+    expect(count(rotateCells(cells, 90))).toBe(count(cells));
+    expect(rotateCells(rotateCells(cells, 90), 270)).toEqual(cells);
+    expect(count(rotateCells(cells, 30))).not.toBe(count(cells));
+  });
   it('a whole-number scale gives every art pixel the same width; a fractional one does not', () => {
     expect(new Set(columnWidths(8, 3))).toEqual(new Set([3]));
     expect(new Set(columnWidths(8, 2.5))).toEqual(new Set([2, 3]));
@@ -37,7 +44,8 @@ describe('medium renderers', () => {
     expect(colours(resample(cells, 3, false, '#000000')).size).toBeLessThanOrEqual(6);
     expect(colours(resample(cells, 2.5, true, '#000000')).size).toBeGreaterThan(20);
   });
-  it('every sprite is 8x8 and renders', () => {
+  it('every sprite is 8x8 and renders; patterns have one-pixel stripes', () => {
+    for (const id of PATTERN_IDS) expect(new Set(spriteCells(id, 0)[1]!.slice(0, 6)).size).toBeGreaterThan(1);
     for (const id of SPRITE_IDS) {
       expect(spriteCells(id, 0).length).toBe(8);
       expect(spriteCells(id, 0).every((r) => r.length === 8)).toBe(true);
@@ -59,6 +67,18 @@ describe('scale-crisp-pick', () => {
         if (o.id !== q.answer && !p.smooth) expect(p.factor).toBeGreaterThan(1);
         if (o.id !== q.answer) expect(q.explain.perOption![o.id]).toBeTruthy();
       }
+    }
+  });
+  it('shows the 1x original; levels 1-2 use a patterned sprite with clearly uneven stripes in the fractional option', () => {
+    for (let s = 1; s <= 200; s++) {
+      const d = diffs[s % 5]!, q = make('scale-crisp-pick', s, d);
+      const ref = (q.payload as { reference: ImageRef }).reference.params as { sprite: string; factor: number };
+      expect(ref.factor).toBe(1);
+      if (d > 2) continue;
+      expect(PATTERN_IDS).toContain(ref.sprite);
+      const f = (opts(q).find((o) => o.id === 'fractional')!.image.params as { factor: number }).factor;
+      const w = columnWidths(8, f);
+      expect(Math.max(...w) / Math.min(...w), `seed ${s} factor ${f}`).toBeGreaterThanOrEqual(1.5);
     }
   });
   it('produces >= 1,000 distinct outputs over 1,000 seeds', () => expect(distinct('scale-crisp-pick')).toBeGreaterThanOrEqual(1000));
