@@ -26,12 +26,12 @@ scale: 5
 ```figure
 renderer: pixel-art
 params: { art: ["............................", "............................", "...aa........bb.......wwww..", "..aaaa......bbbb.....wwwwww.", "..aaaa......bbbb.....wwwwww.", "...aa........bb.......wwww..", "............................", "............................"], palette: { a: "#454d6e", b: "#4a5275", w: "#ffffff" } }
-caption: Three shapes with low local contrast and one with the highest. The eye goes straight to the bright one.
+caption: Two shapes with low local contrast and one with the highest. The eye goes straight to the bright one.
 scale: 8
 ```
 
 ## The grayscale test {#grayscale}
-To check value, turn the picture grey (most editors have a desaturate (remove the colour) or grayscale view, or you can put a grey layer set to "color" mode on top). Then ask:
+The **grayscale test** is the quickest check of value: turn the picture grey and look at it. Most editors have a grayscale view or a desaturate command (it removes all colour), or you can put a grey layer set to "color" mode on top. Then ask:
 - Can I still read every shape?
 - Is the focal point still the focal point?
 - Do any two neighbouring colours turn into the same grey?
@@ -60,7 +60,7 @@ Keep negative space deliberate: leave a gap where parts should separate, and fil
 ```figure
 renderer: character
 params: { heads: 4, view: front, silhouette: true }
-caption: Legs together: the positive space is one block.
+caption: Legs almost touching: the positive space is nearly one block.
 scale: 9
 ---
 renderer: character

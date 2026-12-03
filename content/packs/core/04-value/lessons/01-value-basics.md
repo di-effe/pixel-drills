@@ -55,7 +55,7 @@ scale: 4
 ---
 renderer: colour-chips
 params: { colours: ["#161616", "#424242", "#505050", "#ababab", "#e4e4e4"], chipW: 10, chipH: 14, gap: 2, bg: "#2a2f45" }
-caption: Uneven: the 2nd, 3rd and 4th steps are almost the same grey, so the scale seems to lose a step.
+caption: Uneven: the 2nd and 3rd steps are almost the same grey, so the scale seems to lose a step.
 scale: 4
 ---
 renderer: colour-chips
