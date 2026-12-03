@@ -199,17 +199,17 @@
   skills: [lines.jaggies, lines.straight]
   difficulty: 2
   hint: "Which of the two has a rhythm the eye expects, so that a break gets noticed?"
-  prompt: "Why is a jaggy easier to see in a line than in a noisy texture?"
+  prompt: "Why does one jaggy stand out so much in a long straight line?"
   options:
     - { id: a, text: "Because the eye expects a regular rhythm in a line, so any break stands out", correct: true }
     - { id: b, text: "Because lines are always drawn in higher contrast" }
-    - { id: c, text: "Because textures contain no pixels that touch" }
+    - { id: c, text: "Because a line has fewer pixels than other shapes" }
     - { id: d, text: "Because jaggies only exist in lines" }
   explain:
-    correct: "Our eyes predict where a straight line goes. A run that breaks the pattern violates that prediction and draws attention. In texture there is no expected rhythm."
+    correct: "Our eyes predict where a straight line goes. A run that breaks the pattern violates that prediction and draws attention. A shape with no regular rhythm, such as rough ground, hides small breaks far better."
     perOption:
       b: "Contrast is not the reason. A jaggy is visible in a low-contrast line too."
-      c: "Textures contain touching pixels. The difference is that nothing predicts where the next pixel goes."
+      c: "The pixel count is not the cause. A long line has plenty of pixels; the eye simply predicts where each next one goes, and the jaggy breaks that prediction."
       d: "Similar rhythm breaks can occur elsewhere, such as along a curve or an edge, but a straight line makes them most obvious."
 
 - id: double-definition
@@ -575,7 +575,8 @@
   skills: [lines.weight]
   difficulty: 3
   hint: "A tapered stroke feels like something moving. Which option is about movement and where the eye goes?"
-  prompt: "Why might an artist taper a line toward its end on purpose?"
+  figure: { renderer: lines-figure, params: { art: ["xxxx............", "xxxxxxxx........", "xxxxxxxxxxxxxxxx", "xxxxxxxx........", "xxxx............"] } }
+  prompt: "This stroke is a *taper*: it is thick at one end and thins to a 1-px tip. Why might an artist taper a line like this on purpose?"
   options:
     - { id: a, text: "To suggest movement or lightness, and to guide the eye away from the line end", correct: true }
     - { id: b, text: "To hide jaggies in the line" }

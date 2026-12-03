@@ -79,7 +79,8 @@
   skills: [lines.weight, lines.ratios]
   difficulty: 5
   hint: "Compare how much colour each line puts down per unit of length."
-  prompt: "A 1-px horizontal line and a 1-px 1:1 diagonal line are drawn in the same colour. At 1x, the diagonal often looks lighter and thinner. Why?"
+  figure: { renderer: lines-figure, params: { pixels: [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[0,3],[1,4],[2,5],[3,6],[4,7],[5,8]] } }
+  prompt: "A 1-px horizontal line (top) and a 1-px 1:1 diagonal line (bottom) are drawn in the same colour and are about as long. At 1x, the diagonal often looks lighter and thinner. Why?"
   options:
     - { id: a, text: "Its pixels only touch at corners, so it puts down less colour per length (about 1 pixel every 1.4 pixels of length)", correct: true }
     - { id: b, text: "Screens draw diagonal pixels smaller" }
