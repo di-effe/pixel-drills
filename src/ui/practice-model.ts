@@ -22,10 +22,45 @@ export function summaryText(right: number, total: number): string {
 }
 
 /**
- * For a mixed drill: generators scale with the chosen level, authored items have a fixed difficulty, so keep the
- * items within one step of the level. Falls back to everything when that leaves nothing.
+ * What the Practice page offers: three bands over the five levels (decided 2026-12-03: five buttons were a finer choice
+ * than a learner can make). The scale stays 1-5 everywhere else (content, generators, the session's adaptive level,
+ * mastery). The exact levels remain under "Advanced".
  */
-export function levelPool<T extends { kind: 'generator' | 'item'; difficulty?: number }>(sources: T[], level: number): T[] {
-  const fit = sources.filter((s) => s.kind === 'generator' || s.difficulty === undefined || Math.abs(s.difficulty - level) <= 1);
+export const BANDS = [
+  { id: 'easy', name: 'Easy', levels: [1, 2], hint: 'Big, clear differences, easy to see at large zoom.' },
+  { id: 'medium', name: 'Medium', levels: [3], hint: 'You have to look properly.' },
+  { id: 'hard', name: 'Hard', levels: [4, 5], hint: 'Small differences and low contrast; some are best judged at 1× zoom.' },
+] as const;
+export type BandId = (typeof BANDS)[number]['id'];
+
+/** The levels a Practice choice stands for: `band:<id>` (a band) or `level:<n>` (one exact level). */
+export function choiceLevels(value: string): number[] {
+  const [kind, v] = value.split(':');
+  if (kind === 'band') { const b = BANDS.find((x) => x.id === v); if (b) return [...b.levels]; }
+  const n = Number(v);
+  return kind === 'level' && n >= 1 && n <= 5 ? [n] : [3];
+}
+/** A readable name for a Practice choice: "Hard (levels 4-5)" or "Level 2: Easy". */
+export function choiceName(value: string): string {
+  const [kind, v] = value.split(':');
+  const b = BANDS.find((x) => x.id === v);
+  if (kind === 'band' && b) return b.levels.length > 1 ? `${b.name} (levels ${b.levels[0]}-${b.levels[b.levels.length - 1]})` : `${b.name} (level ${b.levels[0]})`;
+  const l = LEVELS.find((x) => x.n === Number(v));
+  return l ? `Level ${l.n}: ${l.name}` : 'Medium';
+}
+
+/**
+ * For a mixed drill: generators scale with the level, authored items have a fixed difficulty, so keep the items whose
+ * difficulty is one of `levels`. If none fit, widen the range one step at a time (hard topics have few hard items);
+ * if still nothing, use everything.
+ */
+export function levelPool<T extends { kind: 'generator' | 'item'; difficulty?: number }>(sources: T[], levels: number | number[]): T[] {
+  const ls = Array.isArray(levels) ? levels : [levels];
+  let lo = Math.min(...ls), hi = Math.max(...ls);
+  const items = sources.filter((s) => s.kind === 'item' && s.difficulty !== undefined);
+  for (let widen = 0; widen < 5; widen++, lo--, hi++) {
+    if (items.some((s) => s.difficulty! >= lo && s.difficulty! <= hi) || !items.length) break;
+  }
+  const fit = sources.filter((s) => s.kind === 'generator' || s.difficulty === undefined || (s.difficulty >= lo && s.difficulty <= hi));
   return fit.length ? fit : sources;
 }

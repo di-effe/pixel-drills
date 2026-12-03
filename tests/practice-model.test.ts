@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generators } from '../src/core/registry';
 import '../src/generators';
-import { humanize, levelPool, LEVELS, summaryText } from '../src/ui/practice-model';
+import { BANDS, choiceLevels, choiceName, humanize, levelPool, LEVELS, summaryText } from '../src/ui/practice-model';
 
 describe('practice model', () => {
   it('humanize turns ids into readable names', () => {
@@ -25,5 +25,23 @@ describe('practice model', () => {
     expect(levelPool(src, 2).map((s) => s.id)).toEqual(['g', 'i1', 'i3']);
     const onlyItems = [{ kind: 'item' as const, difficulty: 1 }];
     expect(levelPool(onlyItems, 5)).toEqual(onlyItems); // nothing fits: use them all
+  });
+  it('offers three bands that cover levels 1-5 exactly once, in order', () => {
+    expect(BANDS.map((b) => b.name)).toEqual(['Easy', 'Medium', 'Hard']);
+    expect(BANDS.flatMap((b) => b.levels)).toEqual([1, 2, 3, 4, 5]);
+  });
+  it('choiceLevels and choiceName read bands and exact levels, and fall back to medium', () => {
+    expect(choiceLevels('band:easy')).toEqual([1, 2]);
+    expect(choiceLevels('band:hard')).toEqual([4, 5]);
+    expect(choiceLevels('level:5')).toEqual([5]);
+    expect(choiceLevels('nonsense')).toEqual([3]);
+    expect(choiceName('band:hard')).toBe('Hard (levels 4-5)');
+    expect(choiceName('band:medium')).toBe('Medium (level 3)');
+    expect(choiceName('level:1')).toBe('Level 1: Obvious');
+  });
+  it('levelPool with a band keeps the items inside it, widening only when none fit', () => {
+    const src = [{ id: 'g', kind: 'generator' as const }, { id: 'i1', kind: 'item' as const, difficulty: 1 }, { id: 'i2', kind: 'item' as const, difficulty: 2 }, { id: 'i3', kind: 'item' as const, difficulty: 3 }];
+    expect(levelPool(src, [1, 2]).map((s) => s.id)).toEqual(['g', 'i1', 'i2']);
+    expect(levelPool(src, [4, 5]).map((s) => s.id)).toEqual(['g', 'i3']); // no hard items: widened to 3-6
   });
 });

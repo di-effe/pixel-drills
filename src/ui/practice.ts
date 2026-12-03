@@ -7,12 +7,13 @@ import { allSources } from '../session/sources';
 import { makeDistinct, pickFresh } from '../session/variety';
 import { el } from './dom';
 import { icon, moduleHue } from './home-art';
-import { humanize, levelPool, LEVELS, summaryText } from './practice-model';
+import { BANDS, choiceLevels, choiceName, humanize, levelPool, LEVELS, summaryText } from './practice-model';
 import { runQuestion } from './question-runner';
 
 /**
  * Practice mode: a free drill on a topic (or everything) at a chosen level. Affects no scheduling or progress.
- * Tiles and level buttons drive two plain selects (`#gen`, `#diff`) that sit in "Advanced" with the exact drill types.
+ * Tiles and the Easy / Medium / Hard buttons drive two plain selects (`#gen`, `#diff`) that sit in "Advanced" with the
+ * exact drill types and the five exact levels. A band picks a level at random for each question.
  * `#/practice?topic=<moduleId>` preselects a topic.
  */
 export function mountPractice(host: HTMLElement): () => void {
@@ -31,23 +32,25 @@ export function mountPractice(host: HTMLElement): () => void {
     ...generators.ids().map((id) => el('option', { value: `gen:${id}` }, `Drill: ${humanize(id)}`)),
     ...modules.map((m) => el('option', { value: `items:${m.def.id}` }, `Authored questions: ${m.def.title} (${m.items.length})`)));
   const diffSel = el('select', { id: 'diff', 'aria-label': 'Difficulty' },
-    ...LEVELS.map((l) => el('option', { value: l.n, selected: l.n === 3 }, `Level ${l.n}: ${l.name}`)));
+    ...BANDS.map((b) => el('option', { value: `band:${b.id}`, selected: b.id === 'medium' }, choiceName(`band:${b.id}`))),
+    ...LEVELS.map((l) => el('option', { value: `level:${l.n}` }, `Exact ${choiceName(`level:${l.n}`).toLowerCase()}`)));
 
   /** One question from the chosen source. Authored items near the chosen level come first; else any item. */
-  function makeQuestion(seed: number, difficulty: Difficulty): QuestionInstance {
+  function makeQuestion(seed: number, levels: number[]): QuestionInstance {
     const rng = createRng(seed);
+    const difficulty = rng.pick(levels) as Difficulty; // a band: a level at random inside it
     const [kind, id] = genSel.value.split(':') as ['all' | 'gen' | 'items' | 'topic', string | undefined];
     if (kind === 'all' || kind === 'topic') {
       const ids = new Set(kind === 'topic' ? topics.find((m) => m.def.id === id)!.def.skills.map((k) => k.id) : []);
-      const pool = levelPool(allSources().filter((src) => kind === 'all' || src.skills.some((k) => ids.has(k))), difficulty);
+      const pool = levelPool(allSources().filter((src) => kind === 'all' || src.skills.some((k) => ids.has(k))), levels);
       const src = pickFresh(pool, used, lastId, rng); // every source once before any repeats, never the same one back to back
       lastId = src.id;
       return makeDistinct((sd) => src.make(sd, (src.difficulty ?? difficulty) as Difficulty), seed, seen);
     }
     if (kind === 'gen') return makeDistinct((sd) => generators.get(id!)(createRng(sd), { seed: sd, difficulty }, { source: 'practice' }), seed, seen);
     const all = modules.find((m) => m.def.id === id)!.items;
-    const near = all.filter((i) => Math.abs(i.item.difficulty - difficulty) <= 1);
-    const picked = pickFresh((near.length ? near : all).map((e) => ({ ...e, id: e.item.id, kind: 'item' as const })), used, lastId, rng);
+    const near = levelPool(all.map((e) => ({ ...e, id: e.item.id, kind: 'item' as const, difficulty: e.item.difficulty })), levels);
+    const picked = pickFresh(near, used, lastId, rng);
     lastId = picked.id;
     return expandItem(picked.item, rng, { source: 'practice', seed, file: picked.file });
   }
@@ -65,17 +68,18 @@ export function mountPractice(host: HTMLElement): () => void {
   const tileBox = el('div', { class: 'pick-tiles', role: 'group', 'aria-label': 'What to practise' },
     tile('all', 'Everything', icon('practise', 2, 8)),
     ...topics.map((m) => tile(`topic:${m.def.id}`, m.def.title, el('span', { class: 'tile-icon', style: `--h:${moduleHue(m.def.id)}` }, icon(m.def.id, 2, moduleHue(m.def.id))))));
-  const levelBtns = LEVELS.map((l) => el('button', { type: 'button', class: 'level-btn', title: l.hint, onclick: () => { diffSel.value = String(l.n); refresh(); } },
-    el('strong', {}, String(l.n)), el('span', {}, l.name)) as HTMLButtonElement);
+  const levelBtns = BANDS.map((b) => el('button', { type: 'button', class: 'level-btn', 'data-value': `band:${b.id}`, title: b.hint, onclick: () => { diffSel.value = `band:${b.id}`; refresh(); } },
+    el('strong', {}, b.name), el('span', {}, b.levels.length > 1 ? `levels ${b.levels[0]}-${b.levels[b.levels.length - 1]}` : `level ${b.levels[0]}`)) as HTMLButtonElement);
   const levelHint = el('p', { class: 'note' });
   const levelBox = el('div', { class: 'levels', role: 'group', 'aria-label': 'Level' }, ...levelBtns);
   const current = el('p', { class: 'practice-now', 'aria-live': 'polite' });
   function refresh(): void {
     for (const t of tiles) t.setAttribute('aria-pressed', String(t.dataset.value === genSel.value));
-    const lvl = LEVELS[Number(diffSel.value) - 1]!;
-    levelBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === lvl.n)));
-    levelHint.textContent = `Level ${lvl.n}, ${lvl.name.toLowerCase()}: ${lvl.hint}`;
-    current.textContent = `Practising: ${genSel.selectedOptions[0]?.textContent ?? ''}, level ${lvl.n}.`;
+    const band = BANDS.find((b) => `band:${b.id}` === diffSel.value);
+    const exact = LEVELS.find((l) => `level:${l.n}` === diffSel.value);
+    levelBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === diffSel.value)));
+    levelHint.textContent = band ? `${band.name}: ${band.hint}` : exact ? `Exact level ${exact.n}, ${exact.name.toLowerCase()}: ${exact.hint} (set under Advanced)` : '';
+    current.textContent = `Practising: ${genSel.selectedOptions[0]?.textContent ?? ''}, ${choiceName(diffSel.value).toLowerCase()}.`;
   }
   genSel.addEventListener('change', refresh); diffSel.addEventListener('change', refresh);
 
@@ -100,7 +104,7 @@ export function mountPractice(host: HTMLElement): () => void {
     el('p', {}, 'Free drills on any topic. Nothing here is recorded, so it is the safe place to try things. Every answer explains the principle.'),
     el('h3', {}, '1. What to practise'), tileBox,
     el('h3', {}, '2. How hard'), levelBox, levelHint,
-    el('details', { class: 'how' }, el('summary', {}, 'Advanced: pick one exact drill'),
+    el('details', { class: 'how' }, el('summary', {}, 'Advanced: pick one exact drill or level'),
       el('div', { class: 'controls' }, el('label', { for: 'gen' }, 'Source '), genSel, ' ', el('label', { for: 'diff' }, 'Level '), diffSel)),
     el('div', { class: 'controls practice-go' }, start, ' ', stop, ' ', score), current, summary, stage);
   refresh();
@@ -108,8 +112,7 @@ export function mountPractice(host: HTMLElement): () => void {
   async function loop(mine: AbortController): Promise<void> {
     while (!mine.signal.aborted) {
       const seed = Math.floor(Math.random() * 2 ** 31);
-      const difficulty = Number(diffSel.value) as Difficulty;
-      const q = makeQuestion(seed, difficulty);
+      const q = makeQuestion(seed, choiceLevels(diffSel.value));
       const out = await runQuestion(stage, q, { progressLabel: `Question ${tally.total + 1}`, signal: mine.signal, scored: false });
       if (mine.signal.aborted) return;
       tally.total++;
