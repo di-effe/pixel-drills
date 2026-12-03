@@ -39,12 +39,12 @@ The **silhouette** is the object's outline filled with one flat colour. It is th
 ```figure
 renderer: character
 params: { heads: 4, view: front }
-caption: The figure in colour: arms pressed to the body, legs together.
+caption: The figure in colour: arms pressed to the body, legs almost touching.
 scale: 9
 ---
 renderer: character
 params: { heads: 4, view: front, silhouette: true }
-caption: The same figure as a silhouette. It is one block: no arms, no legs.
+caption: The same figure as a silhouette. Almost one block: you cannot tell the arms from the body, and the legs are a lump with a tiny notch.
 scale: 9
 ---
 renderer: character

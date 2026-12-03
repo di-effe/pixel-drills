@@ -28,13 +28,13 @@ Look at one quarter of the edge. At the top it runs flat for a long stretch. The
 
 ```figure
 renderer: lines-figure
-params: { art: ["....xxcc....", "..xxxxcccc..", ".xxxxxccccc.", ".xxxxxccccc.", "xxxxxxcccccc", "xxxxxxcccccc", "cccccccccccc", "cccccccccccc", ".cccccccccc.", ".cccccccccc.", "..cccccccc..", "....cccc...."] }
+params: { art: ["....xxcc....", "..xxxxcccc..", ".xxxxxccccc.", ".xxxxxccccc.", "xxxxxxcccccc", "xxxxxxcccccc", "xxxxxxxxxxxx", "xxxxxxxxxxxx", ".xxxxxxxxxx.", ".xxxxxxxxxx.", "..xxxxxxxx..", "....xxxx...."] }
 caption: One quarter (bright) is the whole shape: mirror it left-right and top-bottom and you have the circle.
 scale: 12
 ```
 
 ## Symmetry {#symmetry}
-A clean circle is symmetric left to right and top to bottom. Every edge pixel has a partner in the mirror position on the other three sides. That gives you the fastest check there is: find a pixel with no partner. It is either a bump (an extra pixel) or a dent (a missing one).
+A clean circle is **symmetric**: its left half is the mirror image of its right half, and its top half the mirror image of its bottom half. Every edge pixel has a partner in the mirror position on the other three sides. That gives you the fastest check there is: find a pixel with no partner. It is either a bump (an extra pixel) or a dent (a missing one).
 
 ```figure
 renderer: lines-figure
@@ -56,7 +56,7 @@ scale: 10
 The fastest way to draw one is to draw a single quarter and mirror it twice. Most editors have a symmetry mode that does this while you draw.
 
 ## Even and odd sizes {#sizes}
-An odd diameter (5, 7, 9) has one centre pixel and one pixel at the middle of each side. An even diameter (4, 6, 8) has its centre between pixels, so the middle of each side is two pixels wide. Both are fine. Pick the size first, then build the circle to that size.
+The **diameter** is the width of the circle across its middle. An odd diameter (5, 7, 9) has one centre pixel and one pixel at the middle of each side. An even diameter (4, 6, 8) has its centre between pixels, so the middle of each side is two pixels wide. Both are fine. Pick the size first, then build the circle to that size.
 
 ```figure
 renderer: lines-figure
@@ -110,4 +110,4 @@ caption: Redrawn at 16 px: the steps are 1 px again.
 scale: 9
 ```
 
-Ellipses follow the same rules: symmetric on both axes, steps that change in one direction. Only the two axes have different lengths.
+An **ellipse** is a circle stretched in one direction, like an egg lying on its side. Ellipses follow the same rules: symmetric on both axes, steps that change in one direction. Only the two axes have different lengths.
