@@ -5,7 +5,7 @@ import type { ClickPixelAnswer, ClickPixelPayload } from '../questions/click-pix
 import { buildCurve, buildCurveOrThrow, randomCurveOptions, type BuiltCurve } from '../render/curves';
 import type { ImageRef } from '../render/image-ref';
 import { LINE_PIXELS, LINE_SIZE, lineColours } from '../render/lines';
-import { findCurveBumps, traceCurve } from '../graders/analysis/curves';
+import { traceCurve } from '../graders/analysis/curves';
 import type { PixelImage } from '../core/registry';
 
 /**
@@ -76,17 +76,22 @@ const changed = (a: P[], b: P[]): P[] => {
 };
 
 /**
- * The explanation in numbers: the stretch lengths of the drawn curve, end to end, with the pair that breaks the pattern in
- * bold, then the same curve fixed. Stretches are the straight pieces between diagonal steps (the end ones may be partial).
+ * The explanation in numbers: the stretch lengths of the drawn curve, end to end, with the stretches that differ from the
+ * fixed curve in bold, then the fixed curve's. Stretches are the straight pieces between diagonal steps (the end ones may be
+ * partial). The bold part is found by comparing the two sequences (same start, same end), not by `findCurveBumps`: that
+ * counts turns from one end, so it can spend the curve's one allowed turn on the bump and flag the real 45-degree turn instead.
+ * `pixels` = the drawn pixels of the bold stretches (the "near miss" area around the moved pixel).
  */
-export function bumpStory(curve: BuiltCurve): { runs: string; fixed: string; pair: string } {
+export function bumpStory(curve: BuiltCurve): { runs: string; fixed: string; pair: string; pixels: P[] } {
   const t = traceCurve(asImage(curve.pixels)), f = traceCurve(asImage(curve.clean));
-  const bumps = findCurveBumps(t, 1);
-  const bold = new Set(bumps.flatMap((b) => [b.stretch, b.stretch + 1])); // indexes in `stretches` (mid is offset by one)
-  const runs = t.stretches.map((s, i) => (bold.has(i) ? `**${s.length}**` : String(s.length))).join(', ').replace(/\*\*, \*\*/g, ', ');
-  const first = bumps[0];
-  const pair = first ? `${t.stretches[first.stretch]!.length} then ${t.stretches[first.stretch + 1]!.length}` : '';
-  return { runs, fixed: f.stretches.map((s) => s.length).join(', '), pair };
+  const a = t.stretches, b = f.stretches;
+  let pre = 0;
+  while (pre < a.length && pre < b.length && a[pre]!.length === b[pre]!.length) pre++;
+  let suf = 0;
+  while (suf < a.length - pre && suf < b.length - pre && a[a.length - 1 - suf]!.length === b[b.length - 1 - suf]!.length) suf++;
+  const bold = a.slice(pre, a.length - suf);
+  const runs = a.map((x, i) => (i >= pre && i < a.length - suf ? `**${x.length}**` : String(x.length))).join(', ').replace(/\*\*, \*\*/g, ', ');
+  return { runs, fixed: b.map((x) => x.length).join(', '), pair: bold.map((x) => x.length).join(', '), pixels: bold.flatMap((x) => x.pixels) };
 }
 
 export const curveClickBump: Generator = (rng: Rng, params, ctx): QuestionInstance => {
@@ -95,28 +100,33 @@ export const curveClickBump: Generator = (rng: Rng, params, ctx): QuestionInstan
   const [lo, hi] = SIZE[difficulty]!;
   const { bg, fg } = lineColours(rng);
   const curve = buildCurveOrThrow(rng, () => randomCurveOptions(rng, lo, hi, true));
+  // The target is exact: the pixel that moved out of line, or the gap it left (the two spots where the drawn and the
+  // fixed curve differ). The rest of the stretch that breaks the pattern is a near miss with its own explanation.
+  const target = changed(curve.pixels, curve.clean);
+  const story = bumpStory(curve);
   const cells = new Array<number>(LINE_SIZE * LINE_SIZE).fill(0);
   for (const p of curve.pixels) cells[p.y * LINE_SIZE + p.x] = 1;
-  for (const p of curve.bumpPixels) cells[p.y * LINE_SIZE + p.x] = 2;
+  for (const p of story.pixels) cells[p.y * LINE_SIZE + p.x] = 2;
+  for (const p of target) cells[p.y * LINE_SIZE + p.x] = 3;
   const payload: ClickPixelPayload = {
-    image: ref(curve.pixels, bg, fg), labels: { w: LINE_SIZE, keys: ['background', 'curve', 'bump'], cells },
-    solution: { image: ref(curve.clean, bg, fg), mark: changed(curve.pixels, curve.clean), caption: 'Fixed: the same curve without the bump' },
+    image: ref(curve.pixels, bg, fg), labels: { w: LINE_SIZE, keys: ['background', 'curve', 'stretch', 'bump'], cells },
+    solution: { image: ref(curve.clean, bg, fg), mark: target, caption: 'Fixed: the same curve without the bump' },
   };
-  const story = bumpStory(curve);
-  const answer: ClickPixelAnswer = { regions: [curve.bumpPixels], tolerance: difficulty <= 2 ? 1 : 0 };
+  const answer: ClickPixelAnswer = { regions: [target], tolerance: 0 };
   return {
     id: `${ctx.source}:curve-click-bump:${seed}`,
     skill: ['lines.curves'],
     type: 'click-pixel',
     difficulty,
-    prompt: 'This curve should keep turning in one smooth direction. **Click the bump**: where the stretches stop following the pattern.',
+    prompt: 'This curve should keep turning in one smooth direction, but one pixel was pushed out of line. **Click that pixel**, or the gap where it should be.',
     payload,
     answer,
-    hint: 'Count the straight stretches along the curve. They should shrink and then grow. Find where a stretch reverses that.',
+    hint: 'Count the straight stretches along the curve. They should shrink and then grow. Find where a stretch reverses that, then look for the one pixel that sticks out (or the step that is missing) there.',
     explain: {
-      correct: `Read the curve as straight stretches, from one end to the other: ${story.runs}. A smooth curve's stretches change in one direction, getting shorter (or longer) step by step; they may turn around once, where the curve passes its steepest bend. The bold pair, ${story.pair}, turns around a second time, so the curve bulges there. Fixed, the stretches read ${story.fixed}.`,
+      correct: `Read the curve as straight stretches, from one end to the other: ${story.runs}. A smooth curve's stretches change in one direction, getting shorter (or longer) step by step; they may turn around once, where the curve passes its steepest bend. The bold stretches, ${story.pair}, turn back against that trend, so the curve bulges there. The cause is one pixel pushed a step out of line (ringed), next to the gap where it belongs; moved back, the stretches read ${story.fixed}.`,
       perOption: {
         curve: 'This part of the curve follows the pattern: its stretches keep changing in the same direction as their neighbours. The bump is the ringed spot, where the pattern turns back.',
+        stretch: 'Close: this pixel is in the stretch that breaks the pattern, but it is in the right place. The fault is one pixel: the ringed one, pushed out of line next to the gap where it belongs.',
         background: 'That is empty background. Click a pixel of the curve.',
       },
       lessonRef: 'm01-lines/lessons/02-curves-and-weight.md#curves',
