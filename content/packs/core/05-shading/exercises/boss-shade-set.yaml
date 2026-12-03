@@ -5,7 +5,7 @@ canvas: { w: 64, h: 40 }
 palette: any, max 8 colours
 brief: |
   Draw four different forms (for example a sphere, a cube, a cylinder and a cone) standing on one floor,
-  all lit by a single lamp that you choose. You may pick any palette of at most 8 colours; use hue shifting if you can.
+  all lit by a single lamp that you choose. You may pick any palette of at most 8 colours; use hue shifting (nudging the hue a little along the ramp, as in the Colour module) if you can.
   Include a highlight, a core shadow, a cast shadow and an occlusion shadow where each form meets the floor.
 autoChecks:
   - { grader: canvas-size }

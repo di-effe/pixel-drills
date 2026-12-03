@@ -2,9 +2,9 @@ id: grass-variants
 title: Grass with two variants
 skills: [tiles.seamless, tiles.repetition]
 canvas: { w: 48, h: 16 }
-palette: any, max 4 colours
+palette: any, max 5 colours
 brief: |
-  Draw three 16x16 grass tiles in a row: the plain tile and two variants with the blades moved or one small flower added. Share the same three greens.
+  Draw three 16x16 grass tiles in a row: the plain tile and two variants with the blades moved or one small flower added. Share the same three greens (a flower may add one more colour, so up to 5 colours in all).
   Each tile must be seamless on its own. Export a PNG at 1x scale.
 autoChecks:
   - { grader: canvas-size }

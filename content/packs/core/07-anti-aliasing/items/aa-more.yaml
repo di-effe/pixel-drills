@@ -40,7 +40,7 @@
   skills: [aa.manual]
   difficulty: 3
   hint: "One works on the edge of a shape, the other fills an area. Which does which?"
-  prompt: "How is anti-aliasing different from dithering?"
+  prompt: "How is anti-aliasing different from dithering (a later topic: mixing two colours in a pattern to fake a third)?"
   options:
     - { id: a, text: "Dithering only applies to edges" }
     - { id: b, text: "AA uses patterns and dithering uses blends" }

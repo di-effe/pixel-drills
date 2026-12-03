@@ -273,8 +273,8 @@
   type: mcq
   skills: [value.scale, value.contrast]
   difficulty: 3
-  hint: "A cast shadow sits between two other values in the picture. Which two?"
-  prompt: "How dark should a cast shadow on the ground be?"
+  hint: "The shadow on the ground sits between two other values in the picture. Which two?"
+  prompt: "How dark should a cast shadow (the shadow an object throws on the ground) be?"
   options:
     - { id: a, text: "Darker than the ground it falls on, but lighter than the object's own outline", correct: true }
     - { id: b, text: "Pure black" }

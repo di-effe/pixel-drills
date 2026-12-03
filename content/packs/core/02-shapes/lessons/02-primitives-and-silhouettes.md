@@ -57,6 +57,6 @@ Test it early. Fill the sprite with a single colour (or view it as pure black) a
 
 How to strengthen a silhouette:
 - **Exaggerate** the feature that defines the object: a long blade, a tall hat, big ears.
-- **Keep gaps** between parts that should read separately. An arm pressed against the body merges with it; leave a pixel of space.
+- **Keep gaps** between parts that should read separately (the empty space around and between the parts is called **negative space**, covered again in the Value module). An arm pressed against the body merges with it; leave a pixel of space.
 - **Make objects different**. Two enemies with the same silhouette are hard to tell apart in play.
 - **Check at 1×**, at the size the player sees. A detail that disappears there is not part of the silhouette.
