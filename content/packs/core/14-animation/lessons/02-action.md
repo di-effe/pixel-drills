@@ -45,7 +45,7 @@ scale: 12
 ---
 renderer: pixel-art
 params: { art: ["............", "............", "............", "....lfffl...", "....fffff...", "...lfffffl..", "...lfffffl..", "....fffff...", "....lfffl...", "............", "............", "............"], palette: { f: "#f2d16b", m: "#b89a48", l: "#6a5a3a" }, pad: 1 }
-caption: Frame 2: the same disc half a pixel to the right. No pixel moved a whole step: the edge colours changed.
+caption: Frame 2: roughly the same disc, moved about half a pixel to the right. No pixel moved a whole step: the edge pixels changed colour instead.
 scale: 12
 ```
 
@@ -62,8 +62,8 @@ caption: Frame 1 of a shape that should be still.
 scale: 14
 ---
 renderer: pixel-art
-params: { art: [".xxxxxx.", "xxxxxxxo", "xxxxxxxx", "oxxxxxxx", ".xxxxox."], palette: { x: "#9a7ac0", o: "#ff6e5a" } }
-caption: Frame 2, redrawn by hand: the red pixels changed. Played in a loop, the edge flickers (boiling).
+params: { art: ["oxxxxx..", "xxxxxxxx", "xxxxxxxx", "xxxxxxxx", ".xxxxxxo"], palette: { x: "#9a7ac0", o: "#ff6e5a" } }
+caption: Frame 2, redrawn by hand: two corner pixels were added (red) and one went missing at the top right. Played in a loop, the edge flickers (boiling).
 scale: 14
 ---
 renderer: pixel-art
@@ -75,7 +75,7 @@ scale: 14
 ## Effects {#fx}
 Dust, sparks, hits and explosions are short animations of their own.
 - **Few frames, fast.** Three to six frames at 50 to 80 ms is enough.
-- **Start bright and big, end dark and small.** A hit flash is the lightest colour for one frame, then the effect fades through the ramp.
+- **Start bright, end dark.** A hit flash is the lightest colour for one frame, then the effect fades through the ramp. Many effects also grow as they fade, as in the explosion ring below: a small bright flash, then a bigger, darker ring.
 - **Keep them clear of the gameplay.** An effect must not hide the character or the enemy.
 
 ```figure

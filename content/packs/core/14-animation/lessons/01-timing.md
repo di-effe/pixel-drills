@@ -2,7 +2,7 @@
 id: timing
 title: Timing, spacing and cycles
 ---
-Animation in pixel art is a few frames, each one drawn by hand. The choices that matter most are how many frames, how long each one stays, and where the object is in each frame.
+Animation in pixel art is a few frames (a **frame** is one single picture in the sequence), each one drawn by hand. The choices that matter most are how many frames, how long each one stays, and where the object is in each frame.
 
 ## Frames and timing {#timing}
 - **Frame rate and duration.** Game animations often play at 8 to 12 frames per second. Each frame has a duration, usually 80 to 120 ms. Hold a frame longer to emphasise a pose.
