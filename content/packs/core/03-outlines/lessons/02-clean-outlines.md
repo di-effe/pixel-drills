@@ -33,7 +33,7 @@ Rules of thumb:
 
 ```figure
 renderer: pixel-art
-params: { art: ["..xxxxxxxxxxxx..", ".xccccccccccccx.", "xccccccccccccccx", "xiiiiiiiiiiiiiix", "xccccccccccccccx", "xccccccssccccccc", "xccccccccccccccx", "xccccccccccccccx", ".xxxxxxxxxxxxxx."], palette: { x: "#1b1b24", c: "#8a5a36", i: "#b98a58", s: "#f2d16b" } }
+params: { art: ["..xxxxxxxxxxxx..", ".xccccccccccccx.", "xccccccccccccccx", "xiiiiiiiiiiiiiix", "xccccccccccccccx", "xccccccssccccccx", "xccccccccccccccx", "xccccccccccccccx", ".xxxxxxxxxxxxxx."], palette: { x: "#1b1b24", c: "#8a5a36", i: "#b98a58", s: "#f2d16b" } }
 caption: One inner line, lighter than the outline: it shows where the lid ends.
 scale: 9
 ---
