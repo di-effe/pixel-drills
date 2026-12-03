@@ -55,6 +55,8 @@ caption: A stray second highlight on the right: the form is lit by a lamp that d
 scale: 7
 ```
 
+For comparison, here is the **light stage** (a shaded form with a lamp you move, from the first shading lesson), set to a cube. With one lamp, every face agrees with it: move the lamp and check that the bright faces are always the ones turned toward it.
+
 ```demo
 widget: light-stage
 params: { shape: cube, dir: 5, hue: 20 }

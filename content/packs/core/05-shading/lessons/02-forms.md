@@ -2,7 +2,7 @@
 id: forms
 title: The tones of a lit form
 ---
-Under one light, every rounded form passes through the same sequence of tones. Learn the sequence once and you can shade a sphere, a barrel or a potion bottle. A small ramp of five or six colours is enough to show all of it.
+Under one light, every rounded form passes through the same sequence of tones. Learn the sequence once and you can shade a sphere, a barrel or a potion bottle. A small ramp (a row of colours from dark to light) of five or six colours is enough to show all of it.
 
 ## The tones, lit side to dark side {#tones}
 1. **Highlight.** The spot that faces the lamp most directly. Small, and the lightest colour in the ramp.
@@ -25,7 +25,7 @@ caption: The same sphere in three tones: light, mid, dark. Enough for a tiny spr
 scale: 9
 ```
 
-Step the lamp around the sphere and follow each tone. They all rotate with the light.
+Here is the **light stage** from the previous lesson (a shaded form with a lamp you move: drag it, or use the arrow buttons). Step the lamp around the sphere and follow each tone. They all rotate with the light.
 
 ```demo
 widget: light-stage
@@ -33,7 +33,7 @@ params: { shape: sphere, dir: 1, hue: 140 }
 ```
 
 ## The terminator {#terminator}
-The terminator is where a surface turns from facing the lamp to facing away. On a sphere it is a curve across the middle of the form, perpendicular to the light direction. A hard-edged pixel style shows it as the boundary between the halftone and the core shadow. Every form has one, and it is the line your eye uses to decide whether the shape is round.
+The terminator is where a surface turns from facing the lamp to facing away. On a sphere it is a curve across the middle of the form, at a right angle to the light direction. A hard-edged pixel style shows it as the boundary between the halftone and the core shadow. Every form has one, and it is the line your eye uses to decide whether the shape is round.
 
 ```figure
 renderer: lit-form
@@ -43,7 +43,7 @@ scale: 7
 ---
 renderer: lit-form
 params: { form: sphere, lamp: top-left, hue: 200 }
-caption: On a sphere it is a curve across the middle, perpendicular to the light.
+caption: On a sphere it is a curve across the middle, at a right angle to the light.
 scale: 7
 ```
 
@@ -125,10 +125,14 @@ caption: Torus: a highlight on the near side of the ring and shadow inside the h
 scale: 5
 ```
 
+The light stage again, this time with a cylinder. Follow the bands as you move the lamp.
+
 ```demo
 widget: light-stage
 params: { shape: cylinder, dir: 7, hue: 210 }
 ```
+
+And with a torus: watch the shadow inside the hole.
 
 ```demo
 widget: light-stage
