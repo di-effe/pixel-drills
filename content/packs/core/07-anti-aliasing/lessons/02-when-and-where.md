@@ -39,7 +39,7 @@ scale: 12
 AA works well on backgrounds, large static scenery, UI, and big sprites that sit on one known colour.
 
 ## AA and outlines {#outline}
-With an outline, AA goes **between the outline and the background**, or between the outline and the fill, on the notches of the outline's stair-steps. You can also soften the outline's own steps by using a colour between the outline colour and what it touches.
+With an outline, AA goes **between the outline and the background**, or between the outline and the fill (the colour inside the shape), on the notches of the outline's stair-steps. You can also soften the outline's own steps by using a colour between the outline colour and what it touches.
 
 Two cautions:
 - If the outline is **dark** and the sprite is used on varied backgrounds, skip the outer AA, or the dark outline gets a pale halo.

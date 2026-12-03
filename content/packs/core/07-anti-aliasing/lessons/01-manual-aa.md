@@ -40,7 +40,7 @@ For long shallow edges, one colour is usually enough. For large, slow curves you
 
 ## Doing it too much {#overdone}
 AA has three common faults:
-- **Over-done AA (blur).** A soft halo all around the shape, many in-between colours. The edge loses its crispness, and the sprite looks smudged.
+- **Over-done AA (blur).** A soft halo (a ring of extra colour) all around the shape, many in-between colours. The edge loses its crispness, and the sprite looks smudged.
 - **Wrong colour.** The AA pixels are not between the shape and the background, so they read as noise (random pixels with no pattern), not as a smoother edge.
 - **Inconsistent AA.** Some notches are smoothed and some are left bare, so the edge looks accidental.
 
