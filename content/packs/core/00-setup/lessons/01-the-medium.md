@@ -79,7 +79,7 @@ caption: At 12x, the way you see it while drawing.
 scale: 12
 ```
 
-So keep a second view of your work at game scale while you draw, and look at it often. Most editors have a small **preview window** for exactly this. Every question in Pixel Drills has a zoom toggle (the **Z** key) for the same reason: judging at 1x is a skill, and it needs practice.
+So keep a second view of your work at game scale while you draw, and look at it often. Most editors have a small **preview window** for exactly this. Every question in Pixel Drills has zoom buttons, from 1× (game scale) to Largest, and the **Z** key steps through them, for the same reason: judging at 1x is a skill, and it needs practice.
 
 ## One pixel size per scene {#density}
 Every sprite in a scene should use the **same scale**. If the hero is drawn at 2x and a tree next to them at 3x, the tree's pixels are bigger than the hero's. The eye notices at once, even when it cannot say why: the scene looks pasted together. Pixel artists call these mismatched pixels **mixels** (mixed pixels).

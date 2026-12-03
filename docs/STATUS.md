@@ -9,7 +9,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 ## Next up (ordered; take the first unchecked item)
 - [ ] N1 The maintainer's first test notes (2026-12-02), one at a time:
   - [x] N1a Practice 'Setup & the medium' asked only one question: M00 was a placeholder. Built in full (see Done)
-  - [ ] N1b More zoom levels: 'Which line is the cleanest...' shows 4 images too small to work with
+  - [x] N1b More zoom levels: 'Which line is the cleanest...' shows 4 images too small to work with
   - [ ] N1c Let the learner retry a question (useful while debugging too)
   - [ ] N1d 'Click the bump' questions: the explanation and the picture of the right answer are hard to read, especially after a wrong click
   - [ ] N1e 'Repair the line' did not say that you delete part of the line and redraw it
@@ -37,6 +37,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 
 ## Done
 (Newest first; full detail in `git log`. Limits that matter are under "Known limits", traps under "Gotchas".)
+- [x] **N1b Zoom levels**: questions have 1x / Large / Larger (x1.75) / Largest (x2.5) buttons; Z steps forward, Shift+Z back (`ui/zoom-state.ts`, `fitPx` in `ui/figure.ts`, optional `QuestionUi.zoomFactor`). Pictures never exceed the window minus room for the 1x preview; option grids wrap instead of shrinking (`.pick-grid` is flex-wrap). The 'default zoom' setting still picks 1x or Large. Pictures are sized when drawn, not on window resize
 - [x] **N11 M00 notes**: (a) lesson 2 has a 'The two grids' section with pictures (new `editor-grid` renderer: grid lines between pixels, transparency checker) and the grid question is reworded with a figure; (b) `scale-crisp-pick` showed options that looked identical: it now shows the 1x original as a reference, and levels 1-2 use patterned sprites (`scarf`, `quilt`, `grate`) whose stripes repeat every 3 pixels so they can never line up with the 2-pixel rounding rhythm of a .5 scale (1-pixel alternating stripes DO line up and hide the error); (c) lesson 1 teaches the texture filter (linear vs point, Unity Filter Mode, Godot Default Texture Filter); (d) lesson 1 has 'Rotating and resizing in the engine' (resampling; flips, quarter turns and whole scales are exact) with a 30-degree rotation picture (`rotate` param of `scaled-sprite`)
 - [x] **N1a M00 Setup built** (was one placeholder question): 2 lessons (pixels, whole-number scaling, smoothing, game scale, mixels; canvas sizes, editor setup, export), 41 questions, generators `scale-crisp-pick`, `scale-fit`, `mixed-pixels-spot` (`src/generators/medium.ts`, renderers `scaled-sprite` / `mixed-scene` in `src/render/medium.ts`), grader `integer-scale` (a clean k-times export), 5 exercises + boss. The built-in editor is not offered where `integer-scale` checks a scaled export. A new learner's session now starts with M00. Aseprite menu names in lesson 2 are from memory: the maintainer should check them
 - [x] **Line playground introduced**: lesson said 'use the playground above' without saying what it is. Widget now has a title, how-to and labelled rows; Jaggies and Doubles embed their own copy with the flaw planted (`flaw` demo param)
