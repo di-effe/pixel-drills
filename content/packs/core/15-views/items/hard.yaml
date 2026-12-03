@@ -1,0 +1,54 @@
+# M15 hard items (level 4-5).
+- id: views-hard-iso-2-1
+  type: mcq
+  skills: [view.isometric]
+  difficulty: 4
+  hint: "Count how many pixels across for each pixel down in a clean isometric edge."
+  prompt: "Why do most pixel art isometric games use a 2:1 line (about 26.6 degrees) instead of true isometric 30 degrees?"
+  options:
+    - { id: a, text: "2:1 is an even rhythm of 2-pixel runs that stays clean; 30 degrees gives uneven runs and jaggies", correct: true }
+    - { id: b, text: "30 degrees cannot be drawn on a screen" }
+    - { id: c, text: "2:1 looks more realistic" }
+    - { id: d, text: "Because tiles must be square" }
+  explain:
+    correct: "Pixel lines are clean when their runs follow one rhythm. A 2:1 line is runs of 2, so isometric edges stay crisp. True 30 degrees has no simple rhythm, so its runs would wobble."
+    perOption:
+      b: "It can be drawn, but not with an even run pattern."
+      c: "The two angles look almost the same; 2:1 is chosen because it is clean, not more realistic."
+      d: "Isometric tiles are diamonds, twice as wide as they are tall."
+
+- id: views-hard-three-quarter-top
+  type: mcq
+  skills: [view.three-quarter, view.top-down]
+  difficulty: 4
+  hint: "In three-quarter view, can you see the top of an object and its front at the same time?"
+  prompt: "In a three-quarter (top-down with front) view, how should a table be drawn?"
+  options:
+    - { id: a, text: "Its top as a flattened rectangle and its front face below it, both visible", correct: true }
+    - { id: b, text: "Only its top, as a perfect rectangle" }
+    - { id: c, text: "Only its front, as in a side view" }
+    - { id: d, text: "As an isometric diamond" }
+  explain:
+    correct: "Three-quarter view looks down at an angle, so you see both the top (squashed in height) and the front of objects. It mixes the readability of side view with the overview of top-down."
+    perOption:
+      b: "Only the top is a pure top-down view."
+      c: "Only the front is side view."
+      d: "A diamond is isometric, a different projection."
+
+- id: views-hard-shadow-in-view
+  type: mcq
+  skills: [view.top-down]
+  difficulty: 5
+  hint: "Where is the ground under an object in each view?"
+  prompt: "A game mixes top-down characters with side-view trees. The trees cast long shadows sideways, the characters cast round shadows straight under them. What is the problem?"
+  options:
+    - { id: a, text: "The shadows imply two different lights and two different cameras, so the objects do not seem to share one world", correct: true }
+    - { id: b, text: "Shadows are not allowed in top-down games" }
+    - { id: c, text: "Round shadows are always wrong" }
+    - { id: d, text: "There is no problem" }
+  explain:
+    correct: "Shadows show where the ground and the light are. Mixed views give conflicting answers, which makes the scene feel stitched together. Pick one view, and one shadow style that matches it."
+    perOption:
+      b: "Top-down games often use shadows to place objects on the ground."
+      c: "A small round shadow under a character is a common, consistent choice."
+      d: "Players may not name it, but they feel the mismatch."

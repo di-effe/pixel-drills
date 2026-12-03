@@ -1,0 +1,54 @@
+# M09 hard items (level 4-5).
+- id: clusters-hard-orphan-ok
+  type: mcq
+  skills: [clusters.orphans]
+  difficulty: 4
+  hint: "Is the single pixel a mistake, or does it carry meaning?"
+  prompt: "When is a single isolated pixel (an orphan) acceptable?"
+  options:
+    - { id: a, text: "When it is deliberate and meaningful, such as an eye, a star or a glint on metal", correct: true }
+    - { id: b, text: "Never: every orphan is a mistake" }
+    - { id: c, text: "Whenever the sprite is larger than 32x32" }
+    - { id: d, text: "When it uses the darkest colour" }
+  explain:
+    correct: "The rule is about noise, not about single pixels. A lone pixel that represents something (an eye, a spark, a highlight) is fine. A lone pixel that is only leftover shading is noise."
+    perOption:
+      b: "Eyes on small characters and stars in a sky are single pixels by design."
+      c: "Size does not decide it; purpose does."
+      d: "Any colour can be a meaningful single pixel or a noisy one."
+
+- id: clusters-hard-cluster-size
+  type: mcq
+  skills: [clusters.clean, texture.noise-control]
+  difficulty: 4
+  hint: "Think about what the eye does with many tiny clusters of similar size."
+  prompt: "A stone wall is textured with dozens of 1- and 2-pixel specks of a darker tone, evenly spread. At 1x it looks grainy. Which change helps most?"
+  options:
+    - { id: a, text: "Fewer, larger clusters of different sizes, with calm areas between them", correct: true }
+    - { id: b, text: "More specks, so the texture is denser" }
+    - { id: c, text: "Add a third tone to every speck" }
+    - { id: d, text: "Spread the specks in a perfect grid" }
+  explain:
+    correct: "Many tiny, equal clusters read as noise (grain). Varying the cluster size and leaving quiet areas gives the eye shapes to read: cracks, stones, shadows. Rest areas are part of a texture."
+    perOption:
+      b: "More specks make it noisier, not clearer."
+      c: "Extra tones in tiny specks make them even busier."
+      d: "A grid of specks reads as a pattern (like a grate), not as stone."
+
+- id: clusters-hard-material-metal
+  type: mcq
+  skills: [texture.materials]
+  difficulty: 5
+  hint: "What makes metal look different from plastic of the same colour?"
+  prompt: "Two spheres use the same grey ramp. One should read as polished metal, the other as matte stone. What should differ most?"
+  options:
+    - { id: a, text: "The metal gets a sharp, bright highlight next to dark reflections (high contrast in a small area); the stone gets soft, gradual steps", correct: true }
+    - { id: b, text: "The metal gets more colours" }
+    - { id: c, text: "The stone gets a darker outline" }
+    - { id: d, text: "Nothing: material is decided by colour only" }
+  explain:
+    correct: "Materials read through how light changes across them. Polished metal mirrors its surroundings: hard jumps from very light to very dark. Matte stone scatters light: soft, wide steps and some texture."
+    perOption:
+      b: "Both can use the same few colours; how they are arranged is what matters."
+      c: "Outline style is a separate choice and does not make something read as stone."
+      d: "With the same colours, the arrangement of light and dark is what tells metal from stone."

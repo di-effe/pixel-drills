@@ -1,0 +1,54 @@
+# M17 hard items (level 4-5).
+- id: capstone-hard-first-fix
+  type: mcq
+  skills: [capstone.review]
+  difficulty: 4
+  hint: "Which problem makes every other one harder to judge?"
+  prompt: "Your mockup has a hard-to-find hero, a few orphan pixels and one tile seam. Which do you fix first?"
+  options:
+    - { id: a, text: "The hard-to-find hero: readability of the gameplay layer comes before polish", correct: true }
+    - { id: b, text: "The orphan pixels" }
+    - { id: c, text: "The tile seam" }
+    - { id: d, text: "All three at once, pixel by pixel" }
+  explain:
+    correct: "Fix the big reads first. If the player cannot find the hero, the screen fails as a game; orphans and a seam are polish. Big changes, such as adjusting the background values, may also change the small issues."
+    perOption:
+      b: "Orphans are worth fixing, but they matter less than whether the hero is visible."
+      c: "A seam is noticeable, but less important than finding the hero."
+      d: "Working detail by detail before the big reads are right often means redoing it."
+
+- id: capstone-hard-value-check
+  type: mcq
+  skills: [capstone.consistency]
+  difficulty: 4
+  hint: "Which test removes hue so that only light and dark remain?"
+  prompt: "In colour, the green enemies stand out from the brown ground. In greyscale they nearly disappear. What does that tell you?"
+  options:
+    - { id: a, text: "They differ from the ground by hue only, not by value, so they will be hard to see for many players and on many screens", correct: true }
+    - { id: b, text: "Nothing: the game is in colour" }
+    - { id: c, text: "The greyscale test is broken for green" }
+    - { id: d, text: "The enemies need more colours" }
+  explain:
+    correct: "Readability depends mostly on value contrast. Hue-only contrast fails for colour-blind players, in bright light and on poor screens. Make the enemies clearly lighter or darker than the ground."
+    perOption:
+      b: "Colour games still rely on value for readability."
+      c: "The test is right: it shows that the values are too close."
+      d: "More colours do not create value contrast."
+
+- id: capstone-hard-scale-rule
+  type: mcq
+  skills: [capstone.planning, capstone.consistency]
+  difficulty: 5
+  hint: "Check the plan against the one-pixel-size rule."
+  prompt: "The plan: 16x16 tiles and hero at 1 pixel per pixel, a boss drawn at 64x64 then shrunk to 32x32 in the editor, and a HUD drawn at 2x. Which part breaks the rules?"
+  options:
+    - { id: a, text: "The shrunk boss: resizing the art resamples it (mixed pixel sizes and broken shapes). Draw the boss at 32x32", correct: true }
+    - { id: b, text: "The HUD at 2x" }
+    - { id: c, text: "The 16x16 tiles" }
+    - { id: d, text: "Nothing breaks the rules" }
+  explain:
+    correct: "Shrinking art by any factor resamples it: pixels are dropped and shapes break, and the result no longer matches the game's pixel size. A HUD drawn at its own fixed scale is an accepted, consistent exception."
+    perOption:
+      b: "A UI at its own consistent scale is a common, accepted exception to the one-pixel-size rule."
+      c: "16x16 tiles are a standard size and fit the plan."
+      d: "The shrunk boss breaks the one-pixel-size rule."

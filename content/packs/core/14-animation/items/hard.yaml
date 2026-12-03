@@ -1,0 +1,72 @@
+# M14 hard items (level 4-5).
+- id: anim-hard-ease
+  type: mcq
+  skills: [anim.timing, anim.principles]
+  difficulty: 4
+  hint: "Where does a swinging pendulum move fastest, and where slowest?"
+  prompt: "A pendulum swings over 6 frames. Where should the frames be closest together?"
+  options:
+    - { id: a, text: "At the two ends of the swing, where it slows down and turns", correct: true }
+    - { id: b, text: "At the bottom, where it moves fastest" }
+    - { id: c, text: "Evenly spaced everywhere" }
+    - { id: d, text: "Only at the start" }
+  explain:
+    correct: "Close spacing means slow motion. A pendulum slows to a stop at each end and is fastest at the bottom, so its frames bunch up at the ends and spread out in the middle (ease in and ease out)."
+    perOption:
+      b: "At the bottom the pendulum is fastest, so the frames there should be furthest apart."
+      c: "Even spacing gives constant speed, which looks mechanical."
+      d: "Both ends slow down, not only the start."
+
+- id: anim-hard-loop-frame
+  type: mcq
+  skills: [anim.cycles]
+  difficulty: 4
+  hint: "What happens when the last frame and the first frame are the same picture?"
+  prompt: "A 4-frame idle loop plays 1, 2, 3, 4 and frame 4 is a copy of frame 1. What does the player see?"
+  options:
+    - { id: a, text: "A small hitch: the first pose is held for two frames every loop", correct: true }
+    - { id: b, text: "A smoother loop" }
+    - { id: c, text: "Nothing different" }
+    - { id: d, text: "The animation plays backwards" }
+  explain:
+    correct: "In a loop, frame 1 follows frame 4 directly. If they are the same, that pose stays on screen twice as long as the others. The last frame should lead into the first, not repeat it."
+    perOption:
+      b: "Repeating a pose holds it, which breaks the even rhythm."
+      c: "At 8 to 12 frames per second a doubled frame is visible as a pause."
+      d: "The order stays the same; only one pose is held longer."
+
+- id: anim-hard-subpixel
+  type: mcq
+  skills: [anim.subpixel]
+  difficulty: 5
+  hint: "How can an edge seem to move less than one pixel?"
+  prompt: "A character breathes, but moving the chest a whole pixel looks too big. What does sub-pixel animation do instead?"
+  options:
+    - { id: a, text: "Changes the colour of edge pixels one step along the ramp, so the edge seems to shift by a fraction of a pixel", correct: true }
+    - { id: b, text: "Draws the chest at half the pixel size" }
+    - { id: c, text: "Moves the chest by one pixel every other frame" }
+    - { id: d, text: "Blurs the chest" }
+  explain:
+    correct: "By shifting edge pixels to the next tone of the ramp, the eye reads the edge as moving a little. The shape keeps its pixel size, and the motion is gentler than a full pixel."
+    perOption:
+      b: "Half-size pixels would be mixels: a mix of pixel sizes."
+      c: "That still moves a whole pixel, just less often."
+      d: "Blurring adds new colours and softens the art; sub-pixel steps use the ramp's own colours."
+
+- id: anim-hard-boiling
+  type: mcq
+  skills: [anim.principles]
+  difficulty: 4
+  hint: "Which parts of the sprite actually move?"
+  prompt: "An idle animation was redrawn by hand for each frame. At 1x the character seems to shimmer even where nothing moves. What is the cause and fix?"
+  options:
+    - { id: a, text: "Boiling: still parts changed between frames. Copy the parts that do not move from frame to frame", correct: true }
+    - { id: b, text: "The frame rate is too low; add frames" }
+    - { id: c, text: "The palette is too small" }
+    - { id: d, text: "The outline is too thin" }
+  explain:
+    correct: "Redrawing still parts always moves a few pixels by accident, which flickers. Copy the static parts and only redraw what really moves."
+    perOption:
+      b: "More frames would add more chances to boil."
+      c: "Palette size does not cause flicker between frames."
+      d: "The outline flickers too if it is redrawn; the fix is copying, not thickness."

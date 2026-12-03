@@ -1,0 +1,18 @@
+# M05 hard items, level 5 (game scale).
+- id: shading-hard-terminator-1x
+  type: mcq
+  skills: [shading.terminator, shading.forms]
+  difficulty: 5
+  hint: "Where does a round form change most quickly from lit to unlit?"
+  prompt: "At 1x, a small shaded sphere looks flat even though its light direction is right. Which change most often brings back the roundness?"
+  options:
+    - { id: a, text: "A clear, dark core shadow along the terminator, where light turns to shadow", correct: true }
+    - { id: b, text: "More highlight pixels" }
+    - { id: c, text: "A thicker outline" }
+    - { id: d, text: "Removing the cast shadow" }
+  explain:
+    correct: "The terminator is where the surface turns away from the light. A dark core shadow along it marks that turn, which is the strongest cue of a round form, and it survives at small sizes."
+    perOption:
+      b: "A bigger highlight can flatten the form or make it look shiny."
+      c: "Outlines separate the form from the background but do not model it."
+      d: "The cast shadow grounds the object; removing it makes things worse."

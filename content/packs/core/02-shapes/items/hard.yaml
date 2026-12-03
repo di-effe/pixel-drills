@@ -1,0 +1,54 @@
+# M02 hard items (level 4-5).
+- id: shapes-hard-even-odd-centre
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 4
+  hint: "Where is the centre of a 7-pixel row, and where is the centre of an 8-pixel row?"
+  prompt: "You need a circle that sits exactly on one pixel in the middle, such as a pupil centred on a 1-px highlight. Which diameter works?"
+  options:
+    - { id: a, text: "An odd one, such as 7: its centre is one pixel", correct: true }
+    - { id: b, text: "An even one, such as 8: its centre is one pixel" }
+    - { id: c, text: "Any size: every circle has a centre pixel" }
+    - { id: d, text: "Only sizes that are powers of two" }
+  explain:
+    correct: "An odd width has a middle pixel (7 = 3 + 1 + 3). An even width has its centre on the line between two pixels (8 = 4 + 4), so nothing can sit exactly in the middle."
+    perOption:
+      b: "An even circle's centre falls between pixels, so a 1-px detail can only be half a pixel off centre."
+      c: "Only odd sizes have a single middle pixel."
+      d: "Powers of two are even, so they have no middle pixel either."
+
+- id: shapes-hard-small-silhouette-gap
+  type: mcq
+  skills: [shapes.silhouette]
+  difficulty: 4
+  hint: "At 16x16, how wide is a gap of one pixel compared with the arm next to it?"
+  prompt: "A 16x16 character holds a sword close to its body, and at 1x the sword disappears into the body. What fixes it best?"
+  options:
+    - { id: a, text: "Move the sword out so at least one pixel of background separates it from the body", correct: true }
+    - { id: b, text: "Make the sword a brighter colour but keep its place" }
+    - { id: c, text: "Add an outline around the sword only" }
+    - { id: d, text: "Draw the sword longer, still touching the body" }
+  explain:
+    correct: "The silhouette reads from shape first. A one-pixel gap of background cuts the sword out of the body shape, so it reads even as a flat silhouette at 1x."
+    perOption:
+      b: "Colour helps a little, but in silhouette the sword is still part of the body shape. Shape comes first."
+      c: "An outline drawn inside the shape merges with the body outline at 16x16. A gap is cleaner."
+      d: "A longer sword still glued to the body keeps the same merged silhouette."
+
+- id: shapes-hard-tiny-circle
+  type: mcq
+  skills: [shapes.circles]
+  difficulty: 5
+  hint: "At 3 or 4 pixels, how many pixels are left to trim from the corners?"
+  prompt: "Why does a 4x4 'circle' (a 4x4 square with its 4 corner pixels removed) still read as round at 1x?"
+  options:
+    - { id: a, text: "At that size the eye fills in the curve: removing the corners is enough to suggest roundness", correct: true }
+    - { id: b, text: "It does not: a circle needs at least 8 pixels across" }
+    - { id: c, text: "Because 4 is a power of two" }
+    - { id: d, text: "Because the corners are anti-aliased" }
+  explain:
+    correct: "Tiny shapes are read by suggestion. With only 12 pixels, cutting the corners is the only rounding possible, and at game scale the eye reads it as a dot or a ball. Bigger circles need more careful steps."
+    perOption:
+      b: "Small circles such as 3, 4 or 5 pixels are common for coins, eyes and bullets; they just have fewer steps."
+      c: "Powers of two have nothing to do with roundness."
+      d: "No in-between colours are involved: it is a plain cut of the corners."

@@ -1,0 +1,54 @@
+# M08 hard items (level 4-5).
+- id: dither-hard-checker-at-1x
+  type: mcq
+  skills: [dither.patterns, dither.when]
+  difficulty: 4
+  hint: "What does the eye do with a fine pattern it cannot resolve?"
+  prompt: "A 50% checkerboard of two colours with very different values sits on a large area. At 1x on a real screen, what is the usual risk?"
+  options:
+    - { id: a, text: "It can look like a busy, buzzing texture instead of a smooth in-between colour", correct: true }
+    - { id: b, text: "None: at 1x it always blends into a perfect mid colour" }
+    - { id: c, text: "It makes the area look larger" }
+    - { id: d, text: "It removes the need for a palette" }
+  explain:
+    correct: "Dithering blends best when the two colours are close in value. With a big value gap, the pattern stays visible as texture and can buzz, especially when the camera moves. Close colours, or a real in-between colour, give a calmer result."
+    perOption:
+      b: "Blending depends on the value gap, the screen and the viewing distance. A strong contrast often stays visible."
+      c: "A pattern does not change the size of an area."
+      d: "Dithering uses the palette's colours; it does not replace a palette."
+
+- id: dither-hard-ordered-vs-noise
+  type: mcq
+  skills: [dither.patterns, dither.gradients]
+  difficulty: 4
+  hint: "Which pattern repeats predictably, and which one scatters?"
+  prompt: "For a gradient in a sky that the camera scrolls across, why is ordered (Bayer) dithering usually chosen over random noise dithering?"
+  options:
+    - { id: a, text: "Its regular pattern reads as a calm texture; random noise reads as dirt and shimmers when it moves", correct: true }
+    - { id: b, text: "Ordered dithering uses fewer colours" }
+    - { id: c, text: "Random dithering cannot make a gradient" }
+    - { id: d, text: "Ordered dithering needs no planning at all" }
+  explain:
+    correct: "A Bayer matrix repeats the same small pattern, so the eye accepts it as texture. Random noise has clumps and gaps that look like orphan pixels, and the clumps seem to crawl as the view moves."
+    perOption:
+      b: "Both kinds can use the same two colours. The difference is the arrangement."
+      c: "Random dithering can make a gradient; it just looks noisier."
+      d: "Ordered dithering still needs choices: which colours, where the bands go, how many levels."
+
+- id: dither-hard-small-sprite
+  type: mcq
+  skills: [dither.when]
+  difficulty: 5
+  hint: "How many pixels does a 2x2 pattern need before it reads as a pattern at all?"
+  prompt: "A 16x16 sprite has a 3-pixel-wide dithered strip to shade its arm. Why is that usually a bad idea?"
+  options:
+    - { id: a, text: "The strip is too small for the pattern to read as shading; it looks like stray pixels (noise)", correct: true }
+    - { id: b, text: "Sprites may not use dithering at all" }
+    - { id: c, text: "Dithering always needs at least 4 colours" }
+    - { id: d, text: "It is fine: small areas are where dithering works best" }
+  explain:
+    correct: "A pattern needs room to repeat before the eye reads it as a blend. In a 3-pixel strip there is no room, so the checker reads as single pixels poking out, much like orphans. Use a solid shadow colour instead."
+    perOption:
+      b: "Sprites can use dithering on larger areas or as deliberate texture. Here the area is too small."
+      c: "A checkerboard uses only two colours."
+      d: "Dithering works on larger areas. Tiny areas show the pattern as noise."

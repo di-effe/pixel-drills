@@ -1,0 +1,54 @@
+# M12 hard items (level 4-5).
+- id: bg-hard-darkest-layer
+  type: mcq
+  skills: [bg.atmospheric, bg.depth]
+  difficulty: 4
+  hint: "In atmospheric perspective, what happens to the darkest darks as things get further away?"
+  prompt: "A background has three hill layers. The farthest one uses the darkest colour of the scene. What goes wrong?"
+  options:
+    - { id: a, text: "It pops forward: far layers should be lighter and lower in contrast, closer to the sky colour", correct: true }
+    - { id: b, text: "Nothing: dark means far away" }
+    - { id: c, text: "The hills look too small" }
+    - { id: d, text: "It breaks the tile grid" }
+  explain:
+    correct: "Air between the viewer and a far object adds the sky's colour to it. Distant layers lose contrast and drift toward the sky; strong darks belong to near layers."
+    perOption:
+      b: "In daylight, dark and high contrast read as near; pale and soft read as far."
+      c: "Size is a separate depth cue; the problem here is value."
+      d: "Background layers do not have to follow the tile grid."
+
+- id: bg-hard-parallax-speed
+  type: mcq
+  skills: [bg.parallax]
+  difficulty: 4
+  hint: "Which layer is closest to the camera?"
+  prompt: "The gameplay layer scrolls at speed 1. A mountain layer should look far away. Which speed fits?"
+  options:
+    - { id: a, text: "About 0.2: far layers move much more slowly than the gameplay layer", correct: true }
+    - { id: b, text: "1.5: faster than gameplay" }
+    - { id: c, text: "1: the same as gameplay" }
+    - { id: d, text: "-1: in the opposite direction" }
+  explain:
+    correct: "Parallax copies how the world looks from a moving window: close things rush past, far things barely move. A far mountain layer moves at a small fraction of the gameplay speed."
+    perOption:
+      b: "Faster than the gameplay layer is for foreground layers in front of the player."
+      c: "At speed 1 it moves with the ground, so it looks painted on the same plane."
+      d: "Moving backwards breaks the illusion; every layer moves the same way, just at different speeds."
+
+- id: bg-hard-busy-background
+  type: mcq
+  skills: [bg.foreground-separation]
+  difficulty: 5
+  hint: "Which layer should have the strongest contrast and detail?"
+  prompt: "Players lose track of the hero against a detailed forest background, even though the hero has an outline. What helps most?"
+  options:
+    - { id: a, text: "Lower the background's contrast and detail (narrow its value range) so the gameplay layer stands out", correct: true }
+    - { id: b, text: "Add more detail to the hero" }
+    - { id: c, text: "Make the background more saturated" }
+    - { id: d, text: "Give the background a black outline too" }
+  explain:
+    correct: "The eye goes to contrast and detail. If the background has as much of both as the hero, nothing stands out. Keep backgrounds in a narrow value range and save strong contrast for what the player must follow."
+    perOption:
+      b: "More hero detail competes with a busy background instead of escaping it."
+      c: "More saturation makes the background louder."
+      d: "Outlining the background gives it even more contrast."

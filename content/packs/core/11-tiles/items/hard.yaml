@@ -1,0 +1,54 @@
+# M11 hard items (level 4-5).
+- id: tiles-hard-seam-value
+  type: mcq
+  skills: [tiles.seamless]
+  difficulty: 4
+  hint: "Compare the average brightness near the left edge with the average near the right edge."
+  prompt: "A grass tile's edges match pixel for pixel, yet in a large field you see faint vertical stripes. What is the likely cause?"
+  options:
+    - { id: a, text: "One side of the tile is slightly darker overall, so the repeat shows a light-dark rhythm", correct: true }
+    - { id: b, text: "The edges do not match" }
+    - { id: c, text: "The tile uses too few colours" }
+    - { id: d, text: "The tile is not a power of two" }
+  explain:
+    correct: "Matching edges removes hard seams, but an uneven spread of light and dark inside the tile still repeats every 16 pixels. Balance the values across the tile, or add variants, to hide that rhythm."
+    perOption:
+      b: "The edges match here; the stripes come from the inside of the tile."
+      c: "Few colours are normal for tiles and do not cause stripes."
+      d: "Tile size does not cause stripes; uneven value inside the tile does."
+
+- id: tiles-hard-landmark-feature
+  type: mcq
+  skills: [tiles.repetition]
+  difficulty: 4
+  hint: "What is the first thing the eye picks out of a repeated tile?"
+  prompt: "Your stone floor tile has one distinctive crack. Repeated across a room, it looks like wallpaper. What is the best fix?"
+  options:
+    - { id: a, text: "Remove or soften the distinctive feature in the base tile, and move eye-catching details into a few variant or decal tiles", correct: true }
+    - { id: b, text: "Make the crack bigger" }
+    - { id: c, text: "Rotate the whole room" }
+    - { id: d, text: "Use the same tile at a larger scale" }
+  explain:
+    correct: "The most noticeable detail in a tile becomes a grid of copies. A quiet base tile with occasional variants (cracks, moss, a loose stone) breaks the repetition."
+    perOption:
+      b: "A bigger crack is even easier to spot as it repeats."
+      c: "Rotating the room keeps the same grid of cracks."
+      d: "Scaling changes the pixel size (mixels) and still repeats."
+
+- id: tiles-hard-transition-direction
+  type: mcq
+  skills: [tiles.transitions, tiles.perspective]
+  difficulty: 5
+  hint: "In a side view, which material sits on top of the other?"
+  prompt: "In a side-view platformer, grass meets dirt along the top of the ground. How should the transition usually look?"
+  options:
+    - { id: a, text: "A grass layer on top with an uneven lower edge (tufts hanging into the dirt), dirt below", correct: true }
+    - { id: b, text: "A straight horizontal line between grass and dirt" }
+    - { id: c, text: "Grass and dirt dithered together across the whole tile" }
+    - { id: d, text: "Dirt on top with grass below" }
+  explain:
+    correct: "Grass grows on top of soil, so in side view it forms a cap. An irregular lower edge, with tufts and roots, makes the join look natural and hides the tile grid."
+    perOption:
+      b: "A ruler-straight join reveals the tile grid and looks artificial."
+      c: "Dithering across the whole tile makes a noisy mess instead of two readable materials."
+      d: "That inverts the layers: grass grows on top."

@@ -1,0 +1,54 @@
+# M10 hard items (level 4-5).
+- id: items-hard-icon-at-1x
+  type: mcq
+  skills: [items.readability, items.icons]
+  difficulty: 4
+  hint: "At 16x16 and 1x, what does the player recognise first: details or overall shape?"
+  prompt: "Two 16x16 potion icons differ only by a 1-pixel label on the bottle. In the inventory at 1x, players mix them up. Best fix?"
+  options:
+    - { id: a, text: "Give each potion a different bottle shape and a clearly different main colour", correct: true }
+    - { id: b, text: "Make the label 2 pixels instead of 1" }
+    - { id: c, text: "Add a thicker outline to both" }
+    - { id: d, text: "Show the name as a tooltip only" }
+  explain:
+    correct: "Icons are recognised by silhouette and dominant colour first. A different shape and hue tell items apart at a glance; small labels need close inspection."
+    perOption:
+      b: "A slightly bigger label is still a small detail. Shape and colour do more."
+      c: "The same outline on both keeps them equally similar."
+      d: "A tooltip helps, but the icon itself should do the job at a glance."
+
+- id: items-hard-light-set
+  type: mcq
+  skills: [items.perspective-consistency]
+  difficulty: 4
+  hint: "Look at where the highlight sits on each icon, not at the colours."
+  prompt: "In a set of 12 item icons, one sword has its highlight on the bottom-right edge while all others are lit from the top-left. Why does it matter for icons that are never shown in a scene?"
+  options:
+    - { id: a, text: "The icons sit side by side in the inventory, so one odd light direction makes it look like it came from another game", correct: true }
+    - { id: b, text: "It does not matter: icons have no light source" }
+    - { id: c, text: "Because swords must always be lit from the top" }
+    - { id: d, text: "Because highlights change the item's colour" }
+  explain:
+    correct: "An icon set is seen together. Shared light, perspective and palette are what make it look like one set; one inconsistent icon stands out, often without the player knowing why."
+    perOption:
+      b: "Shaded icons do imply a light, and the player compares them side by side."
+      c: "Any direction works; the point is that all icons share it."
+      d: "The problem is the direction of the light, not the colours."
+
+- id: items-hard-scale-in-set
+  type: mcq
+  skills: [items.icons, items.perspective-consistency]
+  difficulty: 5
+  hint: "Should a ring and a shield fill the same amount of their 16x16 cell?"
+  prompt: "All items are drawn on 16x16 cells. Should a small ring fill the whole cell like a shield does?"
+  options:
+    - { id: a, text: "Not entirely: icons are enlarged for readability, but keeping some size difference (ring smaller than shield) keeps the set believable", correct: true }
+    - { id: b, text: "Yes: every icon must touch all four edges" }
+    - { id: c, text: "No: items must be drawn at their real-world size relative to each other" }
+    - { id: d, text: "It does not matter at all" }
+  explain:
+    correct: "Icon sets balance two needs. Small items are scaled up so they are readable, but a hint of relative size (the ring a bit smaller, the shield filling the cell) keeps the set feeling consistent. Real-world scale would make the ring a speck."
+    perOption:
+      b: "Filling every cell completely makes a ring look as big as a shield."
+      c: "True relative size would make small items unreadable at 16x16."
+      d: "Inconsistent sizing is one of the most visible problems in item sets."

@@ -1,0 +1,93 @@
+# M01 hard items (level 4-5): subtle rhythms, judged as at game scale.
+- id: lines-hard-one-three
+  type: mcq
+  skills: [lines.jaggies, lines.ratios]
+  difficulty: 4
+  hint: "Read every run, not just the first few. Is one of them different?"
+  prompt: "At 1x this line looks almost straight. Its runs are 2, 2, 2, 3, 2, 2, 2. Is it a clean line?"
+  figure: { renderer: lines-figure, params: { runs: [2, 2, 2, 3, 2, 2, 2] } }
+  options:
+    - { id: a, text: "No: the single 3 breaks the rhythm of 2s, so there is a small kink (a jaggy)", correct: true }
+    - { id: b, text: "Yes: one extra pixel is too small to matter" }
+    - { id: c, text: "Yes: every step is one pixel, so it is clean" }
+    - { id: d, text: "No: it has a double" }
+  explain:
+    correct: "One run that differs from its neighbours is a jaggy, even if it is only one pixel longer. The eye is very good at spotting a break in a rhythm, so the kink shows at game scale too, just more quietly."
+    perOption:
+      b: "A single pixel is the smallest unit you have, so one pixel is exactly what makes or breaks a pixel line."
+      c: "One-pixel steps keep the line connected, but the runs between them must still follow one rhythm."
+      d: "A double is an extra corner pixel that thickens the line. Here every pixel is in a run; the problem is a run length."
+
+- id: lines-hard-alternating-clean
+  type: mcq
+  skills: [lines.ratios]
+  difficulty: 4
+  hint: "A rhythm can be one number repeated, or two numbers taking turns."
+  prompt: "A line's runs are 2, 3, 2, 3, 2, 3. Clean or jaggy?"
+  figure: { renderer: lines-figure, params: { runs: [2, 3, 2, 3, 2, 3] } }
+  options:
+    - { id: a, text: "Clean: 2 and 3 alternate evenly, which reads as one steady slope between 2:1 and 3:1", correct: true }
+    - { id: b, text: "Jaggy: the runs are not all the same length" }
+    - { id: c, text: "Clean only if you add anti-aliasing" }
+    - { id: d, text: "Jaggy: the 3s should come first" }
+  explain:
+    correct: "Two lengths taking turns in a fixed order is a steady rhythm too: this is a 2.5:1 line. It is the only way to draw slopes between the whole ratios."
+    perOption:
+      b: "All-equal runs are one kind of rhythm. An even alternation is the other kind, and it reads as straight."
+      c: "Anti-aliasing can soften edges, but this line is already clean without it."
+      d: "Which length comes first does not matter; what matters is that they keep alternating."
+
+- id: lines-hard-alternation-broken
+  type: mcq
+  skills: [lines.jaggies]
+  difficulty: 5
+  hint: "Follow the pattern: 2, 3, 2, 3... Where does the next number not match?"
+  prompt: "A line's runs are 2, 3, 2, 3, 3, 2, 3, 2. Is the rhythm clean?"
+  figure: { renderer: lines-figure, params: { runs: [2, 3, 2, 3, 3, 2, 3, 2] } }
+  options:
+    - { id: a, text: "No: two 3s in a row break the alternation, so the line kinks in the middle", correct: true }
+    - { id: b, text: "Yes: every run is 2 or 3, so it is a 2.5:1 line" }
+    - { id: c, text: "Yes: the two halves are mirror images" }
+    - { id: d, text: "No: an alternating line can never be clean" }
+  explain:
+    correct: "An alternating line must keep taking turns. Two 3s side by side make that part steeper than the rest, and the second half restarts the pattern out of step: a subtle jaggy you only find by counting."
+    perOption:
+      b: "Using only 2s and 3s is not enough; they must alternate. Here the order slips once."
+      c: "Mirror symmetry does not make a straight line. A straight line needs the same rhythm all the way."
+      d: "Even alternation (2, 3, 2, 3) is clean. This one slips."
+
+- id: lines-hard-curve-reversal
+  type: mcq
+  skills: [lines.curves]
+  difficulty: 4
+  hint: "A smooth curve's runs change in one direction, or turn around once at the 45 degree point."
+  prompt: "A quarter curve has runs 5, 3, 2, 1, 2, 1, 1. What is wrong with it?"
+  options:
+    - { id: a, text: "The 1, 2, 1 in the middle goes back and forth, so the curve wobbles", correct: true }
+    - { id: b, text: "Nothing: the runs get shorter overall" }
+    - { id: c, text: "The first run of 5 is too long" }
+    - { id: d, text: "It needs more 1s at the end" }
+  explain:
+    correct: "Runs of a smooth curve shrink step by step (5, 3, 2, 1, 1, 1) and only turn around once, where the curve passes 45 degrees. Here a 2 appears after the 1s had started and then drops back: a bump you can see at 1x."
+    perOption:
+      b: "The overall trend is right, but one run reverses it. Every run must follow the trend."
+      c: "A long first run just makes the start flat, which is normal for a quarter curve."
+      d: "The number of 1s sets how long the diagonal part is. It does not fix the 2 in the wrong place."
+
+- id: lines-hard-diagonal-weight
+  type: mcq
+  skills: [lines.weight, lines.ratios]
+  difficulty: 5
+  hint: "Compare how much colour each line puts down per unit of length."
+  prompt: "A 1-px horizontal line and a 1-px 1:1 diagonal line are drawn in the same colour. At 1x, the diagonal often looks lighter and thinner. Why?"
+  options:
+    - { id: a, text: "Its pixels only touch at corners, so it puts down less colour per length (about 1 pixel every 1.4 pixels of length)", correct: true }
+    - { id: b, text: "Screens draw diagonal pixels smaller" }
+    - { id: c, text: "It has doubles" }
+    - { id: d, text: "It does not: all 1-px lines look the same weight" }
+  explain:
+    correct: "Along a 1:1 diagonal each pixel covers about 1.41 pixels of length, and the pixels meet only at their corners. That is roughly 70% of the colour of a horizontal line of the same length, so it reads lighter. When weights must match, artists sometimes thicken diagonals slightly or use a stronger colour for them."
+    perOption:
+      b: "Every screen pixel is the same size. The difference comes from how far apart the pixels are along the line."
+      c: "A clean 1:1 line has no doubles; it is the thinnest line possible."
+      d: "Same width in pixels does not mean the same visual weight. Diagonals look lighter."

@@ -1,0 +1,54 @@
+# M13 hard items (level 4-5).
+- id: chars-hard-face-at-16
+  type: mcq
+  skills: [chars.small-scale]
+  difficulty: 4
+  hint: "At 16x16 the head may be 5 or 6 pixels. What fits in that?"
+  prompt: "A 16x16 character's face has two eyes, eyebrows, a nose and a mouth. At 1x it reads as a smudge. What is the usual fix?"
+  options:
+    - { id: a, text: "Keep only what reads: often just two eye pixels (maybe a mouth), and let the silhouette carry the rest", correct: true }
+    - { id: b, text: "Add a darker outline around every feature" }
+    - { id: c, text: "Make every feature 1 pixel and keep them all" }
+    - { id: d, text: "Increase the canvas to 17x17" }
+  explain:
+    correct: "At tiny sizes, fewer marks read better. Two dark pixels for eyes say 'face'; extra features merge into noise."
+    perOption:
+      b: "Outlines take pixels the face does not have."
+      c: "All features at 1 pixel each crowd the head into a smudge."
+      d: "One extra pixel does not create room, and it breaks the size rules of the game."
+
+- id: chars-hard-palette-budget
+  type: mcq
+  skills: [chars.palette]
+  difficulty: 4
+  hint: "What does every extra ramp cost on a small sprite?"
+  prompt: "A 32x32 hero uses 5 separate ramps of 4 colours (skin, hair, shirt, trousers, boots). It looks busy and inconsistent. Which change helps most?"
+  options:
+    - { id: a, text: "Share ramps: for example one dark ramp for hair and boots, and reuse the darkest colour for outline and deepest shadow", correct: true }
+    - { id: b, text: "Add a sixth ramp for accents" }
+    - { id: c, text: "Give every ramp 6 colours instead of 4" }
+    - { id: d, text: "Remove all shading" }
+  explain:
+    correct: "Sharing ramps across materials ties the sprite together and frees colours for what matters. Twenty separate colours on a 32x32 sprite usually means many tiny clusters of colour."
+    perOption:
+      b: "More ramps add more colours and more noise."
+      c: "Longer ramps add steps the sprite has no room to show."
+      d: "Shading is not the problem; too many unrelated colours are."
+
+- id: chars-hard-turnaround-height
+  type: mcq
+  skills: [chars.views, chars.proportions]
+  difficulty: 5
+  hint: "Lay the views side by side and draw a line across the top of the heads."
+  prompt: "In a 4-direction turnaround, the side view is 1 pixel shorter than the front view. Why does that matter in game?"
+  options:
+    - { id: a, text: "When the character turns, the head pops up and down by a pixel, which reads as a glitch", correct: true }
+    - { id: b, text: "It does not: side views are always shorter" }
+    - { id: c, text: "Only the colours have to match" }
+    - { id: d, text: "It makes the walk cycle slower" }
+  explain:
+    correct: "Views of one character are swapped in place. Height, foot line and eye line must match across all directions, or every turn makes the sprite hop."
+    perOption:
+      b: "A body does not get shorter when it turns. Keep the same height."
+      c: "Colours, height and proportions all have to match."
+      d: "Height does not change the timing, it causes a visible hop."

@@ -1,0 +1,18 @@
+# M04 hard items, level 5 (game scale).
+- id: value-hard-small-highlight
+  type: mcq
+  skills: [value.contrast]
+  difficulty: 5
+  hint: "Does a tiny detail need more contrast, or less, to be seen at 1x?"
+  prompt: "A 1-pixel highlight on a 16x16 helmet is one value step lighter than the metal around it. At 1x it vanishes. Why?"
+  options:
+    - { id: a, text: "Tiny details need a large value jump to read at game scale; one step is too subtle for a single pixel", correct: true }
+    - { id: b, text: "Highlights should always be white" }
+    - { id: c, text: "The highlight is in the wrong place" }
+    - { id: d, text: "Helmets cannot have highlights" }
+  explain:
+    correct: "The smaller a mark, the more contrast it needs to be noticed. A one-step change works across a large area, but a single pixel needs a bigger jump in value."
+    perOption:
+      b: "Pure white is not required; a clearly lighter value is."
+      c: "The position may be right; the contrast is too low."
+      d: "Highlights on metal are common and important."
