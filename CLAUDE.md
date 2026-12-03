@@ -586,7 +586,7 @@ variants. The scheduler's 30-day anti-repeat window applies to the concrete inst
   mastery per skill (a heat strip), the latest portfolio pieces.
 - **Session runner:** one question at a time, immediate feedback with the
   explanation, "show me the theory" link, keyboard shortcuts (1–9 for options,
-  Enter for next, Z / Shift+Z to step through the zoom levels 1×, Large, Larger, Largest, H for a hint).
+  Enter for next, R to try the same question again (the first answer is the one that counts; not in boss quizzes), Z / Shift+Z to step through the zoom levels 1×, Large, Larger, Largest, H for a hint).
 - **Lesson reader:** Markdown, live demos, a "quiz me on this page" button (pulls items
   tagged with that lesson's skills).
 - **Exercise view:** brief, reference, checklist, PNG drop zone, annotated overlay,
