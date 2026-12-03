@@ -41,12 +41,12 @@ caption: Steeper than 45°: long runs going down.
 scale: 10
 ```
 
-The **45° point** of a curve is the place where the curve runs along that diagonal. It is the red part in the picture above. On one side of it the curve is flatter than a diagonal, on the other side it is steeper.
+The **45° point** of a curve is the place where the curve runs along that diagonal. It is the red part in the first picture of this section. On one side of it the curve is flatter than a diagonal, on the other side it is steeper.
 
 ```figure
 renderer: pixel-art
 params: { art: [".....g.................", "......g................", ".......g...............", "........g..............", ".........g.............", ".....ffff.g............", ".........ffg...........", "...........ff..........", ".............o.........", "..............o........", "...............f.......", "...............fg......", "................fg.....", "................f.g....", ".................f.g...", ".................f..g..", ".................f...g.", ".................f....g", ".......................", ".......................", ".......................", ".......................", "......................."], palette: { f: "#f2d16b", o: "#ff6e5a", s: "#6fb0ff", p: "#f2d16b", q: "#e08a4a", g: "#8aa0d0" } }
-caption: The dim line is a 45° diagonal. It touches the curve at the red pixels: that is the 45° point. Before it the curve is flatter than the diagonal, after it steeper.
+caption: The dim line is a 45° diagonal. The curve runs along it for four pixels (the two red ones and the yellow pixel on each side): that is the 45° point. Before it the curve is flatter than the diagonal, after it steeper.
 scale: 11
 ```
 
@@ -92,7 +92,7 @@ scale: 9
 
 A bigger circle uses the same idea with more steps in between. Here the numbers are 5, 3, 2, 1, 1, 1, 1, 1, 1, 2, 3, 5. There are more pixels, but the rhythm is the same: down to 1, then back up.
 
-**Why so many 1s in the middle?** Around the 45° point the curve is neither flat nor steep, so for a while every run rounds to 1. About a quarter of a quarter-arc is like that. A small circle has only two 1s, as in the first example. The bigger the circle, the longer that diagonal stretch lasts. At other sizes the numbers shift a little (a radius-20 arc reads 5, 3, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 3, 5), but the rule is always the same: the lengths fall once and rise once.
+**Why so many 1s in the middle?** Around the 45° point the curve is neither flat nor steep, so for a while every run rounds to 1. A small circle has only two 1s, as in the first example. The bigger the circle, the longer that diagonal stretch lasts. At other sizes the numbers shift a little (a radius-20 arc reads 5, 3, 2, 2, 1, 1, 1, 1, 1, 2, 2, 3, 5), but the rule is always the same: the lengths fall once and rise once.
 
 ```figure
 renderer: pixel-art
@@ -150,7 +150,7 @@ scale: 8
 ```
 
 You can break the rule on purpose:
-- thicker lines on the shadow side of a form, to suggest weight
+- a thicker line along the bottom of a shape (the side away from the light), to suggest weight
 - a thin line for inner details and a thicker line for the silhouette (the outer shape)
 - tapering a line toward its end (below)
 
