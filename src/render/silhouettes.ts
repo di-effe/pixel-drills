@@ -64,9 +64,16 @@ export const OBJECTS: Record<ObjectId, ObjectDef> = {
     c.rect(16, GROUND - gl, 1, gl); c.disc(16, GROUND, 1.5);
   } },
   rocket: { name: 'rocket', feature: 'a pointed nose, a tall body and two fins', group: 'pointy', draw(c, rng, k) {
-    const w = s(rng.int(8, 10), k), bh = s(rng.int(11, 14), k), nose = s(rng.int(6, 8), k), fin = s(rng.int(5, 7), k);
-    c.rect(16 - Math.floor(w / 2), GROUND - bh - 2, w, bh); c.tri(16, GROUND - bh - 2 - nose, w, nose);
-    c.tri(16 - Math.floor(w / 2) - 1, GROUND - 2 - fin, 4, fin); c.tri(16 + Math.ceil(w / 2) + 0, GROUND - 2 - fin, 4, fin);
+    // Fins must stick out clearly past the body (up to 3 px, scaled), and a narrower nozzle sits under it: without
+    // these the fins merged with the body into one smooth cone and the shape read as a tree or a cone, not a rocket.
+    const w = s(rng.int(6, 8), k), bh = s(rng.int(12, 14), k), nose = s(rng.int(6, 8), k), fin = s(rng.int(6, 8), k), out = s(3, k);
+    const left = 16 - Math.floor(w / 2), right = left + w, top = GROUND - bh - 2;
+    c.rect(left, top, w, bh); c.tri(16, top - nose, w, nose);
+    for (let j = 0; j < fin; j++) {
+      const ext = Math.max(out - 1, Math.round((out * (j + 1)) / fin)), y = GROUND - fin + j; // fins reach the ground, past the body
+      c.rect(left - ext, y, ext, 1); c.rect(right, y, ext, 1);
+    }
+    c.rect(16 - Math.max(1, Math.floor(w / 4)), GROUND - 2, Math.max(2, Math.floor(w / 2)), 1);
   } },
 };
 export const OBJECT_IDS = Object.keys(OBJECTS) as ObjectId[];
