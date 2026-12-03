@@ -28,7 +28,11 @@ There is no CLA. You must own what you submit.
 A beginner reads a lesson top to bottom and may start at any module. The first time a lesson uses a technical word (run,
 step, ramp, outline, noise, HUD...), say what it means right there, in a few words, and show it if it is visual. Do not use a
 word from a later module without a short gloss. `python3 tools/term-pass.py` walks all lessons in course order and lists key
-terms that are used before they are defined or glossed; add new key terms to its list.
+terms that are used before they are defined or glossed; add new key terms to its list. `python3 tools/term-pass-items.py` does the same for questions and exercise briefs (the text a learner must read to answer): a question may not need a term from a later module unless the prompt explains it.
+
+## Check every picture against its words
+
+A picture and its caption are only as honest as the code or the ASCII art behind them. When a caption or prompt makes a claim (a run length, a ratio, a width, a count, "the red pixel is a bump", "32 px wide"), verify it with an independent calculation or by counting the pixels of the art, not by trusting the renderer. This found a dozen wrong pictures and captions in the lessons. Look at the rendered contact sheet too: in `lines-figure` the letter `x` draws bright and `c` dim.
 
 ## Lessons need pictures
 
