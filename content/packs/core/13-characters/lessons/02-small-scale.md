@@ -18,7 +18,7 @@ scale: 10
 
 ## Palette budget {#palette}
 - **Keep it small.** A character often fits in 6 to 10 colours: skin, hair, two clothes colours, a dark outline, plus a shade of each.
-- **One main colour per part.** Skin, hair, shirt and trousers each get their own ramp of two or three steps.
+- **One main colour per part.** Skin, hair, shirt and trousers each get their own ramp of one to three steps.
 - **Share ramps.** If the hero and the enemies share a skin ramp, the palette stays small and the world looks one.
 - **Distinct values.** Neighbouring parts (shirt and trousers, hair and skin) should differ in value, not only hue, so that the character reads in greyscale.
 - **Stand out from the background.** The main colour of a character should not be the main colour of the level it is in.

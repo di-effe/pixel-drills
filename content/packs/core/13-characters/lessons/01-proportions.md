@@ -56,7 +56,7 @@ The silhouette is the outline of the character filled with one colour. If you ca
 ```figure
 renderer: character
 params: { heads: 4, silhouette: true }
-caption: Arms pressed to the body, legs together: one block.
+caption: Arms pressed to the body, legs almost touching: nearly one block.
 scale: 7
 ---
 renderer: character
