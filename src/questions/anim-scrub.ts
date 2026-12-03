@@ -22,7 +22,7 @@ export const animScrub: QuestionTypeDef = {
     const preview = el('canvas', { class: 'px-main anim-preview', role: 'img', 'aria-label': 'Animation preview' });
     let frame = 0, timer: ReturnType<typeof setInterval> | undefined;
     const caption = el('p', { class: 'note', 'aria-live': 'off' }, '');
-    const scale = (): number => (ui.zoomLarge() ? Math.max(1, Math.floor(Math.min(384, window.innerWidth - 56) / bufs[0]!.width)) : 1);
+    const scale = (): number => (ui.zoomLarge() ? Math.max(1, Math.floor(Math.min(384 * (ui.zoomFactor?.() ?? 1), window.innerWidth - 56) / bufs[0]!.width)) : 1);
     const draw = (): void => {
       drawToCanvas(preview, bufs[frame]!, scale());
       caption.textContent = `Frame ${frame + 1} of ${bufs.length}`;

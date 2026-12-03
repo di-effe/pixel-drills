@@ -47,7 +47,9 @@ export type Grader = (image: PixelImage, spec: Record<string, unknown>) => Grade
 export interface QuestionUi {
   /** True when images should be drawn large; false means native 1x (game scale). */
   zoomLarge(): boolean;
-  /** Called when the zoom toggle flips. Callbacks are dropped when the question ends. */
+  /** How much bigger than usual to draw large images (1, 1.75 or 2.5); absent means 1. Pictures never exceed the window width. */
+  zoomFactor?(): number;
+  /** Called when the zoom changes. Callbacks are dropped when the question ends. */
   onZoom(cb: () => void): void;
   /** Called for number keys (and other keys the runner doesn't own). Return true if handled. */
   onKey(cb: (e: KeyboardEvent) => boolean): void;

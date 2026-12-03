@@ -136,7 +136,7 @@ export function mountExercise(host: HTMLElement, id: string): () => void {
     results.replaceChildren(
       el('p', { class: 'verdict' }, `${sum.passed === sum.total ? '✓' : '✗'} ${sum.passed} of ${sum.total} checks passed`, sum.skipped ? ` (${sum.skipped} skipped)` : ''),
       fig.root,
-      el('div', { class: 'controls' }, el('button', { type: 'button', onclick: () => zoom.toggle() }, 'Toggle zoom (1× / large)')),
+      el('div', { class: 'controls' }, el('button', { type: 'button', onclick: () => zoom.set(!zoom.large) }, 'Toggle zoom (1× / large)')),
       ...(kinds.length ? [el('p', { class: 'note' }, 'Circled: ', kinds.map((k) => MARK_NAME[k]).join(', '))] : []),
       el('ul', { class: 'check-list' }, ...outcomes.map((o) => el('li', { class: skipped(o) ? '' : o.result.pass ? 'right' : 'wrong' },
         el('strong', {}, `${skipped(o) ? '–' : o.result.pass ? '✓' : '✗'} ${describeCheck({ ...o.spec, grader: o.grader }, ex)}`),

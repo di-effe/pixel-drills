@@ -2,7 +2,7 @@ import { questionTypes, type QuestionUi, type QuestionView } from '../core/regis
 import type { QuestionInstance } from '../core/types';
 import { debug } from './debug';
 import { el, inline } from './dom';
-import { zoom } from './zoom-state';
+import { ZOOM_LEVELS, zoom } from './zoom-state';
 
 export interface QuestionOutcome {
   correct: boolean;
@@ -22,7 +22,7 @@ export interface RunOptions {
 }
 
 /**
- * Shows one question: prompt, the type's own UI, hint (H), zoom toggle (Z), then a feedback panel
+ * Shows one question: prompt, the type's own UI, hint (H), zoom levels (Z / Shift+Z), then a feedback panel
  * with the explanation. Enter moves on. Resolves when the learner presses Next.
  */
 export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOptions = {}): Promise<QuestionOutcome> {
@@ -38,6 +38,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
 
     const ui: QuestionUi = {
       zoomLarge: () => zoom.large,
+      zoomFactor: () => zoom.factor,
       onZoom: (cb) => { zoomCbs.push(cb); },
       onKey: (cb) => { keyCbs.push(cb); },
       submit(chosen) {
@@ -50,10 +51,15 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       },
     };
 
-    const zoomBtn = el('button', { type: 'button', class: 'tool-btn', onclick: () => zoom.toggle() });
+    // Zoom: one button per level; Z steps forward, Shift+Z back. 1x is game scale.
+    const levelBtns = ZOOM_LEVELS.map((z) => el('button', {
+      type: 'button', class: 'tool-btn zoom-btn', 'data-zoom': z.id,
+      title: z.id === '1x' ? 'Game scale: the size the player sees' : `Draw pictures ${z.label.toLowerCase()}`,
+      onclick: () => zoom.setLevel(z.id),
+    }, z.label));
+    const zoomBtn = el('div', { class: 'zoom-group', role: 'group', 'aria-label': 'Zoom (Z)' }, el('span', { class: 'zoom-label' }, 'Zoom (Z):'), ...levelBtns);
     const syncZoomBtn = (): void => {
-      zoomBtn.textContent = zoom.large ? 'Zoom: large (Z)' : 'Zoom: 1× game scale (Z)';
-      zoomBtn.setAttribute('aria-pressed', String(!zoom.large));
+      levelBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zoom === zoom.level)));
     };
     syncZoomBtn();
     zoomCbs.push(syncZoomBtn);
@@ -112,7 +118,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       const t = e.target as HTMLElement | null;
       if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
       const k = e.key.toLowerCase();
-      if (k === 'z') { zoom.toggle(); e.preventDefault(); return; }
+      if (k === 'z') { zoom.step(e.shiftKey ? -1 : 1); e.preventDefault(); return; }
       if (k === 'h') { showHint(); e.preventDefault(); return; }
       if (k === 'enter' && answered) { e.preventDefault(); finish(); return; }
       if (!answered) for (const cb of keyCbs) if (cb(e)) { e.preventDefault(); return; }
