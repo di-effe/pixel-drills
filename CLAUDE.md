@@ -591,7 +591,7 @@ variants. The scheduler's 30-day anti-repeat window applies to the concrete inst
   tagged with that lesson's skills).
 - **Exercise view:** brief, reference, checklist, PNG drop zone, annotated overlay,
   rubric, review-packet export, attempt history.
-- **Practice mode:** free drill on any skill or generator at a chosen difficulty,
+- **Practice mode:** free drill on any skill or generator at a chosen difficulty,. The level is picked as Easy (levels 1–2), Medium (3) or Hard (4–5); the five exact levels stay under "Advanced". The 1–5 scale itself is unchanged everywhere else.
   with no effect on scheduling.
 - **Settings:** export/import progress, reset a module, default zoom, dark/light theme,
   "debug: show seed and params" (for bug reports).
@@ -723,5 +723,6 @@ The project is developed in public on GitHub.
 - 2026-12-01 — Exercises can be drawn in a built-in editor (up to 64×64, §4.5); the PNG flow with an external editor stays the main path.
 - 2026-12-01 — GitHub Pages deploy added (`.github/workflows/pages.yml`): `dist/` is published from `main` after tests and `content:check`.
 - 2026-12-01 — Lessons can embed pictures: a `figure` block (renderer id + params + caption, §7.4) drawn by the same renderers as the quiz questions.
+- 2026-12-03 — Practice shows three bands (Easy 1–2, Medium 3, Hard 4–5) instead of five level buttons; content, generators, the session's adaptive level and mastery keep the 1–5 scale. Notes from the maintainer are closed once fixed and pushed.
 - 2026-12-02 — M00 (Setup & the medium) built in full: it was a one-question placeholder, found by the maintainer in Practice. A new learner now starts there.
 - 2026-12-01 — Lesson rules from the maintainer's beginner testing: define each term where it first appears (`tools/term-pass.py`), introduce an interactive widget by name next to the text that uses it, say what each number of a ratio measures, and check every picture against the numbers in its caption with an independent calculation.
