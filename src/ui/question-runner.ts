@@ -19,11 +19,14 @@ export interface RunOptions {
   scored?: boolean;
   /** Abort when the view goes away: listeners are removed and the promise never settles. */
   signal?: AbortSignal;
+  /** Offer "Try again (R)" after an answer: the same question, built afresh. The first answer is still the one returned. Default true. */
+  retry?: boolean;
 }
 
 /**
  * Shows one question: prompt, the type's own UI, hint (H), zoom levels (Z / Shift+Z), then a feedback panel
- * with the explanation. Enter moves on. Resolves when the learner presses Next.
+ * with the explanation. Enter moves on; R (Try again) rebuilds the same question for another go. Resolves when the
+ * learner presses Next, always with the FIRST answer, so a retry never changes a score or the schedule.
  */
 export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOptions = {}): Promise<QuestionOutcome> {
   const def = questionTypes.get(q.type);
@@ -31,9 +34,10 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
     const started = performance.now();
     let answered = false, finished = false, hintUsed = false;
     let view: QuestionView | undefined;
-    let result: { correct: boolean; chosen: unknown } | undefined;
-    const zoomCbs: (() => void)[] = [];
-    const keyCbs: ((e: KeyboardEvent) => boolean)[] = [];
+    let result: { correct: boolean; chosen: unknown } | undefined; // the first answer: the one that counts
+    let attempt = 1;
+    let zoomCbs: (() => void)[] = [];
+    let keyCbs: ((e: KeyboardEvent) => boolean)[] = [];
     const unsubZoom = zoom.subscribe(() => zoomCbs.forEach((cb) => cb()));
 
     const ui: QuestionUi = {
@@ -45,7 +49,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
         if (answered) return;
         answered = true;
         const correct = def.check(q, chosen);
-        result = { correct, chosen };
+        result ??= { correct, chosen };
         view?.reveal(chosen, correct);
         showFeedback(correct, chosen);
       },
@@ -79,6 +83,9 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
     const feedback = el('div', { class: 'feedback', 'aria-live': 'polite' });
     const body = el('div', { class: 'q-body' });
     const next = el('button', { type: 'button', class: 'next-btn', onclick: () => finish() }, opts.nextLabel ?? 'Next (Enter)');
+    const canRetry = opts.retry !== false;
+    const again = el('button', { type: 'button', class: 'tool-btn retry-btn', title: 'Answer the same question again', onclick: () => retry() }, 'Try again (R)');
+    const attemptTag = el('span', { class: 'attempt-tag', hidden: true });
 
     function showFeedback(correct: boolean, chosen: unknown): void {
       const lines: Node[] = [
@@ -96,9 +103,26 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       if (debug.on) {
         lines.push(el('pre', { class: 'debug' }, `${q.id}\n${JSON.stringify(q.provenance)}`));
       }
+      if (attempt > 1 && opts.scored !== false) lines.push(el('p', { class: 'note' }, 'This was a retry: your first answer is the one that counts.'));
       feedback.className = `feedback ${correct ? 'is-right' : 'is-wrong'}`;
-      feedback.replaceChildren(...lines, next);
+      feedback.replaceChildren(...lines, el('div', { class: 'controls feedback-actions' }, next, canRetry ? again : null));
       next.focus();
+    }
+
+    /** The same question again, built from scratch (same seed, so the same picture and options). */
+    function retry(): void {
+      if (!canRetry || !answered || finished) return;
+      attempt++;
+      answered = false;
+      zoomCbs = [syncZoomBtn];
+      keyCbs = [];
+      feedback.className = 'feedback';
+      feedback.replaceChildren();
+      attemptTag.hidden = false;
+      attemptTag.textContent = `Try ${attempt}`;
+      body.replaceChildren();
+      view = def.mount(body, q, ui);
+      (body.querySelector('button, canvas[tabindex]') as HTMLElement | null)?.focus();
     }
 
     function cleanup(): void {
@@ -121,6 +145,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       if (k === 'z') { zoom.step(e.shiftKey ? -1 : 1); e.preventDefault(); return; }
       if (k === 'h') { showHint(); e.preventDefault(); return; }
       if (k === 'enter' && answered) { e.preventDefault(); finish(); return; }
+      if (k === 'r' && answered && canRetry) { e.preventDefault(); retry(); return; }
       if (!answered) for (const cb of keyCbs) if (cb(e)) { e.preventDefault(); return; }
     }
     document.addEventListener('keydown', onKey);
@@ -130,7 +155,8 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       el('div', { class: 'q-meta' },
         opts.progressLabel ? el('span', {}, opts.progressLabel) : null,
         el('span', {}, `Difficulty ${q.difficulty}/5`),
-        el('span', {}, q.skill.slice(0, 2).join(', '))),
+        el('span', {}, q.skill.slice(0, 2).join(', ')),
+        attemptTag),
       el('p', { class: 'prompt' }, ...inline(q.prompt)),
       el('div', { class: 'tools' }, zoomBtn, hintBtn),
       hintBox, body, feedback));

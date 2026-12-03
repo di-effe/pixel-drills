@@ -62,6 +62,7 @@ export function mountBoss(host: HTMLElement, moduleId: string, restart: () => vo
       qctl.signal.addEventListener('abort', () => qrun.abort());
       const out = await Promise.race([
         runQuestion(stage, q, {
+          retry: false, // timed and graded: one go per question
           progressLabel: `Boss question ${i + 1} of ${plan.length}`,
           nextLabel: i === plan.length - 1 ? 'Finish (Enter)' : 'Next (Enter)',
           signal: qrun.signal,
