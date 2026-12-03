@@ -44,7 +44,7 @@ In every view the light must be consistent across faces.
 
 ```figure
 renderer: pixel-art
-params: { art: ["...............tt...............", ".............tttttt.............", "...........tttttttttt...........", ".........tttttttttttttt.........", ".......tttttttttttttttttt.......", ".....tttttttttttttttttttttt.....", "...tttttttttttttttttttttttttt...", ".tttttttttttttttttttttttttttttt.", ".tttttttttttttttttttttttttttttt.", "...tttttttttttttttttttttttttt...", ".....tttttttttttttttttttttt.....", ".......tttttttttttttttttt.......", ".........tttttttttttttt.........", "...........tttttttttt...........", ".............tttttt.............", "...............tt..............."], palette: { t: "#8fb86a" }, pad: 1 }
+params: { art: ["..............tttt..............", "............tttttttt............", "..........tttttttttttt..........", "........tttttttttttttttt........", "......tttttttttttttttttttt......", "....tttttttttttttttttttttttt....", "..tttttttttttttttttttttttttttt..", "tttttttttttttttttttttttttttttttt", "tttttttttttttttttttttttttttttttt", "..tttttttttttttttttttttttttttt..", "....tttttttttttttttttttttttt....", "......tttttttttttttttttttt......", "........tttttttttttttttt........", "..........tttttttttttt..........", "............tttttttt............", "..............tttt.............."], palette: { t: "#8fb86a" }, pad: 1 }
 caption: An isometric floor tile: 32 px wide, 16 px tall, with 2:1 edges.
 scale: 7
 ```
