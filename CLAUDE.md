@@ -591,8 +591,9 @@ variants. The scheduler's 30-day anti-repeat window applies to the concrete inst
   tagged with that lesson's skills).
 - **Exercise view:** brief, reference, checklist, PNG drop zone, annotated overlay,
   rubric, review-packet export, attempt history.
-- **Practice mode:** free drill on any skill or generator at a chosen difficulty,. The level is picked as Easy (levels 1–2), Medium (3) or Hard (4–5); the five exact levels stay under "Advanced". The 1–5 scale itself is unchanged everywhere else.
-  with no effect on scheduling.
+- **Practice mode:** free drill on any skill or generator at a chosen difficulty,
+  with no effect on scheduling. The level is picked as Easy (levels 1–2), Medium (3) or Hard (4–5); the five exact
+  levels stay under "Advanced". The 1–5 scale itself is unchanged everywhere else.
 - **Settings:** export/import progress, reset a module, default zoom, dark/light theme,
   "debug: show seed and params" (for bug reports).
 - Pixel images always render pixelated, at integer scales, on a neutral mid-grey
