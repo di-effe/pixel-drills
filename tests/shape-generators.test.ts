@@ -78,3 +78,19 @@ describe('silhouette-guess', () => {
     expect(seen.size).toBeGreaterThanOrEqual(1000);
   });
 });
+
+describe('circle-click-bump: fixed picture and explanation', () => {
+  it('the fixed circle differs from the drawn one exactly at the flaw, and the explanation names the side', () => {
+    for (let s = 1; s <= 120; s++) {
+      const q = generators.get('circle-click-bump')(createRng(s), { seed: s, difficulty: [1, 2, 3, 4, 5][s % 5] }, { source: 'test' });
+      const p = q.payload as import('../src/questions/click-pixel').ClickPixelPayload;
+      const k = (xy: [number, number]) => xy.join(',');
+      const drawn = new Set((p.image.params as { pixels: [number, number][] }).pixels.map(k));
+      const fixed = new Set((p.solution!.image.params as { pixels: [number, number][] }).pixels.map(k));
+      const diff = [...drawn].filter((x) => !fixed.has(x)).concat([...fixed].filter((x) => !drawn.has(x)));
+      expect(diff, `seed ${s}`).toEqual(p.solution!.mark.map((m) => `${m.x},${m.y}`));
+      expect(q.explain.correct).toMatch(/On the (top|bottom|left|right|top-left|top-right|bottom-left|bottom-right) edge/);
+      expect(q.explain.correct).toMatch(q.provenance.params && (q.provenance.params as { flaw: string }).flaw === 'bump' ? /has no pixel there/ : /is filled/);
+    }
+  });
+});

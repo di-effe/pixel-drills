@@ -5,7 +5,7 @@ import '../src/generators';
 import { findCurveBumps, traceCurve } from '../src/graders/analysis/curves';
 import type { ClickPixelAnswer, ClickPixelPayload } from '../src/questions/click-pixel';
 import { PixelBuffer } from '../src/render/buffer';
-import type { ImageRef } from '../src/render/image-ref';
+import { renderImage, type ImageRef } from '../src/render/image-ref';
 
 const make = (id: string, seed: number, difficulty = 3) =>
   generators.get(id)(createRng(seed), { seed, difficulty }, { source: 'test' });
@@ -49,5 +49,22 @@ describe('curve-click-bump', () => {
     const seen = new Set<string>();
     for (let s = 1; s <= 1000; s++) seen.add(JSON.stringify((make('curve-click-bump', s).payload as ClickPixelPayload).image));
     expect(seen.size).toBeGreaterThanOrEqual(1000);
+  });
+});
+
+describe('curve-click-bump: fixed picture and explanation', () => {
+  it('the fixed curve is smooth, differs from the drawn one, and the explanation gives the real stretch numbers', () => {
+    for (let s = 1; s <= 120; s++) {
+      const q = make('curve-click-bump', s, [1, 2, 3, 4, 5][s % 5]);
+      const p = q.payload as ClickPixelPayload;
+      const sol = p.solution!;
+      expect(traceCurve(curveOnly(sol.image)).ok).toBe(true);
+      expect(findCurveBumps(traceCurve(curveOnly(sol.image)), 1), `seed ${s}`).toEqual([]);
+      expect(renderImage(sol.image).width).toBe(32);
+      expect(sol.mark.length).toBeGreaterThan(0);
+      const drawn = traceCurve(curveOnly(p.image)).stretches.map((x) => x.length).join(', ');
+      expect(q.explain.correct.replace(/\*\*/g, '')).toContain(drawn);
+      expect(q.explain.correct).toMatch(/\*\*\d+(, \d+)+\*\*/);
+    }
   });
 });

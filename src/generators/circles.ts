@@ -73,9 +73,19 @@ export const circleClickBump: Generator = (rng: Rng, params, ctx): QuestionInsta
   const cells = new Array<number>(LINE_SIZE * LINE_SIZE).fill(0);
   for (const p of c.pixels) cells[p.y * LINE_SIZE + p.x] = 1;
   for (const p of c.flawPixels) cells[p.y * LINE_SIZE + p.x] = 2;
-  const payload: ClickPixelPayload = { image: ref(c, bg, fg), labels: { w: LINE_SIZE, keys: ['background', 'circle', 'flaw'], cells } };
+  const payload: ClickPixelPayload = {
+    image: ref(c, bg, fg), labels: { w: LINE_SIZE, keys: ['background', 'circle', 'flaw'], cells },
+    solution: { image: { renderer: LINE_PIXELS, params: { bg, fg, pixels: c.clean.map((q) => [q.x, q.y]) } }, mark: c.flawPixels, caption: flaw === 'bump' ? 'Fixed: the extra pixel removed' : 'Fixed: the missing pixel filled in' },
+  };
   const answer: ClickPixelAnswer = { regions: [c.flawPixels], tolerance: difficulty <= 2 ? 1 : 0 };
   const what = flaw === 'bump' ? 'an extra pixel sticks out of the edge' : 'a pixel is missing from the edge';
+  // Where the flaw is, in words, and where its mirror partner sits (left-right mirror; up-down if it is on the middle column).
+  const p = c.flawPixels[0]!, ox = Math.min(...c.clean.map((q) => q.x)), oy = Math.min(...c.clean.map((q) => q.y));
+  const dx = p.x + 0.5 - (ox + d / 2), dy = p.y + 0.5 - (oy + d / 2);
+  const side = [dy < -d / 6 ? 'top' : dy > d / 6 ? 'bottom' : '', dx < -d / 6 ? 'left' : dx > d / 6 ? 'right' : ''].filter(Boolean).join('-') || 'top';
+  const mirrorX = 2 * ox + d - 1 - p.x, upDown = mirrorX === p.x;
+  const partner = upDown ? 'the same spot on the opposite side, mirrored top to bottom' : 'the same row on the opposite side, mirrored left to right';
+  const partnerState = flaw === 'bump' ? 'has no pixel there' : 'is filled';
   return {
     id: `${ctx.source}:circle-click-bump:${seed}`,
     skill: ['shapes.circles'],
@@ -86,9 +96,9 @@ export const circleClickBump: Generator = (rng: Rng, params, ctx): QuestionInsta
     answer,
     hint: 'Compare opposite sides of the circle. The flaw is the one place that has no mirror image.',
     explain: {
-      correct: `Here ${what}. A clean pixel circle is symmetric on both axes, so a single pixel with no mirror partner stands out.`,
+      correct: `On the ${side} edge ${what}. Check it against its mirror partner, ${partner}: the circle ${partnerState}. A clean pixel circle is the same on both sides, left and right and top and bottom, so one pixel that has no match on the other side is the flaw.`,
       perOption: {
-        circle: 'This part of the edge has a mirror partner on every side, so it is fine. Look for the spot that has none.',
+        circle: 'This pixel is fine: the circle has a matching pixel in the mirrored spot on the other side. The flaw is the ringed spot on the edge.',
         background: 'That is background far from the edge. The flaw sits on the circle outline.',
       },
       lessonRef: 'm02-shapes/lessons/01-circles.md#symmetry',

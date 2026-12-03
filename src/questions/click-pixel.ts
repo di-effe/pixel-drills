@@ -10,8 +10,10 @@ import { pixelFigureEx } from '../ui/figure';
  * answer  = { regions, tolerance }: each region is a set of acceptable pixels (a single offending pixel is a
  *           1-pixel region; "the core shadow" is every pixel of that tone). One click must land within
  *           `tolerance` pixels (Chebyshev distance) of each region, with exactly one click per region.
- * payload = { image, labels? }: `labels` names what every pixel is, so a wrong click can be explained
- *           (feedback looks up `explain.perOption[<label of clicked pixel>]`).
+ * payload = { image, labels?, solution? }: `labels` names what every pixel is, so a wrong click can be explained
+ *           (feedback looks up `explain.perOption[<label of clicked pixel>]`). `solution` is the same picture with the
+ *           mistake fixed, shown beside it after the answer, with the changed spots (`mark`) ringed.
+ * After the answer the correct area is filled green and ringed, so it is easy to find at any zoom.
  * One region: a click submits at once. Several: clicks toggle and Submit confirms.
  */
 export interface Pixel { x: number; y: number }
@@ -19,6 +21,25 @@ export interface ClickPixelAnswer { regions: Pixel[][]; tolerance: number }
 export interface ClickPixelPayload {
   image: ImageRef;
   labels?: { w: number; keys: string[]; cells: number[] };
+  solution?: { image: ImageRef; mark: Pixel[]; caption: string };
+}
+
+/** Targets up to this many pixels get a ring after the answer; bigger areas are tinted instead. */
+const SMALL_TARGET = 12;
+
+/** Draws a thick ring around a group of pixels (in canvas pixels at scale `k`), so a 1-pixel target is easy to find. */
+export function ringAround(ctx: CanvasRenderingContext2D, px: Pixel[], k: number, colour: string): void {
+  if (!px.length) return;
+  const xs = px.map((p) => p.x), ys = px.map((p) => p.y);
+  const cx = ((Math.min(...xs) + Math.max(...xs) + 1) / 2) * k, cy = ((Math.min(...ys) + Math.max(...ys) + 1) / 2) * k;
+  const r = (Math.hypot(Math.max(...xs) - Math.min(...xs) + 1, Math.max(...ys) - Math.min(...ys) + 1) / 2) * k + Math.max(6, k * 2);
+  // Three strokes, widest first: a dark halo, a white edge, then the colour. Readable on any picture colour, even green on green.
+  const w = Math.max(2, Math.round(k / 3));
+  ctx.save();
+  for (const [style, width] of [['rgba(0,0,0,0.75)', w + 6], ['#ffffff', w + 3], [colour, w]] as const) {
+    ctx.strokeStyle = style; ctx.lineWidth = width; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
 }
 
 /** Pure check. Greedy matching is enough for the few, well-separated targets these drills use. */
@@ -62,9 +83,20 @@ export const clickPixel: QuestionTypeDef = {
         for (let j = 1; j < buf.height; j++) { ctx.moveTo(0, j * k + 0.5); ctx.lineTo(buf.width * k, j * k + 0.5); }
         ctx.stroke();
       }
-      if (revealed) { // the correct area, outlined in green
-        ctx.strokeStyle = '#1fd16a';
-        for (const r of ans.regions) for (const px of r) ctx.strokeRect(px.x * k + 1, px.y * k + 1, k - 2, k - 2);
+      if (revealed) { // the correct area: filled green, outlined, and ringed so it stands out at any zoom
+        const lw = Math.max(1, Math.floor(k / 6));
+        for (const r of ans.regions) {
+          if (r.length <= SMALL_TARGET) { // a few pixels (a bump, a jaggy): outline each one and ring the spot
+            for (const px of r) { // a dark then a white square edge, so it shows on any colour
+              ctx.lineWidth = lw + 2; ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.strokeRect(px.x * k + 1, px.y * k + 1, k - 2, k - 2);
+              ctx.lineWidth = lw; ctx.strokeStyle = '#ffffff'; ctx.strokeRect(px.x * k + 1, px.y * k + 1, k - 2, k - 2);
+            }
+            ringAround(ctx, r, k, '#1fd16a');
+          } else { // a large area (a tone, a whole sprite): tint it green
+            ctx.fillStyle = 'rgba(31,209,106,0.45)'; ctx.strokeStyle = '#1fd16a'; ctx.lineWidth = 1;
+            for (const px of r) { ctx.fillRect(px.x * k, px.y * k, k, k); ctx.strokeRect(px.x * k + 0.5, px.y * k + 0.5, k - 1, k - 1); }
+          }
+        }
       }
       for (const c of clicks) { // your clicks: white square, or a red cross once revealed
         if (revealed) {
@@ -120,7 +152,8 @@ export const clickPixel: QuestionTypeDef = {
       return false;
     });
 
-    host.append(fig.root, status);
+    const row = el('div', { class: 'click-compare' }, el('div', { class: 'click-pane' }, fig.root));
+    host.append(row, status);
     if (submitBtn) host.append(submitBtn);
     queueMicrotask(() => canvas.focus({ preventScroll: true }));
 
@@ -129,9 +162,15 @@ export const clickPixel: QuestionTypeDef = {
         revealed = true;
         canvas.tabIndex = -1;
         fig.redraw();
+        if (p.solution) {
+          const sol = p.solution, solBuf = renderImage(sol.image);
+          const solFig = pixelFigureEx(solBuf, ui, Math.min(320, window.innerWidth - 56), (ctx, k) => ringAround(ctx, sol.mark, k, '#1fd16a'));
+          fig.root.before(el('p', { class: 'pane-label' }, correct ? 'Your answer' : 'Your answer (red ✗) and the flaw (green)'));
+          row.append(el('div', { class: 'click-pane' }, el('p', { class: 'pane-label' }, sol.caption), solFig.root));
+        }
         status.textContent = correct
-          ? '✓ Correct: your click is inside the green outline.'
-          : '✗ Green outline = the correct area. Red ✗ = where you clicked.';
+          ? `✓ Correct: your click is on the right spot, ${ans.regions.every((r) => r.length <= SMALL_TARGET) ? 'ringed' : 'tinted'} in green.`
+          : `✗ The green ${ans.regions.every((r) => r.length <= SMALL_TARGET) ? 'ring marks' : 'tint marks'} the right spot. The red ✗ is where you clicked.`;
         if (submitBtn) submitBtn.disabled = true;
       },
     };

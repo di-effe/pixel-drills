@@ -14,6 +14,8 @@ export interface BuiltCurve {
   pixels: Pixel[];
   /** Empty for a clean curve; otherwise the pixels of the stretches where the trend reverses. */
   bumpPixels: Pixel[];
+  /** The same curve without the bump (equal to `pixels` for a clean curve), placed the same way: the "fixed" picture. */
+  clean: Pixel[];
 }
 
 const key = (p: Pixel) => `${p.x},${p.y}`;
@@ -61,6 +63,7 @@ export const randomCurveOptions = (rng: Rng, lo: number, hi: number, bump: boole
 export function buildCurve(rng: Rng, o: CurveOptions): BuiltCurve | undefined {
   let path = quarterArcPath(o.rx, o.ry);
   if (path.length < 10 || !isSmooth(path)) return undefined;
+  const cleanPath = path;
   if (o.bump) {
     let found: Pixel[] | undefined;
     for (let tries = 0; tries < 60 && !found; tries++) {
@@ -77,16 +80,17 @@ export function buildCurve(rng: Rng, o: CurveOptions): BuiltCurve | undefined {
     if (!found) return undefined;
     path = found;
   }
-  // Orientation, then the canvas position.
-  let pts = path.map((p) => (o.steep ? { x: p.y, y: p.x } : p));
-  const maxX = Math.max(...pts.map((p) => p.x)), maxY = Math.max(...pts.map((p) => p.y));
+  // Orientation, then the canvas position (the clean path goes through the same steps, so the two line up).
+  const turn = (ps: Pixel[]) => ps.map((p) => (o.steep ? { x: p.y, y: p.x } : p));
+  const all = turn([...path, ...cleanPath]);
+  const maxX = Math.max(...all.map((p) => p.x)), maxY = Math.max(...all.map((p) => p.y));
   if (Math.max(maxX, maxY) + 2 > LINE_SIZE) return undefined;
-  pts = pts.map((p) => ({ x: o.flipX ? maxX - p.x : p.x, y: o.flipY ? maxY - p.y : p.y }));
   const ox = o.centre ? Math.floor((LINE_SIZE - maxX - 1) / 2) : rng.int(1, LINE_SIZE - maxX - 2);
   const oy = o.centre ? Math.floor((LINE_SIZE - maxY - 1) / 2) : rng.int(1, LINE_SIZE - maxY - 2);
-  pts = pts.map((p) => ({ x: p.x + ox, y: p.y + oy }));
+  const place = (ps: Pixel[]) => turn(ps).map((p) => ({ x: (o.flipX ? maxX - p.x : p.x) + ox, y: (o.flipY ? maxY - p.y : p.y) + oy }));
+  const pts = place(path), clean = place(cleanPath);
   const bumpPixels = o.bump ? findCurveBumps(traceCurve(asImage(pts)), 1).flatMap((b) => b.pixels) : [];
-  return { pixels: pts, bumpPixels };
+  return { pixels: pts, bumpPixels, clean };
 }
 
 export function buildCurveOrThrow(rng: Rng, o: () => CurveOptions): BuiltCurve {

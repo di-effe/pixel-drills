@@ -5,6 +5,8 @@ import type { ClickPixelAnswer, ClickPixelPayload } from '../questions/click-pix
 import { buildCurve, buildCurveOrThrow, randomCurveOptions, type BuiltCurve } from '../render/curves';
 import type { ImageRef } from '../render/image-ref';
 import { LINE_PIXELS, LINE_SIZE, lineColours } from '../render/lines';
+import { findCurveBumps, traceCurve } from '../graders/analysis/curves';
+import type { PixelImage } from '../core/registry';
 
 /**
  * Generators on curves (module M01), both built on a quarter arc whose planted bump is verified by the
@@ -60,6 +62,33 @@ export const curveMonotonic: Generator = (rng: Rng, params, ctx): QuestionInstan
   };
 };
 
+type P = { x: number; y: number };
+const asImage = (px: P[]): PixelImage => {
+  const data = new Uint8ClampedArray(LINE_SIZE * LINE_SIZE * 4);
+  for (const p of px) data[(p.y * LINE_SIZE + p.x) * 4 + 3] = 255;
+  return { width: LINE_SIZE, height: LINE_SIZE, data };
+};
+const keyOf = (p: P) => `${p.x},${p.y}`;
+/** Pixels in one set but not the other, both ways: where the bumped curve and the fixed one differ. */
+const changed = (a: P[], b: P[]): P[] => {
+  const ka = new Set(a.map(keyOf)), kb = new Set(b.map(keyOf));
+  return [...a.filter((p) => !kb.has(keyOf(p))), ...b.filter((p) => !ka.has(keyOf(p)))];
+};
+
+/**
+ * The explanation in numbers: the stretch lengths of the drawn curve, end to end, with the pair that breaks the pattern in
+ * bold, then the same curve fixed. Stretches are the straight pieces between diagonal steps (the end ones may be partial).
+ */
+export function bumpStory(curve: BuiltCurve): { runs: string; fixed: string; pair: string } {
+  const t = traceCurve(asImage(curve.pixels)), f = traceCurve(asImage(curve.clean));
+  const bumps = findCurveBumps(t, 1);
+  const bold = new Set(bumps.flatMap((b) => [b.stretch, b.stretch + 1])); // indexes in `stretches` (mid is offset by one)
+  const runs = t.stretches.map((s, i) => (bold.has(i) ? `**${s.length}**` : String(s.length))).join(', ').replace(/\*\*, \*\*/g, ', ');
+  const first = bumps[0];
+  const pair = first ? `${t.stretches[first.stretch]!.length} then ${t.stretches[first.stretch + 1]!.length}` : '';
+  return { runs, fixed: f.stretches.map((s) => s.length).join(', '), pair };
+}
+
 export const curveClickBump: Generator = (rng: Rng, params, ctx): QuestionInstance => {
   const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
   const seed = (params.seed as number | undefined) ?? 0;
@@ -69,7 +98,11 @@ export const curveClickBump: Generator = (rng: Rng, params, ctx): QuestionInstan
   const cells = new Array<number>(LINE_SIZE * LINE_SIZE).fill(0);
   for (const p of curve.pixels) cells[p.y * LINE_SIZE + p.x] = 1;
   for (const p of curve.bumpPixels) cells[p.y * LINE_SIZE + p.x] = 2;
-  const payload: ClickPixelPayload = { image: ref(curve.pixels, bg, fg), labels: { w: LINE_SIZE, keys: ['background', 'curve', 'bump'], cells } };
+  const payload: ClickPixelPayload = {
+    image: ref(curve.pixels, bg, fg), labels: { w: LINE_SIZE, keys: ['background', 'curve', 'bump'], cells },
+    solution: { image: ref(curve.clean, bg, fg), mark: changed(curve.pixels, curve.clean), caption: 'Fixed: the same curve without the bump' },
+  };
+  const story = bumpStory(curve);
   const answer: ClickPixelAnswer = { regions: [curve.bumpPixels], tolerance: difficulty <= 2 ? 1 : 0 };
   return {
     id: `${ctx.source}:curve-click-bump:${seed}`,
@@ -81,9 +114,9 @@ export const curveClickBump: Generator = (rng: Rng, params, ctx): QuestionInstan
     answer,
     hint: 'Count the straight stretches along the curve. They should shrink and then grow. Find where a stretch reverses that.',
     explain: {
-      correct: 'Here the run lengths reverse their trend: the curve flattens or bulges where it should keep turning. Smooth curves change their run lengths one step at a time, in one direction.',
+      correct: `Read the curve as straight stretches, from one end to the other: ${story.runs}. A smooth curve's stretches change in one direction, getting shorter (or longer) step by step; they may turn around once, where the curve passes its steepest bend. The bold pair, ${story.pair}, turns around a second time, so the curve bulges there. Fixed, the stretches read ${story.fixed}.`,
       perOption: {
-        curve: 'This part follows the smooth change of run lengths. Look for the stretch that reverses it.',
+        curve: 'This part of the curve follows the pattern: its stretches keep changing in the same direction as their neighbours. The bump is the ringed spot, where the pattern turns back.',
         background: 'That is empty background. Click a pixel of the curve.',
       },
       lessonRef: 'm01-lines/lessons/02-curves-and-weight.md#curves',

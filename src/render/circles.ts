@@ -19,6 +19,8 @@ export interface BuiltCircle {
   flaw: CircleFlaw;
   /** The planted pixel of a bump (the extra one) or dent (the missing one); empty otherwise. */
   flawPixels: Pixel[];
+  /** A clean circle of the same diameter in the same place: the "fixed" picture. */
+  clean: Pixel[];
 }
 
 export function buildCircle(rng: Rng, d: number, flaw: CircleFlaw, at?: { x: number; y: number }): BuiltCircle | undefined {
@@ -38,7 +40,7 @@ export function buildCircle(rng: Rng, d: number, flaw: CircleFlaw, at?: { x: num
   }
   const ox = at?.x ?? Math.floor((LINE_SIZE - d) / 2), oy = at?.y ?? Math.floor((LINE_SIZE - d) / 2);
   const shift = (p: Pixel) => ({ x: p.x + ox, y: p.y + oy });
-  return { pixels: maskPixels(m).map(shift), d, flaw, flawPixels: flawPixels.map(shift) };
+  return { pixels: maskPixels(m).map(shift), d, flaw, flawPixels: flawPixels.map(shift), clean: maskPixels(discMask(d)).map(shift) };
 }
 
 export function buildCircleOrThrow(rng: Rng, d: number, flaw: CircleFlaw, at?: { x: number; y: number }): BuiltCircle {
