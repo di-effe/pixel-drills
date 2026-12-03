@@ -2,11 +2,11 @@
 id: ramps-and-hue-shift
 title: Ramps and hue shifting
 ---
-A **ramp** is a short row of colours from dark to light that you use to shade one material. This page is about how to build one that looks alive.
+A **ramp** is a short row of colours from dark to light that you use to shade one material (a kind of surface, such as wood, metal or cloth). This page is about how to build one that looks alive.
 
 ## Hue, saturation and value {#hsv}
 Every colour has three separate controls:
-- **Hue**: which colour it is on the wheel (red, orange, yellow, green, blue, purple).
+- **Hue**: which colour it is on the **colour wheel**, the colours arranged in a circle (red, orange, yellow, green, blue, purple, and back to red).
 - **Saturation**: how vivid it is. Low saturation is grey-ish, high saturation is pure.
 - **Value**: how light or dark it looks (see the Value module).
 

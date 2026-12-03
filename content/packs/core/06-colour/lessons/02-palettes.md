@@ -12,13 +12,13 @@ Temperature is **relative**. A purple looks cool beside orange and warm beside b
 ```figure
 renderer: colour-chips
 params: { colours: ["#e63d2e", "#e67a2e", "#e6b82e", "#6be62e", "#2ee6a8", "#2ea8e6", "#2e2ee6", "#a82ee6"], chipW: 12, chipH: 22, gap: 2, bg: "#2a2f45" }
-caption: From the warmest (orange-red, left) to the coolest (blue, right). Green and yellow sit in the middle.
+caption: From the warmest hues (orange-red, left) through yellow and green to the coolest (cyan and blue). Purple, at the far right, sits in between again.
 scale: 5
 ```
 
 ## Colour harmony {#harmony}
 A **harmony** is a way of picking hues that go together, using the colour wheel:
-- **Analogous**: neighbouring hues (say within 60 degrees). Calm and easy.
+- **Analogous**: neighbouring hues on the wheel (say within 60 degrees of each other). Calm and easy.
 - **Complementary**: two hues opposite each other (180 degrees apart). Strong contrast. Use one as the main colour and the other as an accent.
 - **Triadic**: three hues evenly spaced, 120 degrees apart. Lively and balanced, but easy to overdo.
 - **Split-complementary**: one hue plus the two beside its opposite. Almost as strong as complementary, but easier to balance.
@@ -32,8 +32,8 @@ caption: The colour wheel. Hues run round in order. Opposite sides are complemen
 scale: 7
 ---
 renderer: colour-chips
-params: { colours: ["#41d9bf", "#41bfd9", "#418dd9", "#415ad9", "#5a41d9"], chipW: 16, chipH: 22, gap: 2, bg: "#2a2f45" }
-caption: Analogous: neighbouring hues. Calm.
+params: { colours: ["#41bfd9", "#419ad9", "#4174d9", "#414ed9", "#5a41d9"], chipW: 16, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: Analogous: five neighbouring hues, all within 60 degrees of each other. Calm.
 scale: 5
 ---
 renderer: colour-chips
