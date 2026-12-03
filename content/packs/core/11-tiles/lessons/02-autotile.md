@@ -12,7 +12,7 @@ Terrain such as a wall, a cliff or a patch of water has edges and corners. An **
 ```figure
 renderer: pixel-art
 params: { art: ["..........effffe............effffff", ".eeeeee...effffe...eeeeeee..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", ".eeeeee...eeeeee...eeeeeee..eeeeeee", "...................................", "...................................", "..........effffe............effffff", ".eeeeee...effffe...eeeeeee..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", ".effffe...effffe...effffff..effffff", "...................................", ".........ffffffe...........ffffffff", "eeeeeee..ffffffe..eeeeeeee.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "eeeeeee..eeeeeee..eeeeeeee.eeeeeeee", "...................................", "...................................", ".........ffffffe...........ffffffff", "eeeeeee..ffffffe..eeeeeeee.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff", "ffffffe..ffffffe..ffffffff.ffffffff"], palette: { f: "#6a8a4a", e: "#3a5a2a" } }
-caption: The 16-tile set: one tile for every combination of "same terrain" on the four sides. The plain fill is at the bottom right.
+caption: The 16-tile set: one tile for every combination of "same terrain" on the four sides. The plain fill is at the bottom right. Where a tile has a dark edge, that side borders a different terrain; where it has none, the neighbour is the same terrain, so that side is left open.
 scale: 7
 ```
 
@@ -30,7 +30,7 @@ scale: 9
 ---
 renderer: pixel-art
 params: { art: ["gggggggggggggggg", "gggggggggggggggg", "gggdgggggggdgggg", "ggdddgggdgdddggg", "dddddddddddddddd", "dddddddddddddddd", "dddddddddddddddd"], palette: { g: "#5a9a4a", d: "#8a5a36" } }
-caption: A ragged border, with a few pixels of grass reaching down: it looks natural.
+caption: A ragged border, with a few pixels of dirt reaching up into the grass: it looks natural.
 scale: 9
 ```
 
