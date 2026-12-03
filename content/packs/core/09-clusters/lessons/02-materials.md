@@ -22,8 +22,8 @@ scale: 8
 ## Materials {#materials}
 A material reads from the shape of its marks, and then from colour.
 - **Wood:** long thin grain lines running one way, with uneven lengths.
-- **Brick and stone blocks:** a regular grid of mortar lines; each row is shifted half a block from the row above.
-- **Grass and foliage:** short upright blades or leaf-shaped clumps, with lighter tips.
+- **Brick and stone blocks:** a regular grid of mortar lines (the gaps between the blocks); each row is shifted half a block from the row above.
+- **Grass and foliage (leaves):** short upright blades or leaf-shaped clumps, with lighter tips.
 - **Water:** short, staggered horizontal ripples, light on a darker base.
 - **Metal:** high contrast, a sharp highlight and flat, smooth areas with little texture.
 

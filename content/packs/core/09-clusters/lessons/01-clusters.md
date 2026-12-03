@@ -5,7 +5,7 @@ title: Clusters and orphans
 A **cluster** is a group of same-coloured pixels that touch by their sides. Pixel art is built from clusters, not from single pixels. Clean clusters have a readable shape. Noise has none.
 
 ## Clean clusters {#clusters}
-Each colour patch should be a deliberate shape: a highlight blob, a band of shadow, a rivet. Good clusters are compact, have a clear outline, and are big enough to read at 1x. Ragged edges, one-pixel holes and thin bridges between clusters make them look dirty. Before adding a pixel, ask which cluster it belongs to.
+Each colour patch should be a deliberate shape: a highlight blob, a band of shadow, a rivet (a small round metal stud). Good clusters are compact, have a clear outline, and are big enough to read at 1x. Ragged edges, one-pixel holes and thin bridges between clusters make them look dirty. Before adding a pixel, ask which cluster it belongs to.
 
 ```figure
 renderer: clusters
@@ -34,7 +34,7 @@ caption: Diagonal contact does not make a cluster. These three pixels are three 
 scale: 12
 ```
 
-Diagonal contact does not make a cluster. Two pixels that touch only at a corner form two clusters, and each of them is still a weak shape. Check by 4-connectivity: a pixel needs a neighbour on a side.
+Diagonal contact does not make a cluster. Two pixels that touch only at a corner form two clusters, and each of them is still a weak shape. Check by **4-connectivity**: count only the neighbours on a side (up, down, left, right), not the corners. A pixel with no side neighbour of its own colour is a one-pixel cluster. (An orphan is stricter: it has no same-coloured neighbour even at a corner. So a pixel touching another only diagonally is not an orphan, but it is still a weak one-pixel cluster.)
 
 ```figure
 renderer: pixel-art
@@ -48,7 +48,7 @@ caption: A one-pixel hole (red) inside. It reads as a mistake.
 scale: 14
 ---
 renderer: pixel-art
-params: { art: [".xxxx.", "xxxxxx", "xxxxxx", "xxxxxo", ".xxxx."], palette: { x: "#f2d16b", o: "#ff6e5a", y: "#8fd0ff" } }
+params: { art: [".xxxx..", "xxxxxx.", "xxxxxxo", "xxxxxx.", ".xxxx.."], palette: { x: "#f2d16b", o: "#ff6e5a", y: "#8fd0ff" } }
 caption: A bump on the edge (red). The edge looks ragged.
 scale: 14
 ---
