@@ -135,3 +135,60 @@ describe('fix-orphans', () => {
     expect(seen.size).toBeGreaterThanOrEqual(1000);
   });
 });
+
+describe('fix-line: the recipe in the prompt works', () => {
+  it('jaggy: keeping the line up to the odd run and redrawing the rest with the stated rhythm passes the checks', () => {
+    let tried = 0;
+    for (let s = 1; s <= 300; s++) {
+      const q = make(s, [3, 4, 5][s % 3]);
+      const prov = q.provenance.params as { ratio: number; flaw: string };
+      if (prov.flaw === 'double') continue;
+      const p = q.payload as FixPixelsPayload;
+      const m = /Its runs, counted from the (?:top|bottom|left|right) end, are ([\d*, ]+):/.exec(q.prompt)!;
+      expect(m, `seed ${s}`).toBeTruthy();
+      const runs = m[1]!.split(', ').map((t) => Number(t.replace(/\*/g, '')));
+      const odd = m[1]!.split(', ').findIndex((t) => t.startsWith('**'));
+      expect(odd).toBeGreaterThanOrEqual((runs.length - 1) / 2); // the part to redraw is the shorter one
+      // Walk the drawn line in run order: find its first pixel (an end with one neighbour) and follow it.
+      const on = new Set(p.cells.flatMap((c, i) => (c ? [i] : [])));
+      const xy = (i: number) => [i % p.w, Math.floor(i / p.w)] as const;
+      const nb = (i: number) => [...on].filter((j) => j !== i && Math.max(Math.abs(xy(j)[0] - xy(i)[0]), Math.abs(xy(j)[1] - xy(i)[1])) === 1);
+      const ends = [...on].filter((i) => nb(i).length === 1);
+      // Start from the end whose first run matches runs[0] (the prompt reads the runs from that end).
+      const walk = (start: number) => { const path = [start], seen = new Set(path); for (;;) { const n = nb(path.at(-1)!).find((j) => !seen.has(j)); if (n === undefined) return path; path.push(n); seen.add(n); } };
+      const runLens = (path: number[]) => { const out = [1]; for (let k = 1; k < path.length; k++) { const [ax, ay] = xy(path[k - 1]!), [bx, by] = xy(path[k]!); if (ax !== bx && ay !== by) out.push(1); else out[out.length - 1]!++; } return out; };
+      // Start from the end the prompt names, and check the runs read from there match the prompt.
+      const fromEnd = /counted from the (\w+) end/.exec(q.prompt)![1]!;
+      const score = (i: number) => ({ top: xy(i)[1], bottom: -xy(i)[1], left: xy(i)[0], right: -xy(i)[0] } as Record<string, number>)[fromEnd]!;
+      const path = walk(score(ends[0]!) <= score(ends[1]!) ? ends[0]! : ends[1]!);
+      expect(runLens(path).join(), `seed ${s}`).toBe(runs.join());
+      // Keep the runs before the odd one, then continue with the stated rhythm using the line's own two step directions.
+      const keep = runs.slice(0, odd).reduce((a, b) => a + b, 0);
+      // The straight step comes from inside a run of 2 or more, the diagonal step from a run boundary.
+      const starts = runs.map((_, k) => runs.slice(0, k).reduce((a, b) => a + b, 0));
+      const long = runs.findIndex((n) => n >= 2);
+      const [x0, y0] = xy(path[starts[long]!]!), [x1, y1] = xy(path[starts[long]! + 1]!);
+      const major = [x1 - x0, y1 - y0] as const;
+      const [bx0, by0] = xy(path[starts[1]! - 1]!), [bx1, by1] = xy(path[starts[1]!]!);
+      const diag = [bx1 - bx0, by1 - by0] as const;
+      const cells = new Array<number>(p.cells.length).fill(0);
+      path.slice(0, keep).forEach((i) => { cells[i] = 1; });
+      let [cx, cy] = xy(path[keep - 1]!);
+      const lo = Math.floor(prov.ratio), hi = Math.ceil(prov.ratio);
+      let next = lo === hi ? lo : runs[odd - 1] === lo ? hi : lo;
+      let placed = keep;
+      while (placed < path.length) {
+        for (let k = 0; k < next && placed < path.length; k++) {
+          [cx, cy] = k === 0 ? [cx + diag[0], cy + diag[1]] : [cx + major[0], cy + major[1]];
+          if (cx < 0 || cy < 0 || cx >= p.w || cy >= p.h) { placed = path.length; break; }
+          cells[cy * p.w + cx] = 1; placed++;
+        }
+        if (lo !== hi) next = next === lo ? hi : lo;
+      }
+      const r = gradeEdit(q, cells);
+      expect(r.pass, `seed ${s}: ${r.messages.join(' ')}`).toBe(true);
+      tried++;
+    }
+    expect(tried).toBeGreaterThan(50);
+  });
+});

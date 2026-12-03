@@ -45,7 +45,8 @@ export function mountEditor(host: HTMLElement, q: QuestionInstance, ui: Question
   canvas.classList.add('clickable');
   canvas.setAttribute('aria-label', 'Mini editor grid. Arrow keys move the cursor, Space draws, Backspace erases.');
 
-  const status = el('p', { class: 'note', 'aria-live': 'polite' }, 'Edit the grid, then press Check (Enter).');
+  const status = el('p', { class: 'note', 'aria-live': 'polite' },
+    'How to edit: click an empty square to draw a pixel; click a drawn pixel to erase it (or pick the Eraser (E), or right-click). Undo (U) takes back a step, Reset starts over. Then press Check (Enter).');
   const toolBtns: HTMLButtonElement[] = [];
   const tools: { label: string; value: number; swatch?: string }[] = [
     ...p.palette.map((hex, i) => ({ label: `Colour ${i + 1} (${i + 1})`, value: i + 1, swatch: hex })),
