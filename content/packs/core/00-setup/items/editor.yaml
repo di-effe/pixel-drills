@@ -183,19 +183,22 @@
   type: mcq
   skills: [medium.aseprite-setup]
   difficulty: 2
-  hint: "One grid shows single pixels; the other shows something bigger."
-  prompt: "You turn on a grid set to 16x16 on a 64x64 canvas. What does it help you see?"
+  hint: "A 16x16 grid draws a line every 16 pixels. How many squares does that make on a 64x64 canvas, and what fits in one?"
+  prompt: "In the editor's grid settings you set the grid to **16x16**, on a **64x64** canvas. What do the grid lines now show?"
+  variants:
+    - prompt: "Your canvas is 64x64 and you set the editor's grid to 16x16. What do the grid lines mark?"
+  figure: { renderer: editor-grid, params: { w: 64, h: 64, cell: 16, zoom: 4 } }
   options:
-    - { id: a, text: "Where each 16x16 tile or sprite cell begins and ends", correct: true }
+    - { id: a, text: "4 squares across and 4 down: where each 16x16 tile or sprite starts and ends", correct: true }
     - { id: b, text: "The edges of every single pixel" }
     - { id: c, text: "Which colours belong to the palette" }
     - { id: d, text: "How the art looks at 1x" }
   explain:
-    correct: "A grid at your tile size shows the tile borders, so a 64x64 canvas reads as 4x4 tiles. The separate pixel grid shows single pixels."
+    correct: "A grid set to 16x16 draws a line every 16 pixels, so a 64x64 canvas shows as 4x4 cells. Each cell is the area of one 16x16 tile or sprite, which helps when several share one canvas."
     perOption:
-      b: "That is the pixel grid, a separate option."
-      c: "A grid shows positions, not colours."
-      d: "For 1x, use the preview window."
+      b: "A line between every two pixels is the pixel grid, a separate option. This grid draws a line only every 16 pixels."
+      c: "A grid only draws lines to show positions; colours are in the palette panel."
+      d: "Grids help you count while zoomed in. For 1x, use the preview window."
 
 - id: setup-reference-layer
   type: mcq

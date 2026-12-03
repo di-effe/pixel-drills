@@ -13,11 +13,11 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
   - [ ] N1c Let the learner retry a question (useful while debugging too)
   - [ ] N1d 'Click the bump' questions: the explanation and the picture of the right answer are hard to read, especially after a wrong click
   - [ ] N1e 'Repair the line' did not say that you delete part of the line and redraw it
-- [ ] N11 The maintainer's notes on the new M00 Setup module (2026-12-02):
-  - [ ] N11a 'You turn on a grid set to 16x16 on a 64x64 canvas. What does it help you see?' (`setup-grid-tile-size`) is unclear: give the lesson more context, reword the question, or both
-  - [ ] N11b `scale-crisp-pick` with the heart showed two options that looked identical plus a blurred one: the whole and fractional versions must differ visibly at every level (check which level and scale)
-  - [ ] N11c 'Your sprites look soft and blurry in your game engine...' (`setup-engine-filter`): the lesson never teaches texture filters (point/nearest vs linear)
-  - [ ] N11d 'Your engine rotates a sword sprite by 30 degrees...' (`setup-rotate-sprite`): the lesson never covers resampling or rotation
+- [x] N11 The maintainer's notes on the new M00 Setup module (2026-12-02), all done 2026-12-03:
+  - [x] N11a 'You turn on a grid set to 16x16 on a 64x64 canvas. What does it help you see?' (`setup-grid-tile-size`) is unclear: give the lesson more context, reword the question, or both
+  - [x] N11b `scale-crisp-pick` with the heart showed two options that looked identical plus a blurred one: the whole and fractional versions must differ visibly at every level (check which level and scale)
+  - [x] N11c 'Your sprites look soft and blurry in your game engine...' (`setup-engine-filter`): the lesson never teaches texture filters (point/nearest vs linear)
+  - [x] N11d 'Your engine rotates a sword sprite by 30 degrees...' (`setup-rotate-sprite`): the lesson never covers resampling or rotation
 - [ ] L2 Keep the beginner pass going, lesson by lesson. For each lesson: (a) check every picture against the numbers in its caption with an INDEPENDENT calculation (two real bugs were found this way: a '3:1' picture with a 2 in it, an arc that was not symmetric); (b) define every word where it first appears (`python3 tools/term-pass.py`); (c) introduce every interactive widget by name where it first appears and put it next to the text that uses it; (d) say what each number means (the 'ratio' and 'step' lessons were the model). Only M01 lesson 1 and the Curves section got the full treatment; the rest got pictures and glosses
 - [ ] L3 The quiz questions (694) and the exercise briefs (85) were NOT term-scanned or checked against their pictures; do the same pass there
 - [ ] N2 'Mistakes' review page: list recent misses (question id = source:generator:seed, so each can be replayed exactly) with 'try again'
@@ -37,6 +37,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 
 ## Done
 (Newest first; full detail in `git log`. Limits that matter are under "Known limits", traps under "Gotchas".)
+- [x] **N11 M00 notes**: (a) lesson 2 has a 'The two grids' section with pictures (new `editor-grid` renderer: grid lines between pixels, transparency checker) and the grid question is reworded with a figure; (b) `scale-crisp-pick` showed options that looked identical: it now shows the 1x original as a reference, and levels 1-2 use patterned sprites (`scarf`, `quilt`, `grate`) whose stripes repeat every 3 pixels so they can never line up with the 2-pixel rounding rhythm of a .5 scale (1-pixel alternating stripes DO line up and hide the error); (c) lesson 1 teaches the texture filter (linear vs point, Unity Filter Mode, Godot Default Texture Filter); (d) lesson 1 has 'Rotating and resizing in the engine' (resampling; flips, quarter turns and whole scales are exact) with a 30-degree rotation picture (`rotate` param of `scaled-sprite`)
 - [x] **N1a M00 Setup built** (was one placeholder question): 2 lessons (pixels, whole-number scaling, smoothing, game scale, mixels; canvas sizes, editor setup, export), 41 questions, generators `scale-crisp-pick`, `scale-fit`, `mixed-pixels-spot` (`src/generators/medium.ts`, renderers `scaled-sprite` / `mixed-scene` in `src/render/medium.ts`), grader `integer-scale` (a clean k-times export), 5 exercises + boss. The built-in editor is not offered where `integer-scale` checks a scaled export. A new learner's session now starts with M00. Aseprite menu names in lesson 2 are from memory: the maintainer should check them
 - [x] **Line playground introduced**: lesson said 'use the playground above' without saying what it is. Widget now has a title, how-to and labelled rows; Jaggies and Doubles embed their own copy with the flaw planted (`flaw` demo param)
 - [x] **Terms defined at first use**: `tools/term-pass.py` (about 75 key terms, course order) found about 40 uses before a definition; 29 short glosses added in 15 lessons; rule in CONTRIBUTING
@@ -65,6 +66,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - [x] **M0**: M0 Skeleton progress store (export/import), licences, README/CONTRIBUTING/CI/templates
 
 ## Known limits
+- M00 lesson 1 names engine settings (Unity Filter Mode: Point (no filter); Godot 4 Default Texture Filter: Nearest) from memory.
 - M00 lesson 2 names Aseprite menus (View > Tiled Mode, Sprite > Color Mode > Indexed, Layer > New > New Reference Layer from File, File > Export > Export As with Resize) from memory, not checked against the current Aseprite.
 - Theory, hints and the hand-drawn art in the lessons (potion, sword, key, stick-figure walk poses) are written by Claude and unreviewed by the maintainer or an artist.
 - Hints are first-pass; a few come close to giving the answer away (`ratio-diagonal`, `line-tool-even`, `shift-direction`). CONTRIBUTING has the rule: a nudge, never the answer.
@@ -79,6 +81,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 - `.fig-item canvas { align-self: flex-start }` is required: without it a picture stretches to its caption's width (non-integer scaling). `renderFigure` picks the largest whole scale that fits a narrow screen.
 - `hexToRgb` accepts only 6-digit hex. Hill `freq` (`scene-layers`) is cycles across the width, not a fraction. Item ids must be unique across ALL modules; quote YAML titles with a colon.
 - Practice/quiz variety: `session/variety.ts` (`pickVariety`, `pickFresh` round-robin, `makeDistinct`). A random pick WITH replacement repeats a question in about half of 5-question quizzes.
+- Fractional-scale pictures: a pattern with a 2-pixel period at a .5 scale comes out perfectly regular (2.5 x 2 = 5), so the uneven pixels vanish. Use 3-pixel rhythms or organic shapes, and show the 1x original next to them.
 - Shell: never `pkill -f '<pattern>'` with a pattern that appears in the running command itself (it kills the shell, exit 144); filter `pgrep` output instead. A hash-only `Page.navigate` does not reload in the CDP smoke scripts: go via `about:blank`.
 
 ## Open questions for the user

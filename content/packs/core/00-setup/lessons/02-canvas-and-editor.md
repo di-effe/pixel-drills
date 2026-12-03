@@ -45,7 +45,7 @@ Any pixel art editor works with this course. **Aseprite** is the reference here;
 
 1. **A new sprite at the real size.** Make the canvas the size of the art, such as 16x16, never a big canvas you shrink later. Zoom in with the mouse wheel to draw.
 2. **The pencil, with Pixel-perfect on.** The pencil draws hard single pixels with no blending. With **Pixel-perfect** ticked (a checkbox in the bar above the canvas while the pencil is active), the editor removes the extra corner pixels a freehand stroke leaves behind, so curves stay one pixel thick.
-3. **A grid.** Turn on the pixel grid to see every pixel's edges at high zoom, and a grid at your tile size (16x16) to see the tile borders. Both are in the View menu.
+3. **Two grids.** The **pixel grid** and a **tile grid**, both in the View menu. They do different jobs, explained just below this list.
 4. **A preview at game scale.** Open the **Preview** window from the View menu and keep it at 1x or 2x while you draw zoomed in. Glance at it often.
 5. **A palette.** Load or build a small palette before you start, and pick colours only from it. Aseprite can also lock a sprite to its palette (the **Indexed** colour mode, under Sprite > Color Mode), which makes it impossible to add a stray colour by accident.
 6. **Tiled mode, for tiles.** **Tiled mode** (View > Tiled Mode) shows copies of the canvas around it, so you see the seams (places where the copies join badly) while you draw.
@@ -62,6 +62,26 @@ params: { art: ["x.......", "xxx.....", "..xx....", "...xx...", "....x...", "...
 caption: The same stroke drawn freehand without it. The corner pixels make it look thicker in places.
 scale: 12
 ```
+
+### The two grids {#grids}
+A grid is a set of thin lines the editor draws **over** the canvas to help you count. The lines are not part of your art and are never exported. Editors offer two kinds:
+
+- The **pixel grid** draws a line between every two pixels. At high zoom it shows exactly where each pixel starts and ends, so you can count them: "this run is 3 pixels long".
+- The **grid** (in Aseprite simply "Grid"; call it the tile grid) draws a line only every N pixels, where you choose N in the grid settings. Set it to your tile size, say 16x16, and on a 64x64 canvas it draws 4 squares across and 4 down: 16 cells of 16x16. Each cell is the area of one tile or one sprite, so you can see where each one begins and ends.
+
+```figure
+renderer: editor-grid
+params: { w: 8, h: 8, cell: 1, zoom: 8, sprites: [{ sprite: coin, hue: 45, x: 0, y: 0 }] }
+caption: The pixel grid on an 8x8 coin. A line between every two pixels, so you can count them.
+scale: 3
+---
+renderer: editor-grid
+params: { w: 64, h: 64, cell: 16, zoom: 4, sprites: [{ sprite: coin, hue: 45, x: 4, y: 4 }, { sprite: heart, hue: 350, x: 20, y: 4 }, { sprite: potion, hue: 200, x: 36, y: 20 }, { sprite: key, hue: 40, x: 4, y: 36 }] }
+caption: A grid set to 16x16 on a 64x64 canvas. 4 cells across and 4 down; each 8x8 item sits inside one cell. The grey checker means transparent.
+scale: 1
+```
+
+Use the tile grid whenever several things share one canvas: a sheet of items, a set of tiles, the frames of an animation. It keeps each one inside its own cell, so the game can cut them apart later.
 
 ## Exporting {#export}
 Export your work as **PNG**. PNG stores every pixel exactly. JPG is made for photos: it blurs edges and shifts colours to save space, which ruins pixel art, so never use it.
