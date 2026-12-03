@@ -7,12 +7,12 @@ Purpose: let any session start cold after `/clear` and lose nothing. Keep this f
 Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed from `main` after tests + content:check). All 18 modules have lessons (with 264 pictures), 694 authored questions (each with a hint), generators, exercises and boss quizzes; the app has Home / Lessons / Practice / Exercises / Session / Settings, an in-browser drawing editor, text size, backup/restore, and a work-in-progress notice. Now: the maintainer tests it as a BEGINNER and reports what is unclear; fix those and polish (CLAUDE.md §11).
 
 ## Next up (ordered; take the first unchecked item)
-- [ ] N1 The maintainer's first test notes (2026-12-02), one at a time:
+- [x] N1 The maintainer's first test notes (2026-12-02), all done 2026-12-03:
   - [x] N1a Practice 'Setup & the medium' asked only one question: M00 was a placeholder. Built in full (see Done)
   - [x] N1b More zoom levels: 'Which line is the cleanest...' shows 4 images too small to work with
   - [x] N1c Let the learner retry a question (useful while debugging too)
   - [x] N1d 'Click the bump' questions: the explanation and the picture of the right answer are hard to read, especially after a wrong click
-  - [ ] N1e 'Repair the line' did not say that you delete part of the line and redraw it
+  - [x] N1e 'Repair the line' did not say that you delete part of the line and redraw it
 - [x] N11 The maintainer's notes on the new M00 Setup module (2026-12-02), all done 2026-12-03:
   - [x] N11a 'You turn on a grid set to 16x16 on a 64x64 canvas. What does it help you see?' (`setup-grid-tile-size`) is unclear: give the lesson more context, reword the question, or both
   - [x] N11b `scale-crisp-pick` with the heart showed two options that looked identical plus a blurred one: the whole and fractional versions must differ visibly at every level (check which level and scale)
@@ -38,6 +38,7 @@ Live at https://di-effe.github.io/pixel-drills/ (GitHub Pages, auto-deployed fro
 
 ## Done
 (Newest first; full detail in `git log`. Limits that matter are under "Known limits", traps under "Gotchas".)
+- [x] **N1e Repair the line**: the `fix-line` prompt is a recipe with the real numbers: the runs counted from a named end (the end that leaves the odd run in the second half, so the redraw is short), the odd run in bold, then (1) erase from the odd run to the far end, (2) redraw with the stated rhythm. A double says to erase the one corner pixel. The mini editor's instruction line explains click to draw, click again to erase, Eraser, right-click, Undo, Reset. A test follows the recipe on 50+ seeds and the drill's own checks pass
 - [x] **N1d Click-the-bump feedback**: after the answer, small targets (<= 12 px) get a thick ring (dark halo, white edge, green: readable on any colour) and outlined pixels; large areas keep the green tint. `ClickPixelPayload.solution` shows the same picture fixed beside it with the changed spots ringed; `curve-click-bump` and `circle-click-bump` supply it. Their explanations now use the real numbers: the curve's stretch lengths end to end with the breaking pair in bold and the fixed sequence (`bumpStory`), the circle's side (top-right...) and its mirror partner. Builders return the clean shape (`BuiltCurve.clean`, `BuiltCircle.clean`)
 - [x] **N1c Try again**: after an answer, 'Try again (R)' rebuilds the same question (same seed) in `ui/question-runner.ts`; the runner still returns the FIRST answer, so scores, mastery and the schedule are unchanged (a note says so in scored contexts). Off in boss quizzes (`retry: false`). Checked in the browser on every interaction style (buttons, picks, click-pixel, order, slider, dir-ring, fix-pixels, draw-to-spec, anim-scrub)
 - [x] **N1b Zoom levels**: questions have 1x / Large / Larger (x1.75) / Largest (x2.5) buttons; Z steps forward, Shift+Z back (`ui/zoom-state.ts`, `fitPx` in `ui/figure.ts`, optional `QuestionUi.zoomFactor`). Pictures never exceed the window minus room for the 1x preview; option grids wrap instead of shrinking (`.pick-grid` is flex-wrap). The 'default zoom' setting still picks 1x or Large. Pictures are sized when drawn, not on window resize
