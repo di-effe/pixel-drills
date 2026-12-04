@@ -46,7 +46,7 @@ In a **hue-shifted** ramp the hue changes along the ramp. The common convention:
 
 Why it works: a flat ramp, with one hue only, looks like the same colour with the lights dimmed. A shifted ramp looks like light and shade on a surface, with warm light and cool shadow, and it keeps shadows from turning grey and dead.
 
-Keep the shift **gentle**, about 15-30 degrees at each end. Too much and the ends look like different materials. And it is a convention, not a law: a cold scene with a warm lamp may flip it. Break it on purpose, not by accident.
+Keep the shift **gentle**, about 15-35 degrees at each end. Too much and the ends look like different materials. And it is a convention, not a law: a cold scene with a warm lamp may flip it. Break it on purpose, not by accident.
 
 ```figure
 renderer: colour-chips
@@ -69,6 +69,26 @@ params: { form: sphere, lamp: top-left, hue: 5 }
 caption: On a sphere, shifted: warm light and cool shadow.
 scale: 6
 ```
+
+## Building a hue-shifted ramp in Aseprite, with numbers {#aseprite-ramp}
+You do not have to guess the shift. In Aseprite, click the foreground colour (the big square in the colour bar). In the colour selector that opens, switch the sliders to **HSV**. You then see three numbers: **H** (hue, 0 to 360 degrees round the colour wheel), **S** (saturation, 0 to 100) and **V** (the HSV "V", 0 to 100; it is not the lightness measure from the Value module, but it is fine for picking). You can also type a hex code into the box.
+
+Here is the red ramp from the picture above, as numbers you can type in. Hue is in degrees; red is at 0, orange-yellow is higher, purple-red is lower (345 is 15 degrees *before* red, going toward purple).
+
+- Step 1, darkest shadow: H 345, S 75, V 30
+- Step 2, shadow: H 355, S 85, V 50
+- Step 3, mid (the base colour): H 5, S 85, V 75
+- Step 4, light: H 20, S 70, V 92
+- Step 5, highlight: H 40, S 40, V 100
+
+Read the list as a recipe:
+- **Hue moves in the same direction at every step**: 345, 355, 5, 20, 40. It never turns back. The steps are 10, 10, 15 and 20 degrees, so the whole ramp spans 55 degrees, with the mid colour a little below the middle.
+- **Value rises by a steady amount** (30, 50, 75, 92, 100), so the steps stay even in grey.
+- **Saturation is highest in the middle** (85) and drops at both ends: the darkest step is less saturated (75), and the highlight much less (40), because a bright highlight is close to white.
+
+To make your own: pick the base colour first. Subtract 10 to 20 degrees of hue for the first shadow step and 20 to 35 for the darkest, and add 15 to 35 degrees for the light and highlight steps. Then set the values. Finally, check it in grey (the grayscale test, in the Value module): if two steps look the same grey, move their V further apart.
+
+Aseprite also has an **Edit > Adjustments > Hue/Saturation** command, handy to shift a whole drawing's hue at once. For a ramp, typing the numbers is more exact.
 
 ## Saturation and muddy colours {#saturation}
 Saturation usually rises a little from the lightest step toward the mid, and falls again in the darkest steps. The very lightest highlight is often less saturated (closer to white), and the very darkest shadow is often less saturated too.
