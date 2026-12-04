@@ -59,3 +59,7 @@ export function bundledExercises(): BundledExercise[] {
 
 /** Palette by repo path, e.g. `content/palettes/drills-ramp-warm.yaml`. */
 export const bundledPalette = (ref: string): Palette | undefined => paletteFiles[`/${ref.replace(/^\//, '')}`];
+
+/** Every palette with its repo path, sorted by name (the palette library widget lists these). */
+export const bundledPalettes = (): { ref: string; palette: Palette }[] =>
+  Object.entries(paletteFiles).map(([path, palette]) => ({ ref: path.replace(/^\//, ''), palette })).sort((a, b) => a.palette.name.localeCompare(b.palette.name, undefined, { numeric: true }));

@@ -8,6 +8,8 @@ import { hsvToRgb } from '../render/colour';
 import { FORMS, type FormId } from '../render/forms';
 import { buildRamp } from '../render/ramp';
 import { LIGHT_DIRS, LIGHT_NAMES, SIZE, shade } from '../render/shading';
+import { bundledPalettes } from '../core/content-bundle';
+import { gplFileName, toGpl } from '../core/palette-file';
 import { el } from './dom';
 import { zoom } from './zoom-state';
 
@@ -117,3 +119,33 @@ const linePlayground: Demo = (host, params) => {
   return zoom.subscribe(draw);
 };
 demos.register('line-playground', linePlayground);
+
+/**
+ * `palette-library`: the ready-made palettes, each as a row of swatches with a download button (.gpl, which Aseprite
+ * loads) and a copy-hex button. params: style (optional, e.g. "vivid": only palettes whose name has this word).
+ */
+const paletteLibrary: Demo = (host, params) => {
+  const style = typeof params.style === 'string' ? params.style.toLowerCase() : '';
+  const STYLE_ORDER = ['vivid', 'soft', 'muted', 'night'];
+  const key = (name: string): [number, number] => { const m = /^Drills (\w+) (\d+)$/.exec(name); return m ? [STYLE_ORDER.indexOf(m[1]!.toLowerCase()), Number(m[2])] : [-1, 0]; };
+  const list = bundledPalettes().filter((e) => key(e.palette.name)[0]! >= 0 && (!style || e.palette.name.toLowerCase().includes(style)))
+    .sort((x, y) => key(x.palette.name)[0]! - key(y.palette.name)[0]! || key(x.palette.name)[1]! - key(y.palette.name)[1]!);
+  const status = el('p', { class: 'note', role: 'status' }, '');
+  const rows = list.map(({ palette }) => {
+    const swatches = el('div', { class: 'pal-swatches', role: 'img', 'aria-label': `${palette.name}: ${palette.colours.length} colours` },
+      ...palette.colours.map((c) => el('span', { class: 'pal-swatch', style: `background:${c}`, title: c })));
+    const download = el('button', { type: 'button', class: 'small', onclick: () => {
+      const url = URL.createObjectURL(new Blob([toGpl(palette)], { type: 'text/plain' }));
+      const a = el('a', { href: url, download: gplFileName(palette.name) });
+      document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      status.textContent = `Downloaded ${gplFileName(palette.name)}.`;
+    } }, 'Download .gpl');
+    const copy = el('button', { type: 'button', class: 'small', onclick: () => {
+      navigator.clipboard?.writeText(palette.colours.join('\n')).then(() => { status.textContent = `Copied the ${palette.colours.length} colours of ${palette.name}.`; }, () => { status.textContent = 'Copy is not available here.'; });
+    } }, 'Copy hex codes');
+    return el('div', { class: 'pal-row' }, el('div', { class: 'pal-head' }, el('strong', {}, palette.name), el('span', { class: 'note' }, `${palette.colours.length} colours`), download, copy), swatches);
+  });
+  host.append(el('div', { class: 'pal-lib' }, ...rows, status));
+  return () => {};
+};
+demos.register('palette-library', paletteLibrary);
