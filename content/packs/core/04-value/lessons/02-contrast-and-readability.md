@@ -60,8 +60,18 @@ scale: 8
 
 ## The grayscale test {#grayscale}
 The **grayscale test** is the quickest check of value: turn the picture grey and look at it. In Aseprite there are two easy ways (it has no one-click "grayscale view"):
-- **Without changing your art:** add a new layer on top, fill it with any mid grey, and set its blend mode to **Color** (double-click the layer to open its Properties). The layer now removes all colour and keeps only the light and dark underneath. Hide or delete the layer when you are done.
+- **Without changing your art:** add a new layer on top, fill it with any mid grey, and set its blend mode to **Color**: with the layer selected, choose Layer > Properties (or press F2) and set Mode to Color. The layer now removes all colour and keeps only the light and dark underneath. Hide or delete the layer when you are done.
 - **On a copy:** choose Sprite > Color Mode > Grayscale. This converts the whole sprite, so use it on a duplicate (File > Save As first), or undo with Ctrl+Z.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/layer-properties-color.png", alt: "Aseprite's Layer Properties window with Mode set to Color" }
+caption: Aseprite, Layer > Properties (F2). Mode is set to Color on a grey layer.
+---
+renderer: screenshot
+params: { file: "aseprite/sprite-color-mode.png", alt: "Aseprite's Sprite menu with the Color Mode submenu open: RGB Color, Grayscale, Indexed, More Options" }
+caption: Aseprite, Sprite > Color Mode. Grayscale converts the whole sprite, so use a copy.
+```
 
 Other editors have a similar trick: a "desaturate" command (it removes all colour) or a grey layer in a "color" blend mode. Then ask:
 - Can I still read every shape?

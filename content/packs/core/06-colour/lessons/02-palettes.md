@@ -75,7 +75,13 @@ If you want a starting point, Pixel Drills has palettes of its own, in four styl
 
 The sizes are **8, 16, 32 and 64 colours**. The first few colours of each palette are neutrals (greys), then come the hue ramps, each from dark to light. Smaller is not worse: a good 16-colour palette makes sprites match more easily than a 64-colour one, and you can always add more later.
 
-To use one in Aseprite, press **Download .gpl** on the palette below, then open the palette options menu in the colour bar and choose **Load Palette**, and pick the file. Other editors that read GIMP palettes (.gpl) can load it the same way. Or press **Copy hex codes** and paste the codes where your editor wants them. Both buttons work offline.
+To use one in Aseprite, press **Download .gpl** on the palette below, then click the palette options button (the three-line icon above the palette) and choose **Load Palette**, and pick the file. Other editors that read GIMP palettes (.gpl) can load it the same way. Or press **Copy hex codes** and paste the codes where your editor wants them. Both buttons work offline.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/palette-options-menu.png", alt: "Aseprite's palette options menu with Edit Palette, Load Palette, Save Palette and New Palette from Sprite" }
+caption: Aseprite's palette options menu (the three-line button above the palette). Load Palette reads a .gpl file.
+```
 
 ```demo
 widget: palette-library

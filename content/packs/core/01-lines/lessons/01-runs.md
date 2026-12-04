@@ -175,7 +175,15 @@ caption: The red pixel is a double. It sits in the inside of an L-corner and mak
 scale: 10
 ```
 
-A **pixel-perfect** line, a 1-px line with no doubles, has none. Most editors can do this for you while you draw: in Aseprite (a popular pixel art editor) the pencil has a "Pixel-perfect" option. Turn it on for line work. Fills and thick strokes are different; there, L-corners are normal.
+A **pixel-perfect** line, a 1-px line with no doubles, has none. Most editors can do this for you while you draw: in Aseprite (a popular pixel art editor) the pencil has a "Pixel-perfect" option in the bar above the canvas.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/pencil-pixel-perfect.png", alt: "Aseprite's tool options bar with the Pixel-perfect box ticked" }
+caption: Aseprite's tool options bar with Pixel-perfect ticked.
+```
+
+Turn it on for line work. Fills and thick strokes are different; there, L-corners are normal.
 
 In the line playground below, a double is already planted: it is the red pixel. Press **Clean line** to remove it and compare the two.
 
