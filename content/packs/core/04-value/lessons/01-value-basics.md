@@ -48,10 +48,39 @@ caption: The same picture in grey. Yellow and green are light; red is in the mid
 scale: 5
 ```
 
-So when you compare two colours, do not ask which is "brighter" or "stronger". Ask which would be the **lighter grey**.
+Do not take that on trust. Here is the same row of strong colours as a **grey toggle** (a button that swaps each colour for the grey of the same value, and back). Press it and watch yellow jump to almost white while blue sinks to almost black.
+
+```demo
+widget: grey-toggle
+params: { colours: ["#ffff00", "#00ffff", "#00ff00", "#ff8000", "#ff0000", "#0000ff"], names: ["Yellow", "Cyan", "Green", "Orange", "Red", "Blue"] }
+```
+
+And side by side, each colour with its grey directly under it. Look at how far each colour is from the grey under it: the grey under yellow is close to white, and the grey under blue is close to black.
+
+```figure
+renderer: colour-chips
+params: { colours: ["#ffff00", "#00ffff", "#00ff00", "#ff8000", "#ff0000", "#0000ff"], chipW: 12, chipH: 14, gap: 2, bg: "#2a2f45", greyBelow: true }
+caption: Top row: strong colours. Bottom row: the grey of each one, same value. Yellow, cyan and green land high; red lands in the middle; blue lands low.
+scale: 5
+```
+
+So when you compare two colours, do not ask which is "brighter" or "stronger" (both look strong). Ask which would be the **lighter grey**.
+
+Nobody can do that cold on day one, and you are not expected to. Start with four anchors you can remember, and fill in the rest by comparing:
+
+| Anchor | Value | How to remember it |
+|---|---|---|
+| **Yellow** | Very light | It is the colour of the sun and of light bulbs. Nearly white. |
+| **Green, cyan** | Light | Leaves in sunlight, a bright sea. |
+| **Red, orange** | Middle | Red is about the grey of mid-grey; orange is a step lighter. |
+| **Blue, purple** | Dark | Night sky, deep water. |
+
+Then use the helpers: the toggle above, a grey patch next to the colour, and the **Show in grey (G)** button in the drills. Every time you check, your guess gets better.
 
 ## Measuring value: OKLab lightness {#oklab}
-To measure value with a number, the course uses **OKLab lightness**, written **L**. OKLab is a way of describing colour that was built to match how people see: equal steps in L look like equal steps in lightness to the eye. L runs from 0% (black) to 100% (white).
+To measure value with a number, the course uses **OKLab lightness**, written **L**. Where does that name come from? OKLab is not a program and not a place: it is a **colour model**, a mathematical recipe that turns a colour into three numbers. It was published in 2020 by an engineer, Björn Ottosson, as an improvement on older recipes. The "Lab" in the name is old shorthand for the three numbers: **L** for lightness, and two others (called a and b) for where the colour sits between green and red and between blue and yellow. We only use L.
+
+The "OK" is there because earlier recipes were not accurate enough: they said two colours were equally light when your eye disagreed. OKLab was tuned against data about how people see, so **equal steps in L look like equal steps in lightness**. That is exactly what you want for value. L runs from 0% (black) to 100% (white).
 
 A few readings, so the numbers mean something:
 
@@ -91,10 +120,10 @@ scale: 4
 Many colour pickers describe a colour with hue, saturation and **V** (HSV). That V is only the strength of the strongest colour channel, not how light the colour looks. Yellow (#ffff00) and blue (#0000ff) both have V = 100%, yet yellow's L is 97% and blue's is 45%. Use V to *pick* colours if you like, but judge *value* by the grey.
 
 ### How to check value in practice {#check}
-- **Squint**, or look at the picture from far away. Detail blurs and you see lights and darks.
+- **Squint**, or look at the picture from far away. Yes, really: painters have done it for centuries. Narrowing your eyes lets in less light and blurs fine detail, so the small bits melt together and only the big lights and darks are left. If a shape disappears when you squint, it was held up by hue or detail alone. You get the same effect by stepping back from the screen, or by taking your glasses off if you wear them.
 - **Convert to grey** and look. The next lesson shows exactly how in Aseprite.
 - **Compare against known greys.** If you are unsure whether a colour is lighter than middle grey, put a #808080 patch next to it.
-- **In the Pixel Drills value drills**, press **G** (or the Show in grey button) to see every picture in grey. Looking before you answer counts as a hint, so try with your eye first; after you answer it is free, and shows you why. The slider drill also shows a strip of reference greys with their lightness values.
+- **In the Pixel Drills value drills**, the question "Which grayscale version is this colour picture?" shows a colour picture and asks you to pick its grey from several options; that is the exact skill of predicting grey from colour. Press **G** (or the Show in grey button) to see every picture in grey. Looking before you answer counts as a hint, so try with your eye first; after you answer it is free, and shows you why. The slider drill also shows a strip of reference greys with their lightness values.
 
 ## Value scales {#scale}
 A **value scale** is a row of steps from dark to light. A 3-step scale (dark, mid, light) is enough for a tiny sprite. 5 steps is a good working range. 7 steps is plenty for most forms. More steps than that rarely help in pixel art, because neighbouring steps start to look the same.

@@ -7,9 +7,9 @@ Under one light, every rounded form passes through the same sequence of tones. L
 ## The tones, lit side to dark side {#tones}
 1. **Highlight.** The spot that faces the lamp most directly. Small, and the lightest colour in the ramp.
 2. **Light.** The broad lit area around the highlight.
-3. **Halftone.** The middle tone, where the surface starts to turn away from the lamp.
-4. **Terminator.** Not a colour but a line: the place where the lit side gives way to the shadow side.
-5. **Core shadow.** The darkest part of the form itself, just past the terminator.
+3. **Halftone.** The form's own, true colour: the **base colour** you would name if asked "what colour is this ball?". It is the middle of the ramp, on the part of the surface that turns away from the lamp but is not yet in shadow.
+4. **Terminator.** Not a tone and not an area: an imaginary line, the exact place where the lit side ends and the shadow side begins. In a finished drawing there is no line drawn there (you would see only the edge where the halftone meets the next tone), so the picture below marks it with red dots.
+5. **Core shadow.** The darkest band on the form itself, just past the terminator. This one *is* an area: a strip of dark pixels.
 6. **Reflected light.** A faint lift near the shadow-side edge, caused by light bouncing back from the floor or nearby surfaces.
 7. **Cast shadow.** The shadow the form throws on the floor, away from the lamp.
 
@@ -33,17 +33,32 @@ params: { shape: sphere, dir: 1, hue: 140 }
 ```
 
 ## The terminator {#terminator}
-The terminator is where a surface turns from facing the lamp to facing away. On a sphere it is a curve across the middle of the form, at a right angle to the light direction. A hard-edged pixel style shows it as the boundary between the halftone and the core shadow. Every form has one, and it is the line your eye uses to decide whether the shape is round.
+Three words are easy to mix up, so here they are once, side by side:
+
+| Word | What it is | Where it is |
+|---|---|---|
+| **Terminator** | An imaginary **line**, with no width | The curve where the surface turns edge-on to the lamp |
+| **Shadow side** | A whole **area** | Everything past the terminator, away from the lamp |
+| **Core shadow** | A **band** of the darkest tone | The first strip of the shadow side, just past the terminator |
+
+So the terminator is the border, the shadow side is the country behind it, and the core shadow is the darkest strip right at the border. On a sphere the terminator is a curve across the middle of the form, bowing away from the lamp; a hard-edged pixel style shows it as the boundary between the halftone and the core shadow. Every form has one, and it is the curve your eye uses to decide whether the shape is round.
+
+```figure
+renderer: lit-form
+params: { form: sphere, lamp: top-left, hue: 200, elevation: 12 }
+caption: A sphere as you would draw it, with a low lamp. There is no line at the terminator, only a change of tone.
+scale: 8
+---
+renderer: lit-form
+params: { form: sphere, lamp: top-left, hue: 200, elevation: 12, mark: terminator }
+caption: The same sphere with the terminator marked in red dots. On the lamp side of the dots: the lit side. On the other side: the shadow side. A higher lamp would push the dots toward the far edge.
+scale: 8
+```
 
 ```figure
 renderer: lit-form
 params: { form: cube, lamp: top-left, hue: 200 }
-caption: On a cube the terminator is an edge: the line where the bright faces meet the dark face.
-scale: 7
----
-renderer: lit-form
-params: { form: sphere, lamp: top-left, hue: 200 }
-caption: On a sphere it is a curve across the middle, at a right angle to the light.
+caption: On a cube the terminator is not a curve but an edge: the line where the bright faces meet the dark face.
 scale: 7
 ```
 

@@ -39,10 +39,17 @@ caption: A ramp of five: dark steps on the left of the mid colour, light steps o
 scale: 5
 ```
 
-Keep the value steps even, as in a value scale, and check the ramp in grey: if two neighbours look the same grey, one of them is wasted.
+Keep the value steps even, as in a value scale, and check the ramp in grey: if two neighbours look the same grey, one of them is wasted. Here is the ramp above with its grey directly under it. Five clearly different greys: nothing is wasted.
+
+```figure
+renderer: colour-chips
+params: { colours: ["#4c1321", "#80131c", "#bf2a1d", "#eb7d46", "#ffdd99"], chipW: 18, chipH: 16, gap: 2, bg: "#2a2f45", greyBelow: true }
+caption: The ramp (top) and the same ramp in grey (bottom). Each step is a different grey, so every colour earns its place.
+scale: 5
+```
 
 ## Hue shifting {#hue-shift}
-In a **hue-shifted** ramp the hue changes along the ramp. The common convention: shadows lean toward **blue and purple**, highlights lean toward **yellow**, moving along the shorter way round the colour wheel. A red ramp, for example, goes from purple-red in the shadows, through red, to orange-yellow in the highlights.
+In a **hue-shifted** ramp the hue changes along the ramp. This is the usual way pixel artists build ramps, a widespread convention but not a formal standard: nobody enforces it, and plenty of good work breaks it. The convention: shadows lean toward **blue and purple**, highlights lean toward **yellow**, moving along the shorter way round the colour wheel. A red ramp, for example, goes from purple-red in the shadows, through red, to orange-yellow in the highlights.
 
 Why it works: a flat ramp, with one hue only, looks like the same colour with the lights dimmed. A shifted ramp looks like light and shade on a surface, with warm light and cool shadow, and it keeps shadows from turning grey and dead.
 
@@ -58,7 +65,11 @@ renderer: colour-chips
 params: { colours: ["#4c1321", "#80131c", "#bf2a1d", "#eb7d46", "#ffdd99"], chipW: 18, chipH: 22, gap: 2, bg: "#2a2f45" }
 caption: A hue-shifted ramp: shadows lean toward purple, highlights toward yellow.
 scale: 5
----
+```
+
+Now the same two ramps on a sphere. On the left the colour is flat and looks like a dimmed lamp; on the right the shifted ramp looks lit.
+
+```figure
 renderer: lit-form
 params: { form: sphere, lamp: top-left, hue: 5, shift: 0 }
 caption: On a sphere, flat: the same colour with the lights dimmed.

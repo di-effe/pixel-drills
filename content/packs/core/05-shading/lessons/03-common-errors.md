@@ -40,6 +40,20 @@ caption: Banding: equal stripes that copy the outline, like the rings of an onio
 scale: 7
 ```
 
+Banding is hard to see at 1×, so here is the lower-right part of each sphere, zoomed in. Follow one colour with your eye: in the banded sphere every colour is a stripe of the same width that runs parallel to the outline, so the stripes are nested like the layers of an onion. In the good sphere the tones have different sizes and their borders cross the form instead of copying the edge.
+
+```figure
+renderer: lit-form
+params: { form: sphere, lamp: top-left, hue: 210, crop: [12, 10, 16, 16] }
+caption: Good, zoomed in: tones of different sizes, with a border that cuts across the form.
+scale: 14
+---
+renderer: lit-form
+params: { form: sphere, lamp: top-left, hue: 210, error: banding, crop: [12, 10, 16, 16] }
+caption: Banding, zoomed in: every stripe is about the same width and follows the outline.
+scale: 14
+```
+
 ## Mixed light directions {#mixed}
 When one form has its highlight on the left and another has it on the right, or a single form has a highlight on one side and a cast shadow on the same side, the image has two lamps that don't exist. Unless you deliberately use more than one light, check every form against the same direction.
 
