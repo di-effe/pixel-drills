@@ -45,11 +45,29 @@ Any pixel art editor works with this course. **Aseprite** is the reference here;
 
 1. **A new sprite at the real size.** Make the canvas the size of the art, such as 16x16, never a big canvas you shrink later. Zoom in with the mouse wheel to draw.
 2. **The pencil, with Pixel-perfect on.** The pencil draws hard single pixels with no blending. With **Pixel-perfect** ticked (a checkbox in the bar above the canvas while the pencil is active), the editor removes the extra corner pixels a freehand stroke leaves behind, so curves stay one pixel thick.
-3. **Two grids.** The **pixel grid** and a **tile grid**, both in the View menu. They do different jobs, explained just below this list.
-4. **A preview at game scale.** Open the **Preview** window from the View menu and keep it at 1x or 2x while you draw zoomed in. Glance at it often.
+3. **Two grids.** The **pixel grid** and a **tile grid**. Turn them on in View > Show (Pixel Grid and Grid), and set the tile grid's cell size in View > Grid > Grid Settings. They do different jobs, explained just below this list.
+4. **A preview at game scale.** Open the **Preview** window (press F7, or View > Preview > Preview) and keep it at 1x or 2x while you draw zoomed in. Glance at it often.
 5. **A palette.** Load or build a small palette before you start, and pick colours only from it. Aseprite can also lock a sprite to its palette (the **Indexed** colour mode, under Sprite > Color Mode), which makes it impossible to add a stray colour by accident. In Indexed mode each pixel stores a *number* (an index) that points at a slot in the palette, not a colour of its own. Two things follow. First, the picture can only ever contain palette colours. Second, if you edit a palette slot, every pixel using that slot changes at once, so you can recolour a whole sprite, or test a new shadow colour, in one click. The normal mode, **RGB**, stores each pixel's own colour instead, so editing the palette changes nothing already drawn.
 6. **Tiled mode, for tiles.** **Tiled mode** (View > Tiled Mode) shows copies of the canvas around it, so you see the seams (places where the copies join badly) while you draw.
 7. **A reference, if you use one.** A **reference layer** (Layer > New > New Reference Layer from File) holds an image you look at but do not draw on, and it is never exported.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/view-preview-menu.png", alt: "Aseprite's View menu with the Preview submenu open: Preview (F7), Hide Other Layers, Brush Preview" }
+caption: View > Preview > Preview (F7) opens the small window that shows your art at its real size.
+---
+renderer: screenshot
+params: { file: "aseprite/color-mode-dialog.png", alt: "Aseprite's Color Mode dialog offering Indexed or Grayscale, with a dithering list, Merge layers and Advanced Options" }
+caption: Sprite > Color Mode > More Options. Choose Indexed to lock the sprite to its palette.
+---
+renderer: screenshot
+params: { file: "aseprite/view-tiled-mode.png", alt: "Aseprite's View menu with the Tiled Mode submenu: None, Tiled in Both Axes, X Axis, Y Axis" }
+caption: View > Tiled Mode. For a tile that repeats in every direction, choose Tiled in Both Axes.
+---
+renderer: screenshot
+params: { file: "aseprite/layer-new-menu.png", alt: "Aseprite's Layer menu with the New submenu, including New Reference Layer from File" }
+caption: Layer > New > New Reference Layer from File.
+```
 
 ```figure
 renderer: pixel-art
@@ -81,10 +99,30 @@ caption: A grid set to 16x16 on a 64x64 canvas. 4 cells across and 4 down; each 
 scale: 1
 ```
 
+```figure
+renderer: screenshot
+params: { file: "aseprite/view-grid-menu.png", alt: "Aseprite's View menu with the Grid submenu: Grid Settings, Selection as Grid, Snap to Grid" }
+caption: View > Grid > Grid Settings opens the tile grid's settings.
+---
+renderer: screenshot
+params: { file: "aseprite/grid-settings-dialog.png", alt: "Aseprite's Grid Settings window with X 0, Y 0, Width 16, Height 16" }
+caption: The tile grid's size. Width and Height are the cell size: 16 and 16 draws a line every 16 pixels.
+```
+
 Use the tile grid whenever several things share one canvas: a sheet of items, a set of tiles, the frames of an animation. It keeps each one inside its own cell, so the game can cut them apart later.
 
 ## Exporting {#export}
 Export your work as **PNG**. PNG stores every pixel exactly. JPG is made for photos: it blurs edges and shifts colours to save space, which ruins pixel art, so never use it.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/file-export-menu.png", alt: "Aseprite's File menu with the Export submenu: Export As, Export Sprite Sheet, Export Tileset, Repeat Last Export" }
+caption: File > Export > Export As (Ctrl+Alt+Shift+S).
+---
+renderer: screenshot
+params: { file: "aseprite/export-file-dialog.png", alt: "Aseprite's Export File window with Output File, Resize 100%, Area Canvas, Layers, Frames" }
+caption: The Export File window. Resize 100% is the 1x export; 400% would be a 4x one.
+```
 
 Export at two sizes, for two jobs:
 - **1x** (Resize 100% in Aseprite's Export dialog), the art at its real size. This is the file a game engine loads, and the file you drop into a Pixel Drills exercise: the checks count real pixels, so the exercise expects the canvas size it asked for.

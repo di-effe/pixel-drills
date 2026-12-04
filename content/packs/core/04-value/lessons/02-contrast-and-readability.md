@@ -69,6 +69,10 @@ params: { file: "aseprite/layer-properties-color.png", alt: "Aseprite's Layer Pr
 caption: Aseprite, Layer > Properties (F2). Mode is set to Color on a grey layer.
 ---
 renderer: screenshot
+params: { file: "aseprite/layer-blend-modes.png", alt: "The list of blend modes in Aseprite, with Color selected, near the bottom after Hue and Saturation" }
+caption: The Mode list. Color is near the bottom, after Hue and Saturation and before Luminosity.
+---
+renderer: screenshot
 params: { file: "aseprite/sprite-color-mode.png", alt: "Aseprite's Sprite menu with the Color Mode submenu open: RGB Color, Grayscale, Indexed, More Options" }
 caption: Aseprite, Sprite > Color Mode. Grayscale converts the whole sprite, so use a copy.
 ```

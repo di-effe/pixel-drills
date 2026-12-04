@@ -71,15 +71,25 @@ scale: 6
 ```
 
 ## Building a hue-shifted ramp in Aseprite, with numbers {#aseprite-ramp}
-You do not have to guess the shift. In Aseprite, click the foreground colour (the big square in the colour bar). In the colour selector that opens, switch the sliders to **HSV**. You then see three numbers: **H** (hue, 0 to 360 degrees round the colour wheel), **S** (saturation, 0 to 100) and **V** (the HSV "V", 0 to 100; it is not the lightness measure from the Value module, but it is fine for picking). You can also type a hex code into the box.
+You do not have to guess the shift. Every colour has three numbers: **H** (hue, 0 to 360 degrees round the colour wheel), **S** (saturation, 0 to 100) and **V** (the HSV "V", 0 to 100; it is not the lightness measure from the Value module, but it is fine for picking). In Aseprite the colour bar at the left holds a **colour selector**. In the Tint/Shade/Tone mode (below, right) the slider under the square picks the hue, and the square picks saturation (left to right) and value (bottom to top). For exact colours, type a hex code into the box under the selector. Below, each step of the ramp comes with its hex code, so you can type it, and with its H, S and V, so you can see what changes from step to step. Any colour converter shows the H, S and V of a hex code.
 
-Here is the red ramp from the picture above, as numbers you can type in. Hue is in degrees; red is at 0, orange-yellow is higher, purple-red is lower (345 is 15 degrees *before* red, going toward purple).
+```figure
+renderer: screenshot
+params: { file: "aseprite/colour-selector-modes.png", alt: "Aseprite's colour selector in two modes: Color Spectrum on the left, Tint/Shade/Tone on the right, each with the foreground colour hex box below" }
+caption: Aseprite's colour selector. Left: Color Spectrum. Right: Color Tint/Shade/Tone, where the hue slider picks the hue and the square picks saturation (across) and value (up). The box below shows the foreground colour.
+---
+renderer: screenshot
+params: { file: "aseprite/palette-ramp-swatches.png", alt: "A palette in Aseprite whose first five swatches are the five-step red ramp, then a blue ramp and a green ramp" }
+caption: A palette with the ramp loaded: the first five swatches are the red ramp, dark to light. The next colours are a blue and a green ramp.
+```
 
-- Step 1, darkest shadow: H 345, S 75, V 30
-- Step 2, shadow: H 355, S 85, V 50
-- Step 3, mid (the base colour): H 5, S 85, V 75
-- Step 4, light: H 20, S 70, V 92
-- Step 5, highlight: H 40, S 40, V 100
+Here is the red ramp from the picture above, as codes you can type in. Hue is in degrees; red is at 0, orange-yellow is higher, purple-red is lower (345 is 15 degrees *before* red, going toward purple).
+
+- Step 1, darkest shadow: #4c1321 (H 345, S 75, V 30)
+- Step 2, shadow: #80131c (H 355, S 85, V 50)
+- Step 3, mid (the base colour): #bf2a1d (H 5, S 85, V 75)
+- Step 4, light: #eb7d46 (H 20, S 70, V 92)
+- Step 5, highlight: #ffdd99 (H 40, S 40, V 100)
 
 Read the list as a recipe:
 - **Hue moves in the same direction at every step**: 345, 355, 5, 20, 40. It never turns back. The steps are 10, 10, 15 and 20 degrees, so the whole ramp spans 55 degrees, with the mid colour a little below the middle.
@@ -88,7 +98,13 @@ Read the list as a recipe:
 
 To make your own: pick the base colour first. Subtract 10 to 20 degrees of hue for the first shadow step and 20 to 35 for the darkest, and add 15 to 35 degrees for the light and highlight steps. Then set the values. Finally, check it in grey (the grayscale test, in the Value module): if two steps look the same grey, move their V further apart.
 
-Aseprite also has an **Edit > Adjustments > Hue/Saturation** command, handy to shift a whole drawing's hue at once. For a ramp, typing the numbers is more exact.
+Aseprite also has an **Edit > Adjustments > Hue/Saturation** command, handy to shift a whole drawing's hue at once. It has four modes (HSV, HSL, and two variants with a plus), and sliders for H (hue, in degrees), S (saturation) and L or V (lightness or value). For a ramp, typing the numbers is more exact.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/hue-saturation-dialog.png", alt: "Aseprite's Hue/Saturation window with mode buttons HSV, HSL, HSV+ and HSL+, and sliders for H, S, L and A, all at 0" }
+caption: Edit > Adjustments > Hue/Saturation. Move H to turn every colour round the wheel together.
+```
 
 ## Saturation and muddy colours {#saturation}
 Saturation usually rises a little from the lightest step toward the mid, and falls again in the darkest steps. The very lightest highlight is often less saturated (closer to white), and the very darkest shadow is often less saturated too.
