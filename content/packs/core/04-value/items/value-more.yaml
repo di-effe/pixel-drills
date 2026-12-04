@@ -330,12 +330,12 @@
   hint: "You cannot add colours. What can you change about the edges where the bands meet?"
   prompt: "A smooth sky gradient with 4 steps still looks banded at 1×. How can you ease it without adding colours?"
   options:
-    - { id: a, text: "Break the band edges with a small dither or a staggered edge, so the steps blend", correct: true }
+    - { id: a, text: "Break the band edges with a dither (a pattern that mixes two neighbouring colours pixel by pixel) or a staggered edge, so the steps blend", correct: true }
     - { id: b, text: "Make every band exactly the same thickness" }
     - { id: c, text: "Use pure black for the darkest band" }
     - { id: d, text: "Blur the image" }
   explain:
-    correct: "With few values, a gradient is made of visible steps. A dither or irregular band edges soften the change within the palette limit."
+    correct: "With few values, a gradient is made of visible steps. A dither (mixing two neighbouring colours in a pattern of pixels; you will learn it properly in the Dithering module) or irregular band edges soften the change within the palette limit."
     perOption:
       b: "Equal thickness makes the bands look more mechanical."
       c: "That makes the largest value jump bigger."
@@ -353,7 +353,8 @@
     - { id: c, text: "No visible edge at all, always" }
     - { id: d, text: "The same as black on white" }
   explain:
-    correct: "Hue differences alone give weak edge definition. Strong contrast needs a lightness gap too."
+    correct: "Hue differences alone give weak edge definition: the eye finds edges mostly by light and dark, so with no lightness gap the border looks soft or shimmers, and it vanishes in grey. Strong contrast needs a lightness gap too."
+    lessonRef: "m04-value/lessons/02-contrast-and-readability.md#hue-edge"
     perOption:
       b: "Hue contrast is real but weak for reading shapes."
       c: "The edge is visible, just weakly. Saturated pairs can even vibrate."

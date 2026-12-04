@@ -94,6 +94,7 @@ Many colour pickers describe a colour with hue, saturation and **V** (HSV). That
 - **Squint**, or look at the picture from far away. Detail blurs and you see lights and darks.
 - **Convert to grey** and look. The next lesson shows exactly how in Aseprite.
 - **Compare against known greys.** If you are unsure whether a colour is lighter than middle grey, put a #808080 patch next to it.
+- **In the Pixel Drills value drills**, press **G** (or the Show in grey button) to see every picture in grey. Looking before you answer counts as a hint, so try with your eye first; after you answer it is free, and shows you why. The slider drill also shows a strip of reference greys with their lightness values.
 
 ## Value scales {#scale}
 A **value scale** is a row of steps from dark to light. A 3-step scale (dark, mid, light) is enough for a tiny sprite. 5 steps is a good working range. 7 steps is plenty for most forms. More steps than that rarely help in pixel art, because neighbouring steps start to look the same.
