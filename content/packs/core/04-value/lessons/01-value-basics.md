@@ -2,26 +2,98 @@
 id: value-basics
 title: Value and value scales
 ---
-Colour has three separate properties: hue (which colour), saturation (how vivid) and **value** (how light or dark). Of the three, value does most of the work in making a picture readable.
+When you say "that red", you are really describing three different things at once. Pixel art needs them apart, because each one does a different job. This lesson separates them, then focuses on the one that matters most: **value**.
+
+## The three parts of a colour {#parts}
+Think of describing a paint to a friend. You would say which colour family it is, how strong or washed-out it is, and how light or dark it is. Those are the three properties:
+- **Hue**: which colour family. Red, orange, yellow, green, blue, purple. Hue is only the "which one" part. "Red" is a hue; "pale pink" and "dark maroon" are both the *same hue* (red) with something else changed.
+- **Saturation**: how vivid. A fully saturated colour is pure and strong; a low-saturation one is washed out, and with none left you get a grey.
+- **Value**: how light or dark. This is the same question as "if I took a black-and-white photo, how light would this be?"
+
+The everyday word "colour" mixes all three together. That is why it is hard to talk about: "a darker red" changes value, "a duller red" changes saturation, and "an orange-er red" changes hue. In this course, **hue** means only the family, and **colour** means the whole thing.
+
+```figure
+renderer: colour-chips
+params: { colours: ["#e62600", "#e66045", "#e6998a", "#e6c9c3"], chipW: 12, chipH: 14, gap: 2, bg: "#2a2f45" }
+caption: Same hue (red), less and less saturation: from vivid to washed-out.
+scale: 4
+---
+renderer: colour-chips
+params: { colours: ["#ff2a00", "#bf2000", "#801500", "#400b00"], chipW: 12, chipH: 14, gap: 2, bg: "#2a2f45" }
+caption: Same hue (red), same saturation, less and less value: from light to dark.
+scale: 4
+---
+renderer: colour-chips
+params: { colours: ["#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff"], chipW: 8, chipH: 14, gap: 2, bg: "#2a2f45" }
+caption: Six different hues, all at full saturation. They look equally strong, but they are not equally light. That is the next section.
+scale: 4
+```
+
+Most people do not think in these three terms, and that is fine. The habit to build is one question you ask before any other: **"is this light or dark?"**, as if the colour were grey.
 
 ## Value {#value}
 Value is how light a colour looks, with the colour taken away. Imagine a photo turned to grey: the grey of each colour is its value.
 
-Value is not the same as the "V" in HSV (a colour model many colour pickers use, with hue, saturation and V). HSV's V is the brightness of the strongest colour channel. A vivid yellow and a vivid blue can both have V = 100%, yet the yellow looks far lighter than the blue. The eye sees yellow and green as light, and blue and purple as dark. The drills in this course measure value with OKLab lightness (a measure of lightness built to match the eye), which follows what the eye sees.
+Here is the surprise. Colours that look equally strong are **not** equally light. Pure yellow is a very light colour; pure blue is a very dark one, even though both are at full strength. The eye sees yellow, green and cyan as light, and blue and purple as dark.
 
 ```figure
 renderer: value-bars
 params: { bg: "#808080", bars: ["#ffff00", "#0000ff", "#ff0000", "#00ff00"] }
-caption: Four colours at full strength (V = 100% for all of them).
+caption: Four colours at full strength.
 scale: 5
 ---
 renderer: value-bars
 params: { bg: "#808080", bars: ["#ffff00", "#0000ff", "#ff0000", "#00ff00"], grey: true }
-caption: The same picture in grey. Yellow and green are light; blue is dark. That is value.
+caption: The same picture in grey. Yellow and green are light; red is in the middle; blue is dark. That is value.
 scale: 5
 ```
 
-So when you compare two colours, do not ask which is "brighter". Ask which would be the lighter grey.
+So when you compare two colours, do not ask which is "brighter" or "stronger". Ask which would be the **lighter grey**.
+
+## Measuring value: OKLab lightness {#oklab}
+To measure value with a number, the course uses **OKLab lightness**, written **L**. OKLab is a way of describing colour that was built to match how people see: equal steps in L look like equal steps in lightness to the eye. L runs from 0% (black) to 100% (white).
+
+A few readings, so the numbers mean something:
+
+- Black: 0%
+- Mid-dark grey (#484848): 40%
+- Middle grey (#808080): 60%
+- Light grey (#bebebe): 80%
+- White: 100%
+
+Two things to notice. First, the middle grey on a computer screen is about **60%**, not 50%: screens store brightness in a way that is not even to the eye, and L corrects for that. Second, pure hues land all over the scale:
+
+- Yellow: 97%
+- Cyan: 91%
+- Green: 87%
+- Orange: 73%
+- Magenta: 70%
+- Red: 63%
+- Blue: 45%
+
+Yellow is almost as light as white. Blue is darker than middle grey. Red sits just above it.
+
+You will not be asked to calculate L. The drills only ask you to compare colours and to estimate roughly (within about 15%), and the rules of thumb above are enough: yellow, cyan and green are light; orange and magenta are medium-light; red is medium; blue and deep purple are dark. Mixing in white raises L and mixing in black lowers it.
+
+```figure
+renderer: colour-chips
+params: { colours: ["#ffff00", "#00ffff", "#00ff00", "#ff8000", "#ff00ff", "#ff0000", "#0000ff", "#800080"], chipW: 7, chipH: 14, gap: 1, bg: "#2a2f45" }
+caption: Eight hues, sorted from lightest to darkest by L: yellow, cyan, green, orange, magenta, red, blue, purple.
+scale: 4
+---
+renderer: colour-chips
+params: { colours: ["#f4f4f4", "#e0e0e0", "#d3d3d3", "#a8a8a8", "#9f9f9f", "#888888", "#565656", "#4d4d4d"], chipW: 7, chipH: 14, gap: 1, bg: "#2a2f45" }
+caption: The same eight in grey. The row steps down smoothly: value is the order you see here.
+scale: 4
+```
+
+### Do not confuse it with the "V" in HSV
+Many colour pickers describe a colour with hue, saturation and **V** (HSV). That V is only the strength of the strongest colour channel, not how light the colour looks. Yellow (#ffff00) and blue (#0000ff) both have V = 100%, yet yellow's L is 97% and blue's is 45%. Use V to *pick* colours if you like, but judge *value* by the grey.
+
+### How to check value in practice {#check}
+- **Squint**, or look at the picture from far away. Detail blurs and you see lights and darks.
+- **Convert to grey** and look. The next lesson shows exactly how in Aseprite.
+- **Compare against known greys.** If you are unsure whether a colour is lighter than middle grey, put a #808080 patch next to it.
 
 ## Value scales {#scale}
 A **value scale** is a row of steps from dark to light. A 3-step scale (dark, mid, light) is enough for a tiny sprite. 5 steps is a good working range. 7 steps is plenty for most forms. More steps than that rarely help in pixel art, because neighbouring steps start to look the same.
