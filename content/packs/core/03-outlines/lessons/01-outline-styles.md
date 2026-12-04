@@ -43,12 +43,12 @@ The rule: **the outline follows the light**. If the light is at the top-left, th
 ```figure
 renderer: outline-form
 params: { form: sphere, lamp: top-left, style: selout, hue: 200 }
-caption: Right: the outline is lightest on the top-left, where the lamp is.
+caption: Correct. The lamp is at the top-left. The shading is lightest there, and so is the outline. The outline is darkest on the opposite side, at the bottom-right.
 scale: 6
 ---
 renderer: outline-form
 params: { form: sphere, lamp: top-left, style: selout, outlineLamp: bottom-right, hue: 200 }
-caption: Wrong: the shading says top-left, the outline says bottom-right. It looks lit from two places.
+caption: Wrong. The shading still says the lamp is at the top-left, but the outline is lightest at the bottom-right, the opposite side. The sphere looks lit from two places at once.
 scale: 6
 ```
 
