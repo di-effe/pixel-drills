@@ -21,6 +21,34 @@ caption: The same picture in grey. The two have the same value, so the bars disa
 scale: 5
 ```
 
+### Why a difference in hue alone is a weak edge {#hue-edge}
+The red and the green above have different hues, so in colour you can tell them apart. But their lightness is the same: both measure 61% on the OKLab lightness scale from the last lesson. That has real consequences:
+- **The eye finds edges mostly through light and dark.** The part of vision that traces outlines and shapes responds strongly to differences in lightness, and only weakly to differences in hue. With no lightness gap, the boundary looks soft and unsure, even though the colours are clearly different.
+- **The edge shimmers.** Where two strong hues of equal lightness meet, the border seems to vibrate or blur. That is tiring to look at and a poor choice for something the player must read quickly.
+- **Anything that removes colour removes the edge.** A player with colour-blindness, a dim screen, a bright room, or a washed-out display sees the same lightness, so the shape may vanish.
+- **At small sizes it is worse.** A pixel sprite is only a few pixels wide. There is no room for a soft edge.
+
+So a colour pair can be "different" and still be a weak edge. Strong contrast needs a **lightness gap**, and a hue difference is a bonus on top of it. The fix is not a stronger hue; it is a lighter or darker one.
+
+```figure
+renderer: value-bars
+params: { bg: "#169e43", bars: ["#e04638", "#e04638", "#e04638", "#e04638"] }
+caption: Same hue difference, same lightness (61% and 61%): a weak edge.
+scale: 5
+---
+renderer: value-bars
+params: { bg: "#0b5a24", bars: ["#e04638", "#e04638", "#e04638", "#e04638"] }
+caption: Same red, but the green is darker (41%, a gap of about 20 points): the bars stand out clearly.
+scale: 5
+---
+renderer: value-bars
+params: { bg: "#0b5a24", bars: ["#e04638", "#e04638", "#e04638", "#e04638"], grey: true }
+caption: In grey the second picture still reads, because the lightness gap is still there.
+scale: 5
+```
+
+Rule of thumb: if two neighbouring colours are within about 10 points of lightness, treat their edge as weak. Check with the grey view, and widen the gap when the edge matters (a character on its background, a key item, the player's own sprite).
+
 **The focal point.** The eye goes first to the strongest local contrast. Put the highest contrast where you want the player to look, such as the character, a key item or a door. Keep contrast lower elsewhere.
 
 ```figure
@@ -53,6 +81,13 @@ params: { bg: "#4a5a8a", bars: ["#d9c26a", "#d9c26a", "#d9c26a", "#d9c26a"], gre
 caption: In grey it still reads: yellow is light, blue is dark.
 scale: 5
 ```
+
+**Training your eye to predict the grey.** You can learn to guess what a colour picture will look like in grey, and the Practice drills ask for it. Work in three steps:
+1. Name the lightest and the darkest object in the colour picture (yellow, green and cyan are usually light; blue and purple are dark).
+2. Rank the rest between them.
+3. Look for the grey picture that keeps the same ranking, and the same size of gaps. Ignore small differences in the greys; look for the one that gets the order wrong.
+
+If two grey options look the same, the difference is small on purpose. Compare the *relationship* between two objects (which one is lighter, and by how much) instead of the absolute grey.
 
 Also check at 1×. Contrast that is clear when zoomed in can still fail at the size the player sees.
 
