@@ -13,6 +13,7 @@ export type Block =
   | { kind: 'paragraph'; text: string }
   | { kind: 'list'; ordered: boolean; items: string[] }
   | { kind: 'quote'; text: string }
+  | { kind: 'table'; head: string[]; rows: string[][] }
   | { kind: 'code'; lang: string; text: string }
   | { kind: 'demo'; widget: string; params: DemoParams }
   | { kind: 'figure'; items: FigureItem[] };
@@ -154,7 +155,7 @@ export function parseLesson(text: string): Lesson {
   const lines = body.split(/\r?\n/);
   const blocks: Block[] = [];
   let i = 0;
-  const startsBlock = (l: string): boolean => /^(#{1,4}\s|```|>\s?|[-*]\s|\d+\.\s)/.test(l);
+  const startsBlock = (l: string): boolean => /^(#{1,4}\s|```|>\s?|[-*]\s|\d+\.\s|\|)/.test(l);
   while (i < lines.length) {
     const line = lines[i]!;
     if (!line.trim()) { i++; continue; }
@@ -170,6 +171,15 @@ export function parseLesson(text: string): Lesson {
     if (h) {
       blocks.push({ kind: 'heading', level: h[1]!.length as 1 | 2 | 3 | 4, text: h[2]!, anchor: h[3] ?? slug(h[2]!) });
       i++; continue;
+    }
+    if (/^\|/.test(line)) { // a table: header row, a |---|---| separator row, then body rows
+      const cells = (l: string): string[] => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+      const rows: string[] = [];
+      for (; i < lines.length && /^\|/.test(lines[i]!); i++) rows.push(lines[i]!);
+      if (rows.length < 2 || !/^\|?\s*:?-{2,}/.test(rows[1]!.replace(/^\|\s*/, '|'))) throw new Error(`table needs a header row and a |---| separator row: ${rows[0]}`);
+      const head = cells(rows[0]!);
+      blocks.push({ kind: 'table', head, rows: rows.slice(2).map((r) => { const c = cells(r); while (c.length < head.length) c.push(''); return c.slice(0, head.length); }) });
+      continue;
     }
     if (/^>\s?/.test(line)) {
       const q: string[] = [];

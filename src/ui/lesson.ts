@@ -103,6 +103,9 @@ export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): (
       case 'paragraph': return el('p', {}, ...inline(b.text));
       case 'list': return el(b.ordered ? 'ol' : 'ul', {}, ...b.items.map((t) => el('li', {}, ...inline(t))));
       case 'quote': return el('blockquote', {}, ...inline(b.text));
+      case 'table': return el('div', { class: 'table-wrap' }, el('table', { class: 'lesson-table' },
+        el('thead', {}, el('tr', {}, ...b.head.map((h) => el('th', { scope: 'col' }, ...inline(h))))),
+        el('tbody', {}, ...b.rows.map((r) => el('tr', {}, ...r.map((c, k) => (k === 0 ? el('th', { scope: 'row' }, ...inline(c)) : el('td', {}, ...inline(c)))))))));
       case 'code': return el('pre', {}, el('code', {}, b.text));
       case 'figure': return renderFigure(b.items);
       case 'demo': {

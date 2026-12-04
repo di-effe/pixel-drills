@@ -313,3 +313,10 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 .grey-ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0; }
 .ladder-step { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8rem; color: var(--muted); }
 .ladder-chip { display: inline-block; width: 2.4rem; height: 1.4rem; border: 1px solid var(--border); vertical-align: middle; }
+
+/* Tables in lessons */
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+.lesson-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.lesson-table th, .lesson-table td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+.lesson-table thead th { background: var(--panel-2); }
+.lesson-table tbody th { background: var(--panel-2); font-weight: 600; white-space: nowrap; }

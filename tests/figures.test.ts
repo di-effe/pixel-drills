@@ -57,3 +57,14 @@ describe('every figure in every lesson', () => {
     console.log(`${n} lesson figures render`);
   });
 });
+
+describe('table blocks', () => {
+  it('parses a header, a separator and rows, padding short rows', () => {
+    const b = parseLesson('---\nid: t\ntitle: T\n---\nBefore.\n\n| Step | Hue | Why |\n|---|---|---|\n| **Shadow** | +20 | blue |\n| Light | -30 |\n\nAfter.').blocks;
+    expect(b.find((x) => x.kind === 'table')).toEqual({ kind: 'table', head: ['Step', 'Hue', 'Why'], rows: [['**Shadow**', '+20', 'blue'], ['Light', '-30', '']] });
+    expect(b.map((x) => x.kind)).toEqual(['paragraph', 'table', 'paragraph']);
+  });
+  it('rejects a table with no separator row', () => {
+    expect(() => parseLesson('| a | b |\n| c | d |')).toThrow(/separator/);
+  });
+});

@@ -21,7 +21,7 @@ const plain = (s: string): string => s.replace(/[*_`]/g, '').replace(/\s+/g, ' '
 export function readingMinutes(blocks: Block[]): number {
   let words = 0;
   for (const b of blocks) {
-    const text = b.kind === 'list' ? b.items.join(' ') : b.kind === 'heading' || b.kind === 'paragraph' || b.kind === 'quote' ? b.text : '';
+    const text = b.kind === 'table' ? [...b.head, ...b.rows.flat()].join(' ') : b.kind === 'list' ? b.items.join(' ') : b.kind === 'heading' || b.kind === 'paragraph' || b.kind === 'quote' ? b.text : '';
     words += plain(text).split(' ').filter(Boolean).length;
   }
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
