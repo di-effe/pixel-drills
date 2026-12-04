@@ -91,6 +91,64 @@ params: { file: "aseprite/colour-popup-hsv.png", alt: "Aseprite's colour popup o
 caption: The colour popup on the HSV tab. The number boxes at the right take H, S and V. This colour is step 3 of the ramp below.
 ```
 
+### A complete example: a three-colour ramp {#three-colour}
+The smallest useful ramp has three colours: a **base** (the colour of the object in normal light), a **shadow** and a **light**. Here is the whole job, from an empty colour box to three finished swatches. We use a green base, and every number is given, so you can follow along and get exactly the same colours.
+
+**The recipe in one line.** Start from the base. For the **shadow**, turn the hue a little toward blue or purple, make it slightly more saturated, and make it much darker. For the **light**, turn the hue a little toward yellow, make it less saturated, and make it much lighter.
+
+**Step 1: the base.**
+1. Click the foreground colour box (under the colour selector). The colour popup opens.
+2. Click the **HSV** tab.
+3. Click the **H** number box, type **125** and press Tab. Do the same for **S**: **70**, and for **V**: **65**. The hex box now shows `32a63b`: a medium green. This is your base colour.
+4. Close the popup (the small x at its top right). Next to the colour box is a small red button with an exclamation mark: its tooltip says "Add foreground color to the palette". Click it. The base is now a swatch in your palette.
+
+**Step 2: the shadow.** Take the base numbers and change them like this:
+- **Hue +20** (blue is higher on the wheel than green, so we move that way): 125 becomes **145**.
+- **Saturation +10**: 70 becomes **80**.
+- **Value −27**: 65 becomes **38**.
+
+Open the popup again and type **145**, **80** and **38**. The hex box shows `136134`: a deep, slightly bluish green. Close the popup and click the red button to add it to the palette.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/colour-popup-shadow.png", alt: "Aseprite's colour popup on the HSV tab showing H 145, S 80 and V 38, hex 136134" }
+caption: The shadow typed into the popup: H 145, S 80, V 38.
+```
+
+**Step 3: the light.** Again from the base numbers:
+- **Hue −30** (yellow is lower on the wheel than green, so we move that way): 125 becomes **95**.
+- **Saturation −20**: 70 becomes **50**.
+- **Value +27**: 65 becomes **92**.
+
+Type **95**, **50** and **92** (hex `a6eb75`, a pale yellow-green), close the popup and click the red button once more.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/palette-three-swatches.png", alt: "Three green swatches in Aseprite's palette: the base, the dark shadow and the light" }
+caption: The three swatches in the palette, in the order we added them: base, shadow, light. The corner mark shows which swatch is selected.
+---
+renderer: colour-chips
+params: { colours: ["#136134", "#32a63b", "#a6eb75"], chipW: 22, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: The same three colours in ramp order, shadow, base, light.
+scale: 5
+```
+
+To try them, click a swatch in the palette (it becomes the foreground colour) and draw with the pencil.
+
+**Check your work in three ways.**
+- **In grey:** the lightness of the three steps is about 44%, 64% and 87%: clearly different, in an even spread, so the ramp still works without colour (see the grayscale test in the Value module).
+- **By eye:** the shadow should look cooler (more blue) and the light warmer (more yellow) than the base, not just darker and lighter.
+- **By the numbers:** hue moved in opposite directions from the base, and saturation moved in opposite directions too.
+
+**Why the hue goes up for one colour and down for another.** The rule is about direction on the wheel, not about the sign of the number: shadows move toward blue and purple, lights move toward yellow, each by the shorter way round. For green, blue is at a higher hue number and yellow at a lower one. For red the same rule gives the opposite signs: red's shadow moves toward purple (below 0, so 350, 340...) and its light toward yellow (above, 20, 40...), as in the red ramp below.
+
+**Now you try it, with an orange base.** Use H 30, S 80, V 85 as the base. Work out the shadow and the light with the same recipe, then compare with these answers.
+- Orange's shadow moves toward purple: the shorter way is **down** the numbers, through red. Try **H 10, S 90, V 58**.
+- Its light moves toward yellow: **up** the numbers. Try **H 50, S 60, V 100**.
+
+If your numbers are a little different, that is fine: the recipe is a starting point. What matters is the direction of the changes.
+
+### The same idea with five steps
 Here is the red ramp from the picture above, as numbers you can type in (each step also has its hex code, to check against the box). Hue is in degrees; red is at 0, orange-yellow is higher, purple-red is lower (345 is 15 degrees *before* red, going toward purple).
 
 - Step 1, darkest shadow: #4c1321 (H 345, S 75, V 30)
