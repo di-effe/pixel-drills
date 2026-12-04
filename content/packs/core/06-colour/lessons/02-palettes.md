@@ -65,3 +65,20 @@ scale: 5
 ```
 
 There is a large free collection of ready-made palettes on Lospec (a website with free palettes). You can use one as is, or take a few ramps from it. Credit the palette's author when you publish.
+
+## Ready-made palettes to try {#library}
+If you want a starting point, Pixel Drills has palettes of its own, in four styles and four sizes. Each is built from ramps, with even lightness steps and the hue shift from the last lesson: dark steps lean toward blue and purple, light steps toward yellow. Every colour was calculated for this course; none is copied from another palette.
+- **Vivid**: saturated and bold. Good for action games.
+- **Soft**: pastel and gentle. Good for calm or cosy games.
+- **Muted**: earthy and dusty. Good for fantasy, survival and retro looks.
+- **Night**: dark and cool. Good for dungeons and night scenes.
+
+The sizes are **8, 16, 32 and 64 colours**. The first few colours of each palette are neutrals (greys), then come the hue ramps, each from dark to light. Smaller is not worse: a good 16-colour palette makes sprites match more easily than a 64-colour one, and you can always add more later.
+
+To use one in Aseprite, press **Download .gpl** on the palette below, then open the palette options menu in the colour bar and choose **Load Palette**, and pick the file. Other editors that read GIMP palettes (.gpl) can load it the same way. Or press **Copy hex codes** and paste the codes where your editor wants them. Both buttons work offline.
+
+```demo
+widget: palette-library
+```
+
+These palettes share the licence of all course content (CC BY-SA 4.0, see the repository).
