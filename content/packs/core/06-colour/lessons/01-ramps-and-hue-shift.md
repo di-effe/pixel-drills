@@ -73,7 +73,7 @@ scale: 6
 ## Building a hue-shifted ramp in Aseprite, with numbers {#aseprite-ramp}
 You do not have to guess the shift. Every colour has three numbers: **H** (hue, 0 to 360 degrees round the colour wheel), **S** (saturation, 0 to 100) and **V** (the HSV "V", 0 to 100; it is not the lightness measure from the Value module, but it is fine for picking). Typing those numbers is the precise, repeatable way to build a ramp: the same numbers always give the same colour, so you can rebuild the ramp tomorrow, or in another file.
 
-In Aseprite, **click the colour box under the colour selector** (the one showing the foreground colour's hex code). A popup opens with sliders and number fields. Choose the **HSV** sliders (there are HSL ones too; stay with HSV for this recipe), and type the H, S and V of each step. The selector above the box (below) is good for exploring by eye, but dragging a cursor in a square cannot give you the same colour twice, so use the numbers when you want an exact ramp. The hex code is a handy check, and you can also type it into the hex box.
+In Aseprite, **click the colour box under the colour selector** (the one showing the foreground colour's hex code). A popup opens with tabs for **RGB**, **HSV**, **HSL**, **Gray** and **Mask**. Choose the **HSV** tab (stay with HSV for this recipe): it shows a slider and a number box for each of H, S and V, and you can type the number you want into each box. The selector above the box (below) is good for exploring by eye, but dragging a cursor in a square cannot give you the same colour twice, so use the numbers when you want an exact ramp. The hex code is a handy check, and you can also type it into the hex box.
 
 ```figure
 renderer: screenshot
@@ -83,6 +83,12 @@ caption: Aseprite's colour selector, good for exploring by eye. Left: Color Spec
 renderer: screenshot
 params: { file: "aseprite/palette-ramp-swatches.png", alt: "A palette in Aseprite whose first five swatches are the five-step red ramp, then a blue ramp and a green ramp" }
 caption: A palette with the ramp loaded: the first five swatches are the red ramp, dark to light. The next colours are a blue and a green ramp.
+```
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/colour-popup-hsv.png", alt: "Aseprite's colour popup on the HSV tab, showing hue 5, saturation 85 and value 75 for the hex code bf2a1d" }
+caption: The colour popup on the HSV tab. The number boxes at the right take H, S and V. This colour is step 3 of the ramp below.
 ```
 
 Here is the red ramp from the picture above, as numbers you can type in (each step also has its hex code, to check against the box). Hue is in degrees; red is at 0, orange-yellow is higher, purple-red is lower (345 is 15 degrees *before* red, going toward purple).
