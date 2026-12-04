@@ -62,6 +62,8 @@ function textSizeControls(): HTMLElement {
   return el('span', { class: 'text-size', role: 'group', 'aria-label': 'Text size' }, minus, plus, status);
 }
 
+let lastHash: string | undefined;
+
 function route(): void {
   unmount?.();
   unmount = undefined;
@@ -73,6 +75,9 @@ function route(): void {
     el('strong', {}, 'Work in progress. '), 'An early version, not ready for daily use: expect bugs, rough edges and unreviewed theory. Saved progress may need a restore after an update. ',
     el('a', { href: 'https://github.com/di-effe/pixel-drills/issues', target: '_blank', rel: 'noopener noreferrer' }, 'Report a problem'), '.');
   app.replaceChildren(nav, wip, page);
+  // A new page starts at the top (otherwise it opens at the old scroll offset, mid-lesson); a lesson link with an anchor scrolls itself.
+  if (location.hash !== lastHash) window.scrollTo(0, 0);
+  lastHash = location.hash;
   const sessionN = /^#\/session(?:\/(\d+))?$/.exec(location.hash);
   if (sessionN) unmount = mountSession(page, Math.min(50, Math.max(1, Number(sessionN[1] ?? 10))), route, { progress, save });
   else if (location.hash.startsWith('#/boss/')) unmount = mountBoss(page, decodeURIComponent(location.hash.slice('#/boss/'.length)), route, { progress, save });
