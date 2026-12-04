@@ -92,61 +92,131 @@ caption: The colour popup on the HSV tab. The number boxes at the right take H, 
 ```
 
 ### A complete example: a three-colour ramp {#three-colour}
-The smallest useful ramp has three colours: a **base** (the colour of the object in normal light), a **shadow** and a **light**. Here is the whole job, from an empty colour box to three finished swatches. We use a green base, and every number is given, so you can follow along and get exactly the same colours.
+The smallest useful ramp has three colours: a **base** (the object in ordinary light), a **shadow** and a **light**. This section gives you a starting recipe, explains why each number is what it is, and then walks through building it in Aseprite, click by click.
 
-**The recipe in one line.** Start from the base. For the **shadow**, turn the hue a little toward blue or purple, make it slightly more saturated, and make it much darker. For the **light**, turn the hue a little toward yellow, make it less saturated, and make it much lighter.
+> **The recipe.** Start from your base colour. Make the **shadow** a bit bluer, a bit richer and much darker. Make the **light** a bit more yellow, a bit paler and much lighter.
 
-**Step 1: the base.**
-1. Click the foreground colour box (under the colour selector). The colour popup opens.
-2. Click the **HSV** tab.
-3. Click the **H** number box, type **125** and press Tab. Do the same for **S**: **70**, and for **V**: **65**. The hex box now shows `32a63b`: a medium green. This is your base colour.
-4. Close the popup (the small x at its top right). Next to the colour box is a small red button with an exclamation mark: its tooltip says "Add foreground color to the palette". Click it. The base is now a swatch in your palette.
+| Control | Shadow (from the base) | Light (from the base) | Why |
+|---|---|---|---|
+| **Hue** | 15 to 30 degrees toward blue or purple | 15 to 30 degrees toward yellow | Cool shadow, warm light, as in nature; small enough to stay the same material |
+| **Saturation** | up about 10 | down 15 to 20 | Dark colours turn grey-brown (muddy) if left alone; bright colours wash out toward white |
+| **Value** | down about 25 | up about 25 | Keeps the three steps evenly spread in lightness |
 
-**Step 2: the shadow.** Take the base numbers and change them like this:
-- **Hue +20** (blue is higher on the wheel than green, so we move that way): 125 becomes **145**.
-- **Saturation +10**: 70 becomes **80**.
-- **Value −27**: 65 becomes **38**.
+### Why these numbers? {#why}
+Honest answer first: **they are a convention and a starting point, not a law.** Pixel artists learn them by looking at light in the world and at other people's art, then adjust by eye. There is no formula that gives "the right" shadow. What the numbers do give you is a good first try that is already close, so your eye only has to fix small things.
 
-Open the popup again and type **145**, **80** and **38**. The hex box shows `136134`: a deep, slightly bluish green. Close the popup and click the red button to add it to the palette.
-
-```figure
-renderer: screenshot
-params: { file: "aseprite/colour-popup-shadow.png", alt: "Aseprite's colour popup on the HSV tab showing H 145, S 80 and V 38, hex 136134" }
-caption: The shadow typed into the popup: H 145, S 80, V 38.
-```
-
-**Step 3: the light.** Again from the base numbers:
-- **Hue −30** (yellow is lower on the wheel than green, so we move that way): 125 becomes **95**.
-- **Saturation −20**: 70 becomes **50**.
-- **Value +27**: 65 becomes **92**.
-
-Type **95**, **50** and **92** (hex `a6eb75`, a pale yellow-green), close the popup and click the red button once more.
+- **Hue, 15 to 30 degrees.** As a rough guide: a shift of only a few degrees is hard to see, and the ramp reads as one colour with the lights dimmed. A shift much beyond 40 starts to look like a different material: green turns teal, then blue. Around 20 is a safe middle. Use the same size both ways when in doubt.
+- **Saturation, up in the shadow and down in the light.** In HSV (the model the popup uses), a colour with its value lowered keeps the same saturation number but looks duller to the eye, so we nudge saturation up to keep the shadow rich. A light colour moves toward white, and white has no saturation, so we nudge it down. Both nudges are small and different in size on purpose: a light loses more saturation than a shadow gains.
+- **Value, about 25 either way.** This is the one with a real target: three steps that are evenly spread in lightness, so that the ramp holds up in grey. With a base of 65, steps of 25 land on 40 and 90, and the lightness of the three colours comes out at 45%, 64% and 84% (gaps of 19 and 20). Round numbers are easier to remember. They are not special: if two steps look too close in the grey check, move one by 5.
 
 ```figure
-renderer: screenshot
-params: { file: "aseprite/palette-three-swatches.png", alt: "Three green swatches in Aseprite's palette: the base, the dark shadow and the light" }
-caption: The three swatches in the palette, in the order we added them: base, shadow, light. The corner mark shows which swatch is selected.
+renderer: colour-chips
+params: { colours: ["#32a662", "#32a63b", "#4fa632"], chipW: 22, chipH: 18, gap: 2, bg: "#2a2f45" }
+caption: Hue only (145, 125, 105): the colour leans blue on the left and yellow on the right, but the lightness barely moves.
+scale: 4
 ---
 renderer: colour-chips
-params: { colours: ["#136134", "#32a63b", "#a6eb75"], chipW: 22, chipH: 22, gap: 2, bg: "#2a2f45" }
-caption: The same three colours in ramp order, shadow, base, light.
+params: { colours: ["#21a62c", "#32a63b", "#53a65a"], chipW: 22, chipH: 18, gap: 2, bg: "#2a2f45" }
+caption: Saturation only (80, 70, 50): from richer to paler, same lightness.
+scale: 4
+---
+renderer: colour-chips
+params: { colours: ["#1f6625", "#32a63b", "#45e652"], chipW: 22, chipH: 18, gap: 2, bg: "#2a2f45" }
+caption: Value only (40, 65, 90): the lightness changes a lot, the colour does not.
+scale: 4
+```
+
+```figure
+renderer: pixel-art
+params: { art: ["aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", "aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", "aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", "aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", "aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", "aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", "aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", "aaabbbcccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwwwxxxyyyzzzAAABBBCCC", ".......................................................................................", "...........................333.........222.........111.................................", "...........................333.........222.........111.................................", "...........................333.........222.........111................................."], palette: {a: "#a6a632", b: "#9ca632", c: "#92a632", d: "#89a632", e: "#7fa632", f: "#75a632", g: "#6ca632", h: "#62a632", i: "#58a632", j: "#4fa632", k: "#45a632", l: "#3ba632", m: "#32a632", n: "#32a63b", o: "#32a645", p: "#32a64f", q: "#32a658", r: "#32a662", s: "#32a66c", t: "#32a675", u: "#32a67f", v: "#32a689", w: "#32a692", x: "#32a69c", y: "#32a6a6", z: "#329ca6", A: "#3292a6", B: "#3289a6", C: "#327fa6", 1: "#146636", 2: "#32a63b", 3: "#8fe673"} }
+caption: The hue strip from yellow (left) to cyan (right), at the base's saturation and value. Under it, three blocks mark where the colours sit: the light on the left (hue 105), the base in the middle (125) and the shadow on the right (145). A short step each way, not a long one.
+scale: 4
+```
+
+### Which way is "toward blue" for my colour? {#direction}
+The rule is about **direction on the colour wheel**, never about plus or minus. Shadows move toward blue and purple, lights toward yellow, each the shorter way round. So the signs depend on where your base starts:
+
+| Base colour | Shadow hue moves | Light hue moves |
+|---|---|---|
+| **Red** (0) | down, to about 345 (purple-red) | up, to about 20 (orange) |
+| **Orange** (30) | down, to about 10 (red) | up, to about 50 (yellow-orange) |
+| **Yellow** (60) | down, to about 40 (orange) | stays, or up a little toward green |
+| **Green** (125) | up, to about 145 (teal) | down, to about 105 (yellow-green) |
+| **Blue** (225) | up, to about 245 (violet) | down, to about 205 (cyan) |
+| **Purple** (280) | down, to about 260 (blue-violet) | up, to about 300 (magenta) |
+
+Hue numbers wrap round: 350 and -10 are the same, and so are 370 and 10. Yellow is already the target for the light, and blue is a long way from it, so for those two the shift is a judgement call. That is normal: the table is a guide for where to start.
+
+### Build it in Aseprite {#build}
+We use the green base from the pictures, so you get exactly the same colours as here.
+
+| Step | H | S | V | Hex | Lightness |
+|---|---|---|---|---|---|
+| **Shadow** | 145 | 80 | 40 | `146636` | 45% |
+| **Base** | 125 | 70 | 65 | `32a63b` | 64% |
+| **Light** | 105 | 50 | 90 | `8fe673` | 84% |
+
+**1. The base.**
+1. Click the foreground colour box (under the colour selector). The colour popup opens.
+2. Click the **HSV** tab.
+3. Click the **H** number box, type **125** and press Tab. Do the same for **S** (**70**) and **V** (**65**). The hex box shows `32a63b`.
+4. Close the popup (the x at its top right). Click the small red button with an exclamation mark next to the colour box: its tooltip says "Add foreground color to the palette". The base is now a swatch.
+
+**2. The shadow.** From the base: hue **+20**, saturation **+10**, value **-25**. Open the popup again and type **145**, **80**, **40**. Add it to the palette the same way.
+
+**3. The light.** From the base: hue **-20**, saturation **-20**, value **+25**. Type **105**, **50**, **90**. Add it too.
+
+```figure
+renderer: screenshot
+params: { file: "aseprite/colour-popup-shadow.png", alt: "Aseprite's colour popup on the HSV tab showing H 145, S 80 and V 40, hex 146636" }
+caption: The shadow typed into the popup: H 145, S 80, V 40.
+---
+renderer: screenshot
+params: { file: "aseprite/palette-three-swatches.png", alt: "Three green swatches in Aseprite's palette: the base, the dark shadow and the light" }
+caption: The three swatches in the palette, in the order we added them: base, shadow, light. The corner mark shows the selected one.
+---
+renderer: colour-chips
+params: { colours: ["#146636", "#32a63b", "#8fe673"], chipW: 22, chipH: 22, gap: 2, bg: "#2a2f45" }
+caption: The same three colours in ramp order: shadow, base, light.
 scale: 5
 ```
 
 To try them, click a swatch in the palette (it becomes the foreground colour) and draw with the pencil.
 
-**Check your work in three ways.**
-- **In grey:** the lightness of the three steps is about 44%, 64% and 87%: clearly different, in an even spread, so the ramp still works without colour (see the grayscale test in the Value module).
-- **By eye:** the shadow should look cooler (more blue) and the light warmer (more yellow) than the base, not just darker and lighter.
-- **By the numbers:** hue moved in opposite directions from the base, and saturation moved in opposite directions too.
+### What the shift buys you {#payoff}
+Here is the same simple ball painted with the same three tones of value, once with only the value changed and once with the recipe above.
 
-**Why the hue goes up for one colour and down for another.** The rule is about direction on the wheel, not about the sign of the number: shadows move toward blue and purple, lights move toward yellow, each by the shorter way round. For green, blue is at a higher hue number and yellow at a lower one. For red the same rule gives the opposite signs: red's shadow moves toward purple (below 0, so 350, 340...) and its light toward yellow (above, 20, 40...), as in the red ramp below.
+```figure
+renderer: pixel-art
+params: { art: ["...............", ".....llllb.....", "...lllllllbb...", "..lllllllbbbb..", "..lllllllbbbb..", ".lllllllbbbbbs.", ".llllllbbbbbss.", ".lllllbbbbbbss.", ".bllbbbbbbbsss.", ".bbbbbbbbbssss.", "..bbbbbbbssss..", "..bbbbbssssss..", "...sssssssss...", ".....sssss.....", "..............."], palette: { s: "#1f6625", b: "#32a63b", l: "#45e652" } }
+caption: Value only: the same hue everywhere. It reads as one colour with the lights dimmed.
+scale: 10
+---
+renderer: pixel-art
+params: { art: ["...............", ".....llllb.....", "...lllllllbb...", "..lllllllbbbb..", "..lllllllbbbb..", ".lllllllbbbbbs.", ".llllllbbbbbss.", ".lllllbbbbbbss.", ".bllbbbbbbbsss.", ".bbbbbbbbbssss.", "..bbbbbbbssss..", "..bbbbbssssss..", "...sssssssss...", ".....sssss.....", "..............."], palette: { s: "#146636", b: "#32a63b", l: "#8fe673" } }
+caption: With the recipe: the shadow is cooler, the light warmer. It looks lit, not dimmed.
+scale: 10
+```
 
-**Now you try it, with an orange base.** Use H 30, S 80, V 85 as the base. Work out the shadow and the light with the same recipe, then compare with these answers.
-- Orange's shadow moves toward purple: the shorter way is **down** the numbers, through red. Try **H 10, S 90, V 58**.
-- Its light moves toward yellow: **up** the numbers. Try **H 50, S 60, V 100**.
+### Check your work {#check}
+| Check | How | A good result looks like |
+|---|---|---|
+| **In grey** | Use the grayscale test from the Value module | Three clearly different greys, evenly spread (here 45%, 64%, 84%) |
+| **By eye** | Look at the three colours side by side | The shadow looks cooler and the light warmer than the base, not just darker and lighter |
+| **By the numbers** | Compare each H, S, V with the base | Hue moved in opposite directions, and so did saturation |
 
-If your numbers are a little different, that is fine: the recipe is a starting point. What matters is the direction of the changes.
+> **If the numbers run out.** Value stops at 100 and at 0, and saturation too. A base with V 85 cannot go up by 25. Then use what room you have (go up to 100), and if the steps still look uneven in grey, move the base down a little instead. The grey check, not the arithmetic, has the last word.
+
+### Now you try it, with an orange base {#try}
+Use **H 30, S 80, V 85** as the base. Work out the shadow and the light with the recipe, using the direction table, then compare.
+
+| Step | H | S | V | Hex | Lightness |
+|---|---|---|---|---|---|
+| **Shadow** | 10 | 90 | 60 | `99260f` | 45% |
+| **Base** | 30 | 80 | 85 | `d9822b` | 69% |
+| **Light** | 50 | 60 | 100 | `ffe666` | 92% |
+
+The shadow went down in hue (toward red and purple), the light went up (toward yellow). The light's value stopped at 100, as the callout above warned. If your numbers differ a little, that is fine: the direction of each change is what counts.
 
 ### The same idea with five steps
 Here is the red ramp from the picture above, as numbers you can type in (each step also has its hex code, to check against the box). Hue is in degrees; red is at 0, orange-yellow is higher, purple-red is lower (345 is 15 degrees *before* red, going toward purple).
