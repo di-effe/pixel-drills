@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bundledLessons } from '../src/core/content-bundle';
 import { parseLesson, parseLooseValue } from '../src/core/markdown';
 import '../src/generators';
+import { screenshotUrl } from '../src/render/screenshots';
 import { renderImage } from '../src/render/image-ref';
 
 describe('parseLooseValue', () => {
@@ -40,8 +41,13 @@ describe('every figure in every lesson', () => {
       for (const b of parseLesson(l.raw).blocks) {
         if (b.kind !== 'figure') continue;
         for (const it of b.items) {
-          const img = renderImage({ renderer: it.renderer, params: it.params });
-          expect(img.width, `${l.moduleId}/${l.path}: ${it.renderer}`).toBeGreaterThan(0);
+          if (it.renderer === 'screenshot') {
+            expect(screenshotUrl(String(it.params.file)), `${l.path}: screenshot ${String(it.params.file)} must exist in content/screenshots/`).toBeTruthy();
+            expect(String(it.params.alt ?? ''), `${l.path}: a screenshot needs alt text`).not.toBe('');
+          } else {
+            const img = renderImage({ renderer: it.renderer, params: it.params });
+            expect(img.width, `${l.moduleId}/${l.path}: ${it.renderer}`).toBeGreaterThan(0);
+          }
           if (it.scale !== undefined) expect(Number.isInteger(it.scale) && it.scale >= 1, `${l.path}: scale`).toBe(true);
           expect(it.caption, `${l.moduleId}/${l.path}: every figure needs a caption`).toBeTruthy();
           n++;

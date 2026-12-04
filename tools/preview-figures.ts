@@ -15,7 +15,7 @@ if (!mod) throw new Error('usage: npm run figures -- <module-dir> [lesson-file]'
 const dir = `content/packs/core/${mod}/lessons`;
 mkdirSync('tools/out', { recursive: true });
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.md') && (!only || f.includes(only)))) {
-  const items = parseLesson(readFileSync(`${dir}/${file}`, 'utf8')).blocks.flatMap((b) => (b.kind === 'figure' ? b.items : []));
+  const items = parseLesson(readFileSync(`${dir}/${file}`, 'utf8')).blocks.flatMap((b) => (b.kind === 'figure' ? b.items.filter((i) => i.renderer !== 'screenshot') : []));
   if (!items.length) { console.log(`${file}: no figures`); continue; }
   items.forEach((it, i) => console.log(`  ${i + 1}. ${it.caption?.slice(0, 70)}`));
   const imgs = items.map((it) => ({ it, img: renderImage({ renderer: it.renderer, params: it.params }) }));

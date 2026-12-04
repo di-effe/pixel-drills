@@ -10,6 +10,7 @@ import { el, inline } from './dom';
 import { runQuestion } from './question-runner';
 import { drawToCanvas } from '../render/buffer';
 import { renderImage } from '../render/image-ref';
+import { SCREENSHOT, screenshotUrl } from '../render/screenshots';
 import { isRead, lessonIndex, neighbours, withRead } from './lessons-model';
 import { topicLinks } from './topic-links';
 import type { Progress } from '../core/progress';
@@ -118,6 +119,11 @@ export function mountLesson(host: HTMLElement, ref: string, deps: LessonDeps): (
 /** Pictures in a row, each with its caption. Drawn at an integer scale; a bad figure shows a note instead of breaking the page. */
 function renderFigure(items: FigureItem[]): HTMLElement {
   return el('figure', { class: 'lesson-figure' }, ...items.map((it) => {
+    if (it.renderer === SCREENSHOT) {
+      const url = screenshotUrl(String(it.params.file ?? ''));
+      if (!url) return el('div', { class: 'fig-item' }, el('p', { class: 'note' }, `(Screenshot unavailable: ${String(it.params.file)})`));
+      return el('div', { class: 'fig-item fig-shot' }, el('img', { src: url, alt: String(it.params.alt ?? it.caption ?? 'Screenshot') }), it.caption ? el('figcaption', {}, ...inline(it.caption)) : null);
+    }
     try {
       const buf = renderImage({ renderer: it.renderer, params: it.params });
       let scale = it.scale ?? Math.max(2, Math.min(14, Math.floor(240 / buf.width)));
