@@ -179,3 +179,30 @@ describe('compare-ab', () => {
     expect(orders.size).toBeGreaterThan(3);
   });
 });
+
+describe('lesson figure options (chips grey rows, lit-form crop and terminator mark)', () => {
+  it('greyBelow adds a second row of greys under each chip', async () => {
+    const { renderChips } = await import('../src/render/chips');
+    const { greyHex } = await import('../src/render/value');
+    const { hexToRgb } = await import('../src/render/colour');
+    const one = renderChips({ colours: ['#ffff00', '#0000ff'], chipW: 4, chipH: 4, gap: 1 });
+    const two = renderChips({ colours: ['#ffff00', '#0000ff'], chipW: 4, chipH: 4, gap: 1, greyBelow: true });
+    expect(two.height).toBeGreaterThan(one.height);
+    expect(two.get(4, 2 + 4 + 1 + 1).rgb).toEqual(hexToRgb(greyHex('#ffff00')));
+  });
+  it('lit-form crop returns the requested size and the terminator mark paints red dots', async () => {
+    const { renderLitForm } = await import('../src/render/lesson-figures');
+    const crop = renderLitForm({ form: 'sphere', lamp: 'top-left', crop: [12, 10, 16, 16] });
+    expect([crop.width, crop.height]).toEqual([16, 16]);
+    const marked = renderLitForm({ form: 'sphere', lamp: 'top-left', mark: 'terminator' });
+    const plain = renderLitForm({ form: 'sphere', lamp: 'top-left' });
+    let red = 0, changed = 0;
+    for (let y = 0; y < marked.height; y++) for (let x = 0; x < marked.width; x++) {
+      const m = marked.get(x, y).rgb, q = plain.get(x, y).rgb;
+      if (m[0] === 255 && m[1] === 48 && m[2] === 48) red++;
+      if (m.join() !== q.join()) changed++;
+    }
+    expect(red).toBeGreaterThan(8);
+    expect(changed).toBe(red);
+  });
+});

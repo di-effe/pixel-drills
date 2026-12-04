@@ -5,6 +5,7 @@ import type { DemoParams } from '../core/markdown';
 import { drawToCanvas } from '../render/buffer';
 import { buildLine, LINE_SIZE, renderLinePixels, type Flaw } from '../render/lines';
 import { hsvToRgb } from '../render/colour';
+import { greyHex, valueOf } from '../render/value';
 import { FORMS, type FormId } from '../render/forms';
 import { buildRamp } from '../render/ramp';
 import { LIGHT_DIRS, LIGHT_NAMES, SIZE, shade } from '../render/shading';
@@ -149,3 +150,32 @@ const paletteLibrary: Demo = (host, params) => {
   return () => {};
 };
 demos.register('palette-library', paletteLibrary);
+
+/**
+ * `grey-toggle`: a row of strong colours with a button that turns them to their greys (same OKLab lightness) and back.
+ * The "look at that" moment: yellow turns almost white, blue turns almost black. params: colours (list of hex), names (list).
+ */
+const greyToggle: Demo = (host, params) => {
+  const colours = (Array.isArray(params.colours) ? params.colours : ['#ffff00', '#00ffff', '#00ff00', '#ff8000', '#ff0000', '#0000ff']).map(String);
+  const names = Array.isArray(params.names) ? params.names.map(String) : ['Yellow', 'Cyan', 'Green', 'Orange', 'Red', 'Blue'];
+  let grey = false;
+  const chips = colours.map((c, i) => {
+    const label = el('span', { class: 'gt-label' }, names[i] ?? c);
+    const chip = el('div', { class: 'gt-chip' }, el('span', { class: 'gt-swatch', style: `background:${c}` }), label);
+    return { chip, swatch: chip.querySelector('.gt-swatch') as HTMLElement, label, c, name: names[i] ?? c };
+  });
+  const btn = el('button', { type: 'button', 'aria-pressed': 'false', onclick: () => { grey = !grey; paint(); } }) as HTMLButtonElement;
+  const paint = (): void => {
+    btn.textContent = grey ? 'Show the colours' : 'Show in grey';
+    btn.setAttribute('aria-pressed', String(grey));
+    for (const k of chips) {
+      k.swatch.style.background = grey ? greyHex(k.c) : k.c;
+      k.label.textContent = grey ? `${k.name}: ${Math.round(valueOf(k.c) * 100)}%` : k.name;
+    }
+  };
+  paint();
+  host.append(el('div', { class: 'gt' }, el('div', { class: 'gt-row' }, ...chips.map((k) => k.chip)), el('p', {}, btn),
+    el('p', { class: 'note' }, 'The percentage is the OKLab lightness L: 0% is black, 100% is white.')));
+  return () => {};
+};
+demos.register('grey-toggle', greyToggle);

@@ -12,7 +12,7 @@ import { gradientCells, patternCells, renderDither, cellsString, type PatternId 
 import type { FormId } from './forms';
 import { buildRamp } from './ramp';
 import { renderOutlined, type OutlineStyle } from './outlines';
-import { type ShadingError } from './shading';
+import { LIGHT_DIRS, type ShadingError } from './shading';
 import { repeatGrid, withSeam, wrappedTile } from './tiles';
 import { mixHex, renderScene, type HillLayer } from './scene';
 import { planHop } from './anim';
@@ -85,7 +85,28 @@ export function renderLitForm(p: Record<string, unknown>): PixelBuffer {
     dir: lamp(p.lamp ?? p.dir), mirrored: false, directions: 8,
     ...(p.error ? { error: p.error as ShadingError } : {}), ...(p.elevation !== undefined ? { elevation: num(p.elevation, 37) } : {}),
   };
-  return renderPayload(payload);
+  let buf = renderPayload(payload);
+  if (p.mark === 'terminator' && payload.form === 'sphere') markTerminator(buf, payload.dir, payload.elevation);
+  const crop = p.crop as [number, number, number, number] | undefined; // [x, y, w, h]: zoom in on a part (the caller picks a larger scale)
+  if (crop) {
+    const out = new PixelBuffer(crop[2], crop[3]);
+    for (let y = 0; y < crop[3]; y++) for (let x = 0; x < crop[2]; x++) { const q = buf.get(crop[0] + x, crop[1] + y); out.set(x, y, q.rgb, q.a); }
+    buf = out;
+  }
+  return buf;
+}
+/** Dots along the terminator of the sphere (centre 16,14, radius 10.5): the points where the surface turns edge-on to the lamp. Maths: n.L = 0 on the unit sphere. */
+function markTerminator(buf: PixelBuffer, dir: number, elevation?: number): void {
+  const [lx, ly] = LIGHT_DIRS[dir]!;
+  const kv = elevation === undefined ? 0.6 : Math.sin((elevation * Math.PI) / 180);
+  const sx = lx, sy = -ly, px = sy, py = -sx; // lamp direction and its perpendicular, in screen axes (y down)
+  let i = 0;
+  for (let u = -1; u <= 1.0001; u += 0.04) {
+    const w = Math.sqrt(Math.max(0, 1 - u * u)), v = -kv * w; // along the lamp direction: nz = kh*w, and n.L = 0 gives v*kh + nz*kv = 0 ... v = -kv*w
+    if (i++ % 2) continue;
+    const X = u * px + v * sx, Y = u * py + v * sy;
+    buf.set(Math.floor(16 + 10.5 * X), Math.floor(14 + 10.5 * Y), [255, 48, 48]);
+  }
 }
 /** { form, lamp, style: none|black|coloured|selout, hue?, outlineLamp? } a form drawn with one of the outline styles. */
 export function renderOutlineForm(p: Record<string, unknown>): PixelBuffer {
