@@ -36,6 +36,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
     let view: QuestionView | undefined;
     let result: { correct: boolean; chosen: unknown } | undefined; // the first answer: the one that counts
     let attempt = 1;
+    let greyOn = false; // 'Show in grey': the grayscale test as a button
     let zoomCbs: (() => void)[] = [];
     let keyCbs: ((e: KeyboardEvent) => boolean)[] = [];
     const unsubZoom = zoom.subscribe(() => zoomCbs.forEach((cb) => cb()));
@@ -43,6 +44,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
     const ui: QuestionUi = {
       zoomLarge: () => zoom.large,
       zoomFactor: () => zoom.factor,
+      grey: () => greyOn,
       onZoom: (cb) => { zoomCbs.push(cb); },
       onKey: (cb) => { keyCbs.push(cb); },
       submit(chosen) {
@@ -51,6 +53,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
         const correct = def.check(q, chosen);
         result ??= { correct, chosen };
         view?.reveal(chosen, correct);
+        if (q.greyAid) toggleGrey(true); // after the answer the grey view is free: look at why
         showFeedback(correct, chosen);
       },
     };
@@ -79,6 +82,24 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       hintBox.replaceChildren(el('strong', {}, 'Hint: '), ...inline(q.hint), opts.scored === false ? '' : ' (a hint lowers your score)');
       if (hintBtn) hintBtn.disabled = true;
     };
+
+    const greyBtn = q.greyAid
+      ? el('button', { type: 'button', class: 'tool-btn', 'aria-pressed': 'false', title: 'Redraw every picture in grey: the grayscale test', onclick: () => toggleGrey() }, 'Show in grey (G)')
+      : null;
+    function toggleGrey(force?: boolean): void {
+      const to = force ?? !greyOn;
+      if (to === greyOn) return;
+      greyOn = to;
+      if (greyOn && !answered && !hintUsed) { // looking at the grey before answering counts as a hint
+        hintUsed = true;
+        hintBox.hidden = false;
+        hintBox.replaceChildren(el('strong', {}, 'Grey view on. '), opts.scored === false ? '' : '(this counts as a hint and lowers your score)');
+        if (hintBtn) hintBtn.disabled = true;
+      }
+      greyBtn?.setAttribute('aria-pressed', String(greyOn));
+      if (greyBtn) greyBtn.textContent = greyOn ? 'Show in colour (G)' : 'Show in grey (G)';
+      zoomCbs.forEach((cb) => cb()); // pictures redraw through the same callbacks as a zoom change
+    }
 
     const feedback = el('div', { class: 'feedback', 'aria-live': 'polite' });
     const body = el('div', { class: 'q-body' });
@@ -116,6 +137,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       answered = false;
       zoomCbs = [syncZoomBtn];
       keyCbs = [];
+      greyOn = false; greyBtn?.setAttribute('aria-pressed', 'false'); if (greyBtn) greyBtn.textContent = 'Show in grey (G)';
       feedback.className = 'feedback';
       feedback.replaceChildren();
       attemptTag.hidden = false;
@@ -144,6 +166,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
       const k = e.key.toLowerCase();
       if (k === 'z') { zoom.step(e.shiftKey ? -1 : 1); e.preventDefault(); return; }
       if (k === 'h') { showHint(); e.preventDefault(); return; }
+      if (k === 'g' && q.greyAid) { toggleGrey(); e.preventDefault(); return; }
       if (k === 'enter' && answered) { e.preventDefault(); finish(); return; }
       if (k === 'r' && answered && canRetry) { e.preventDefault(); retry(); return; }
       if (!answered) for (const cb of keyCbs) if (cb(e)) { e.preventDefault(); return; }
@@ -158,7 +181,7 @@ export function runQuestion(host: HTMLElement, q: QuestionInstance, opts: RunOpt
         el('span', {}, q.skill.slice(0, 2).join(', ')),
         attemptTag),
       el('p', { class: 'prompt' }, ...inline(q.prompt)),
-      el('div', { class: 'tools' }, zoomBtn, hintBtn),
+      el('div', { class: 'tools' }, zoomBtn, hintBtn, greyBtn),
       hintBox, body, feedback));
     view = def.mount(body, q, ui);
     zoomBtn.hidden = !body.querySelector('canvas'); // zoom only matters when the question shows pixels

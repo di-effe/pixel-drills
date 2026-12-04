@@ -1,5 +1,6 @@
 import type { QuestionUi } from '../core/registry';
 import { drawToCanvas, type PixelBuffer } from '../render/buffer';
+import { greyBuffer } from '../render/value';
 import { el } from './dom';
 
 /**
@@ -36,11 +37,12 @@ export function pixelFigureEx(
   const fig = el('div', { class: 'px-figure' }, main, preview);
   let scale = 1;
   const draw = (): void => {
+    const shown = ui.grey?.() ? greyBuffer(buf) : buf;
     const large = ui.zoomLarge();
     scale = large ? Math.max(1, Math.floor(fitPx(maxPx, ui.zoomFactor?.() ?? 1) / buf.width)) : 1;
-    drawToCanvas(main, buf, scale);
+    drawToCanvas(main, shown, scale);
     overlay?.(main.getContext('2d')!, scale);
-    drawToCanvas(small, buf, 1);
+    drawToCanvas(small, shown, 1);
     preview.hidden = !large;
   };
   draw();

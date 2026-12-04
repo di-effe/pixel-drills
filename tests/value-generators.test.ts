@@ -4,7 +4,8 @@ import { generators, questionTypes } from '../src/core/registry';
 import '../src/questions';
 import '../src/generators';
 import { renderImage, type ImageRef } from '../src/render/image-ref';
-import { greyOfL, valueOf } from '../src/render/value';
+import { greyBuffer, greyOfL, valueOf } from '../src/render/value';
+import { PixelBuffer } from '../src/render/buffer';
 import { oklabL } from '../src/render/colour';
 
 const make = (id: string, seed: number, difficulty = 3) =>
@@ -49,6 +50,37 @@ describe('grayscale-match', () => {
       expect(imgs.filter((i) => same(i, ref)).length, `seed ${s}`).toBe(1);
       expect(same(imgs[Number(q.answer)]!, ref)).toBe(true);
     }
+  });
+});
+
+describe('grayscale-match options are visibly different', () => {
+  it('every pair of grey options differs by at least 8 points of lightness in some bar, at every level', () => {
+    for (let s = 1; s <= 200; s++) {
+      const q = make('grayscale-match', s, 1 + (s % 5));
+      const imgs = (q.payload as Opts).options.map((o) => renderImage(o.image));
+      for (let a = 0; a < imgs.length; a++) for (let b = a + 1; b < imgs.length; b++) {
+        let worst = 0;
+        for (let i = 0; i < imgs[a]!.data.length; i += 4) worst = Math.max(worst, Math.abs(oklabL([imgs[a]!.data[i]!, imgs[a]!.data[i + 1]!, imgs[a]!.data[i + 2]!]) - oklabL([imgs[b]!.data[i]!, imgs[b]!.data[i + 1]!, imgs[b]!.data[i + 2]!])));
+        expect(worst, `seed ${s}: options ${a} and ${b}`).toBeGreaterThan(0.08);
+      }
+    }
+  });
+});
+
+describe('the grey view', () => {
+  it('greyBuffer keeps lightness, drops hue and leaves transparent pixels alone', () => {
+    const b = new PixelBuffer(2, 1); b.set(0, 0, [255, 255, 0]); b.set(1, 0, [0, 0, 255], 0);
+    const g = greyBuffer(b);
+    const px = g.get(0, 0);
+    expect(px.rgb[0]).toBe(px.rgb[1]); expect(px.rgb[1]).toBe(px.rgb[2]);
+    expect(Math.abs(oklabL(px.rgb) - oklabL([255, 255, 0]))).toBeLessThan(0.01);
+    expect(g.get(1, 0).a).toBe(0);
+  });
+  it('the four value drills offer it, and the slider shows a reference ladder', () => {
+    for (const id of ['value-extreme', 'value-order', 'grayscale-match', 'slider-luminance']) expect(make(id, 3).greyAid, id).toBe(true);
+    const p = make('slider-luminance', 5).payload as { ladder: { value: number }[]; grey: string };
+    expect(p.ladder.map((l) => l.value)).toEqual([0, 20, 40, 60, 80, 100]);
+    expect(p.grey).toMatch(/^#[0-9a-f]{6}$/);
   });
 });
 

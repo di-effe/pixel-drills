@@ -8,7 +8,9 @@ import { pixelFigure } from '../ui/figure';
  * `{ min, max, step, unit, tolerance, start, image? }`. Answer: the true value. Right = within `tolerance`.
  * Arrow keys move the slider (native range input), Enter submits.
  */
-export interface SliderPayload { min: number; max: number; step: number; unit: string; tolerance: number; start: number; image?: ImageRef }
+export interface SliderPayload { min: number; max: number; step: number; unit: string; tolerance: number; start: number; image?: ImageRef;
+  /** Reference patches (a grey ladder) drawn under the picture, each with its value. */ ladder?: { value: number; hex: string }[];
+  /** Hex of the picture's colour with the hue removed; shown beside it after the answer. */ grey?: string }
 
 export const withinTolerance = (answer: number, tolerance: number, chosen: unknown): boolean =>
   typeof chosen === 'number' && Number.isFinite(chosen) && Math.abs(chosen - answer) <= tolerance;
@@ -29,6 +31,11 @@ export const sliderEstimate: QuestionTypeDef = {
     const submit = (): void => ui.submit(Number(input.value));
     const submitBtn = el('button', { type: 'button', class: 'next-btn', onclick: submit }, 'Submit estimate (Enter)');
     if (p.image) host.append(el('div', { class: 'item-figure' }, pixelFigure(renderImage(p.image), ui, 144)));
+    if (p.ladder) {
+      host.append(el('div', { class: 'grey-ladder', role: 'group', 'aria-label': 'Reference greys' },
+        el('span', { class: 'note' }, 'Reference greys:'),
+        ...p.ladder.map((l) => el('span', { class: 'ladder-step' }, el('span', { class: 'ladder-chip', style: `background:${l.hex}`, title: `${l.value}${p.unit}` }), `${l.value}${p.unit}`))));
+    }
     host.append(
       el('p', { class: 'note' }, `Move the slider (arrow keys work), then submit. Within ±${p.tolerance}${p.unit} counts as right.`),
       el('div', { class: 'slider-row' }, el('span', {}, `${p.min}${p.unit}`), input, el('span', {}, `${p.max}${p.unit}`), readout),
@@ -39,6 +46,7 @@ export const sliderEstimate: QuestionTypeDef = {
       reveal(chosen) {
         input.disabled = true; submitBtn.disabled = true;
         host.append(el('p', { class: 'note' }, `You said ${chosen}${p.unit}. The true value is ${q.answer}${p.unit}.`));
+        if (p.grey) host.append(el('p', { class: 'note' }, el('span', { class: 'ladder-chip', style: `background:${p.grey}` }), ` The same colour in grey (${q.answer}${p.unit}).`));
       },
     };
   },

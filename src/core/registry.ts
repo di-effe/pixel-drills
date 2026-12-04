@@ -49,6 +49,8 @@ export interface QuestionUi {
   zoomLarge(): boolean;
   /** How much bigger than usual to draw large images (1, 1.75 or 2.5); absent means 1. Pictures never exceed the window width. */
   zoomFactor?(): number;
+  /** True while the grey view is on (see `QuestionInstance.greyAid`): pictures are drawn through `greyBuffer`. */
+  grey?(): boolean;
   /** Called when the zoom changes. Callbacks are dropped when the question ends. */
   onZoom(cb: () => void): void;
   /** Called for number keys (and other keys the runner doesn't own). Return true if handled. */

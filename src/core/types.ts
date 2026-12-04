@@ -23,6 +23,8 @@ export interface QuestionInstance {
   payload: unknown;
   answer: unknown;
   hint?: string; // shown on request; using it lowers the score
+  /** Offer a 'Show in grey (G)' button: every picture is redrawn with each colour replaced by the grey of the same OKLab lightness. Counts as a hint while unanswered; free afterwards. */
+  greyAid?: boolean;
   explain: Explain;
   provenance: Provenance;
 }

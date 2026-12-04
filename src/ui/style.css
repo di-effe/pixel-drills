@@ -308,3 +308,8 @@ code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
 
 /* Screenshots of editor windows in lessons: shown at their own size (they were taken at 2x), never stretched */
 .fig-shot img { max-width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--border); border-radius: 4px; align-self: flex-start; }
+
+/* Slider drills: the grey ladder */
+.grey-ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0; }
+.ladder-step { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8rem; color: var(--muted); }
+.ladder-chip { display: inline-block; width: 2.4rem; height: 1.4rem; border: 1px solid var(--border); vertical-align: middle; }

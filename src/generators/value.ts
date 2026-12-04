@@ -4,7 +4,7 @@ import type { Difficulty, QuestionInstance } from '../core/types';
 import { hsvToRgb, oklabL, rgbToHex } from '../render/colour';
 import type { ImageRef } from '../render/image-ref';
 import { LINE_PIXELS } from '../render/lines';
-import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, valueOf } from '../render/value';
+import { VALUE_BARS, VALUE_GREY_BARS, VALUE_SWATCH, greyHex, greyOfL, valueOf } from '../render/value';
 import { OBJECT_IDS, buildSilhouette } from '../render/silhouettes';
 
 /**
@@ -16,6 +16,8 @@ import { OBJECT_IDS, buildSilhouette } from '../render/silhouettes';
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 /** Minimum value gap (OKLab L) between candidates: big at difficulty 1, small at 5. */
 const GAP: Record<number, number> = { 1: 0.16, 2: 0.12, 3: 0.08, 4: 0.055, 5: 0.035 };
+/** Reference greys shown under the slider, so a guess can be compared with known values (OKLab lightness 0, 20 ... 100%). */
+const GREY_LADDER = [0, 20, 40, 60, 80, 100].map((p) => ({ value: p, hex: rgbToHex(greyOfL(p / 100)) }));
 const swatchRef = (colour: string): ImageRef => ({ renderer: VALUE_SWATCH, params: { colour } });
 const colour = (rng: Rng, lo = 0.55, hi = 1): string => rgbToHex(hsvToRgb([rng.int(0, 359), 0.5 + rng.next() * 0.5, lo + rng.next() * (hi - lo)]));
 
@@ -57,6 +59,7 @@ export const valueExtreme: Generator = (rng: Rng, params, ctx): QuestionInstance
     skill: ['value.scale'],
     type: 'pick-correct',
     difficulty,
+    greyAid: true,
     prompt: `Which swatch has the **${darkest ? 'lowest' : 'highest'} value** (is the ${darkest ? 'darkest' : 'lightest'} when seen in grey)?`,
     payload: { options: order.map((o, i) => ({ id: String(i), image: swatchRef(o.c) })) },
     answer,
@@ -71,10 +74,12 @@ export const valueExtreme: Generator = (rng: Rng, params, ctx): QuestionInstance
 };
 
 const POS = ['first', 'second', 'third', 'fourth'];
+/** Gaps for grayscale-match: bigger than GAP, because a wrong grey option swaps two bars and the swap must show. */
+const MATCH_GAP: Record<number, number> = { 1: 0.2, 2: 0.16, 3: 0.13, 4: 0.11, 5: 0.09 };
 export const grayscaleMatch: Generator = (rng: Rng, params, ctx): QuestionInstance => {
   const difficulty = (params.difficulty as Difficulty | undefined) ?? 3;
   const seed = (params.seed as number | undefined) ?? 0;
-  const bars = spreadColours(rng, 4, GAP[difficulty]!);
+  const bars = spreadColours(rng, 4, MATCH_GAP[difficulty]!);
   const bg = colour(rng, 0.3, 0.5);
   const vals = bars.map(valueOf);
   // Options differ by which bars swap values; the correct one swaps none.
@@ -90,6 +95,7 @@ export const grayscaleMatch: Generator = (rng: Rng, params, ctx): QuestionInstan
     skill: ['value.grayscale-test'],
     type: 'pick-correct',
     difficulty,
+    greyAid: true,
     prompt: 'Here is the colour picture. Which **grayscale version** is it?',
     payload: { options: order.map((o, i) => ({ id: String(i), image: image(o.s) })), reference: { renderer: VALUE_BARS, params: { bg, bars } } },
     answer: String(order.findIndex((o) => !o.s)),
@@ -170,6 +176,7 @@ export const valueOrder: Generator = (rng: Rng, params, ctx): QuestionInstance =
     skill: ['value.scale'],
     type: 'order',
     difficulty,
+    greyAid: true,
     prompt: `Sort the swatches from **${darkFirst ? 'darkest to lightest' : 'lightest to darkest'}** in value.`,
     payload: { items: items.map((it) => ({ id: it.id, image: swatchRef(it.c) })), first: darkFirst ? 'darkest' : 'lightest', last: darkFirst ? 'lightest' : 'darkest' },
     answer: sorted.map((it) => it.id),
@@ -197,10 +204,11 @@ export const sliderLuminance: Generator = (rng: Rng, params, ctx): QuestionInsta
     skill: ['value.scale'],
     type: 'slider-estimate',
     difficulty,
+    greyAid: true,
     prompt: 'How **light** is this colour once the hue is removed? 0% is black, 100% is white.',
-    payload: { min: 0, max: 100, step: 1, unit: '%', tolerance, start: 50, image: swatchRef(hex) },
+    payload: { min: 0, max: 100, step: 1, unit: '%', tolerance, start: 50, image: swatchRef(hex), ladder: GREY_LADDER, grey: greyHex(hex) },
     answer: value,
-    hint: 'Picture the same swatch in grey. Is it nearer black, mid-grey or white? Yellows and greens are lighter than blues and purples.',
+    hint: 'Compare the swatch with the reference greys under the slider: which of them is it closest to once the colour is gone? Yellows and greens are lighter than blues and purples. (Show in grey redraws it for you, and counts as a hint.)',
     explain: {
       correct: `Its value (OKLab lightness) is about ${value}%. Value is separate from hue and saturation, so training your eye to read it is the core of the grayscale test.`,
       perOption: {

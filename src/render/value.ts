@@ -16,6 +16,16 @@ export function greyOfL(l: number): RGB {
 }
 export const greyHex = (hex: string): string => rgbToHex(greyOfL(valueOf(hex)));
 
+/** A copy of `buf` with every opaque pixel replaced by the neutral grey of the same OKLab lightness (the 'grayscale test'). */
+export function greyBuffer(buf: PixelBuffer): PixelBuffer {
+  const out = new PixelBuffer(buf.width, buf.height);
+  for (let y = 0; y < buf.height; y++) for (let x = 0; x < buf.width; x++) {
+    const { rgb, a } = buf.get(x, y);
+    out.set(x, y, a === 0 ? rgb : greyOfL(oklabL(rgb)), a);
+  }
+  return out;
+}
+
 export const VALUE_SIZE = 32;
 export const NEUTRAL_BG = '#808080';
 
