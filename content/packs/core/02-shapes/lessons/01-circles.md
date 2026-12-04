@@ -53,7 +53,7 @@ caption: A dent. The red pixel is where one is missing.
 scale: 10
 ```
 
-The fastest way to draw one is to draw a single quarter and mirror it twice. Most editors have a symmetry mode that does this while you draw.
+The fastest way to draw one is to draw a single quarter and mirror it twice. Most editors have a symmetry mode that does this while you draw. In Aseprite open View > Symmetry Options and turn on both the horizontal and the vertical axis; then every stroke you draw in one quarter is mirrored into the other three.
 
 ## Even and odd sizes {#sizes}
 The **diameter** is the width of the circle across its middle. An odd diameter (5, 7, 9) has one centre pixel and one pixel at the middle of each side. An even diameter (4, 6, 8) has its centre between pixels, so the middle of each side is two pixels wide. Both are fine. Pick the size first, then build the circle to that size.

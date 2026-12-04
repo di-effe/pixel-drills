@@ -7,7 +7,7 @@ A good outline is boring: one pixel thick, with no lumps. Most outline problems 
 ## Doubles in outlines {#doubles}
 Where an outline steps diagonally, each pixel should touch the next only at a corner. A pixel that also touches a neighbour straight above or beside it forms an L-corner: a **double**. The outline looks two pixels thick at that spot.
 
-The fix is to remove the corner pixel. The pixels on either side still touch diagonally, so the outline stays closed. Most editors have a pixel-perfect pencil mode that removes doubles as you draw.
+The fix is to remove the corner pixel. The pixels on either side still touch diagonally, so the outline stays closed. Most editors have a pixel-perfect pencil mode that removes doubles as you draw (in Aseprite, tick "Pixel-perfect" in the bar above the canvas while the Pencil is selected).
 
 ```figure
 renderer: pixel-art

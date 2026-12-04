@@ -31,7 +31,11 @@ scale: 8
 ```
 
 ## The grayscale test {#grayscale}
-The **grayscale test** is the quickest check of value: turn the picture grey and look at it. Most editors have a grayscale view or a desaturate command (it removes all colour), or you can put a grey layer set to "color" mode on top. Then ask:
+The **grayscale test** is the quickest check of value: turn the picture grey and look at it. In Aseprite there are two easy ways (it has no one-click "grayscale view"):
+- **Without changing your art:** add a new layer on top, fill it with any mid grey, and set its blend mode to **Color** (double-click the layer to open its Properties). The layer now removes all colour and keeps only the light and dark underneath. Hide or delete the layer when you are done.
+- **On a copy:** choose Sprite > Color Mode > Grayscale. This converts the whole sprite, so use it on a duplicate (File > Save As first), or undo with Ctrl+Z.
+
+Other editors have a similar trick: a "desaturate" command (it removes all colour) or a grey layer in a "color" blend mode. Then ask:
 - Can I still read every shape?
 - Is the focal point still the focal point?
 - Do any two neighbouring colours turn into the same grey?
